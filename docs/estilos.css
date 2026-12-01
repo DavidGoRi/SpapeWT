@@ -748,3 +748,53 @@ html.cambiando-idioma main, html.cambiando-idioma .nav { animation: cambio-idiom
   #vista-lineups .cabecera .boton.primario { width: 100%; justify-content: center; }
   .generador .gen-controles { grid-template-columns: 1fr; }
 }
+
+/* ===================== Revisión general de diseño ===================== */
+/* Los botones de los controles segmentados no se encogen: si no caben, la barra se desplaza */
+.segmentos button { flex-shrink: 0; }
+#lu-modos, #veh-categorias { overflow-x: auto; overscroll-behavior-x: contain; }
+/* Las chips tampoco se encogen (en móvil se desplazan de lado) */
+.chip, .activo-chip { flex-shrink: 0; }
+.filtros .chips-naciones .chip { min-width: 0; flex-shrink: 1; }
+.filtros .chips-naciones .chip { overflow: hidden; }
+.filtros .chips-naciones .chip .n { margin-left: auto; }
+@media (max-width: 640px) {
+  .destacada { border-radius: 16px; min-height: 0; margin-bottom: 18px; }
+  .destacada-texto { padding: 16px 18px 18px; gap: 8px; }
+  .destacada-texto h2 { font-size: 21px; }
+  .destacada-texto p { font-size: 14px; -webkit-line-clamp: 4; }
+  .rejilla-noticias { grid-template-columns: 1fr; gap: 14px; }
+  .noticia-cuerpo { padding: 13px 15px 15px; }
+  .cabecera { margin-bottom: 16px; gap: 14px; }
+  .sub { font-size: 13px; }
+  .filtros .chips-naciones .chip { font-size: 12px; padding: 0 8px; gap: 5px; }
+  .filtros .chips-naciones .chip .bandera { width: 18px; height: 12px; }
+}
+@media (max-width: 640px) {
+  .estadisticas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .estadistica { padding: 12px 14px; border-radius: 14px; }
+  .estadistica small { font-size: 11.5px; line-height: 1.3; display: block; }
+  .estadistica b { font-size: 24px; }
+  .anuncio-texto { padding: 16px; gap: 8px; }
+  .anuncio-texto h2 { font-size: 21px; }
+  .anuncio-texto p { font-size: 13.5px; }
+  .vistazo { grid-template-columns: 1fr; }
+  .anuncio-acciones .boton { flex: 1; justify-content: center; }
+  .anuncio-acciones .meta { flex-basis: 100%; margin-left: 0 !important; }
+  .linea-tiempo { gap: 16px; }
+}
+@media (max-width: 400px) {
+  .anuncio-acciones .boton { flex: 1 1 100%; }
+  .paleta-entrada kbd { display: none; }
+}
+/* Naciones de los filtros de vehículos: una columna, sin cortar nombres */
+.filtros .chips-naciones { grid-template-columns: 1fr; gap: 5px; }
+.filtros .chips-naciones .chip { flex-shrink: 0; overflow: hidden; height: 32px; }
+
+#lu-modos button { padding: 8px 12px; font-size: 13.5px; }
+#lu-modos button .n { font-size: 11px; }
+/* Degradado en el borde cuando hay más pestañas escondidas a un lado */
+.desborda-der { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
+.desborda-izq { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px); mask-image: linear-gradient(90deg, transparent, #000 48px); }
+.desborda-der.desborda-izq { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+.lu-barra .selector span { white-space: nowrap; }

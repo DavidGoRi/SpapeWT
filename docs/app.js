@@ -1,5 +1,5 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201i";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201p";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -152,7 +152,18 @@ function segmentos(cont, opciones, actual, alCambiar) {
     alCambiar(b.dataset.v);
   };
 }
-window.addEventListener("resize", () => { $$(".segmentos").forEach(moverPastilla); moverIndicador(); });
+/* Marca las barras que se desplazan de lado para mostrar un degradado en el borde */
+const BARRAS_DESPL = "#lu-modos, #veh-categorias, #noticias-etiquetas, #lu-naciones, #lu-variantes, #prox-filtros";
+function marcarDesborde(el) {
+  if (!el) return;
+  const hay = el.scrollWidth > el.clientWidth + 2;
+  el.classList.toggle("desborda-der", hay && el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  el.classList.toggle("desborda-izq", hay && el.scrollLeft > 4);
+}
+document.addEventListener("scroll", (e) => { if (e.target.matches?.(BARRAS_DESPL)) marcarDesborde(e.target); }, true);
+let tDesborde;
+new MutationObserver(() => { clearTimeout(tDesborde); tDesborde = setTimeout(() => $$(BARRAS_DESPL).forEach(marcarDesborde), 120); }).observe(document.body, { childList: true, subtree: true });
+window.addEventListener("resize", () => { $$(".segmentos").forEach(moverPastilla); moverIndicador(); $$(BARRAS_DESPL).forEach(marcarDesborde); });
 
 function aviso(html, { icono = "i-noticias", accion, ms = 6000 } = {}) {
   const el = document.createElement("div");
