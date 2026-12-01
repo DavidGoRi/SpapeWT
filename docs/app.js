@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261202b";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202b";
+import * as SIM from "./simulador.js?v=20261202d";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202d";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -1226,7 +1226,7 @@ Sim.pintar = function () {
   if (this.modo === "tierra") this.pintarTierra(); else this.pintarAire();
   revelar($("#vista-simulador"));
 };
-const etiquetaLineup = (l) => `[${l}]`;
+const etiquetaLineup = (l) => (Sim.tierra ? Sim.rangoTierra(l, true) || "…" : "…");
 Sim.pintarTierra = function () {
   const rot = SIM.rotacionTierra(Date.now(), 7);
   const ahora = rot[0];
@@ -1234,14 +1234,14 @@ Sim.pintarTierra = function () {
   $("#sim-ahora").innerHTML = [["baja", ahora.baja], ["alta", ahora.alta]].map(([k, l], i) => `
     <button class="sim-ahora revela ${this.sel === l ? "activa" : ""}" style="--i:${i}" data-sim="${l}">
       <small>${t(k === "baja" ? "sim.bajaahora" : "sim.altaahora")}</small>
-      <b>${etiquetaLineup(l)}</b>
-      <span class="sim-rango">${this.rangoTierra(l)}</span>
+      <b>${this.tierra ? `BR ${esc(this.rangoTierra(l, true))}` : `<span class="esqueleto" style="display:inline-block;width:180px;height:38px;border-radius:10px"></span>`}</b>
+      <span class="sim-rango">${this.tierra ? `${this.tierra[l].length} ${t("sim.vehiculos")}` : "&nbsp;"}</span>
       <span class="sim-cuenta"><svg><use href="#i-reloj"/></svg>${t("sim.cambia")} <i data-hasta="${ahora.hasta}">${cuentaAtras(ahora.hasta)}</i></span>
     </button>`).join("");
   $("#sim-calendario").innerHTML = `<h3 class="seccion-titulo">${t("sim.proximos")}</h3><div class="sim-dias">${rot.map((d, i) => `
     <div class="sim-dia revela ${i === 0 ? "hoy" : ""}" style="--i:${i}"><small>${i === 0 ? t("sim.hoy") : esc(diaCorto(d.desde))}</small><span>${new Date(d.desde).toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" })}</span>
-      <button class="chip ${this.sel === d.baja ? "activo" : ""}" data-sim="${d.baja}">${etiquetaLineup(d.baja)}</button><button class="chip ${this.sel === d.alta ? "activo" : ""}" data-sim="${d.alta}">${etiquetaLineup(d.alta)}</button></div>`).join("")}</div>`;
-  $("#sim-elegir").innerHTML = `<h3 class="seccion-titulo">${t("sim.todas")}</h3><div class="chips">${SIM.TODAS_TIERRA.map((l, i) => `<button class="chip ${this.sel === l ? "activo" : ""}" style="--i:${i}" data-sim="${l}">${etiquetaLineup(l)} <span class="n">${esc(this.rangoTierra(l, true))}</span></button>`).join("")}</div>`;
+      <button class="chip ${this.sel === d.baja ? "activo" : ""}" data-sim="${d.baja}">BR ${esc(etiquetaLineup(d.baja))}</button><button class="chip ${this.sel === d.alta ? "activo" : ""}" data-sim="${d.alta}">BR ${esc(etiquetaLineup(d.alta))}</button></div>`).join("")}</div>`;
+  $("#sim-elegir").innerHTML = `<h3 class="seccion-titulo">${t("sim.todas")}</h3><div class="chips">${SIM.TODAS_TIERRA.map((l, i) => `<button class="chip ${this.sel === l ? "activo" : ""}" style="--i:${i}" data-sim="${l}">BR ${esc(etiquetaLineup(l))}${this.tierra ? ` <span class="n">${this.tierra[l].length}</span>` : ""}</button>`).join("")}</div>`;
   this.cargarTierra();
 };
 Sim.cargarTierra = async function () {
@@ -1335,7 +1335,7 @@ Sim.pintarDetalle = function () {
   }
   const l = this.sel;
   const alta = SIM.esAlta(l);
-  $("#sim-titulo").innerHTML = `<h2>${t("sim.lineup")} ${etiquetaLineup(l)}</h2><p class="sub">${this.rangoTierra(l)}</p>`;
+  $("#sim-titulo").innerHTML = `<h2>BR ${esc(etiquetaLineup(l))}</h2><p class="sub">${this.tierra ? `${this.tierra[l].length} ${t("sim.vehiculos")}` : ""}</p>`;
   $("#sim-fuente").innerHTML = `<p class="sim-nota">${t("sim.notatierra", { web: `<a href="${SIM.WEB_WTLINEUP}" target="_blank" rel="noopener">WTLineup</a>` })}</p>`;
   if (this.error) { cont.className = ""; cont.innerHTML = `<div class="vacio"><p>${t("sim.error")}</p><button class="boton" id="sim-reintentar">${t("sim.reintentar")}</button></div>`; $("#sim-reintentar").onclick = () => { this.tierra = null; this.cargarTierra(); }; $("#sim-filtros").innerHTML = ""; return; }
   if (!this.tierra) return;
