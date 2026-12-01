@@ -555,3 +555,16 @@ input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); opaci
 
 /* El botón de Ko-fi ocupa la esquina: los avisos van encima */
 .avisos { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+
+/* Botón de idioma ES / EN */
+#cambiar-idioma { position: relative; gap: 0; padding: 0 4px; font-weight: 800; font-size: 12px; letter-spacing: .03em; }
+#cambiar-idioma .idioma-op { position: relative; z-index: 1; width: 30px; text-align: center; transition: color var(--medio) var(--curva); }
+#cambiar-idioma .idioma-pastilla { position: absolute; z-index: 0; top: 6px; bottom: 6px; left: 4px; width: 30px; border-radius: 8px; background: var(--acento); transition: transform .45s var(--curva-rebote); }
+html[lang="en"] #cambiar-idioma .idioma-pastilla { transform: translateX(30px); }
+html[lang="es"] #cambiar-idioma .idioma-op[data-l="es"], html[lang="en"] #cambiar-idioma .idioma-op[data-l="en"] { color: var(--acento-texto); }
+.interruptor i { font-style: normal; }
+/* Cambio de idioma: fundido con desenfoque */
+html.cambiando-idioma main, html.cambiando-idioma .nav { animation: cambio-idioma .55s var(--curva); }
+@keyframes cambio-idioma { 40% { opacity: .1; filter: blur(6px); transform: translateY(4px); } }
+.traduccion-aviso { margin-top: 12px; font-size: 12.5px; color: var(--texto-3); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.traduccion-aviso svg { color: var(--acento); width: 15px; height: 15px; }

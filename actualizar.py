@@ -24,6 +24,8 @@ import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 
+import traductor
+
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 DATOS = os.path.join(RAIZ, "docs", "datos")
 ARTICULOS = os.path.join(DATOS, "articulos")
@@ -365,6 +367,7 @@ def actualizar_noticias(paginas):
                     os.remove(os.path.join(ARTICULOS, f))
             except ValueError:
                 pass
+    traducir_noticias(noticias)
     sin_comentarios = lambda d: [{k: v for k, v in n.items() if k != "comentarios"} for n in d.get("noticias", [])]
     guardar_si_cambia(os.path.join(DATOS, "noticias.json"), {
         "actualizado": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -373,6 +376,42 @@ def actualizar_noticias(paginas):
     }, max_horas=6, comparar=sin_comentarios)
     log(f"  {len(noticias)} noticias ({nuevas} artículos nuevos descargados)")
     return noticias
+
+
+def traducir_noticias(noticias, limite=45):
+    """Traduce al español título, resumen y artículo de cada noticia (una sola vez; se guarda en su JSON)."""
+    vehs = (leer_json(os.path.join(DATOS, "vehiculos.json"), {}) or {}).get("vehiculos", [])
+    prox = (leer_json(os.path.join(DATOS, "proximos.json"), {}) or {}).get("vehiculos", [])
+    traductor.proteger_nombres([v["n"] for v in vehs] + [p.get("nombre", "") for p in prox])
+    hechas, fallo = 0, False
+    for n in noticias:
+        ruta = os.path.join(ARTICULOS, f"{n['id']}.json")
+        art = leer_json(ruta)
+        if not art:
+            continue
+        if (art.get("trad") != traductor.VERSION or "es" not in art) and not fallo and hechas < limite:
+            try:
+                tit, res, pp = traducir_textos_seguro([n["titulo"], n["resumen"], art.get("primer_parrafo", "")])
+                vist = traducir_textos_seguro(art.get("crudo_vistazo", []))
+                art["es"] = {"titulo": tit, "resumen": res, "primer_parrafo": pp, "vistazo": vist,
+                             "html": traductor.traducir_html(art.get("html", ""))}
+                art["trad"] = traductor.VERSION
+                guardar_json(ruta, art)
+                hechas += 1
+            except Exception as e:  # noqa: BLE001
+                log(f"  traducción de {n['id']} fallida ({e}); se reintentará en la próxima ejecución")
+                fallo = True
+        es = art.get("es") or {}
+        if es.get("titulo"):
+            n["titulo_es"] = es["titulo"]
+            n["resumen_es"] = es.get("resumen") or ""
+    traductor.guardar_cache()
+    pend = sum(1 for n in noticias if "titulo_es" not in n)
+    log(f"  {hechas} noticias traducidas al español" + (f" ({pend} pendientes)" if pend else ""))
+
+
+def traducir_textos_seguro(textos):
+    return traductor.traducir_textos(list(textos)) if textos else []
 
 
 # --------------------------------------------------------------------------- #
@@ -447,9 +486,18 @@ def actualizar_proximos(noticias, vehiculos):
                 "video": art.get("video", ""),
                 "en_juego": en_juego if en_juego and en_juego != "?" else None,
                 "estado": "en_juego" if en_juego else ("wip" if "work-in-progress" in n["titulo"].lower() or "work in progress" in n["titulo"].lower() else "anunciado"),
+                "titulo_es": (art.get("es") or {}).get("titulo"),
+                "resumen_es": (art.get("es") or {}).get("primer_parrafo"),
+                "vistazo_es": ((art.get("es") or {}).get("vistazo") or [])[:8],
                 "evento": bool(re.search(r"\b(event|marketplace|pre-?order|pack|premium)\b", (art.get("primer_parrafo", "") + " " + n["titulo"]).lower())),
             })
-    lista.sort(key=lambda p: (p["estado"] == "en_juego", p["fecha"]), reverse=False)
+    try:
+        tipos = traducir_textos_seguro([p["tipo"] for p in lista])
+        for p, t in zip(lista, tipos):
+            p["tipo_es"] = t
+        traductor.guardar_cache()
+    except Exception as e:  # noqa: BLE001
+        log(f"  no se pudieron traducir los tipos: {e}")
     lista.sort(key=lambda p: p["fecha"], reverse=True)
     lista.sort(key=lambda p: p["estado"] == "en_juego")
     guardar_si_cambia(os.path.join(DATOS, "proximos.json"), {

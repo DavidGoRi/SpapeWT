@@ -12,11 +12,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 <script>
-  // Tema antes de pintar para que no parpadee
+  // Tema e idioma antes de pintar para que no parpadee
   (function () {
     var t = localStorage.getItem("wtr-tema");
     if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "oscuro";
     document.documentElement.dataset.tema = t;
+    var l = null;
+    try { l = JSON.parse(localStorage.getItem("wtr-idioma")); } catch (e) {}
+    if (l !== "es" && l !== "en") l = /^es/i.test(navigator.language || "") ? "es" : "en";
+    document.documentElement.lang = l;
   })();
 </script>
 </head>
@@ -30,14 +34,15 @@
   </a>
   <nav class="nav" aria-label="Apartados">
     <span class="nav-indicador" aria-hidden="true"></span>
-    <a href="#noticias" data-vista="noticias"><svg><use href="#i-noticias"/></svg><span>Noticias</span></a>
-    <a href="#vehiculos" data-vista="vehiculos"><svg><use href="#i-tanque"/></svg><span>Vehículos</span></a>
-    <a href="#proximos" data-vista="proximos"><svg><use href="#i-radar"/></svg><span>Próximos</span></a>
-    <a href="#lineups" data-vista="lineups"><svg><use href="#i-capas"/></svg><span>Lineups</span></a>
+    <a href="#noticias" data-vista="noticias"><svg><use href="#i-noticias"/></svg><span data-i18n="nav.noticias">Noticias</span></a>
+    <a href="#vehiculos" data-vista="vehiculos"><svg><use href="#i-tanque"/></svg><span data-i18n="nav.vehiculos">Vehículos</span></a>
+    <a href="#proximos" data-vista="proximos"><svg><use href="#i-radar"/></svg><span data-i18n="nav.proximos">Próximos</span></a>
+    <a href="#lineups" data-vista="lineups"><svg><use href="#i-capas"/></svg><span data-i18n="nav.lineups">Lineups</span></a>
   </nav>
   <div class="barra-acciones">
-    <button class="boton-icono" id="abrir-busqueda" title="Buscar (Ctrl+K)" aria-label="Buscar"><svg><use href="#i-lupa"/></svg><kbd>Ctrl K</kbd></button>
-    <button class="boton-icono" id="cambiar-tema" title="Cambiar tema" aria-label="Cambiar entre tema claro y oscuro">
+    <button class="boton-icono" id="abrir-busqueda" data-i18n-title="buscar.titulo" title="Buscar (Ctrl+K)" aria-label="Buscar"><svg><use href="#i-lupa"/></svg><kbd>Ctrl K</kbd></button>
+    <button class="boton-icono" id="cambiar-idioma" data-i18n-title="idioma.titulo" title="Cambiar idioma" aria-label="Cambiar idioma"><span class="idioma-op" data-l="es">ES</span><span class="idioma-op" data-l="en">EN</span><span class="idioma-pastilla"></span></button>
+    <button class="boton-icono" id="cambiar-tema" data-i18n-title="tema.titulo" title="Cambiar tema" aria-label="Cambiar entre tema claro y oscuro">
       <svg class="sol"><use href="#i-sol"/></svg><svg class="luna"><use href="#i-luna"/></svg>
     </button>
   </div>
@@ -48,10 +53,10 @@
   <section class="vista" id="vista-noticias" data-vista="noticias" hidden>
     <div class="cabecera">
       <div>
-        <h1>Noticias</h1>
-        <p class="sub"><span class="punto-vivo"></span> Directas de <a href="https://warthunder.com/en/news/" target="_blank" rel="noopener">warthunder.com</a> en inglés · <span id="noticias-hora">cargando…</span></p>
+        <h1 data-i18n="nav.noticias">Noticias</h1>
+        <p class="sub"><span class="punto-vivo"></span> <span data-i18n="not.sub1">Traducidas al español desde</span> <a href="https://warthunder.com/en/news/" target="_blank" rel="noopener">warthunder.com</a> · <span id="noticias-hora">…</span></p>
       </div>
-      <div class="buscador-mini"><svg><use href="#i-lupa"/></svg><input id="noticias-buscar" type="search" placeholder="Buscar noticias…" autocomplete="off"></div>
+      <div class="buscador-mini"><svg><use href="#i-lupa"/></svg><input id="noticias-buscar" type="search" data-i18n-ph="not.buscar" placeholder="Buscar noticias…" autocomplete="off"></div>
     </div>
     <div class="chips" id="noticias-etiquetas" role="toolbar" aria-label="Filtrar por categoría"></div>
     <div id="noticias-destacada"></div>
@@ -62,20 +67,20 @@
   <section class="vista" id="vista-vehiculos" data-vista="vehiculos" hidden>
     <div class="cabecera">
       <div>
-        <h1>Vehículos</h1>
-        <p class="sub"><span id="veh-total">…</span> vehículos · datos del juego <span id="veh-version"></span></p>
+        <h1 data-i18n="nav.vehiculos">Vehículos</h1>
+        <p class="sub"><span id="veh-total">…</span> <span data-i18n="veh.sub">vehículos · datos del juego</span> <span id="veh-version"></span></p>
       </div>
-      <div class="buscador-mini ancho"><svg><use href="#i-lupa"/></svg><input id="veh-buscar" type="search" placeholder="Buscar por nombre…" autocomplete="off"></div>
+      <div class="buscador-mini ancho"><svg><use href="#i-lupa"/></svg><input id="veh-buscar" type="search" data-i18n-ph="veh.buscar" placeholder="Buscar por nombre…" autocomplete="off"></div>
     </div>
     <div class="segmentos" id="veh-categorias" role="tablist" aria-label="Categoría"></div>
     <div class="vehiculos-layout">
       <aside class="filtros" id="filtros">
         <div class="filtros-cab">
-          <h2>Filtros</h2>
-          <button class="enlace" id="filtros-limpiar">Limpiar</button>
+          <h2 data-i18n="f.filtros">Filtros</h2>
+          <button class="enlace" id="filtros-limpiar" data-i18n="f.limpiar">Limpiar</button>
           <button class="boton-icono solo-movil" id="filtros-cerrar" aria-label="Cerrar filtros"><svg><use href="#i-x"/></svg></button>
         </div>
-        <div class="grupo"><h3>Nación</h3><div class="chips chips-naciones" id="f-naciones"></div></div>
+        <div class="grupo"><h3 data-i18n="f.nacion">Nación</h3><div class="chips chips-naciones" id="f-naciones"></div></div>
         <div class="grupo">
           <h3>BR <span class="segmentos mini" id="f-modo"></span></h3>
           <div class="doble-rango" id="f-br">
@@ -85,32 +90,32 @@
           </div>
           <div class="rango-valores"><span id="f-br-min">1.0</span><span id="f-br-max">15.0</span></div>
         </div>
-        <div class="grupo"><h3>Rango</h3><div class="chips compactos" id="f-rangos"></div></div>
-        <div class="grupo"><h3>Tipo</h3><div class="chips compactos" id="f-tipos"></div></div>
-        <div class="grupo"><h3>Cómo se consigue</h3><div class="chips compactos" id="f-obtencion"></div></div>
-        <div class="grupo"><h3>Características</h3><div class="chips compactos" id="f-caract"></div></div>
-        <div class="grupo"><h3>Otros</h3>
-          <label class="interruptor"><input type="checkbox" id="f-nuevos"><span></span>Añadidos hace poco</label>
-          <label class="interruptor"><input type="checkbox" id="f-favoritos"><span></span>Solo favoritos</label>
-          <label class="interruptor"><input type="checkbox" id="f-ocultos"><span></span>Incluir retirados y ocultos</label>
-          <label class="interruptor"><input type="checkbox" id="f-extranjeros"><span></span>Solo de otra nación (subárbol)</label>
+        <div class="grupo"><h3 data-i18n="f.rango">Rango</h3><div class="chips compactos" id="f-rangos"></div></div>
+        <div class="grupo"><h3 data-i18n="f.tipo">Tipo</h3><div class="chips compactos" id="f-tipos"></div></div>
+        <div class="grupo"><h3 data-i18n="f.obtencion">Cómo se consigue</h3><div class="chips compactos" id="f-obtencion"></div></div>
+        <div class="grupo"><h3 data-i18n="f.caract">Características</h3><div class="chips compactos" id="f-caract"></div></div>
+        <div class="grupo"><h3 data-i18n="f.otros">Otros</h3>
+          <label class="interruptor"><input type="checkbox" id="f-nuevos"><span></span><i data-i18n="f.nuevos">Añadidos hace poco</i></label>
+          <label class="interruptor"><input type="checkbox" id="f-favoritos"><span></span><i data-i18n="f.favs">Solo favoritos</i></label>
+          <label class="interruptor"><input type="checkbox" id="f-ocultos"><span></span><i data-i18n="f.ocultos">Incluir retirados y ocultos</i></label>
+          <label class="interruptor"><input type="checkbox" id="f-extranjeros"><span></span><i data-i18n="f.extranjeros">Solo de otra nación (subárbol)</i></label>
         </div>
       </aside>
       <div class="resultados">
         <div class="resultados-barra">
-          <button class="boton solo-movil" id="filtros-abrir"><svg><use href="#i-filtro"/></svg>Filtros <span class="burbuja" id="filtros-cuenta"></span></button>
-          <p class="cuenta"><b id="veh-cuenta">0</b> resultados</p>
+          <button class="boton solo-movil" id="filtros-abrir"><svg><use href="#i-filtro"/></svg><span data-i18n="f.filtros">Filtros</span> <span class="burbuja" id="filtros-cuenta"></span></button>
+          <p class="cuenta"><b id="veh-cuenta">0</b> <span data-i18n="veh.resultados">resultados</span></p>
           <div class="activos" id="filtros-activos"></div>
-          <label class="selector"><span>Ordenar</span>
+          <label class="selector"><span data-i18n="veh.ordenar">Ordenar</span>
             <select id="veh-orden">
-              <option value="br-asc">BR ascendente</option>
-              <option value="br-desc">BR descendente</option>
-              <option value="nombre">Nombre</option>
-              <option value="rango">Rango</option>
-              <option value="nuevo">Más recientes</option>
-              <option value="reparacion">Reparación más barata</option>
-              <option value="recompensa">Más recompensa (SL)</option>
-              <option value="arbol">Orden del árbol</option>
+              <option value="br-asc" data-i18n="o.br-asc">BR ascendente</option>
+              <option value="br-desc" data-i18n="o.br-desc">BR descendente</option>
+              <option value="nombre" data-i18n="o.nombre">Nombre</option>
+              <option value="rango" data-i18n="o.rango">Rango</option>
+              <option value="nuevo" data-i18n="o.nuevo">Más recientes</option>
+              <option value="reparacion" data-i18n="o.reparacion">Reparación más barata</option>
+              <option value="recompensa" data-i18n="o.recompensa">Más recompensa (SL)</option>
+              <option value="arbol" data-i18n="o.arbol">Orden del árbol</option>
             </select>
           </label>
           <div class="segmentos mini" id="veh-vista" role="tablist" aria-label="Vista">
@@ -121,7 +126,7 @@
         <div class="rejilla-vehiculos" id="veh-lista"></div>
         <div class="centinela" id="veh-centinela"></div>
         <div class="vacio" id="veh-vacio" hidden>
-          <svg><use href="#i-radar"/></svg><p>Ningún vehículo coincide con estos filtros.</p><button class="boton" id="veh-vacio-limpiar">Limpiar filtros</button>
+          <svg><use href="#i-radar"/></svg><p data-i18n="veh.vacio">Ningún vehículo coincide con estos filtros.</p><button class="boton" id="veh-vacio-limpiar" data-i18n="veh.limpiar">Limpiar filtros</button>
         </div>
       </div>
     </div>
@@ -131,8 +136,8 @@
   <section class="vista" id="vista-proximos" data-vista="proximos" hidden>
     <div class="cabecera">
       <div>
-        <h1>Próxima actualización</h1>
-        <p class="sub">Vehículos anunciados en los dev blogs oficiales que aún no están en el juego.</p>
+        <h1 data-i18n="prox.titulo">Próxima actualización</h1>
+        <p class="sub" data-i18n="prox.sub">Vehículos anunciados en los dev blogs oficiales que aún no están en el juego.</p>
       </div>
     </div>
     <div class="estadisticas" id="prox-estadisticas"></div>
@@ -145,10 +150,10 @@
   <section class="vista" id="vista-lineups" data-vista="lineups" hidden>
     <div class="cabecera">
       <div>
-        <h1>Lineups</h1>
-        <p class="sub">Combinaciones recomendadas. La BR de cada vehículo se calcula con los datos del juego al día.</p>
+        <h1 data-i18n="nav.lineups">Lineups</h1>
+        <p class="sub" data-i18n="lu.sub">Combinaciones recomendadas. La BR de cada vehículo se calcula con los datos del juego al día.</p>
       </div>
-      <button class="boton primario" id="abrir-generador"><svg><use href="#i-chispa"/></svg>Generar una lineup</button>
+      <button class="boton primario" id="abrir-generador"><svg><use href="#i-chispa"/></svg><span data-i18n="lu.generar">Generar una lineup</span></button>
     </div>
     <div class="segmentos desplazable" id="lu-modos" role="tablist" aria-label="Modo de juego"></div>
     <div class="chips chips-naciones" id="lu-naciones"></div>
@@ -157,14 +162,14 @@
 </main>
 
 <footer class="pie">
-  <p>Proyecto personal sin ánimo de lucro, no oficial. War Thunder y su contenido son de Gaijin Entertainment. Noticias e imágenes enlazadas desde <a href="https://warthunder.com/en/news/" target="_blank" rel="noopener">warthunder.com</a> y <a href="https://wiki.warthunder.com" target="_blank" rel="noopener">wiki.warthunder.com</a>; datos de vehículos del <a href="https://github.com/gszabi99/War-Thunder-Datamine" target="_blank" rel="noopener">datamine público</a>.</p>
+  <p data-i18n-html="pie"></p>
   <p id="pie-estado"></p>
 </footer>
 
 <!-- Ventana modal (lector de noticias / ficha de vehículo / generador) -->
 <dialog class="modal" id="modal">
   <div class="modal-caja">
-    <button class="boton-icono modal-cerrar" aria-label="Cerrar" data-cerrar><svg><use href="#i-x"/></svg></button>
+    <button class="boton-icono modal-cerrar" data-i18n-aria="cerrar" aria-label="Cerrar" data-cerrar><svg><use href="#i-x"/></svg></button>
     <div class="modal-contenido" id="modal-contenido"></div>
   </div>
 </dialog>
@@ -172,7 +177,7 @@
 <!-- Búsqueda global -->
 <dialog class="paleta" id="paleta">
   <div class="paleta-caja">
-    <div class="paleta-entrada"><svg><use href="#i-lupa"/></svg><input id="paleta-texto" type="search" placeholder="Busca un vehículo o una noticia…" autocomplete="off"><kbd>Esc</kbd></div>
+    <div class="paleta-entrada"><svg><use href="#i-lupa"/></svg><input id="paleta-texto" type="search" data-i18n-ph="paleta.ph" placeholder="Busca un vehículo o una noticia…" autocomplete="off"><kbd>Esc</kbd></div>
     <div class="paleta-resultados" id="paleta-resultados"></div>
   </div>
 </dialog>

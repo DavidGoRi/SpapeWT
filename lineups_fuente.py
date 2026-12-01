@@ -254,6 +254,19 @@ def main():
             "modo": lu["modo"], "nacion": lu["nacion"], "titulo": lu["titulo"], "estilo": lu["estilo"],
             "descripcion": lu["desc"], "consejos": lu["tips"], "vehiculos": items,
         })
+    # Versión en inglés (traducción automática con caché en traducciones.json)
+    try:
+        import traductor
+        textos = []
+        for l in salida:
+            textos += [l["titulo"], l["estilo"], l["descripcion"]] + l["consejos"]
+        trad = dict(zip(textos, traductor.traducir_textos(textos, sl="es", tl="en")))
+        for l in salida:
+            l["en"] = {"titulo": trad[l["titulo"]], "estilo": trad[l["estilo"]], "descripcion": trad[l["descripcion"]],
+                       "consejos": [trad[c] for c in l["consejos"]]}
+        traductor.guardar_cache()
+    except Exception as e:  # noqa: BLE001
+        print(f"  sin traducción al inglés: {e}")
     with open(os.path.join(RAIZ, "docs", "datos", "lineups.json"), "w", encoding="utf-8") as f:
         json.dump({"modos": MODOS, "lineups": salida}, f, ensure_ascii=False, indent=1)
     print(f"{len(salida)} lineups, {fallos} vehículos sin encontrar")

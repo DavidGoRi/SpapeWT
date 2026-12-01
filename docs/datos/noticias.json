@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01T18:31:09Z",
+ "actualizado": "2026-12-01T19:01:54Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
   {
@@ -13,7 +13,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 8,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Trabajo en progreso: Leopard A3A1",
+   "resumen_es": "¡Saluda a un nuevo Leopard temprano! ¡Ya es hora de que un nuevo MBT se una a la lineup en el rango V, y puedes esperar jugarlo en la próxima actualización importante!"
   },
   {
    "id": 10349,
@@ -26,7 +28,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 17,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "USS Juneau (CLAA-119): Avenger antiaéreo",
+   "resumen_es": "¡Démosle la bienvenida al USS Juneau! Este crucero ligero clásico y versátil llegará a War Thunder en la próxima gran actualización."
   },
   {
    "id": 10351,
@@ -39,7 +43,9 @@
    "etiqueta": "Event",
    "fijada": false,
    "comentarios": 37,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Consigue el T-34-85 (TPO-50) en el evento Dragon Tank!",
+   "resumen_es": "En la década de 1950, el legendario T-34-85 seguía siendo una fuerza formidable, sirviendo en los ejércitos de muchas naciones, mientras los diseñadores continuaban buscando formas de ampliar sus capacidades de combate. En China, el cañón de 85 mm, de eficacia probada, se complementó con lanzallamas de alto explosivo montados a los lados de la torreta, transformando el clásico tanque mediano en un verdadero dragón de acero."
   },
   {
    "id": 10350,
@@ -52,7 +58,9 @@
    "etiqueta": "Event",
    "fijada": false,
    "comentarios": 9,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Tres calcomanías para el día de San Andrés!",
+   "resumen_es": "¿Cómo te va, destetados? ¡Hoy Escocia celebra el Día de San Andrés! Recuperamos la calcomanía escocesa Saltire y dos nuevas calcomanías escocesas históricas para que las obtengas y celebres."
   },
   {
    "id": 10347,
@@ -65,7 +73,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 33,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Actualización de la comunidad n.° 14: planes y perspectivas para 2027",
+   "resumen_es": "¡Hola a todos! Hoy volvemos con otra Actualización de la Comunidad, la última de 2026."
   },
   {
    "id": 10346,
@@ -78,7 +88,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 25,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "VN20: ¡Una gran Plus!",
+   "resumen_es": "¡Conoce el VN20 chino, posiblemente el vehículo de combate de infantería más grande y pesado del juego!"
   },
   {
    "id": 10345,
@@ -91,7 +103,9 @@
    "etiqueta": "Shop",
    "fijada": false,
    "comentarios": 0,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Es hora del Black Friday en War Thunder!",
+   "resumen_es": "¡Disfruta de un paquete especial de Black Friday y paquetes separados con descuentos!"
   },
   {
    "id": 10344,
@@ -104,7 +118,9 @@
    "etiqueta": "Event",
    "fijada": false,
    "comentarios": 103,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Probando submarinos en War Thunder!",
+   "resumen_es": "¡Comandantes! Se han puesto bajo tu mando submarinos de la Kriegsmarine y de la Armada de los EE. UU. Participa en las pruebas de esta nueva clase de naves tan esperada en War Thunder y disfruta de una experiencia única. ¡Todos los tripulantes, ocupen sus puestos de batalla!"
   },
   {
    "id": 10343,
@@ -117,7 +133,9 @@
    "etiqueta": "Event",
    "fijada": false,
    "comentarios": 10,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Páginas de Historia (diciembre): Operación Pequeño Saturno",
+   "resumen_es": "En Páginas de Historia de este mes, te encontrarás en el centro de eventos que tuvieron lugar en varios teatros de guerra. Desde Papúa Nueva Guinea y el norte de África hasta Changsha y Stalingrad: ¡participa en batallas utilizando vehículos relacionados con estos acontecimientos históricos y consigue algunos premios!"
   },
   {
    "id": 10342,
@@ -130,7 +148,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 0,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "The Steam Awards: Nomina War Thunder en la categoría “Labor of Love”",
+   "resumen_es": "Hoy Steam organiza los Steam Awards, donde podrás votar por tus juegos favoritos en varias categorías. Le pedimos que considere nominarnos para la categoría \"Trabajo de Amor\"."
   },
   {
    "id": 10341,
@@ -143,7 +163,9 @@
    "etiqueta": "Shop",
    "fijada": false,
    "comentarios": 3,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡El NF-5A regresa para el aniversario de la victoria del F-5A-21 en la competencia IFA!",
+   "resumen_es": "Northrop autorizó la producción de aviones de combate F-5A a Canadá, donde fueron designados CF-5A. Los canadienses también produjeron un lote de estos aviones para los Países Bajos, denominado NF-5. Al desarrollar la próxima generación del F-5, Northrop se basó en características incorporadas a la versión holandesa; específicamente el prototipo, denominado F-5A-21. Esta variante presentaba tomas de aire auxiliares adicionales (rejillas), aletas de maniobra y un puntal del tren de aterrizaje delantero extensible. El 20 de noviembre de 1970, el F-5A-21 ganó el concurso International de aviones de combate (IFA) y posteriormente fue adoptado en servicio con la designación F-5E."
   },
   {
    "id": 10338,
@@ -156,7 +178,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 8,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "PCE-842: Defensor Costero",
+   "resumen_es": "¡El premio principal del evento especial \"Coastal Defender\" es la fragata PCE-842, con tres tipos de lanzadores de cargas de profundidad a bordo!"
   },
   {
    "id": 10336,
@@ -169,7 +193,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 21,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Sombra del Eagle: ¡Nueva renderizacion! parte 3",
+   "resumen_es": "¡Bienvenidos a la parte 3! Hoy hablaremos sobre mejoras en el rendimiento del motor del juego y nuevas funciones gráficas."
   },
   {
    "id": 10335,
@@ -182,7 +208,9 @@
    "etiqueta": "Event",
    "fijada": true,
    "comentarios": 25,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Consigue PCE-842 en el evento Defensor costero!",
+   "resumen_es": "La clase PCE-842 era un tipo de patrullero de escolta construido para la Armada de los Estados Unidos durante la Segunda Guerra Mundial. Es la única clase que la Marina de los EE. UU. designó oficialmente como “embarcación de escolta de patrulla”. Estos barcos estaban destinados a realizar tareas de patrulla costera, guerra antisubmarina e incluso escolta de convoyes en aguas costeras. Se construyeron un total de 68 buques de esta clase, que pasaron a servir en las armadas de varios países del mundo. ¡Participe en el nuevo evento naval para ganar el PCE-842, una bandera de la Guardia Costera de EE. UU. y calcomanías temáticas!"
   },
   {
    "id": 10334,
@@ -195,7 +223,9 @@
    "etiqueta": "Market",
    "fijada": false,
    "comentarios": 4,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡40 nuevos camuflajes creados por usuarios en el Trophy Eagle 's Shadow!",
+   "resumen_es": "La gran actualización Eagle 's Shadow ha traído una gran cantidad de vehículos nuevos a War Thunder, y sabemos que estás ansioso por adornarlos con camuflajes únicos. El trofeo Eagle 's Shadow está aquí para ayudar, ya que contiene una variedad de camuflajes para estos vehículos recién agregados, así como las mejores entradas del concurso de camuflaje de otoño en WT Live. Además de los camuflajes, el trofeo también puede contener cupones para vehículos raros y una calcomanía única."
   },
   {
    "id": 10333,
@@ -208,7 +238,9 @@
    "etiqueta": "Fair Play",
    "fijada": false,
    "comentarios": 0,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Juego limpio: noviembre de 2026",
+   "resumen_es": "Sus informes y nuestros sistemas antitrampas continúan ayudándonos en la lucha contra los tramposos. Como ya es tradición, compartimos información sobre las prohibiciones emitidas desde el último Fair Play. Si quieres ayudar a librar War Thunder de tramposos y jugadores antideportivos, puedes aprender cómo enviar un informe y cómo funciona nuestro sistema anti-trampas en nuestra wiki."
   },
   {
    "id": 10332,
@@ -221,7 +253,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 25,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Escalada nuclear: nuevos modelos para vehículos de IA",
+   "resumen_es": "En la actualización principal de Eagle 's Shadow, actualizamos los modelos para vehículos terrestres con IA en el modo Escalada nuclear."
   },
   {
    "id": 10331,
@@ -234,7 +268,9 @@
    "etiqueta": "Esports",
    "fijada": false,
    "comentarios": 8,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "AVReS se coronó campeón del WTCS 2026: ¡las grandes finales han terminado!",
+   "resumen_es": "Después de nueve días de intensas batallas aéreas, terrestres y mixtas, la Gran Final de la WTCS Pro League 2026 ha llegado a su fin. Ocho equipos llegaron al enfrentamiento final con 15.000 € en premios en juego, y solo uno pudo reclamar el título de Campeón Gran Maestro 2026."
   },
   {
    "id": 10330,
@@ -247,7 +283,9 @@
    "etiqueta": "Decals",
    "fijada": false,
    "comentarios": 8,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Calcomanías mensuales para noviembre!",
+   "resumen_es": "Hola a todos, ¡volvemos con un nuevo conjunto de calcomanías históricas! Será difícil igualar la siniestra energía del set de octubre, pero esperamos que te guste de todos modos la selección preparada para noviembre. Aquí somos grandes admiradores del emblema de StuG y también de la insignia de Émile Bertin. Optamos por utilizar la versión de la insignia que no tenía el nombre del barco presente, por lo que también sería adecuada para usarla como marca general en otros vehículos franceses."
   },
   {
    "id": 10329,
@@ -260,7 +298,9 @@
    "etiqueta": "Shop",
    "fijada": false,
    "comentarios": 3,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Un Trophy de calcomanías y descuentos para el Día de la Fundación Bundeswehr!",
+   "resumen_es": "En 1945, la Wehrmacht se disolvió y sólo diez años después, a mediados de 1955, se creó el Ministerio de Defensa de la República Federal de Alemania. El 12 de noviembre, los primeros reclutas prestaron juramento a las nuevas fuerzas armadas, que fueron designadas “Bundeswehr” el 2 de enero de 1956. El servicio militar obligatorio se instituyó en 1957 y un año después, la Bundeswehr tenía 200.000 efectivos en sus filas. Los primeros vehículos de combate que entraron en servicio con la Bundeswehr fueron los tanques M47 Patton II y M41 Walker Bulldog de fabricación estadounidense."
   },
   {
    "id": 10328,
@@ -273,7 +313,9 @@
    "etiqueta": "Special",
    "fijada": false,
    "comentarios": 0,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Un Trophy de calcomanías para el Día de la Fuerza Aérea China!",
+   "resumen_es": "La Fuerza Aérea del Ejército Popular de Liberación de China celebra su aniversario el 11 de noviembre, fecha en la que se estableció oficialmente en 1949. Hoy en día, la Fuerza Aérea China tiene una plantilla de aproximadamente 400.000 personas, con más de 2.500 aviones listos para el combate y más de 860 lanzadores de misiles tierra-aire."
   },
   {
    "id": 10327,
@@ -286,7 +328,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 11,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Sombra del Eagle: ¡Nueva renderizacion! parte 2",
+   "resumen_es": "Hoy vamos a echar un vistazo más profundo al nuevo renderizador de War Thunder, que cubre luces, sombras y reflejos metálicos."
   },
   {
    "id": 10325,
@@ -299,7 +343,9 @@
    "etiqueta": "Special",
    "fijada": false,
    "comentarios": 7,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Un Trophy de calcomanías y el P-47M-1-RE Thunderbolt de Lanovski para el Día de la Independencia Nacional de Polonia!",
+   "resumen_es": "El 11 de noviembre de 1918 finalizó la Primera Guerra Mundial y las fuerzas alemanas se retiraron del territorio polaco. Por primera vez desde la partición de Polonia en 1795, el país proclamó su independencia. Esta fecha se celebra ampliamente como el principal día festivo del país."
   },
   {
    "id": 10323,
@@ -312,7 +358,9 @@
    "etiqueta": "Development",
    "fijada": true,
    "comentarios": 42,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Conozca la actualización principal “ Eagle 's Shadow”!",
+   "resumen_es": "Eagle 's Shadow presenta una amplia selección de vehículos. El homónimo de la actualización está inspirado en el nuevo F-15EX, que presenta excelentes opciones de armamento y potentes motores. También está el moderno Leopard 2A8 equipado con Trophy APS y el Fulmar Mk.II de la Segunda Guerra Mundial con 8.000 cartuchos de munición, junto con el Su-15TM equipado con los misiles R-98 recién añadidos."
   },
   {
    "id": 10322,
@@ -325,7 +373,9 @@
    "etiqueta": "Special",
    "fijada": false,
    "comentarios": 3,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Una calcomanía que conmemora el aniversario de la fundación de la Real Fuerza Aérea Noruega!",
+   "resumen_es": "Aunque los aviones aparecieron por primera vez en Noruega ya en 1912, la fuerza aérea independiente del país no se estableció hasta el 10 de noviembre de 1944. Esto fue en un momento en que el King de Noruega estaba exiliado en Gran Bretaña y los pilotos noruegos volaban como parte de la Royal Air Force británica. Posteriormente, Noruega se convirtió en uno de los miembros fundadores de la OTAN y su fuerza aérea patrulló la frontera con la Unión Soviética utilizando aviones de combate de fabricación estadounidense."
   },
   {
    "id": 10320,
@@ -338,7 +388,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 37,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "H-39: El gigante efímero",
+   "resumen_es": "¡Hola a todos! Hoy cubriremos el enorme proyecto de acorazado de Alemania. ¡El H-39 será el nuevo barco de alto rango en la flota alemana Bluewater en la próxima actualización importante de Eagle 's Shadow!"
   },
   {
    "id": 10319,
@@ -351,7 +403,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 13,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Mejoras a la guía sobre municiones",
+   "resumen_es": "¡Hola a todos! Además de las mejoras en el modelado de contramedidas infrarrojas direccionales (DIRCM), mejoras en la interfaz CCRP y la introducción de bombas de racimo, la actualización Eagle 's Shadow traerá varias mejoras adicionales a los aviones. ¡Echemos un vistazo!"
   },
   {
    "id": 10318,
@@ -364,7 +418,9 @@
    "etiqueta": "Event",
    "fijada": false,
    "comentarios": 106,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡La Gran Guerra regresa con nuevos aviones disponibles para conmemorar el 11 de noviembre!",
+   "resumen_es": "\"La situación empeora día a día. Por la mañana estábamos bajo intensos bombardeos, y por la noche nos picaron grandes ratas en las trincheras. Nos ordenaron ir a tierra de nadie, donde muchos de mis amigos fueron asesinados a tiros. No podía creer lo que veía. Escuché que perdimos 50 hombres en apenas unos minutos. Estamos sacrificando a tantos por sólo unos pocos metros de tierra, si acaso. La guerra ha durado 4 años y hoy Vi las últimas modificaciones del gigante blindado avanzar y los aviones sobrevolar y pensé: seguramente el final está a la vista; siento que estoy cerca de volver a casa con ustedes ahora”. – carta de un soldado desconocido, KIA, 1918."
   },
   {
    "id": 10317,
@@ -377,7 +433,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 13,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Sombra del Eagle: ¡Nueva renderizacion! Parte 1",
+   "resumen_es": "¡Estamos actualizando el renderizado! Esto traerá nuevos efectos interesantes al juego, algunos de los cuales discutiremos hoy."
   },
   {
    "id": 10316,
@@ -390,7 +448,9 @@
    "etiqueta": "Shop",
    "fijada": false,
    "comentarios": 5,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡El He 219 A-7 regresa con descuento por el aniversario de su primer vuelo!",
+   "resumen_es": "Robert Lusser, que había trabajado junto a Willy Messerschmitt en el legendario Bf 109, más tarde se trasladó a la oficina de diseño de Heinkel, donde contribuyó al desarrollo de los primeros aviones de combate He 280 y del caza nocturno He 219. Este último realizó su vuelo inaugural el 6 de noviembre de 1942. Este fue el último avión en el que trabajó Lusser. El He 219 no logró ganarse el favor del Ministerio de Aviación del Reich y se produjo sólo en cantidades limitadas, con un total de sólo 268 unidades construidas."
   },
   {
    "id": 10315,
@@ -403,7 +463,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 37,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "F-15EX y F-15IA Ra'am: ¡La sombra del Eagle!",
+   "resumen_es": "Hasta 12 misiles guiados por radar activos, hasta 22 bombas guiadas con precisión, nuevos motores, un mayor suministro de contramedidas y el armamento aire-tierra más avanzado: ¡este es el F-15EX, el avión más sofisticado de su serie!"
   },
   {
    "id": 10314,
@@ -416,7 +478,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 61,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Sombra del Eagle: ¡Nuevos efectos visuales!",
+   "resumen_es": "¡Hoy te mostramos una selección de los efectos visuales más interesantes que vienen con la actualización principal de Eagle 's Shadow!"
   },
   {
    "id": 10310,
@@ -429,7 +493,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 16,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Fulmar Mk.II: un caza de flota fugaz",
+   "resumen_es": "¡Hoy echamos un vistazo al caza británico Fulmar! Este avión clásico se unirá al árbol de investigación en la actualización principal de Eagle 's Shadow."
   },
   {
    "id": 10311,
@@ -442,7 +508,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 4,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Imperator Nikolai I: un autócrata en el mar",
+   "resumen_es": "¡El Imperator Nikolai I es un nuevo acorazado para la armada rusa/URSS, que presenta una disposición de torreta lineal, cañones potentes y una protección excelente!"
   },
   {
    "id": 10308,
@@ -455,7 +523,9 @@
    "etiqueta": "Shop",
    "fijada": false,
    "comentarios": 1,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Un Trophy de calcomanías y descuentos para el Día de la Unidad Nacional y las Fuerzas Armadas de Italia!",
+   "resumen_es": "Cada año, el 4 de noviembre, Italia celebra el Día de la Unidad Nacional y de las Fuerzas Armadas. La fecha marca la rendición de Austria-Hungría en la Primera Guerra Mundial, lo que permitió a Italia incorporar Trento y Trieste, completando así su unificación. Esta festividad se celebra desde 1919, aunque no es festivo desde 1977."
   },
   {
    "id": 10307,
@@ -468,7 +538,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 15,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Pedidos anticipados: Olifant Mk.1B Optimering y JAS39-5",
+   "resumen_es": "¡El tanque South Olifant Optimering y una variante de preproducción del Gripen ahora están disponibles como paquetes de reserva! Hoy te contaremos un poco más sobre ellos."
   },
   {
    "id": 10306,
@@ -481,7 +553,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 41,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡NVIDIA DLSS 5 llega a War Thunder!",
+   "resumen_es": "La tecnología de generación de cuadros y mejora de escala más avanzada con renderizado neuronal está llegando a War Thunder y supone un cambio radical."
   },
   {
    "id": 10304,
@@ -494,7 +568,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 21,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Su-15TM: Guardia Fronteriza Aérea",
+   "resumen_es": "¡El Su-15TM es el interceptor a reacción más producido en la URSS y llegará al juego en la próxima actualización importante!"
   },
   {
    "id": 10303,
@@ -507,7 +583,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 28,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Bombas de racimo en batallas aéreas!",
+   "resumen_es": "¡Hola a todos! Así es, ¡las bombas de racimo llegarán a War Thunder Air Battles! En el blog de desarrollo de hoy, repasaremos qué son y para qué se utilizan. ¡Vamos a sumergirnos!"
   },
   {
    "id": 10301,
@@ -520,7 +598,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 24,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Leopard 2A8: un Trophy codiciado",
+   "resumen_es": "¡Presentamos el Leopard 2A8, el tanque más avanzado de Europa y el primer Leo producido en serie equipado con un sistema de protección activa!"
   },
   {
    "id": 10299,
@@ -533,7 +613,9 @@
    "etiqueta": "Special",
    "fijada": false,
    "comentarios": 36,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "War Thunder cumple 14 años: ¡únete a la celebración!",
+   "resumen_es": "War Thunder abrió sus puertas a todos el 1 de noviembre de 2012, el día en que comenzó la prueba Beta Abierta del juego. Gracias a todos los que se han quedado con nosotros desde entonces, así como a todos los que nos han acompañado durante los últimos 14 años. ¡Ven a celebrar el cumpleaños del juego con nosotros! Tenemos el tanque Maus, una calcomanía conmemorativa, descuentos en la tienda del juego y el extraordinario bombardero Mistel 2 esperándote."
   },
   {
    "id": 10298,
@@ -546,7 +628,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 13,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Mejoras en la mecánica de movilidad de los tanques: nuevos mecanismos de dirección y refinamientos del motor",
+   "resumen_es": "¡Hola a todos! Seguimos perfeccionando la mecánica relacionada con la movilidad de los vehículos. Algunos de ellos alterarán significativamente el comportamiento de los vehículos, haciéndolos más eficaces en determinadas situaciones y menos en otras. Los presentaremos en el servidor de desarrollo para que puedas probarlos. Otras mecánicas mejorarán el rendimiento del vehículo independientemente de la situación y planeamos lanzarlas junto con la actualización principal de Eagle 's Shadow. Vamos a sumergirnos."
   },
   {
    "id": 10297,
@@ -559,7 +643,9 @@
    "etiqueta": "Video",
    "fijada": false,
    "comentarios": 3,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Tráiler de actualización de \" Eagle 's Shadow \"!",
+   "resumen_es": "¡Presentamos el próximo avance de actualización importante de War Thunder: Eagle 's Shadow!"
   },
   {
    "id": 10296,
@@ -572,7 +658,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 0,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Nuevos módulos para vehículos terrestres!",
+   "resumen_es": "¡En el blog de desarrollo de hoy, hablaremos sobre nuevos módulos y funciones para vehículos terrestres!"
   },
   {
    "id": 10294,
@@ -585,7 +673,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 51,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Clasificación de batalla personalizada para aviones: ¡más libertad para tus vehículos!",
+   "resumen_es": "Presentamos clasificaciones de batalla personalizadas: una nueva mecánica en la que la investigación de modificaciones específicas desbloquea opciones de clasificación de batalla adicionales para el mismo vehículo. ¡Tú decides qué configuración llevar a la batalla!"
   },
   {
    "id": 10293,
@@ -598,7 +688,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 0,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Pedidos anticipados: F/A-18D y Q-5D",
+   "resumen_es": "¡Hoy comenzamos a realizar pedidos anticipados del biplaza estadounidense Hornet y del avión de ataque chino Q-5D!"
   },
   {
    "id": 10291,
@@ -611,7 +703,9 @@
    "etiqueta": "Event",
    "fijada": false,
    "comentarios": 2,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Páginas de Historia (noviembre): Suerte increíble",
+   "resumen_es": "En Páginas de Historia de este mes, te encontrarás en el centro de eventos que tuvieron lugar en varios teatros de guerra. Desde Italia y la URSS, Egipto e Irán: ¡participa en batallas usando vehículos relacionados con estos eventos históricos y obtén algunos premios!"
   },
   {
    "id": 10292,
@@ -624,7 +718,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 12,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Sun City y American Desert actualizados y configuraciones climáticas mejoradas!",
+   "resumen_es": "¡Hoy echamos un vistazo a los mapas actualizados de Sun City y American Desert, además de configuraciones climáticas mejoradas!"
   },
   {
    "id": 10290,
@@ -637,7 +733,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 15,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Los sueños se hacen realidad: Mistel 2 – Padre e hijo",
+   "resumen_es": "Mistel 2 era un sistema de ataque alemán construido durante la Segunda Guerra Mundial, compuesto por un caza Fw 190 que actuaba como avión de transporte y un bombardero Ju 88, cuya cabina había sido sustituida por una ojiva explosiva."
   },
   {
    "id": 10288,
@@ -650,7 +748,9 @@
    "etiqueta": "Shop",
    "fijada": false,
    "comentarios": 0,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Descuentos en la tienda Gaijin por el 14º aniversario de War Thunder!",
+   "resumen_es": "Las celebraciones del cumpleaños del juego comenzarán muy pronto, pero mientras tanto, estamos lanzando la segunda ronda de nuestra venta principal. Esta vez, encontrarás descuentos en una amplia gama de paquetes de vehículos en la Tienda Gaijin. ¿Cuál te llama la atención?"
   },
   {
    "id": 10284,
@@ -663,7 +763,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 25,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "IJN Takao: El arte del crucero pesado",
+   "resumen_es": "Los cruceros japoneses de clase Takao a menudo se describen como los barcos mejor equilibrados de este tipo al servicio de la IJN."
   },
   {
    "id": 10286,
@@ -676,7 +778,9 @@
    "etiqueta": "Event",
    "fijada": false,
    "comentarios": 28,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Las carreras espeluznantes regresan para Halloween!",
+   "resumen_es": "¡El otoño está en pleno apogeo y las fuerzas de la oscuridad celebran sus competiciones una vez más! ¡Da un paseo salvaje y azotado por el viento a través de lugares sombríos, vuela como una bruja a través de un desfiladero traicionero y lleno de peligros, derrota a tus rivales y no olvides soltar una risa espeluznante!"
   },
   {
    "id": 10283,
@@ -689,7 +793,9 @@
    "etiqueta": "Event",
    "fijada": false,
    "comentarios": 29,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Probando la escalada nuclear en batallas de simuladores!",
+   "resumen_es": "¡Llamando a todos los pilotos! Hoy te invitamos a participar en las pruebas del modo Escalada nuclear a gran escala en Simulator Battles."
   },
   {
    "id": 10285,
@@ -702,7 +808,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 11,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Trabajo en progreso: congelar rachas de inicios de sesión diarios",
+   "resumen_es": "¿Se perdió uno o dos días durante una larga racha de inicios de sesión? ¡Eso ya no es un problema!"
   },
   {
    "id": 10282,
@@ -715,7 +823,9 @@
    "etiqueta": "Event",
    "fijada": false,
    "comentarios": 48,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Los sueños se hacen realidad: Mistel 2",
+   "resumen_es": "A veces suceden cosas que ni siquiera te atreverías a soñar. Conozca el Mistel 2, un avión muy peculiar, con un Fw 190 que literalmente lleva una bomba Ju 88. Debido a esta inusual configuración, se ganó el sobrenombre de “Padre e Hijo”. Al participar en batallas aéreas, también puedes ganar una calcomanía del mismo nombre, una calcomanía de “Niño con una bomba” y un marco de perfil de “Muérdago” (la traducción literal de “ Mistel ”)."
   },
   {
    "id": 10281,
@@ -728,7 +838,9 @@
    "etiqueta": "Shop",
    "fijada": false,
    "comentarios": 6,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡El A-20 británico está disponible con descuento para celebrar el primer vuelo del A-20!",
+   "resumen_es": "El prototipo Douglas A-20 despegó por primera vez el 26 de octubre de 1938. Sirvió de base para una amplia gama de aviones diseñados para diversas funciones, incluidos bombarderos ligeros, aviones de ataque, aviones de reconocimiento y cazas nocturnos. Conocido con el sobrenombre de “ Havoc ”, el A-20 entró en servicio en las fuerzas aéreas de Francia, Gran Bretaña, Estados Unidos y la URSS. La URSS recibió una gran cantidad de aviones a través del programa Préstamo y Arrendamiento."
   },
   {
    "id": 10279,
@@ -741,7 +853,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 8,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Mejoras a DIRCM",
+   "resumen_es": "En la próxima actualización importante, lanzaremos una versión revisada de DIRCM que soluciona varias deficiencias."
   },
   {
    "id": 10278,
@@ -754,7 +868,9 @@
    "etiqueta": "Shop",
    "fijada": false,
    "comentarios": 1,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡El J35A regresa con un descuento para el primer vuelo del Dragon!",
+   "resumen_es": "El 25 de octubre de 1955, el Draken (Dragón) sueco surcó los cielos por primera vez. Este caza supersónico presentaba un diseño único de doble ala delta. Podría alcanzar con confianza velocidades de Mach 2, despegar desde pistas cortas y operar eficazmente en todas las condiciones climáticas. ¡No es de extrañar que permaneciera en servicio hasta 2005!"
   },
   {
    "id": 10277,
@@ -767,7 +883,9 @@
    "etiqueta": "Shop",
    "fijada": false,
    "comentarios": 0,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Descuentos en el juego por el 14º cumpleaños de War Thunder!",
+   "resumen_es": "¡El 14º aniversario de War Thunder está a la vuelta de la esquina! Prepárate para celebrar con descuentos en vehículos, modificaciones y consumibles útiles, y no olvides extender el tiempo de tu Cuenta Premium a un excelente precio."
   },
   {
    "id": 10275,
@@ -780,7 +898,9 @@
    "etiqueta": "Esports",
    "fijada": false,
    "comentarios": 67,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Mira la Gran Final de 2026 y gana humo tricolor y más premios Twitch!",
+   "resumen_es": "¡2026 ha sido un año de competencia feroz y momentos inolvidables! La serie de campeonatos War Thunder ha seguido evolucionando y sus equipos también. Durante meses de intensas batallas en formatos aéreo, terrestre y de armas combinadas, los competidores han puesto a prueba su habilidad, trabajo en equipo y versatilidad."
   },
   {
    "id": 10274,
@@ -793,7 +913,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 12,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Reserva: Stingray II: el comando mejorado",
+   "resumen_es": "¡Conozca el Stingray II, un desarrollo posterior del tanque ligero American Commando Stingray!"
   },
   {
    "id": 10273,
@@ -806,7 +928,9 @@
    "etiqueta": "Shop",
    "fijada": false,
    "comentarios": 3,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Descuento en el UH-1C XM-30 en el aniversario del primer vuelo!",
+   "resumen_es": "El 20 de octubre de 1956, el UH-1C, uno de los helicópteros más emblemáticos de la historia, realizó su vuelo inaugural. El Huey ganó fama durante la Guerra de Vietnam, donde brindó apoyo de fuego, ayudó en misiones de reabastecimiento, transportó tropas y evacuó a los heridos. Este helicóptero versátil también encontró un uso extensivo en tiempos de paz; En total, se construyeron y operaron más de 16.000 unidades UH-1 en decenas de países de todo el mundo."
   },
   {
    "id": 10271,
@@ -819,7 +943,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 2,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Está arreglado! №119",
+   "resumen_es": "Hoy hemos resumido y cubriremos algunas de las correcciones y mejoras que hemos realizado en el juego hoy y durante las últimas semanas. Si desea ponerse al día con todos los errores corregidos, asegúrese de consultar la sección de registro de cambios en nuestro sitio web."
   },
   {
    "id": 10270,
@@ -832,7 +958,9 @@
    "etiqueta": "Shop",
    "fijada": false,
    "comentarios": 3,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Honrando a la Armada canadiense con un descuento en el HMCS Haida el Día de Niobe!",
+   "resumen_es": "El 21 de octubre de 1910, en el aniversario de la Batalla de Trafalgar, el crucero HMCS Niobe llegó a Halifax, convirtiéndose en el primer barco de la recién creada Armada canadiense. Desde entonces, los navegantes canadienses celebran este día como su fiesta profesional. La Armada canadiense escoltó convoyes durante la Segunda Guerra Mundial y patrulló el Atlántico Norte durante la Guerra Fría. Canadá fue uno de los pocos países que poseía portaaviones: de 1948 a 1957, el HMCS Magnificent, que luego fue sustituido por el HMCS Bonaventure, que permaneció en servicio hasta 1970."
   },
   {
    "id": 10269,
@@ -845,7 +973,9 @@
    "etiqueta": "Shop",
    "fijada": false,
    "comentarios": 0,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Una calcomanía y un descuento en barcos británicos por el aniversario de la Batalla de Trafalgar!",
+   "resumen_es": "El 21 de octubre de 1805, frente al cabo Trafalgar, la flota británica al mando del almirante Nelson derrotó decisivamente a la flota combinada francesa y española comandada por el almirante Villeneuve. Gran Bretaña no perdió ni un solo barco de línea, mientras que la mayoría de los barcos enemigos fueron hundidos o capturados. La batalla frustró la invasión planeada de Gran Bretaña por Napoleón y aseguró que Gran Bretaña siguiera siendo la dueña de los mares durante todo el siglo XIX."
   },
   {
    "id": 10259,
@@ -858,7 +988,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 45,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Nuevas rondas y calcomanías!",
+   "resumen_es": "¡Hola a todos! ¡Hoy pensamos en armar un pequeño blog sobre algunas de las nuevas calcomanías en las que hemos estado trabajando! En las últimas actualizaciones y también en el futuro cercano, agregaremos nuevas calcomanías para naciones y sucursales que actualmente no tienen ninguna. Esto también incluye la era moderna de algunas naciones que predominantemente solo tienen disponibles calcomanías de la era de la Segunda Guerra Mundial. Pero primero, ¡comencemos con algunas nuevas insignias nacionales que llegarán al juego en la próxima actualización!"
   },
   {
    "id": 10268,
@@ -871,7 +1003,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 20,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Mejoras en los controles para el bombardeo CCRP!",
+   "resumen_es": "Bombardeo CCRP, ¡ahora simple y fácil de entender!"
   },
   {
    "id": 10267,
@@ -884,7 +1018,9 @@
    "etiqueta": "Esports",
    "fijada": false,
    "comentarios": 0,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Challenger League Major III ya está en los libros: ¡próxima parada, la gran final!",
+   "resumen_es": "El último Major de la temporada regular de la WTCS Challenger League concluyó el fin de semana pasado y la carrera por los primeros puestos llegó hasta el final. Con Major III ahora completo, el campo Challenger está oficialmente establecido y todos los ojos se dirigen a la Gran Final de Challenger League."
   },
   {
    "id": 10265,
@@ -897,7 +1033,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 32,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Pase de batalla temporada 25: ¡Steel Fury y su tienda Warbond!",
+   "resumen_es": "¡Esta temporada del Pase de batalla tiene como tema Alemania! Encontrarás decoraciones con un cañón antitanque alemán, una pistola y una caja de municiones. ¡También hay calcomanías con inscripciones de nombres femeninos alemanes para decorar tus tanques favoritos! Los vehículos premium incluyen el S-706, que ocupará su lugar como uno de los mejores torpederos del juego, y el Jagdpanther G2, una versión premium modificada que es una de las favoritas entre los jugadores."
   },
   {
    "id": 10260,
@@ -910,7 +1048,9 @@
    "etiqueta": "Development",
    "fijada": false,
    "comentarios": 12,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "Reserva: HMS Duke de York",
+   "resumen_es": "¡Conoce al asesino Scharnhorst y futuro buque insignia de la Home Fleet, el británico HMS Duke of York, que llegará a War Thunder en la próxima gran actualización!"
   },
   {
    "id": 10266,
@@ -923,7 +1063,9 @@
    "etiqueta": "Shop",
    "fijada": false,
    "comentarios": 72,
-   "primera_vez": "2026-12-01T18:27Z"
+   "primera_vez": "2026-12-01T18:27Z",
+   "titulo_es": "¡Colaboración oficial de Snail Plushie con Makeship!",
+   "resumen_es": "¡Estamos muy contentos de anunciar que acabamos de lanzar nuestra primera colaboración con Makeship! El caracol Gaijin rara vez se revela en forma física, ¡así que aprovecha la oportunidad para hacerte con este peluche de edición limitada!"
   },
   {
    "id": 10263,
@@ -936,7 +1078,9 @@
    "etiqueta": "Event",
    "fijada": false,
    "comentarios": 11,
-   "primera_vez": "2026-12-01T18:28Z"
+   "primera_vez": "2026-12-01T18:28Z",
+   "titulo_es": "SEAD: ¡Vuelve la batalla asimétrica!",
+   "resumen_es": "El 17 de octubre de 1965, durante la Operación Mano Iron en la Guerra de Vietnam, se produjo un ataque contra posiciones SAM, lo que la convirtió en la primera operación para suprimir las defensas aéreas antimisiles. La operación duró hasta 1973 y consistió en muchas misiones SEAD individuales."
   }
  ]
 }

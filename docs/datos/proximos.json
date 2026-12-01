@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01T18:31:10Z",
+ "actualizado": "2026-12-01T19:01:41Z",
  "ultima_actualizacion_mayor": "2026-11-11",
  "vehiculos": [
   {
@@ -24,7 +24,16 @@
    "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/leopard_1a3_a5a7eb85721cea975a18623232a566d5.mp4",
    "en_juego": null,
    "estado": "wip",
-   "evento": false
+   "titulo_es": "Trabajo en progreso: Leopard A3A1",
+   "resumen_es": "¡Saluda a un nuevo Leopard temprano! ¡Ya es hora de que un nuevo MBT se una a la lineup en el rango V, y puedes esperar jugarlo en la próxima actualización importante!",
+   "vistazo_es": [
+    "Nueva torreta soldada",
+    "Totalmente estabilizado",
+    "Alta movilidad",
+    "Sin munición APFSDS"
+   ],
+   "evento": false,
+   "tipo_es": "MBT"
   },
   {
    "clave": "ussjuneau",
@@ -48,7 +57,16 @@
    "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/uss_juneau_f8330fe634faed4588f904b0e8cb5981.mp4",
    "en_juego": null,
    "estado": "anunciado",
-   "evento": false
+   "titulo_es": "USS Juneau (CLAA-119): Avenger antiaéreo",
+   "resumen_es": "¡Démosle la bienvenida al USS Juneau! Este crucero ligero clásico y versátil llegará a War Thunder en la próxima gran actualización.",
+   "vistazo_es": [
+    "Cañones de fuego rápido de 127 mm.",
+    "Revistas bien protegidas",
+    "Gran rendimiento antiaéreo",
+    "Bajo poder de penetración"
+   ],
+   "evento": false,
+   "tipo_es": "Crucero ligero"
   },
   {
    "clave": "vn20",
@@ -74,7 +92,18 @@
    "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/cn_vn_20_70c243ee404d13b1f17e366571548089.mp4",
    "en_juego": null,
    "estado": "anunciado",
-   "evento": false
+   "titulo_es": "VN20: ¡Una gran Plus!",
+   "resumen_es": "¡Conoce el VN20 chino, posiblemente el vehículo de combate de infantería más grande y pesado del juego!",
+   "vistazo_es": [
+    "Lanzador de armas de 100 mm, cañón automático de 30 mm y misiles dispara y olvida",
+    "Alto nivel de protección para su clase.",
+    "Dimensiones muy grandes",
+    "Movilidad adecuada",
+    "Seguimiento automático de objetivos, sistema de advertencia láser y cámaras termográficas.",
+    "Depresión limitada del arma"
+   ],
+   "evento": false,
+   "tipo_es": "Tanque ligero"
   },
   {
    "clave": "pce842",
@@ -97,7 +126,15 @@
    "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/us_pce_842_class_46b92a96a080adc67f662e4e77f9d1c4.mp4",
    "en_juego": "us_pce_842_class",
    "estado": "en_juego",
-   "evento": false
+   "titulo_es": "PCE-842: Defensor Costero",
+   "resumen_es": "Conoce el PCE-842, un auténtico tanque de la flota costera. ¡Es un barco lento con excelente potencia de fuego, cargas de profundidad y el mortero antisubmarino Hedgehog!",
+   "vistazo_es": [
+    "Amplia gama de armamento de doble propósito.",
+    "Selección versátil de armamento antisubmarino.",
+    "Baja velocidad"
+   ],
+   "evento": false,
+   "tipo_es": "fragata de eventos"
   }
  ]
 }

@@ -118,7 +118,17 @@
      "id": "us_m19",
      "rol": "antiaereo"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Classic Shermans",
+    "estilo": "Balanced",
+    "descripcion": "The most comfortable BR to learn: reliable armor, vertical stabilizer and a tank destroyer with high damage.",
+    "consejos": [
+     "The stabilizer allows you to shoot in short motion: take advantage of it when turning corners.",
+     "Go out with the M24 first to mark enemies and capture.",
+     "Save the M19A1 for when the first attack planes appear."
+    ]
+   }
   },
   {
    "id": "tierra_rb-germany-1",
@@ -157,7 +167,17 @@
      "id": "germ_flakpanzer_zerstorer_45",
      "rol": "antiaereo"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "German felines",
+    "estilo": "Long distance",
+    "descripcion": "Tiger and Panther with very precise cannons. Play on open maps and punish from afar.",
+    "consejos": [
+     "Show only the front angle: the Tiger holds a lot with an angle of ~30°.",
+     "The Panther has weak side armor: don't let yourself be flanked.",
+     "The Zerstörer 45 also serves against light armor."
+    ]
+   }
   },
   {
    "id": "tierra_rb-germany-2",
@@ -200,7 +220,17 @@
      "id": "germ_flakpanzer_IV_Kugelblitz",
      "rol": "antiaereo"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "royal tigers",
+    "estilo": "Armor",
+    "descripcion": "A lot of frontal armor and the 88 length. Ideal for pushing points and holding.",
+    "consejos": [
+     "The 88 L/71 parts penetrate almost everything frontally of this BR.",
+     "Watch out for bombs - the Kugelblitz should come out soon if you see planes.",
+     "The Jagdtiger does not have a turret: it plays as a sniper."
+    ]
+   }
   },
   {
    "id": "tierra_rb-ussr-3",
@@ -243,7 +273,17 @@
      "id": "ussr_zsu_37_2",
      "rol": "antiaereo"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "T-54 and the Soviet school",
+    "estilo": "Aggressive",
+    "descripcion": "Slanted armor, low profile and good damage. One of the strongest BRs in the USSR.",
+    "consejos": [
+     "The T-54's turret deflects many shots: shoot and retreat.",
+     "Little canyon depression: avoid ridges and hills.",
+     "The BMP-1 carries ATGMs: use it as a tank destroyer and scout."
+    ]
+   }
   },
   {
    "id": "tierra_rb-britain-4",
@@ -286,7 +326,17 @@
      "id": "uk_chieftain_marksman",
      "rol": "antiaereo"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Chieftain and missiles",
+    "estilo": "Long distance",
+    "descripcion": "120 mm cannons with powerful ammunition, a Swingfire for ambush and the Marksman for anti-aircraft.",
+    "consejos": [
+     "The Chieftain is slow: pick a position and stay there.",
+     "The Swingfire hits very distant targets behind cover.",
+     "The Marksman has radar and 35mm: it also destroys light armor."
+    ]
+   }
   },
   {
    "id": "tierra_rb-israel-5",
@@ -325,7 +375,17 @@
      "id": "il_magach_6b_gal_batash",
      "rol": "principal"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Merkava and Magach",
+    "estilo": "Balanced",
+    "descripcion": "Lots of ammunition, powerful turret armor and a SPAA with radar.",
+    "consejos": [
+     "The Merkava's engine is in front: it protects the crew.",
+     "Take advantage of fast reverse gear to exit corners.",
+     "The Machbet carries Stinger missiles in addition to the cannon."
+    ]
+   }
   },
   {
    "id": "tierra_rb-france-6",
@@ -364,7 +424,17 @@
      "id": "fr_amx_30_roland",
      "rol": "antiaereo"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "French mobility",
+    "estilo": "Flanking",
+    "descripcion": "Very fast vehicles with good cannons. Gain positions before the enemy.",
+    "consejos": [
+     "Your armor is paper: shoot first and change position.",
+     "The Vextra 105 is very fast at capturing points at the beginning.",
+     "Carry the two anti-aircraft guns: the Roland from afar and the SANTAL up close."
+    ]
+   }
   },
   {
    "id": "tierra_rb-china-7",
@@ -395,7 +465,17 @@
      "id": "cn_tor_m1",
      "rol": "antiaereo"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "ZTZ99 and MBT-2000",
+    "estilo": "Balanced",
+    "descripcion": "Modern tanks with good armor and one of the best APFSDS ammunition in your BR.",
+    "consejos": [
+     "The ZTZ99-III has a very strong front: show it from the front.",
+     "Be careful with the lower area of ​​the hull, it is the weak point.",
+     "The Tor-M1 covers the entire team against helicopters."
+    ]
+   }
   },
   {
    "id": "tierra_rb-germany-8",
@@ -430,7 +510,17 @@
      "id": "germ_iris_slm_fcs",
      "rol": "antiaereo"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Next generation leopard",
+    "estilo": "top tier",
+    "descripcion": "The entire Leopard 2 family and an anti-aircraft missile with IRIS-T missiles.",
+    "consejos": [
+     "The DM53/DM73 ammunition penetrates almost any frontal.",
+     "The lower part of the hull and the turret ring are your weak points.",
+     "Take out the IRIS-T as soon as you see helicopters or attack planes."
+    ]
+   }
   },
   {
    "id": "tierra_rb-usa-9",
@@ -469,7 +559,17 @@
      "id": "ah_64e",
      "rol": "heli"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Abrams top tier",
+    "estilo": "top tier",
+    "descripcion": "Mobility, fast reversing and a NASAMS anti-aircraft gun with enormous range.",
+    "consejos": [
+     "Reversing at ~40 km/h lets you lean in and out very quickly.",
+     "The ammunition magazines are at the rear of the turret.",
+     "The AH-64E punishes from afar with its Hellfire."
+    ]
+   }
   },
   {
    "id": "tierra_rb-ussr-10",
@@ -504,7 +604,17 @@
      "id": "mi_28nm",
      "rol": "heli"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "T-80BVM and T-90M",
+    "estilo": "top tier",
+    "descripcion": "Very compact tanks with ERA and the best frontal protection in the USSR.",
+    "consejos": [
+     "Reversing is slow: think about your exit route before you look out.",
+     "The ERA holds a lot of shaped charges, not the darts.",
+     "The Pantsir is one of the best in the game against any aerial target."
+    ]
+   }
   },
   {
    "id": "tierra_rb-sweden-11",
@@ -539,7 +649,17 @@
      "id": "sw_nasams_fcs",
      "rol": "antiaereo"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Strv 122 and company",
+    "estilo": "top tier",
+    "descripcion": "Probably the best turret armor in the game and a NASAMS anti-air.",
+    "consejos": [
+     "The reinforced turret withstands many impacts: show it with the hull hidden.",
+     "The PLSS greatly improves the armor of the hull.",
+     "Sweden does very well in long games with many starts."
+    ]
+   }
   },
   {
    "id": "tierra_rb-britain-12",
@@ -574,7 +694,17 @@
      "id": "ah_64e_britain",
      "rol": "heli"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Challenger 2 in its best version",
+    "estilo": "top tier",
+    "descripcion": "The Black Night and the 2E are among the most resistant tanks in the British tree.",
+    "consejos": [
+     "The Black Night has excellent optics: shoot first.",
+     "The M1A2 provides the mobility that the Challenger lacks.",
+     "The Sky Saber takes down targets at long range."
+    ]
+   }
   },
   {
    "id": "tierra_ab-germany-13",
@@ -608,7 +738,16 @@
      "id": "germ_pz_IV_L70",
      "rol": "cazacarros"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Felines in arcade",
+    "estilo": "Aggressive",
+    "descripcion": "In the arcade, the precision of the 88 and 75 L/70 is even more noticeable.",
+    "consejos": [
+     "In arcade you see the aiming mark: shoot at the weak points calmly.",
+     "Use respawn points to play multiple tanks per game."
+    ]
+   }
   },
   {
    "id": "tierra_ab-ussr-14",
@@ -642,7 +781,16 @@
      "id": "ussr_zsu_37_2",
      "rol": "antiaereo"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "T-54 arcade",
+    "estilo": "Aggressive",
+    "descripcion": "Fast and difficult cars to penetrate to go directly to the points.",
+    "consejos": [
+     "Turn the turret at an angle when you are shot from the front.",
+     "In arcade planes appear a lot: always carry an anti-aircraft gun."
+    ]
+   }
   },
   {
    "id": "tierra_sb-germany-15",
@@ -672,7 +820,16 @@
      "id": "germ_iris_slm_fcs",
      "rol": "antiaereo"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Simulator with Leopard",
+    "estilo": "top tier",
+    "descripcion": "In simulator optics and information count more than ever.",
+    "consejos": [
+     "There are no enemy markers: learn the silhouettes of rival tanks.",
+     "Use the thermal camera to detect hot engines."
+    ]
+   }
   },
   {
    "id": "aire_rb-usa-16",
@@ -707,7 +864,17 @@
      "id": "f_15e",
      "rol": "ataque"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Fifth line fighters",
+    "estilo": "top tier",
+    "descripcion": "The F-15 and F/A-18 family with AIM-120 and large radar.",
+    "consejos": [
+     "Fire the AIM-120 and crank to maintain guidance without getting close.",
+     "The F-15E is perfect for attacking bases with guided bombs.",
+     "Maintain speed: at low speed Russian fighters turn better."
+    ]
+   }
   },
   {
    "id": "aire_rb-ussr-17",
@@ -737,7 +904,16 @@
      "id": "su_34",
      "rol": "ataque"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Russian flankers",
+    "estilo": "top tier",
+    "descripcion": "Su-30 with R-77-1 and excellent maneuverability.",
+    "consejos": [
+     "The Su-30s have thrust vectoring: very dangerous in close combat.",
+     "The Su-34 carries a lot of load for ground attack."
+    ]
+   }
   },
   {
    "id": "aire_rb-germany-18",
@@ -771,7 +947,16 @@
      "id": "ta-152h-1",
      "rol": "caza"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Luftwaffe Aces",
+    "estilo": "Energy",
+    "descripcion": "Late Bf 109 and Fw 190: they rise very quickly and hit hard.",
+    "consejos": [
+     "Go up first and attack from above (boom & zoom).",
+     "The K-4's 30mm cannon takes down almost everything with one hit."
+    ]
+   }
   },
   {
    "id": "aire_rb-britain-19",
@@ -801,7 +986,16 @@
      "id": "spitfire_f22",
      "rol": "caza"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Spitfire and Tempest",
+    "estilo": "Turn",
+    "descripcion": "Planes that turn very well and climb quickly. Perfect for close combat.",
+    "consejos": [
+     "Force the enemy to turn with you: few planes can withstand a Spitfire.",
+     "The Tempest is very fast at low altitude."
+    ]
+   }
   },
   {
    "id": "aire_rb-japan-20",
@@ -835,7 +1029,16 @@
      "id": "ki_61_2_early",
      "rol": "caza"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Japanese naval fighters",
+    "estilo": "Turn",
+    "descripcion": "Zeros and Raiden with legendary maneuverability.",
+    "consejos": [
+     "The A6M is fragile: avoid head-on attacks.",
+     "At low speed almost no one turns like a Zero."
+    ]
+   }
   },
   {
    "id": "aire_rb-usa-21",
@@ -865,7 +1068,16 @@
      "id": "a_7d",
      "rol": "ataque"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Phantom era",
+    "estilo": "Energy",
+    "descripcion": "Supersonic with first generation missiles.",
+    "consejos": [
+     "The first AIM-9s only work well behind the enemy.",
+     "The F-104C is very fast but turns terribly: don't get into close combat."
+    ]
+   }
   },
   {
    "id": "aire_ab-germany-22",
@@ -894,7 +1106,15 @@
      "id": "ta-152h-1",
      "rol": "caza"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Arcade with Bf 109",
+    "estilo": "Energy",
+    "descripcion": "The late 109s are the best in arcade because of their climb and their canyon.",
+    "consejos": [
+     "In arcade you can respawn: risk more attacks."
+    ]
+   }
   },
   {
    "id": "aire_sb-britain-23",
@@ -919,7 +1139,15 @@
      "id": "tempest_mk2",
      "rol": "caza"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Simulator with Spitfire",
+    "estilo": "Turn",
+    "descripcion": "Docile and easy to control aircraft with cockpit view.",
+    "consejos": [
+     "Set the trim correctly: in the simulator it is very tiring to keep the plane straight."
+    ]
+   }
   },
   {
    "id": "naval_flota-usa-24",
@@ -953,7 +1181,16 @@
      "id": "us_cruiser_atlanta_class_atlanta",
      "rol": "apoyo"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "American cruises",
+    "estilo": "Firepower",
+    "descripcion": "Many 152 and 203 mm guns with a very high rate.",
+    "consejos": [
+     "Aim for the waterline to sink faster.",
+     "The Atlanta is a large naval anti-aircraft gun."
+    ]
+   }
   },
   {
    "id": "naval_flota-ussr-25",
@@ -982,7 +1219,15 @@
      "id": "ussr_cruiser_kirov",
      "rol": "principal"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Soviet cruisers",
+    "estilo": "Firepower",
+    "descripcion": "Fast cruisers with good ammunition and lots of anti-aircraft.",
+    "consejos": [
+     "The Soviets are fast: you choose the distance of the combat."
+    ]
+   }
   },
   {
    "id": "naval_flota-britain-26",
@@ -1015,7 +1260,15 @@
      "id": "uk_cruiser_norfolk",
      "rol": "principal"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "British cruisers",
+    "estilo": "Balanced",
+    "descripcion": "Heavy and light cruisers with good crew and reasonable armor.",
+    "consejos": [
+     "Point the bow or stern to reduce the impact area."
+    ]
+   }
   },
   {
    "id": "naval_costera-germany-27",
@@ -1049,7 +1302,16 @@
      "id": "germ_type140_jaguar",
      "rol": "principal"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "German boats and frigates",
+    "estilo": "Torpedoes",
+    "descripcion": "Mix of torpedo boats and frigates to dominate the capture points.",
+    "consejos": [
+     "Launch the torpedoes in a fan at the groups of ships.",
+     "The Köln can withstand much more than a boat: use it to capture."
+    ]
+   }
   },
   {
    "id": "helis-usa-28",
@@ -1075,7 +1337,16 @@
      "id": "ah_64d",
      "rol": "heli"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Apache and Cobra",
+    "estilo": "Missiles",
+    "descripcion": "Helicopters with Hellfire and radar to hunt armored vehicles from afar.",
+    "consejos": [
+     "Stay behind hills and lean out only to shoot.",
+     "Take Stinger against other helicopters."
+    ]
+   }
   },
   {
    "id": "helis-ussr-29",
@@ -1100,7 +1371,15 @@
      "id": "mi_28n",
      "rol": "heli"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "Russian hunters",
+    "estilo": "Missiles",
+    "descripcion": "Mi-28 and Ka-52 with long-range and highly armored missiles.",
+    "consejos": [
+     "The Ka-52 does not have a tail rotor: it is very difficult to shoot down with a single hit."
+    ]
+   }
   },
   {
    "id": "helis-france-30",
@@ -1125,7 +1404,15 @@
      "id": "tiger_hac_france",
      "rol": "heli"
     }
-   ]
+   ],
+   "en": {
+    "titulo": "French tigers",
+    "estilo": "Missiles",
+    "descripcion": "The Tiger HADs have very good air-to-air and air-to-ground missiles.",
+    "consejos": [
+     "Mistrals are excellent against other helicopters."
+    ]
+   }
   }
  ]
 }

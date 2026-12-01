@@ -12,5 +12,13 @@
  "crudo_vistazo": [],
  "primer_parrafo": "Enjoy a special Black Friday bundle and separate packs with discounts!",
  "primera_imagen": "https://staticfiles.warthunder.com/upload/image/0_2026/11_November/Black_Friday/black_friday_2024_940x530_3a2ff835ab689ff8e9eb525d8a944226.jpg",
- "video": ""
+ "video": "",
+ "es": {
+  "titulo": "¡Es hora del Black Friday en War Thunder!",
+  "resumen": "¡Disfruta de un paquete especial de Black Friday y paquetes separados con descuentos!",
+  "primer_parrafo": "¡Disfruta de un paquete especial de Black Friday y paquetes separados con descuentos!",
+  "vistazo": [],
+  "html": "<div><p>¡Disfruta de un paquete especial de Black Friday y paquetes separados con descuentos!</p><div><p> Desde el 27 de noviembre a las 11:00 GMT hasta el 4 de diciembre a las 11:00 GMT</p></div><div> Paquete “Viernes Negro” -50% </div><div><img src=\"https://staticfiles.warthunder.com/upload/image/0_2026/11_November/Black_Friday/black_friday_2024_940x530_3a2ff835ab689ff8e9eb525d8a944226.jpg\" alt=\"Paquete “Viernes Negro” -50%\" loading=\"lazy\"></div><div> Este paquete incluye:</div><ul><li> Paquete de tiburón negro</li><li> Paquete M18 “Gato Negro”</li><li> Paquete Príncipe Negro A43</li><li> Paquete Viuda Negra P-61A-11</li><li> Título único: Back in Black</li></ul></div><ul><li> 133 66,48</li><li> <a href=\"https://store.gaijin.net/story.php?id=14957&amp;partner=News&amp;partner_val=8jrteghy\" target=\"_blank\" rel=\"noopener\">Almacenar</a></li></ul></div><div><h3> ¡Los packs incluidos en este paquete también están disponibles por separado con un 30% de descuento!</h3><ul><li> Paquete de tiburón negro</li><li> Paquete M18 “Gato Negro”</li><li> Paquete Príncipe Negro A43</li><li> Paquete Viuda Negra P-61A-1</li></ul><p> <a href=\"https://store.gaijin.net/catalog.php?News&amp;partner_val=8jrteghy&amp;search=wt_black_friday_2026\" target=\"_blank\" rel=\"noopener\">Almacenar</a></p></div><div><p> El precio final del paquete dependerá de si ya tienes algunos de los vehículos o no. ¡Asegúrese de iniciar sesión en la tienda para ver su precio individual!<br><br> Los jugadores de todas las plataformas que ya posean todos los vehículos del paquete pueden ganar el título “Back in Black” jugando 3 batallas con cualquiera de los vehículos antes del 4 de diciembre.</p><p> La oferta es válida únicamente para usuarios de PC, Mac y Linux. Los usuarios de PlayStation y Xbox podrán comprar un paquete similar en las respectivas tiendas.</p></div>"
+ },
+ "trad": 1
 }

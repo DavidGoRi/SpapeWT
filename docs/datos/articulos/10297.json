@@ -12,5 +12,13 @@
  "crudo_vistazo": [],
  "primer_parrafo": "Introducing the next major update trailer for War Thunder: Eagle's Shadow!",
  "primera_imagen": "https://img.youtube.com/vi/MGMZKJCCaW8/maxresdefault.jpg",
- "video": ""
+ "video": "",
+ "es": {
+  "titulo": "¡Tráiler de actualización de \" Eagle 's Shadow \"!",
+  "resumen": "¡Presentamos el próximo avance de actualización importante de War Thunder: Eagle 's Shadow!",
+  "primer_parrafo": "¡Presentamos el próximo avance de actualización importante de War Thunder: Eagle 's Shadow!",
+  "vistazo": [],
+  "html": "<div><a href=\"https://youtu.be/MGMZKJCCaW8\" target=\"_blank\" rel=\"noopener\"><img src=\"https://img.youtube.com/vi/MGMZKJCCaW8/maxresdefault.jpg\" alt=\"\" loading=\"lazy\"></a></div><div><p> ¡Presentamos el próximo avance de actualización importante de War Thunder: Eagle &#39;s Shadow!</p><p> Invitamos a youtubers y streamers a cooperar y ofrecer apoyo dependiendo de la cantidad y popularidad de su contenido. <a href=\"https://warthunder.com/en/media/partnership/\" target=\"_blank\" rel=\"noopener\">Más información</a>.</p></div>"
+ },
+ "trad": 1
 }
