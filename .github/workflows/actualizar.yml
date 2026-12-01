@@ -31,6 +31,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Comprobar que el traductor responde
+        continue-on-error: true
+        run: python -c "import traductor; print('Prueba de traducción:', traductor.traducir_textos(['The new tank is here!'])[0])"
+
       - name: Descargar noticias, próximos vehículos y vehículos
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
