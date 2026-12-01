@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=20261201g">
+<link rel="stylesheet" href="estilos.css?v=20261201i">
 <script>
   // Tema e idioma antes de pintar para que no parpadee
   (function () {
@@ -161,7 +161,15 @@
     </div>
     <div class="segmentos desplazable" id="lu-modos" role="tablist" aria-label="Modo de juego"></div>
     <div class="chips chips-naciones" id="lu-naciones"></div>
+    <div class="lu-barra">
+      <div class="buscador-mini"><svg><use href="#i-lupa"/></svg><input id="lu-buscar" type="search" data-i18n-ph="lu.buscar" placeholder="Buscar por vehículo…" autocomplete="off"></div>
+      <label class="selector"><span data-i18n="lu.brdesde">BR desde</span><select id="lu-br-min"></select></label>
+      <label class="selector"><span data-i18n="lu.brhasta">hasta</span><select id="lu-br-max"></select></label>
+      <p class="cuenta"><b id="lu-cuenta">0</b> <span data-i18n="lu.cuenta">lineups</span></p>
+    </div>
+    <div class="chips compactos lu-variantes" id="lu-variantes"></div>
     <div class="rejilla-lineups" id="lu-lista"></div>
+    <div class="centinela" id="lu-centinela"></div>
   </section>
 </main>
 
@@ -216,7 +224,7 @@
   </defs>
 </svg>
 
-<script type="module" src="app.js?v=20261201g"></script>
+<script type="module" src="app.js?v=20261201i"></script>
 <!-- kofi-float: botón flotante de donaciones -->
 <a id="kofi-float" href="https://ko-fi.com/davidgmri" target="_blank" rel="noopener" translate="no" title="Apoya mi trabajo con una donación en Ko-fi" aria-label="Apoya mi trabajo con una donación en Ko-fi"><span aria-hidden="true">☕</span> <span class="kofi-t">Donar en Ko-fi</span></a>
 <script>(function(){var a=document.getElementById("kofi-float");if(!a)return;var t=a.querySelector(".kofi-t"),h=document.documentElement;function f(){var en=/^en/i.test(h.lang||"");t.textContent=en?"Donate on Ko-fi":"Donar en Ko-fi";var d=en?"Support my work with a donation on Ko-fi":"Apoya mi trabajo con una donación en Ko-fi";a.title=d;a.setAttribute("aria-label",d)}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]})})();</script>

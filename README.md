@@ -5,7 +5,7 @@ Web personal de War Thunder, en **español o inglés** (botón ES/EN arriba), co
 - **Noticias** de [warthunder.com/en/news](https://warthunder.com/en/news/) (salen antes en inglés): en español se muestran **traducidas automáticamente**, con el artículo completo dentro de la web y un botón para ver el original, filtros por categoría, búsqueda y aviso cuando sale una noticia nueva.
 - **Vehículos**: los ~3000 vehículos del juego por apartado (tierra, aviación, helicópteros, flota costera y de altura) con sus **tres BR (AB / RB / SB)** a la vista, el BR distinto en batallas de tierra y navales de los aviones que lo tienen, el **BR según el armamento** (armas que suben el BR si las llevas a la batalla) y aviso de los BR que han cambiado, y filtros por nación, BR, rango, tipo, cómo se consigue (árbol, premium, escuadrón, evento), características (APS, VTOL…), recientes, favoritos y subárboles. Ficha con BR, precios, reparación, multiplicadores, blindaje y vehículos parecidos.
 - **Próximos**: los vehículos anunciados en los dev blogs que todavía no están en el juego (se detectan solos).
-- **Lineups**: lineups recomendadas de todos los modos y un generador que arma una con los datos del juego para cualquier nación y BR.
+- **Lineups**: más de 5000, cientos en cada modo (tierra, aire, naval y helicópteros en AB/RB/SB), para cada nación y BR, en versiones solo árbol, con premium, blindaje, movilidad, cazas, ataque…; más 31 revisadas a mano (★) y un generador.
 
 Las noticias se actualizan solas cada 15 minutos y los vehículos y sus BR **una vez por semana** (se puede forzar con *Run workflow → Actualizar ya los vehículos*), todo con GitHub Actions, y se publica con GitHub Pages. No hace falta tener el PC encendido.
 
@@ -15,6 +15,7 @@ Las noticias se actualizan solas cada 15 minutos y los vehículos y sus BR **una
 |---|---|
 | `actualizar.py` | Descarga noticias, artículos, próximos vehículos y vehículos (solo biblioteca estándar de Python). Escribe en `docs/datos/`. |
 | `traductor.py` | Traduce al español cada noticia nueva (título, resumen y artículo) con el traductor gratuito de Google, sin clave. Protege los nombres de los vehículos y guarda una caché en `traducciones.json`. |
+| `lineups_auto.py` | Genera cientos de lineups por modo con reglas (1.0 de BR, variedad de tipos, antiaéreo y apoyo aéreo en tierra). Se rehacen cuando cambian los vehículos. |
 | `lineups_fuente.py` | Lineups recomendadas escritas con nombres; las convierte a IDs del juego y avisa si alguna deja de existir. |
 | `.github/workflows/actualizar.yml` | Ejecuta `actualizar.py` cada 15 min y guarda los cambios. Solo hace commit si hay novedades. |
 | `docs/` | La web (HTML, CSS y JS sin dependencias). Es lo que publica GitHub Pages. |

@@ -707,3 +707,44 @@ html.cambiando-idioma main, html.cambiando-idioma .nav { animation: cambio-idiom
   .rejilla-vehiculos:not(.lista) .br-celda { flex: 1 0 28%; min-width: 0; }
   .rejilla-vehiculos:not(.lista) .br-extra { flex: 1 0 40%; min-height: 22px; }
 }
+
+/* ===================== Lineups: barra de filtros, tarjetas y móvil ===================== */
+.lu-barra { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 12px; }
+.lu-barra .buscador-mini { min-width: 240px; }
+.lu-barra .cuenta { margin-left: auto; }
+.lu-variantes { margin-bottom: 18px !important; }
+.lineup.recomendada { border-color: color-mix(in srgb, var(--acento) 35%, var(--borde)); }
+.destacada-lu { background: var(--acento-suave) !important; color: var(--acento) !important; }
+.lu-v.lu-premium::after, .lu-v.lu-evento::after, .lu-v.lu-escuadron::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; }
+.lu-v.lu-premium::after { background: var(--premium); }
+.lu-v.lu-evento::after { background: var(--evento); }
+.lu-v.lu-escuadron::after { background: var(--escuadron); }
+.lu-cab-tres span { flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 12px; }
+.lu-cab-tres b { font-size: 18px; line-height: 1.15; }
+.lu-cab-tres em { margin: 0; font-size: 11px; }
+@media (max-width: 640px) {
+  .rejilla-lineups { gap: 12px; }
+  .lineup { padding: 14px; gap: 10px; border-radius: 16px; }
+  .lineup h3 { font-size: 16px; }
+  .lineup-cab .bandera { width: 26px; height: 17px; }
+  .lineup > p { font-size: 13.5px; }
+  .lu-cab-tres { gap: 5px; }
+  .lu-cab-tres span { padding: 6px 8px; border-radius: 9px; }
+  .lu-cab-tres b { font-size: 16px; }
+  .lu-cab-tres em { font-size: 10px; }
+  .lineup-vehiculos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .lu-v img { padding: 4px 6px 0; }
+  .lu-v > span { font-size: 12px; padding: 2px 8px 0; }
+  .lu-v .lu-tres { padding: 0 6px 6px; gap: 2px; }
+  .lu-v .lu-tres span { font-size: 11px; }
+  .lineup-pie .boton { width: 100%; justify-content: center; }
+  .lu-barra { gap: 8px; }
+  .lu-barra .buscador-mini { flex: 1 1 100%; min-width: 0; }
+  .lu-barra .selector { flex: 1; }
+  .lu-barra .selector select { width: 100%; }
+  .lu-barra .cuenta { flex-basis: 100%; margin: 0; }
+  .lu-variantes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -14px; padding: 2px 14px; }
+  .lu-variantes::-webkit-scrollbar { display: none; }
+  #vista-lineups .cabecera .boton.primario { width: 100%; justify-content: center; }
+  .generador .gen-controles { grid-template-columns: 1fr; }
+}

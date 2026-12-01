@@ -1,5 +1,5 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201g";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201i";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -723,6 +723,7 @@ function abrirVehiculo(id, conHash = true) {
     </div>
     <div class="datos-tabla">${datos.map(([a, x], i) => `<div class="dato" style="--i:${i}"><small>${a}</small><b>${x}</b></div>`).join("")}</div>
     ${enLineups.length ? `<h3 class="seccion-titulo">${t("d.enlineups")}</h3><div class="chips">${enLineups.map((l, i) => `<button class="chip" style="--i:${i}" data-lineup="${esc(l.id)}">${bandera(l.nacion)}${esc(luTexto(l, "titulo"))}</button>`).join("")}</div>` : ""}
+    <div class="lector-acciones"><button class="boton" data-lineups-veh="${esc(v.id)}"><svg><use href="#i-capas"/></svg>${t("d.verlineups")}</button></div>
     ${parecidos.length ? `<h3 class="seccion-titulo">${t("d.parecidos", { p: esc(nacion(v.p)) })}</h3><div class="mini-lista">${parecidos.map((x, i) => `<button class="mini" style="--i:${i}" data-veh="${esc(x.id)}"><img src="${imgVehiculo(x.id)}" alt="" loading="lazy"><span>${esc(x.n)} <small>${brTxt(x.br[1])}</small></span></button>`).join("")}</div>` : ""}
   </div>`, { hash: conHash ? `#vehiculo/${v.id}` : undefined });
   if (!conHash && hashAntesModal == null) hashAntesModal = "#vehiculos";
@@ -738,16 +739,30 @@ function abrirVehiculo(id, conHash = true) {
 document.addEventListener("click", (e) => {
   const m = e.target.closest("[data-veh]");
   if (m) { abrirVehiculo(m.dataset.veh); return; }
+  const lv = e.target.closest("[data-lineups-veh]");
+  if (lv) {
+    const v = D.porId.get(lv.dataset.lineupsVeh);
+    hashAntesModal = null;
+    cerrarModal();
+    Lu.modo = { tierra: "tierra_rb", aviacion: "aire_rb", helicopteros: "helis", flota: "naval_flota", costera: "naval_costera" }[v.c] || "tierra_rb";
+    Lu.nacion = v.p; Lu.variante = "todas"; Lu.brMin = Lu.brMax = null; Lu.q = norm(v.n);
+    location.hash = "#lineups";
+    setTimeout(async () => {
+      $("#lu-buscar").value = v.n;
+      if (Lu.montado) { Lu.pintarSegmentos(); await Lu.pintar(true); } else await Lu.iniciar();
+    }, 300);
+    return;
+  }
   const l = e.target.closest("[data-lineup]");
   if (l) {
     const lu = D.lineups.lineups.find((x) => x.id === l.dataset.lineup);
     if (!lu) return;
     hashAntesModal = null;
     cerrarModal();
-    Lu.modo = lu.modo; Lu.nacion = "todas"; Lu.montado = false;
+    Lu.modo = lu.modo; Lu.nacion = "todas"; Lu.variante = "recomendadas"; Lu.q = ""; Lu.brMin = Lu.brMax = null;
     location.hash = "#lineups";
-    setTimeout(() => {
-      Lu.iniciar();
+    setTimeout(async () => {
+      if (Lu.montado) { Lu.pintarSegmentos(); await Lu.pintar(true); } else await Lu.iniciar();
       const card = $(`.lineup[data-id="${CSS.escape(lu.id)}"]`);
       card?.scrollIntoView({ behavior: "smooth", block: "center" });
       card?.animate([{ boxShadow: "0 0 0 0 var(--acento)" }, { boxShadow: "0 0 0 4px var(--acento)" }, { boxShadow: "0 0 0 0 transparent" }], { duration: 1600 });
@@ -809,23 +824,109 @@ document.addEventListener("click", (e) => { const b = e.target.closest("[data-no
 /* ====================================================================== */
 /* LINEUPS                                                                */
 /* ====================================================================== */
-const luTexto = (l, k) => (L === "en" && l.en?.[k]) || l[k === "titulo" ? "titulo" : k];
-const Lu = { modo: leer("lu-modo", "tierra_rb"), nacion: "todas", montado: false };
+const luTexto = (l, k) => (l.auto ? textoAuto(l)[k] : (L === "en" && l.en?.[k]) || l[k]);
+const Lu = { modo: leer("lu-modo", "tierra_rb"), nacion: "todas", variante: "todas", brMin: null, brMax: null, q: "", montado: false, lista: [], pintados: 0, cargando: null };
+D.luAuto = {};
+D.luIndice = {};
+
+/* Textos de las lineups automáticas: se componen aquí en el idioma de la web */
+const VAR_TXT = {
+  es: { arbol: "Solo árbol", premium: "Con premium", blindaje: "Blindaje", movilidad: "Movilidad", cazas: "Cazas", ataque: "Ataque a tierra", pesados: "Barcos pesados", ligeros: "Barcos ligeros", torpedos: "Torpederas", canoneras: "Cañoneras", ataque_h: "Ataque", utilitarios: "Utilitarios", trio: "Trío", pareja: "Pareja" },
+  en: { arbol: "Tech tree only", premium: "With premiums", blindaje: "Armour", movilidad: "Mobility", cazas: "Fighters", ataque: "Ground attack", pesados: "Heavy ships", ligeros: "Light ships", torpedos: "Torpedo boats", canoneras: "Gunboats", ataque_h: "Attack", utilitarios: "Utility", trio: "Trio", pareja: "Pair" },
+};
+const VAR_TITULO = {
+  es: { arbol: "{b} y compañía", premium: "{b} con premium", blindaje: "Blindaje pesado: {b}", movilidad: "Ataque rápido: {b}", cazas: "Escuadrilla de cazas: {b}", ataque: "Ataque a tierra: {b}", pesados: "Flota pesada: {b}", ligeros: "Flota ligera: {b}", torpedos: "Torpederas: {b}", canoneras: "Cañoneras: {b}", ataque_h: "Helicópteros de ataque: {b}", utilitarios: "Helicópteros ligeros: {b}", trio: "Trío con {b}", pareja: "Pareja con {b}" },
+  en: { arbol: "{b} and company", premium: "{b} with premiums", blindaje: "Heavy armour: {b}", movilidad: "Fast attack: {b}", cazas: "Fighter squadron: {b}", ataque: "Ground attack: {b}", pesados: "Heavy fleet: {b}", ligeros: "Light fleet: {b}", torpedos: "Torpedo boats: {b}", canoneras: "Gunboats: {b}", ataque_h: "Attack helicopters: {b}", utilitarios: "Light helicopters: {b}", trio: "Trio with {b}", pareja: "Pair with {b}" },
+};
+const CONSEJO = {
+  es: {
+    mejor: "Saca primero el {x}: es el de BR más alta de la lineup.",
+    explorador: "Usa el {x} para explorar y capturar puntos al principio.",
+    antiaereo: "Guarda el {x} para cuando aparezcan aviones o helicópteros.",
+    aire: "Cuando tengas puntos de aparición, el {x} da apoyo aéreo.",
+    heli: "El {x} rinde mejor disparando desde detrás de colinas; cuidado con los antiaéreos.",
+    cazacarros: "El {x} rinde mejor emboscando desde lejos que en primera línea.",
+    caza: "Con el {x}, gana altura antes de entrar en combate.",
+    ataque: "El {x} va a por los objetivos de tierra y las bases.",
+    bombardero: "Con el {x}, sube alto y bombardea las bases o el aeródromo.",
+    naval: "El {x} es el que más aguanta: úsalo para capturar los puntos.",
+    premium: "Incluye vehículos premium ({x}); si no los tienes, mira la versión «Solo árbol».",
+  },
+  en: {
+    mejor: "Start with the {x}: it has the highest BR in the lineup.",
+    explorador: "Use the {x} to scout and capture points early.",
+    antiaereo: "Save the {x} for when planes or helicopters show up.",
+    aire: "Once you have enough spawn points, the {x} gives air support.",
+    heli: "The {x} works best firing from behind hills; watch out for SPAA.",
+    cazacarros: "The {x} is better at ambushing from range than on the front line.",
+    caza: "In the {x}, gain altitude before engaging.",
+    ataque: "The {x} goes after ground targets and bases.",
+    bombardero: "In the {x}, climb high and bomb the bases or the airfield.",
+    naval: "The {x} is the toughest: use it to capture points.",
+    premium: "Includes premium vehicles ({x}); if you don't own them, check the “Tech tree only” version.",
+  },
+};
+function textoAuto(l) {
+  if (l._txt && l._txt.L === L) return l._txt;
+  const vs = l.vehiculos.map((x) => ({ ...x, v: D.porId.get(x.id) })).filter((x) => x.v);
+  const mejor = vs[0]?.v.n || "";
+  const cuenta = {};
+  vs.forEach((x) => (cuenta[x.rol] = (cuenta[x.rol] || 0) + 1));
+  const comp = Object.entries(cuenta).map(([r, n]) => `${n}× ${rol(r)}`).join(" · ");
+  const prem = vs.filter((x) => x.v.o !== "arbol").map((x) => x.v.n);
+  const igual = Math.abs(l.b - l.top) < 0.05;
+  const desc = L === "es"
+    ? `${comp}. ${igual ? `Todos a BR ${brTxt(l.top)}` : `Todos entre BR ${brTxt(l.b)} y ${brTxt(l.top)}`} en ${modoNombre(l.modo)}.`
+    : `${comp}. ${igual ? `All at BR ${brTxt(l.top)}` : `All between BR ${brTxt(l.b)} and ${brTxt(l.top)}`} in ${modoNombre(l.modo)}.`;
+  const C = CONSEJO[L];
+  const consejos = [C.mejor.replace("{x}", mejor)];
+  const naval = l.modo.startsWith("naval");
+  for (const r of ["explorador", "cazacarros", "antiaereo", "aire", "heli", "caza", "ataque", "bombardero"]) {
+    const x = vs.find((y, k) => y.rol === r && k > 0);
+    if (x && C[r] && consejos.length < 4) consejos.push(C[r].replace("{x}", x.v.n));
+  }
+  if (naval && vs[1]) consejos.push(C.naval.replace("{x}", vs[0].v.n));
+  if (prem.length) consejos.push(C.premium.replace("{x}", prem.slice(0, 3).join(", ")));
+  l._txt = { L, titulo: VAR_TITULO[L][l.var].replace("{b}", mejor), estilo: VAR_TXT[L][l.var], descripcion: desc, consejos };
+  return l._txt;
+}
+
+async function cargarAuto(modo) {
+  if (D.luAuto[modo]) return D.luAuto[modo];
+  const d = await cargarJSON(`datos/lineups/${modo}.json`, false).catch(() => ({ lineups: [] }));
+  D.luAuto[modo] = d.lineups.map((x, k) => ({
+    id: `a-${modo}-${k}`, auto: true, modo, nacion: x.p, top: x.t, b: x.b, var: x.var,
+    vehiculos: x.v.map(([id, r]) => ({ id, rol: r })),
+  })).filter((l) => l.vehiculos.every((x) => D.porId.has(x.id)));
+  D.luAuto[modo].forEach((l) => (l._q = norm(l.vehiculos.map((x) => D.porId.get(x.id).n).join(" "))));
+  return D.luAuto[modo];
+}
+const totalModo = (k) => (D.luIndice[k] || 0) + D.lineups.lineups.filter((l) => l.modo === k).length;
 Lu.pintarSegmentos = function () {
-  segmentos($("#lu-modos"), Object.keys(D.lineups.modos).map((k) => [k, esc(modoNombre(k)), D.lineups.lineups.filter((l) => l.modo === k).length]), this.modo, (v) => {
-    this.modo = v; this.nacion = "todas"; guardar("lu-modo", v); this.pintar();
+  segmentos($("#lu-modos"), Object.keys(D.lineups.modos).map((k) => [k, esc(modoNombre(k)), totalModo(k)]), this.modo, (v) => {
+    this.modo = v; this.nacion = "todas"; this.variante = "todas"; this.brMin = this.brMax = null;
+    guardar("lu-modo", v); this.pintar(true);
   });
 };
-Lu.iniciar = function () {
+Lu.iniciar = async function () {
   if (!D.lineups || !D.vehiculos.length) return;
-  if (!this.montado) { this.montado = true; this.pintarSegmentos(); }
-  this.pintar();
+  if (!this.montado) {
+    this.montado = true;
+    D.luIndice = await cargarJSON("datos/lineups/indice.json", false).catch(() => ({}));
+    this.pintarSegmentos();
+    let tq;
+    $("#lu-buscar").addEventListener("input", (e) => { clearTimeout(tq); tq = setTimeout(() => { this.q = norm(e.target.value); this.pintar(); }, 150); });
+    $("#lu-br-min").addEventListener("change", (e) => { this.brMin = e.target.value === "" ? null : Number(e.target.value); this.pintar(); });
+    $("#lu-br-max").addEventListener("change", (e) => { this.brMax = e.target.value === "" ? null : Number(e.target.value); this.pintar(); });
+    $("#lu-variantes").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (c) { this.variante = c.dataset.k; this.pintar(); } });
+    new IntersectionObserver((ents) => { if (ents[0].isIntersecting) this.pintarMas(); }, { rootMargin: "800px" }).observe($("#lu-centinela"));
+  }
+  this.pintar(true);
 };
 Lu.brDe = function (id, modoKey) {
   const v = D.porId.get(id); const m = D.lineups.modos[modoKey];
   if (!v || !m) return null;
-  if (modoKey.startsWith("tierra") && v.c === "aviacion" && Array.isArray(v.brt) && v.brt[m.i] != null) return v.brt[m.i];
-  return v.br[m.i];
+  return this.brEn(v, modoKey, m.i);
 };
 /* BR del vehículo en el modo i (0 AB, 1 RB, 2 SB) dentro de un tipo de batalla: en tierra, los aviones usan su BR de tierra */
 Lu.brEn = function (v, modoKey, i) {
@@ -841,7 +942,7 @@ Lu.tarjetaVeh = function (it, modoKey, tope, i) {
   const b = this.brDe(it.id, modoKey);
   const fuera = tope != null && b != null && b < tope - 1.01;
   const sel = D.lineups.modos[modoKey]?.i ?? 1;
-  return `<button class="lu-v ${fuera ? "fuera" : ""}" style="--i:${i}" data-veh="${esc(v.id)}" title="${esc(v.f)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span>${esc(v.n)}</span><small>${esc(rol(it.rol))}</small>${this.filaTres([0, 1, 2].map((k) => this.brEn(v, modoKey, k)), sel)}</button>`;
+  return `<button class="lu-v ${fuera ? "fuera" : ""} ${v.o !== "arbol" ? "lu-" + v.o : ""}" style="--i:${i}" data-veh="${esc(v.id)}" title="${esc(v.f)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span>${esc(v.n)}</span><small>${esc(rol(it.rol))}</small>${this.filaTres([0, 1, 2].map((k) => this.brEn(v, modoKey, k)), sel)}</button>`;
 };
 Lu.cabeceraTres = function (items, modoKey) {
   const vs = items.map((x) => D.porId.get(x.id)).filter(Boolean);
@@ -851,32 +952,66 @@ Lu.cabeceraTres = function (items, modoKey) {
     const bs = vs.map((v) => this.brEn(v, modoKey, i)).filter((b) => b != null);
     if (!bs.length) return "";
     const hi = Math.max(...bs), lo = Math.min(...bs);
-    return `<span class="${i === sel ? "sel" : ""}"><small>${m}</small><b>${brTxt(hi)}</b>${lo !== hi ? `<em>${t("lu.desde", { b: brTxt(lo) })}</em>` : ""}</span>`;
+    return `<span class="${i === sel ? "sel" : ""}"><small>${m}</small><b>${brTxt(hi)}</b><em>${lo !== hi ? t("lu.desde", { b: brTxt(lo) }) : "&nbsp;"}</em></span>`;
   }).join("")}</div>`;
 };
-Lu.pintar = function () {
-  const todas = D.lineups.lineups.filter((l) => l.modo === this.modo);
-  const nac = [...new Set(todas.map((l) => l.nacion))];
-  $("#lu-naciones").innerHTML = [["todas", t("lu.todas")], ...nac.map((p) => [p, nacion(p)])].map(([k, x], i) => `<button class="chip ${this.nacion === k ? "activo" : ""}" style="--i:${i}" data-k="${k}">${k !== "todas" ? bandera(k) : ""}${esc(x)}</button>`).join("");
-  const lista = todas.filter((l) => this.nacion === "todas" || l.nacion === this.nacion);
-  const corto = D.lineups.modos[this.modo]?.corto || "";
-  $("#lu-lista").innerHTML = lista.map((l, i) => {
-    const brs = l.vehiculos.map((x) => this.brDe(x.id, l.modo)).filter((b) => b != null);
-    const tope = brs.length ? Math.max(...brs) : null;
-    const min = brs.length ? Math.min(...brs) : null;
-    const desfase = tope != null && tope - min > 1.01 && !l.modo.startsWith("helis") && !l.modo.startsWith("aire");
-    const consejos = (L === "en" && l.en?.consejos) || l.consejos || [];
-    return `<article class="lineup revela" style="--i:${i % 6}" data-id="${esc(l.id)}">
-      <div class="lineup-cab">${bandera(l.nacion)}<div><h3>${esc(luTexto(l, "titulo"))}</h3><div class="meta"><span>${esc(nacion(l.nacion))}</span><span class="pildora">${esc(luTexto(l, "estilo"))}</span><span>${t("lu.vehiculos", { n: l.vehiculos.length })}</span></div></div>
-        <div class="lineup-br"><small>BR ${esc(corto)}</small><b>${brTxt(tope)}</b><small>${min != null && min !== tope ? t("lu.desde", { b: brTxt(min) }) : ""}</small></div></div>
-      ${this.cabeceraTres(l.vehiculos, l.modo)}
-      <p>${esc(luTexto(l, "descripcion"))}</p>
-      <div class="lineup-vehiculos">${l.vehiculos.map((x, j) => this.tarjetaVeh(x, l.modo, desfase ? tope : null, j)).join("")}</div>
-      ${desfase ? `<p class="aviso-br">${t("lu.desfase")}</p>` : ""}
-      ${consejos.length ? `<details class="consejos"><summary><svg><use href="#i-flecha"/></svg>${t("lu.consejos", { n: consejos.length })}</summary><ul>${consejos.map((c, k) => `<li style="--i:${k}">${esc(c)}</li>`).join("")}</ul></details>` : ""}
-      <div class="lineup-pie"><button class="boton" data-generar="${esc(l.modo)}|${esc(l.nacion)}|${tope ?? ""}"><svg><use href="#i-dado"/></svg>${t("lu.parecida")}</button></div>
-    </article>`;
-  }).join("") || `<div class="vacio"><p>${t("lu.vacio")}</p></div>`;
+Lu.tarjeta = function (l, i) {
+  const brs = l.vehiculos.map((x) => this.brDe(x.id, l.modo)).filter((b) => b != null);
+  const tope = brs.length ? Math.max(...brs) : null;
+  const min = brs.length ? Math.min(...brs) : null;
+  const desfase = !l.auto && tope != null && tope - min > 1.01 && !l.modo.startsWith("helis") && !l.modo.startsWith("aire");
+  const consejos = luTexto(l, "consejos") || [];
+  return `<article class="lineup revela ${l.auto ? "" : "recomendada"}" style="--i:${i % 6}" data-id="${esc(l.id)}">
+    <div class="lineup-cab">${bandera(l.nacion)}<div><h3>${esc(luTexto(l, "titulo"))}</h3><div class="meta"><span>${esc(nacion(l.nacion))}</span>${l.auto ? "" : `<span class="pildora destacada-lu">★ ${t("lu.recomendada")}</span>`}<span class="pildora">${esc(luTexto(l, "estilo"))}</span><span>${t("lu.vehiculos", { n: l.vehiculos.length })}</span></div></div></div>
+    ${this.cabeceraTres(l.vehiculos, l.modo)}
+    <p>${esc(luTexto(l, "descripcion"))}</p>
+    <div class="lineup-vehiculos">${l.vehiculos.map((x, j) => this.tarjetaVeh(x, l.modo, desfase ? tope : null, j)).join("")}</div>
+    ${desfase ? `<p class="aviso-br">${t("lu.desfase")}</p>` : ""}
+    ${consejos.length ? `<details class="consejos"><summary><svg><use href="#i-flecha"/></svg>${t("lu.consejos", { n: consejos.length })}</summary><ul>${consejos.map((c, k) => `<li style="--i:${k}">${esc(c)}</li>`).join("")}</ul></details>` : ""}
+    <div class="lineup-pie"><button class="boton" data-generar="${esc(l.modo)}|${esc(l.nacion)}|${tope ?? ""}"><svg><use href="#i-dado"/></svg>${t("lu.parecida")}</button></div>
+  </article>`;
+};
+Lu.pintar = async function (cambioModo) {
+  const modo = this.modo;
+  if (cambioModo) {
+    $("#lu-lista").innerHTML = Array.from({ length: 4 }, () => `<div class="esqueleto" style="height:420px;border-radius:18px"></div>`).join("");
+    $("#lu-buscar").value = this.q ? $("#lu-buscar").value : "";
+  }
+  const auto = await cargarAuto(modo);
+  if (modo !== this.modo) return;
+  const curadas = D.lineups.lineups.filter((l) => l.modo === modo).map((l) => {
+    if (l.top == null) { const bs = l.vehiculos.map((x) => this.brDe(x.id, modo)).filter((b) => b != null); l.top = Math.max(...bs); l.b = Math.min(...bs); }
+    if (l._q == null) l._q = norm(l.vehiculos.map((x) => D.porId.get(x.id)?.n || "").join(" ") + " " + l.titulo + " " + (l.en?.titulo || ""));
+    return l;
+  });
+  const todas = [...curadas, ...auto];
+  // Naciones, BR y versiones disponibles en este modo
+  const nac = PAISES.filter((p) => todas.some((l) => l.nacion === p));
+  $("#lu-naciones").innerHTML = [["todas", t("lu.todas"), todas.length], ...nac.map((p) => [p, nacion(p), todas.filter((l) => l.nacion === p).length])]
+    .map(([k, x, n], i) => `<button class="chip ${this.nacion === k ? "activo" : ""}" style="--i:${i}" data-k="${k}">${k !== "todas" ? bandera(k) : ""}${esc(x)} <span class="n">${num(n)}</span></button>`).join("");
+  const brs = [...new Set(todas.map((l) => l.top))].sort((a, b) => a - b);
+  const opc = (sel, vacio) => `<option value="">${vacio}</option>` + brs.map((b) => `<option value="${b}" ${sel === b ? "selected" : ""}>${brTxt(b)}</option>`).join("");
+  $("#lu-br-min").innerHTML = opc(this.brMin, t("lu.brcualquiera"));
+  $("#lu-br-max").innerHTML = opc(this.brMax, t("lu.brcualquiera"));
+  const vars = [...new Set(auto.map((l) => l.var))];
+  $("#lu-variantes").innerHTML = [["todas", t("lu.todas")], ["recomendadas", "★ " + t("lu.recomendadas")], ...vars.map((k) => [k, VAR_TXT[L][k]])]
+    .filter(([k]) => k !== "recomendadas" || curadas.length)
+    .map(([k, x], i) => `<button class="chip ${this.variante === k ? "activo" : ""}" style="--i:${i}" data-k="${k}">${esc(x)}</button>`).join("");
+  // Filtrado
+  this.lista = todas.filter((l) => (this.nacion === "todas" || l.nacion === this.nacion)
+    && (this.variante === "todas" || (this.variante === "recomendadas" ? !l.auto : l.var === this.variante))
+    && (this.brMin == null || l.top >= this.brMin - 0.01) && (this.brMax == null || l.top <= this.brMax + 0.01)
+    && (!this.q || l._q.includes(this.q)));
+  contar($("#lu-cuenta"), this.lista.length, 500);
+  $("#lu-lista").innerHTML = this.lista.length ? "" : `<div class="vacio"><svg><use href="#i-radar"/></svg><p>${t("lu.vacio")}</p></div>`;
+  this.pintados = 0;
+  this.pintarMas();
+};
+Lu.pintarMas = function () {
+  if (!this.montado || this.pintados >= this.lista.length) return;
+  const lote = this.lista.slice(this.pintados, this.pintados + 12);
+  $("#lu-lista").insertAdjacentHTML("beforeend", lote.map((l, k) => this.tarjeta(l, k)).join(""));
+  this.pintados += lote.length;
   revelar($("#vista-lineups"));
 };
 $("#lu-naciones").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (c) { Lu.nacion = c.dataset.k; Lu.pintar(); } });

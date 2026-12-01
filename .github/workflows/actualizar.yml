@@ -11,7 +11,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["actualizar.py", "lineups_fuente.py", "traductor.py"]
+    paths: ["actualizar.py", "lineups_fuente.py", "lineups_auto.py", "traductor.py"]
 
 permissions:
   contents: write
@@ -47,6 +47,9 @@ jobs:
 
       - name: Comprobar las lineups contra los datos nuevos
         run: python lineups_fuente.py || echo "::warning::Alguna lineup tiene un vehículo que ya no existe"
+
+      - name: Generar las lineups automáticas (cientos por modo)
+        run: python lineups_auto.py
 
       - name: Guardar cambios
         run: |
