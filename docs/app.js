@@ -1,4 +1,4 @@
-/* WT Radar · lógica de la web (sin dependencias) */
+/* SpapeWT · lógica de la web (sin dependencias) */
 "use strict";
 
 /* ====================================================================== */
@@ -202,7 +202,7 @@ function irA() {
     sec.style.animation = "none"; void sec.offsetWidth; sec.style.animation = "";
     window.scrollTo({ top: 0, behavior: reducido ? "auto" : "smooth" });
     requestAnimationFrame(() => { $$(".segmentos", sec).forEach(moverPastilla); revelar(sec); });
-    document.title = `${{ noticias: "Noticias", vehiculos: "Vehículos", proximos: "Próximos vehículos", lineups: "Lineups" }[v]} · WT Radar`;
+    document.title = `${{ noticias: "Noticias", vehiculos: "Vehículos", proximos: "Próximos vehículos", lineups: "Lineups" }[v]} · SpapeWT`;
     if (v === "vehiculos") Veh.iniciar();
     if (v === "lineups") Lu.iniciar();
   }
@@ -375,7 +375,7 @@ async function cargarNoticias(inicial) {
     pintarNoticias(ids);
     aviso(nuevas.length === 1 ? `Nueva noticia: <b>${esc(nuevas[0].titulo)}</b>` : `<b>${nuevas.length} noticias nuevas</b> en warthunder.com`,
       { accion: { texto: "Ver", fn: () => { location.hash = "#noticias"; } }, ms: 12000 });
-    if (document.hidden) document.title = `(${nuevas.length}) Noticias · WT Radar`;
+    if (document.hidden) document.title = `(${nuevas.length}) Noticias · SpapeWT`;
     guardar("visto", Math.max(...D.noticias.map((n) => n.id)));
     cargarProximos();
   }

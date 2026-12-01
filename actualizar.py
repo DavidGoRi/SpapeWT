@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Actualiza los datos de WT Radar.
+"""Actualiza los datos de SpapeWT.
 
 Descarga:
   * las noticias de https://warthunder.com/en/news/ (y el contenido de cada artículo),
@@ -30,7 +30,7 @@ ARTICULOS = os.path.join(DATOS, "articulos")
 WEB = "https://warthunder.com"
 DATAMINE_RAW = "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/master/"
 DATAMINE_API = "https://api.github.com/repos/gszabi99/War-Thunder-Datamine/commits?per_page=1"
-UA = "Mozilla/5.0 (WT Radar; uso personal)"
+UA = "Mozilla/5.0 (SpapeWT; uso personal)"
 
 MESES = {m: i for i, m in enumerate(
     "january february march april may june july august september october november december".split(), 1)}

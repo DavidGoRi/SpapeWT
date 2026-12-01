@@ -1,4 +1,4 @@
-# WT Radar
+# SpapeWT
 
 Web personal de War Thunder con:
 
