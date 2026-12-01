@@ -718,6 +718,7 @@ def actualizar_vehiculos(forzar=False):
             "bl": [round(x) for x in blindaje] if isinstance(blindaje, list) else None,
             "blt": [round(x) for x in torreta] if isinstance(torreta, list) else None,
             "oc": bool(s.get("showOnlyWhenBought") or s.get("hideFeature")),
+            "q": (s.get("reqAir") or None) if isinstance(s.get("reqAir"), str) else None,
             "col": s["_col"],
             "ord": s["_ord"],
             "g": s["_grupo"],
@@ -745,6 +746,13 @@ def actualizar_vehiculos(forzar=False):
         "vehiculos": lista,
     }, compacto=True)
     log(f"  {len(lista)} vehículos (versión del juego {version}); {cambios} con BR cambiada")
+    try:  # historial de BR: se anota el BR de esta semana si ha cambiado
+        import historial
+        h, c = historial.anotar(hoy.isoformat(), {v["id"]: v["br"] for v in lista})
+        historial.guardar(h)
+        log(f"  historial de BR: {c} cambios anotados")
+    except Exception as e:  # noqa: BLE001
+        log(f"  ERROR historial: {e}")
     try:
         import armamento
         armamento.generar(lista, wpcost)

@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261202h";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202h";
+import * as SIM from "./simulador.js?v=20261202k";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202k";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -430,6 +430,7 @@ async function cargarNoticias(inicial) {
     aviso(nuevas.length === 1 ? t("not.nueva1", { t: esc(tituloN(nuevas[0])) }) : t("not.nuevas", { n: nuevas.length }),
       { accion: { texto: t("ver"), fn: () => { location.hash = "#noticias"; } }, ms: 12000 });
     if (document.hidden) document.title = `(${nuevas.length}) ${t("nav.noticias")} · SpapeWT`;
+    for (const n of nuevas.slice(0, 3)) notificar(tituloN(n), resumenN(n).slice(0, 140), `#noticia/${n.id}`);
     guardar("visto", Math.max(...D.noticias.map((n) => n.id)));
     cargarProximos();
   } else if (D.noticias.filter((n) => n.titulo_es).length !== traducidasAntes) {
@@ -450,7 +451,7 @@ document.addEventListener("visibilitychange", () => {
 /* ====================================================================== */
 /* VEHÍCULOS                                                              */
 /* ====================================================================== */
-const FILTROS_DEF = { q: "", cat: "tierra", naciones: [], modo: 1, brMin: 0, brMax: 99, rangos: [], tipos: [], obt: [], car: [], cambiados: false, armamento: false, nuevos: false, favs: false, ocultos: false, extranjeros: false, orden: "br-asc", vista: "rejilla" };
+const FILTROS_DEF = { q: "", cat: "tierra", naciones: [], modo: 1, brMin: 0, brMax: 99, rangos: [], tipos: [], obt: [], car: [], cambiados: false, armamento: false, arma: "", nuevos: false, favs: false, ocultos: false, extranjeros: false, orden: "br-asc", vista: "rejilla" };
 const Veh = {
   f: { ...FILTROS_DEF, ...leer("filtros", {}) },
   favoritos: new Set(leer("favoritos", [])),
@@ -468,8 +469,8 @@ Veh.pintarSegmentos = function () {
     f.cat = v; f.tipos = []; this.pintarFiltros(); this.aplicar();
   });
   segmentos($("#f-modo"), MODOS_BR.map((m, i) => [i, m]), f.modo, (v) => { f.modo = Number(v); this.aplicar(); });
-  segmentos($("#veh-vista"), [["rejilla", '<svg><use href="#i-rejilla"/></svg>'], ["lista", '<svg><use href="#i-lista"/></svg>']], f.vista, (v) => {
-    f.vista = v; $("#veh-lista").classList.toggle("lista", v === "lista"); this.aplicar(true);
+  segmentos($("#veh-vista"), [["rejilla", '<svg><use href="#i-rejilla"/></svg>'], ["lista", '<svg><use href="#i-lista"/></svg>'], ["arbol", '<svg><use href="#i-arbol"/></svg>']], f.vista, (v) => {
+    f.vista = v; $("#veh-lista").classList.toggle("lista", v === "lista"); $("#veh-lista").classList.toggle("en-arbol", v === "arbol"); this.aplicar(true);
   });
 };
 
@@ -513,6 +514,7 @@ Veh.montar = function () {
     this.aplicar();
   }));
   const limpiar = () => {
+    $("#f-arma").value = "";
     Object.assign(f, { ...FILTROS_DEF, cat: f.cat, orden: f.orden, vista: f.vista, modo: f.modo, brMax: this.maxEr, naciones: [], rangos: [], tipos: [], obt: [], car: [] });
     $("#veh-buscar").value = "";
     Object.values(CHECKS).forEach((id) => ($(`#${id}`).checked = false));
@@ -522,6 +524,13 @@ Veh.montar = function () {
   $("#filtros-limpiar").onclick = limpiar;
   $("#veh-vacio-limpiar").onclick = limpiar;
   $("#filtros-abrir").onclick = () => $("#filtros").classList.add("abierto");
+  $("#f-arma").value = f.arma || "";
+  $("#f-arma-sug").innerHTML = SUGERENCIAS_ARMA.map((x, i) => `<button class="chip" style="--i:${i}" data-armasug="${esc(x)}">${esc(x)}</button>`).join("");
+  let ta;
+  const aplicarArma = async (txt) => { f.arma = txt.trim(); if (f.arma) { $("#f-arma-estado").textContent = t("fa.cargando"); await cargarIndiceArmas(); $("#f-arma-estado").textContent = ""; } this.aplicar(); };
+  $("#f-arma").addEventListener("input", (e) => { clearTimeout(ta); ta = setTimeout(() => aplicarArma(e.target.value), 250); });
+  $("#f-arma-sug").addEventListener("click", (e) => { const b = e.target.closest("[data-armasug]"); if (b) { $("#f-arma").value = b.dataset.armasug; aplicarArma(b.dataset.armasug); } });
+  if (f.arma) cargarIndiceArmas().then(() => this.aplicar());
   $("#filtros-cerrar").onclick = () => $("#filtros").classList.remove("abierto");
 
   $("#filtros").addEventListener("click", (e) => {
@@ -539,6 +548,7 @@ Veh.montar = function () {
     if (!c) return;
     const { k, v } = c.dataset;
     if (k === "q") { f.q = ""; $("#veh-buscar").value = ""; }
+    else if (k === "arma") { f.arma = ""; $("#f-arma").value = ""; }
     else if (k === "br") { rMin.value = 0; rMax.value = this.maxEr; pintarBr(); }
     else if (typeof f[k] === "boolean") { f[k] = false; $(`#${CHECKS[k]}`).checked = false; }
     else { const arr = f[k]; const i = arr.map(String).indexOf(v); if (i >= 0) arr.splice(i, 1); }
@@ -604,6 +614,7 @@ Veh.filtrar = function () {
     if (f.armamento && !v.brc) return false;
     if (f.favs && !this.favoritos.has(v.id)) return false;
     if (f.extranjeros && !(v.op && v.op !== v.p)) return false;
+    if (f.arma && !cumpleArma(v, f.arma)) return false;
     return true;
   });
 };
@@ -634,6 +645,7 @@ Veh.aplicar = function (soloRepintar) {
   $("#veh-vacio").hidden = this.lista.length > 0;
   const act = [];
   if (f.q) act.push(["q", "", `“${esc(f.q)}”`]);
+  if (f.arma) act.push(["arma", "", `${t("fa.lleva")} “${esc(f.arma)}”`]);
   f.naciones.forEach((p) => act.push(["naciones", p, esc(nacion(p))]));
   if (f.brMin > 0 || f.brMax < this.maxEr) act.push(["br", "", `BR ${brTxt(erABr(f.brMin))}–${brTxt(erABr(f.brMax))} ${MODOS_BR[f.modo]}`]);
   f.rangos.forEach((r) => act.push(["rangos", r, t("a.rango", { r: ROMANOS[r] })]));
@@ -645,6 +657,8 @@ Veh.aplicar = function (soloRepintar) {
   $("#filtros-cuenta").textContent = act.length || "";
   $("#veh-lista").innerHTML = "";
   this.pintados = 0;
+  if (f.vista === "arbol") { pintarArbol(); return; }
+  $("#veh-lista").classList.remove("en-arbol"); $("#veh-lista").classList.toggle("lista", f.vista === "lista");
   this.pintarMas();
 };
 Veh.tarjeta = function (v, i) {
@@ -685,7 +699,7 @@ function filaBR(v, sel) {
 }
 
 Veh.pintarMas = function () {
-  if (!this.montado || this.pintados >= this.lista.length) return;
+  if (!this.montado || this.pintados >= this.lista.length || this.f.vista === "arbol") return;
   const lote = this.lista.slice(this.pintados, this.pintados + 60);
   $("#veh-lista").insertAdjacentHTML("beforeend", lote.map((v, i) => this.tarjeta(v, i)).join(""));
   this.pintados += lote.length;
@@ -809,10 +823,13 @@ function abrirVehiculo(id, conHash = true) {
         <div class="lector-acciones">
           <a class="boton primario" href="https://wiki.warthunder.com/unit/${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><svg><use href="#i-externo"/></svg>${t("d.wiki")}</a>
           <button class="boton" id="ficha-fav"><svg style="fill:${fav ? "currentColor" : "none"}"><use href="#i-estrella"/></svg><span>${fav ? t("d.enfav") : t("d.addfav")}</span></button>
+          <button class="boton ${Cmp.ids.includes(v.id) ? "on" : ""}" data-cmp="${esc(v.id)}"><svg><use href="#i-comparar"/></svg><span>${Cmp.ids.includes(v.id) ? t("cmp.quitar") : t("cmp.anadir")}</span></button>
         </div>
       </div>
     </div>
     <div class="datos-tabla">${datos.map(([a, x], i) => `<div class="dato" style="--i:${i}"><small>${a}</small><b>${x}</b></div>`).join("")}</div>
+    <div id="ficha-hist" data-id="${esc(v.id)}"></div>
+    <div id="ficha-calc" data-id="${esc(v.id)}"></div>
     <div id="ficha-armamento" data-id="${esc(v.id)}"><h3 class="seccion-titulo">${t("arm.titulo")}</h3><div class="esqueleto" style="height:90px;border-radius:12px"></div></div>
     ${enLineups.length ? `<h3 class="seccion-titulo">${t("d.enlineups")}</h3><div class="chips">${enLineups.map((l, i) => `<button class="chip" style="--i:${i}" data-lineup="${esc(l.id)}">${bandera(l.nacion)}${esc(luTexto(l, "titulo"))}</button>`).join("")}</div>` : ""}
     <div class="lector-acciones"><button class="boton" data-lineups-veh="${esc(v.id)}"><svg><use href="#i-capas"/></svg>${t("d.verlineups")}</button></div>
@@ -820,6 +837,8 @@ function abrirVehiculo(id, conHash = true) {
   </div>`, { hash: conHash ? `#vehiculo/${v.id}` : undefined });
   if (!conHash && hashAntesModal == null) hashAntesModal = "#vehiculos";
   pintarArmamento(v);
+  pintarHistorial(v);
+  pintarCalculadora(v);
   $("#ficha-fav").onclick = (e) => {
     if (Veh.favoritos.has(v.id)) Veh.favoritos.delete(v.id); else Veh.favoritos.add(v.id);
     guardar("favoritos", [...Veh.favoritos]);
@@ -868,7 +887,9 @@ document.addEventListener("click", (e) => {
 /* ====================================================================== */
 const Prox = { filtro: "todos" };
 async function cargarProximos() {
+  const antes = new Set((D.proximos?.vehiculos || []).map((p) => p.clave));
   try { D.proximos = await cargarJSON("datos/proximos.json"); } catch (e) { D.proximos = { vehiculos: [] }; }
+  if (antes.size) for (const p of D.proximos.vehiculos.filter((x) => !antes.has(x.clave) && x.estado !== "en_juego")) notificar(t("av.nuevovehiculo", { n: p.nombre }), (L === "es" && p.resumen_es) || p.resumen || "", "#proximos");
   pintarProximos();
 }
 function pintarProximos() {
@@ -1550,6 +1571,284 @@ function abrirArma(k) {
   </div>`);
 }
 
+
+/* ====================================================================== */
+/* COMPARADOR de vehículos (hasta 3)                                      */
+/* ====================================================================== */
+const Cmp = { ids: leer("comparar", []).filter(Boolean).slice(0, 3) };
+Cmp.guardar = function () { guardar("comparar", this.ids); this.pintarBandeja(); };
+Cmp.alternar = function (id) {
+  const i = this.ids.indexOf(id);
+  if (i >= 0) this.ids.splice(i, 1);
+  else {
+    if (this.ids.length >= 3) { aviso(t("cmp.max"), { icono: "i-capas", ms: 2500 }); return false; }
+    this.ids.push(id);
+  }
+  this.guardar();
+  return this.ids.includes(id);
+};
+Cmp.pintarBandeja = function () {
+  let b = $("#cmp-bandeja");
+  if (!b) { b = document.createElement("div"); b.id = "cmp-bandeja"; b.className = "cmp-bandeja"; document.body.appendChild(b); }
+  const vs = this.ids.map((id) => D.porId.get(id)).filter(Boolean);
+  b.classList.toggle("visible", vs.length > 0);
+  b.innerHTML = vs.length ? `${vs.map((v) => `<span class="cmp-mini" title="${esc(v.n)}"><img src="${imgVehiculo(v.id)}" alt=""><button data-cmpquitar="${esc(v.id)}" aria-label="×">×</button></span>`).join("")}
+    <button class="boton primario" data-cmpabrir ${vs.length < 2 ? "disabled" : ""}>${t("cmp.comparar")} (${vs.length})</button><button class="boton-icono" data-cmplimpiar aria-label="${esc(t("f.limpiar"))}"><svg><use href="#i-x"/></svg></button>` : "";
+};
+document.addEventListener("click", (e) => {
+  const q = e.target.closest("[data-cmpquitar]");
+  if (q) { Cmp.alternar(q.dataset.cmpquitar); return; }
+  if (e.target.closest("[data-cmplimpiar]")) { Cmp.ids = []; Cmp.guardar(); return; }
+  if (e.target.closest("[data-cmpabrir]")) { abrirComparador(); return; }
+  const c = e.target.closest("[data-cmp]");
+  if (c) {
+    const dentro = Cmp.alternar(c.dataset.cmp);
+    c.classList.toggle("on", dentro);
+    const sp = $("span", c); if (sp) sp.textContent = dentro ? t("cmp.quitar") : t("cmp.anadir");
+  }
+});
+async function abrirComparador() {
+  const vs = Cmp.ids.map((id) => D.porId.get(id)).filter(Boolean);
+  if (vs.length < 2) return;
+  const A = await cargarArmamento();
+  const nomA = (i) => (A.n[i] || ["?", "?"])[L === "es" ? 1 : 0];
+  const principal = (v) => {
+    const a = A.v[v.id]?.a?.[0];
+    if (!a) return { arma: "—", pen: null, vel: null };
+    let pen = null, vel = null;
+    for (const op of a[3] || []) { const p = op[2]?.[0]; if (p != null && (pen == null || p > pen)) pen = p; for (const b of op[1] || []) if (b[4] && (vel == null || b[4] > vel)) vel = b[4]; }
+    return { arma: nomA(a[0]), pen, vel };
+  };
+  const pr = vs.map(principal);
+  // [etiqueta, valores, mejor: "max" | "min" | null]
+  const filas = [
+    ["BR AB", vs.map((v) => v.br[0]), null, brTxt], ["BR RB", vs.map((v) => v.br[1]), null, brTxt], ["BR SB", vs.map((v) => v.br[2]), null, brTxt],
+    [t("d.rango"), vs.map((v) => v.r), null, (x) => ROMANOS[x] || "—"],
+    [t("d.tipo"), vs.map((v) => v.st.map(tipo).join(" · ")), null, esc],
+    [t("d.obtencion"), vs.map((v) => t(`obt.${v.o}`)), null, esc],
+    [t("cmp.armaprinc"), pr.map((x) => x.arma), null, esc],
+    [t("armc.penmax"), pr.map((x) => x.pen), "max", (x) => (x == null ? "—" : `${num(x)} mm`)],
+    [t("cmp.velproy"), pr.map((x) => x.vel), "max", (x) => (x == null ? "—" : `${num(x)} m/s`)],
+    [t("d.casco"), vs.map((v) => v.bl?.[0] ?? null), "max", (x) => (x == null ? "—" : `${x} mm`)],
+    [t("d.torreta"), vs.map((v) => v.blt?.[0] ?? null), "max", (x) => (x == null ? "—" : `${x} mm`)],
+    [t("d.tripulacion"), vs.map((v) => v.tri ?? null), null, (x) => (x == null ? "—" : x)],
+    [t("cmp.reprb"), vs.map((v) => v.rep[1]), "min", (x) => (x == null ? "—" : `${num(x)} SL`)],
+    [t("cmp.mulrb"), vs.map((v) => v.mul[1]), "max", (x) => (x == null ? "—" : `×${x}`)],
+    [t("d.mulrp"), vs.map((v) => v.xp), "max", (x) => (x == null ? "—" : `×${x}`)],
+    [t("d.investigacion"), vs.map((v) => (v.o === "arbol" ? v.rp : null)), null, (x) => (x == null ? "—" : `${num(x)} RP`)],
+    [t("d.precio"), vs.map((v) => v.oro || v.pl), null, (x, i) => (x == null ? "—" : vs[i].oro ? `${num(x)} GE` : `${num(x)} SL`)],
+    [t("d.llego"), vs.map((v) => v.fs), null, (x) => (x ? fechaLarga(x) : "—")],
+  ];
+  const mejor = (vals, modo) => {
+    const nums = vals.filter((x) => typeof x === "number");
+    if (!modo || nums.length < 2 || new Set(nums).size < 2) return null;
+    return modo === "max" ? Math.max(...nums) : Math.min(...nums);
+  };
+  abrirModal(`<div class="cmp">
+    <h2>${t("cmp.titulo")}</h2>
+    <div class="cmp-tabla" style="--n:${vs.length}">
+      <div class="cmp-esquina"></div>
+      ${vs.map((v, i) => `<div class="cmp-cab" style="--i:${i}"><div class="cmp-img">${silueta(v.c)}<img src="${imgVehiculo(v.id)}" alt=""></div><b>${esc(v.n)}</b><small>${bandera(v.p)}${esc(nacion(v.p))}</small><button class="enlace" data-veh="${esc(v.id)}">${t("cmp.ficha")}</button></div>`).join("")}
+      ${filas.map(([et, vals, modo, fmt], k) => {
+        const m = mejor(vals, modo);
+        return `<div class="cmp-et" style="--i:${k}">${esc(et)}</div>${vals.map((x, i) => `<div class="cmp-val ${m != null && x === m ? "mejor" : ""}" style="--i:${k}">${fmt(x, i)}</div>`).join("")}`;
+      }).join("")}
+    </div></div>`);
+}
+
+/* ====================================================================== */
+/* ÁRBOL TECNOLÓGICO                                                      */
+/* ====================================================================== */
+const Arbol = { nacion: leer("arbol-nacion", "usa") };
+function pintarArbol() {
+  const f = Veh.f;
+  const cat = f.cat === "todas" ? "tierra" : f.cat;
+  const nac = f.naciones.length === 1 ? f.naciones[0] : Arbol.nacion;
+  const m = f.modo;
+  const vs = D.vehiculos.filter((v) => v.p === nac && v.c === cat && !v.oc && !v.id.endsWith("_sm"));
+  const cont = $("#veh-lista");
+  cont.classList.add("en-arbol"); cont.classList.remove("lista");
+  $("#veh-vacio").hidden = true;
+  const selNac = PAISES.map((p) => `<button class="chip ${p === nac ? "activo" : ""}" data-arbolnac="${p}">${bandera(p)}${esc(nacion(p))}</button>`).join("");
+  if (!vs.length) { cont.innerHTML = `<div class="arbol-cab"><div class="chips compactos arbol-naciones">${selNac}</div></div><div class="vacio"><p>${t("sim.vacio")}</p></div>`; return; }
+  const cols = [...new Set(vs.map((v) => v.col))].sort((a, b) => a - b);
+  const rangos = [...new Set(vs.map((v) => v.r))].sort((a, b) => a - b);
+  // Las columnas de premium/evento van al final, como en el juego
+  const esPrem = (c) => vs.filter((v) => v.col === c).every((v) => v.o !== "arbol");
+  const orden = [...cols.filter((c) => !esPrem(c)), ...cols.filter(esPrem)];
+  const celda = (c, r) => {
+    const lista = vs.filter((v) => v.col === c && v.r === r).sort((a, b) => a.ord - b.ord);
+    const grupos = [];
+    for (const v of lista) {
+      const ult = grupos[grupos.length - 1];
+      if (v.g && ult && ult.g === v.g) ult.vs.push(v); else grupos.push({ g: v.g, vs: [v] });
+    }
+    return grupos.map((gr) => `<div class="arbol-grupo ${gr.vs.length > 1 ? "carpeta" : ""}">${gr.vs.map((v) => `<button class="arbol-v" data-veh="${esc(v.id)}" data-o="${v.o}" title="${esc(v.f)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span>${esc(v.n)}</span><b>${brTxt(v.br[m])}</b></button>`).join("")}</div>`).join("");
+  };
+  cont.innerHTML = `<div class="arbol-cab"><div class="chips compactos arbol-naciones">${selNac}</div><p class="arbol-nota">${t("arbol.nota", { m: MODOS_BR[m] })}</p></div>
+    <div class="arbol-scroll"><div class="arbol" style="--cols:${orden.length}">
+      ${rangos.map((r, k) => `<div class="arbol-rango" style="--i:${k}"><span>${ROMANOS[r]}</span></div>${orden.map((c) => `<div class="arbol-celda ${esPrem(c) ? "prem" : ""}" style="--i:${k}">${celda(c, r)}</div>`).join("")}`).join("")}
+    </div></div>`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-arbolnac]");
+  if (!b) return;
+  Arbol.nacion = b.dataset.arbolnac; guardar("arbol-nacion", Arbol.nacion);
+  Veh.f.naciones = []; Veh.pintarFiltros(); pintarArbol();
+});
+
+/* ====================================================================== */
+/* CALCULADORA DE INVESTIGACIÓN                                           */
+/* ====================================================================== */
+const Inv = { tengo: new Set(leer("investigados", [])), rpBatalla: leer("rp-batalla", 1500) };
+function cadenaInvestigacion(v) {
+  return D.vehiculos.filter((x) => x.p === v.p && x.c === v.c && x.col === v.col && x.o === "arbol" && !x.oc && x.ord <= v.ord && x.r <= v.r)
+    .sort((a, b) => a.ord - b.ord);
+}
+function pintarCalculadora(v) {
+  const cont = $(`#ficha-calc[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  if (v.o !== "arbol") { cont.innerHTML = ""; return; }
+  const cadena = cadenaInvestigacion(v);
+  const falta = cadena.filter((x) => !Inv.tengo.has(x.id));
+  const rp = falta.reduce((s, x) => s + (x.rp || 0), 0);
+  const sl = falta.reduce((s, x) => s + (x.pl || 0), 0);
+  const batallas = Inv.rpBatalla > 0 ? Math.ceil(rp / Inv.rpBatalla) : 0;
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("inv.titulo")}</h3>
+    <div class="inv">
+      <div class="inv-totales">
+        <div><small>${t("inv.rp")}</small><b data-contar="${rp}">${num(rp)}</b><span>RP</span></div>
+        <div><small>${t("inv.sl")}</small><b>${num(sl)}</b><span>SL</span></div>
+        <div><small>${t("inv.batallas")}</small><b>${num(batallas)}</b><label>${t("inv.rpbat")} <input type="number" min="100" step="100" value="${Inv.rpBatalla}" data-rpbat></label></div>
+      </div>
+      <p class="inv-ayuda">${t("inv.ayuda")}</p>
+      <ol class="inv-cadena">${cadena.map((x, i) => `<li style="--i:${i}" class="${Inv.tengo.has(x.id) ? "hecho" : ""} ${x.id === v.id ? "objetivo" : ""}">
+        <label><input type="checkbox" data-tengo="${esc(x.id)}" ${Inv.tengo.has(x.id) ? "checked" : ""} ${x.id === v.id ? "" : ""}><span class="inv-check"></span></label>
+        <img src="${imgVehiculo(x.id)}" alt="" loading="lazy"><span class="inv-n">${esc(x.n)} <small>${ROMANOS[x.r]} · BR ${brTxt(x.br[1])}</small></span>
+        <span class="inv-c">${x.rp ? `${num(x.rp)} RP` : "—"}<small>${x.pl ? `${num(x.pl)} SL` : ""}</small></span></li>`).join("")}</ol>
+    </div>`;
+  cont.querySelectorAll("[data-tengo]").forEach((c) => c.addEventListener("change", () => {
+    if (c.checked) Inv.tengo.add(c.dataset.tengo); else Inv.tengo.delete(c.dataset.tengo);
+    guardar("investigados", [...Inv.tengo]); pintarCalculadora(v);
+  }));
+  cont.querySelector("[data-rpbat]")?.addEventListener("change", (e) => { Inv.rpBatalla = Math.max(100, Number(e.target.value) || 1500); guardar("rp-batalla", Inv.rpBatalla); pintarCalculadora(v); });
+}
+
+/* ====================================================================== */
+/* HISTORIAL DE BR (gráfica)                                              */
+/* ====================================================================== */
+let promHist = null;
+const cargarHistorial = () => (promHist ||= cargarJSON("datos/historial_br.json", false).catch(() => ({ v: {} })));
+async function pintarHistorial(v) {
+  const H = await cargarHistorial();
+  const cont = $(`#ficha-hist[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  const pts = (H.v[v.id] || []).filter((p) => p[2] != null);
+  if (!pts.length) { cont.innerHTML = ""; return; }
+  const hoy = new Date().toISOString().slice(0, 10);
+  const serie = [...pts, [hoy, ...pts[pts.length - 1].slice(1)]];
+  const t0 = new Date(serie[0][0]).getTime(), t1 = Math.max(new Date(hoy).getTime(), t0 + 86400000);
+  const todos = serie.flatMap((p) => p.slice(1)).filter((x) => x != null);
+  const lo = Math.floor((Math.min(...todos) - 0.3) * 3) / 3, hi = Math.ceil((Math.max(...todos) + 0.3) * 3) / 3;
+  const W = 640, Hh = 200, pl = 36, pr = 10, pt = 10, pb = 24;
+  const X = (d) => pl + ((new Date(d).getTime() - t0) / (t1 - t0)) * (W - pl - pr);
+  const Y = (b) => pt + (1 - (b - lo) / (hi - lo || 1)) * (Hh - pt - pb);
+  const linea = (k) => serie.map((p, i) => (i === 0 ? `M${X(p[0]).toFixed(1)},${Y(p[k]).toFixed(1)}` : `H${X(p[0]).toFixed(1)}V${Y(p[k]).toFixed(1)}`)).join("");
+  const ticks = [];
+  for (let b = Math.ceil(lo); b <= hi; b += Math.max(1, Math.round((hi - lo) / 4))) ticks.push(b);
+  const cambios = pts.length - 1;
+  const desde = new Date(H.desde || pts[0][0]).toLocaleDateString(locale(), { month: "short", year: "numeric" });
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("hist.titulo")}</h3>
+    <div class="hist"><p class="hist-resumen">${cambios ? t("hist.cambios", { n: cambios, d: desde }) : t("hist.sin", { d: desde })}</p>
+    <svg viewBox="0 0 ${W} ${Hh}" class="hist-svg" role="img">
+      ${ticks.map((b) => `<line x1="${pl}" x2="${W - pr}" y1="${Y(b)}" y2="${Y(b)}" class="hist-rejilla"/><text x="${pl - 6}" y="${Y(b) + 4}" class="hist-eje" text-anchor="end">${b.toFixed(1)}</text>`).join("")}
+      <text x="${pl}" y="${Hh - 6}" class="hist-eje">${esc(new Date(serie[0][0]).toLocaleDateString(locale(), { month: "short", year: "2-digit" }))}</text>
+      <text x="${W - pr}" y="${Hh - 6}" class="hist-eje" text-anchor="end">${esc(t("sim.hoy"))}</text>
+      ${[[1, "ab"], [2, "rb"], [3, "sb"]].map(([k, c]) => `<path d="${linea(k)}" class="hist-linea ${c}" pathLength="1"/>`).join("")}
+      ${pts.slice(1).map((p) => `<circle cx="${X(p[0])}" cy="${Y(p[2])}" r="4" class="hist-punto"><title>${esc(fechaLarga(p[0]))}: AB ${brTxt(p[1])} · RB ${brTxt(p[2])} · SB ${brTxt(p[3])}</title></circle>`).join("")}
+    </svg>
+    <div class="hist-leyenda"><span class="ab">AB</span><span class="rb">RB</span><span class="sb">SB</span></div>
+    ${cambios ? `<ul class="hist-lista">${pts.slice(1).reverse().map((p, i) => { const ant = pts[pts.length - 1 - i - 1]; return `<li style="--i:${i}"><span>${esc(fechaLarga(p[0]))}</span>${MODOS_BR.map((md, k) => `<span>${md} ${brTxt(ant[k + 1])} → <b>${brTxt(p[k + 1])}</b>${difBR(ant[k + 1], p[k + 1])}</span>`).join("")}</li>`; }).join("")}</ul>` : ""}
+    </div>`;
+}
+
+/* ====================================================================== */
+/* BUSCADOR POR MUNICIÓN O ARMA (filtro de vehículos)                     */
+/* ====================================================================== */
+let indiceArmas = null;
+async function cargarIndiceArmas() {
+  if (indiceArmas) return indiceArmas;
+  const A = await cargarArmamento();
+  const nn = (i) => (i >= 0 && A.n[i] ? A.n[i].join(" ") : "");
+  indiceArmas = new Map();
+  for (const [vid, r] of Object.entries(A.v)) {
+    const partes = [];
+    for (const a of r.a || []) {
+      partes.push(nn(a[0]));
+      for (const op of a[3] || []) for (const b of op[1] || []) partes.push(nn(b[0]), nn(b[1]));
+    }
+    for (const cg of r.c || []) for (const x of cg) partes.push(nn(x[0]));
+    for (const i of r.s || []) partes.push(nn(i));
+    for (const p of r.p || []) partes.push(nn(p));
+    indiceArmas.set(vid, " " + partes.map((x) => x.toLowerCase()).join(" | ") + " ");
+  }
+  return indiceArmas;
+}
+const SUGERENCIAS_ARMA = ["APFSDS", "HEATFS", "HESH", "APHE", "APDS", "ATGM", "HE-VT", "AIM-9L", "AIM-120", "R-73", "R-77", "AGM-65", "Hellfire", "GBU", "Torpedos"];
+function cumpleArma(v, q) {
+  if (!q) return true;
+  const s = indiceArmas?.get(v.id);
+  if (!s) return false;
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every((tk) => s.includes(tk));
+}
+
+/* ====================================================================== */
+/* AVISOS DE NOTICIAS Y APP INSTALABLE                                    */
+/* ====================================================================== */
+const Avisos = { activos: leer("avisos", false) && "Notification" in window && Notification.permission === "granted" };
+function pintarBotonAvisos() {
+  const b = $("#avisos-boton");
+  if (!b) return;
+  if (!("Notification" in window)) { b.hidden = true; return; }
+  b.classList.toggle("on", Avisos.activos);
+  $("span", b).textContent = Avisos.activos ? t("av.activos") : t("av.activar");
+}
+async function alternarAvisos() {
+  if (Avisos.activos) { Avisos.activos = false; guardar("avisos", false); pintarBotonAvisos(); aviso(t("av.off"), { icono: "i-campana", ms: 2500 }); return; }
+  const p = await Notification.requestPermission();
+  Avisos.activos = p === "granted";
+  guardar("avisos", Avisos.activos);
+  pintarBotonAvisos();
+  if (Avisos.activos) {
+    notificar(t("av.titulo"), t("av.prueba"), "#noticias");
+    const reg = await navigator.serviceWorker?.getRegistration?.();
+    try { if (reg?.periodicSync) await reg.periodicSync.register("noticias", { minInterval: 30 * 60 * 1000 }); } catch (e) { /* no soportado */ }
+  } else aviso(t("av.denegado"), { icono: "i-campana", ms: 4000 });
+}
+async function notificar(titulo, cuerpo, enlace) {
+  if (!Avisos.activos) return;
+  const ops = { body: cuerpo, icon: "icono-192.png", badge: "icono-192.png", data: { url: location.pathname + (enlace || "") }, tag: enlace || "spapewt" };
+  try {
+    const reg = await navigator.serviceWorker?.getRegistration?.();
+    if (reg) await reg.showNotification(titulo, ops); else new Notification(titulo, ops);
+  } catch (e) { /* sin permiso */ }
+}
+document.addEventListener("click", (e) => { if (e.target.closest("#avisos-boton")) alternarAvisos(); });
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+let eventoInstalar = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault(); eventoInstalar = e;
+  const b = $("#instalar-boton"); if (b) b.hidden = false;
+});
+document.addEventListener("click", async (e) => {
+  if (!e.target.closest("#instalar-boton") || !eventoInstalar) return;
+  eventoInstalar.prompt();
+  await eventoInstalar.userChoice.catch(() => {});
+  eventoInstalar = null; $("#instalar-boton").hidden = true;
+});
+
 /* ====================================================================== */
 /* Búsqueda global (Ctrl+K)                                               */
 /* ====================================================================== */
@@ -1622,6 +1921,8 @@ function repintarTodo() {
   pintarFechasBR();
   if (Sim.montado) Sim.pintar();
   if (Arm.montado && Arm.idx) Arm.pintar();
+  Cmp.pintarBandeja();
+  pintarBotonAvisos();
   if (Lu.montado) { Lu.pintarSegmentos(); Lu.pintar(); }
   requestAnimationFrame(() => { moverIndicador(); $$(".segmentos").forEach(moverPastilla); });
 }
@@ -1652,6 +1953,7 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
 /* ====================================================================== */
 (async function arrancar() {
   textosFijos();
+  pintarBotonAvisos();
   $("#noticias-destacada").innerHTML = `<div class="esqueleto" style="height:340px;border-radius:20px;margin-bottom:26px"></div>`;
   $("#noticias-lista").innerHTML = Array.from({ length: 6 }, () => `<div class="esqueleto" style="height:330px"></div>`).join("");
   $("#veh-lista").innerHTML = Array.from({ length: 12 }, () => `<div class="esqueleto" style="height:200px"></div>`).join("");
@@ -1668,6 +1970,7 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
     contar($("#veh-total"), D.vehiculos.filter((v) => !v.oc).length);
     $("#veh-version").textContent = d.version ? `v${d.version}` : "";
     D.vehActualizado = d.actualizado; D.vehProxima = d.proxima;
+    Cmp.pintarBandeja();
     pintarFechasBR();
     Veh.listo = true;
     Veh.esperas.forEach((r) => r());

@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Historial de BR de cada vehículo.
+
+* `python historial.py --reconstruir`: lee versiones antiguas de wpcost.blkx del datamine
+  (una cada ~3 semanas de los últimos 18 meses) y guarda cuándo cambió el BR de cada vehículo.
+* `actualizar.py` llama a `anotar()` cada semana para añadir el BR actual si ha cambiado.
+
+Salida: docs/datos/historial_br.json -> {"v": {id: [[fecha, AB, RB, SB], ...]}} (solo los cambios)
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import time
+import urllib.request
+
+RAIZ = os.path.dirname(os.path.abspath(__file__))
+RUTA = os.path.join(RAIZ, "docs", "datos", "historial_br.json")
+REPO = "gszabi99/War-Thunder-Datamine"
+WPCOST = "char.vromfs.bin_u/config/wpcost.blkx"
+UA = "Mozilla/5.0 (SpapeWT; uso personal)"
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def pedir(url, api=False, intentos=4):
+    for i in range(intentos):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            if api and os.environ.get("GITHUB_TOKEN"):
+                req.add_header("Authorization", f"Bearer {os.environ['GITHUB_TOKEN']}")
+            with urllib.request.urlopen(req, timeout=300) as r:
+                return r.read()
+        except Exception:  # noqa: BLE001
+            if i == intentos - 1:
+                raise
+            time.sleep(5 + 5 * i)
+
+
+def br(er):
+    return None if er is None else round(1.0 + er / 3.0 + 1e-9, 1)
+
+
+def brs_de(wpcost, ids):
+    res = {}
+    for uid in ids:
+        w = wpcost.get(uid)
+        if isinstance(w, dict):
+            res[uid] = [br(w.get("economicRankArcade")), br(w.get("economicRankHistorical")), br(w.get("economicRankSimulation"))]
+    return res
+
+
+def leer():
+    try:
+        with open(RUTA, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {"v": {}}
+
+
+def guardar(h):
+    with open(RUTA, "w", encoding="utf-8") as f:
+        json.dump(h, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def anotar(fecha, brs, h=None):
+    """Añade los BR de una fecha a quien haya cambiado respecto a su último registro."""
+    h = h or leer()
+    cambios = 0
+    for uid, b in brs.items():
+        lista = h["v"].setdefault(uid, [])
+        if not lista or lista[-1][1:] != b:
+            if lista and lista[-1][0] > fecha:  # no reescribir el pasado
+                continue
+            lista.append([fecha] + b)
+            cambios += 1
+    return h, cambios
+
+
+def reconstruir(meses=18, cada_dias=21):
+    with open(os.path.join(RAIZ, "docs", "datos", "vehiculos.json"), encoding="utf-8") as f:
+        ids = [v["id"] for v in json.load(f)["vehiculos"]]
+    commits = []
+    for pagina in range(1, 8):
+        lote = json.loads(pedir(f"https://api.github.com/repos/{REPO}/commits?path={WPCOST}&per_page=100&page={pagina}", api=True))
+        if not lote:
+            break
+        commits += [(c["commit"]["committer"]["date"][:10], c["sha"], c["commit"]["message"].strip()) for c in lote]
+        if commits[-1][0] < (dt.date.today() - dt.timedelta(days=31 * meses)).isoformat():
+            break
+    commits.sort()
+    limite = (dt.date.today() - dt.timedelta(days=31 * meses)).isoformat()
+    elegidos, ultima = [], None
+    for fecha, sha, msg in commits:
+        if fecha < limite:
+            continue
+        if ultima is None or (dt.date.fromisoformat(fecha) - dt.date.fromisoformat(ultima)).days >= cada_dias:
+            elegidos.append((fecha, sha, msg))
+            ultima = fecha
+    if commits and elegidos[-1][1] != commits[-1][1]:
+        elegidos.append(commits[-1])
+    log(f"{len(elegidos)} versiones del juego a leer")
+    h = {"v": {}}
+    for i, (fecha, sha, msg) in enumerate(elegidos, 1):
+        try:
+            wp = json.loads(pedir(f"https://raw.githubusercontent.com/{REPO}/{sha}/{WPCOST}"))
+        except Exception as e:  # noqa: BLE001
+            log(f"  {fecha} {msg}: {e}")
+            continue
+        h, c = anotar(fecha, brs_de(wp, ids), h)
+        log(f"  [{i}/{len(elegidos)}] {fecha} {msg}: {c} cambios")
+    h["desde"] = elegidos[0][0] if elegidos else None
+    guardar(h)
+    log(f"historial guardado: {sum(len(x) for x in h['v'].values())} registros")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--reconstruir", action="store_true")
+    a = ap.parse_args()
+    if a.reconstruir:
+        reconstruir()

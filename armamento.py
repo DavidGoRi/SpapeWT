@@ -832,6 +832,12 @@ def generar(vehiculos=None, wpcost=None):
         c = claves_lanz.get(i, "")
         ordn[str(i)] = [icono_lanzable(c.lower(), None), None, [], nombres.tabla[i][0]]
     log(f"  {extra} armas lanzables completadas con el datamine; {len(ordn)}/{len(usados)} con ficha")
+    # Nombre completo en inglés como tercer elemento (para buscar "Hellfire", "Sidewinder"…)
+    completos = getattr(nombres, "completo", {})
+    for par in nombres.tabla:
+        c = completos.get(tuple(par[:2]))
+        if c and c != par[0] and len(par) == 2:
+            par.append(c)
     datos = {"n": nombres.tabla, "i": getattr(nombres, "iconos", []), "o": ordn, "v": salida}
     ruta = os.path.join(DATOS, "armamento.json")
     nuevo = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))

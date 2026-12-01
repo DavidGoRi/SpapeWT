@@ -7,10 +7,14 @@
 <meta name="description" content="Noticias de War Thunder al momento, todos los vehículos con filtros, próximos vehículos anunciados y lineups recomendadas.">
 <meta name="theme-color" content="#0b0d11">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SpapeWT">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=20261202h">
+<link rel="stylesheet" href="estilos.css?v=20261202k">
 <script>
   // Tema e idioma antes de pintar para que no parpadee
   (function () {
@@ -58,6 +62,10 @@
         <h1 data-i18n="nav.noticias">Noticias</h1>
         <p class="sub"><span class="punto-vivo"></span> <span data-i18n="not.sub1">Traducidas al español desde</span> <a href="https://warthunder.com/en/news/" target="_blank" rel="noopener">warthunder.com</a> · <span id="noticias-hora">…</span></p>
       </div>
+      <div class="noticias-acciones">
+        <button class="boton" id="avisos-boton"><svg><use href="#i-campana"/></svg><span data-i18n="av.activar">Avisarme</span></button>
+        <button class="boton" id="instalar-boton" hidden><svg><use href="#i-descargar"/></svg><span data-i18n="av.instalar">Instalar app</span></button>
+      </div>
       <div class="buscador-mini"><svg><use href="#i-lupa"/></svg><input id="noticias-buscar" type="search" data-i18n-ph="not.buscar" placeholder="Buscar noticias…" autocomplete="off"></div>
     </div>
     <div class="chips" id="noticias-etiquetas" role="toolbar" aria-label="Filtrar por categoría"></div>
@@ -92,6 +100,11 @@
             <div class="doble-rango-pista"><span></span></div>
           </div>
           <div class="rango-valores"><span id="f-br-min">1.0</span><span id="f-br-max">15.0</span></div>
+        </div>
+        <div class="grupo"><h3 data-i18n="fa.titulo">Munición o arma que lleva</h3>
+          <div class="buscador-mini filtro-arma"><svg><use href="#i-misil"/></svg><input id="f-arma" type="search" data-i18n-ph="fa.ph" placeholder="APFSDS, AIM-9L, Hellfire…" autocomplete="off"></div>
+          <small class="f-arma-estado" id="f-arma-estado"></small>
+          <div class="chips compactos f-arma-sug" id="f-arma-sug"></div>
         </div>
         <div class="grupo"><h3 data-i18n="f.rango">Rango</h3><div class="chips compactos" id="f-rangos"></div></div>
         <div class="grupo"><h3 data-i18n="f.tipo">Tipo</h3><div class="chips compactos" id="f-tipos"></div></div>
@@ -274,11 +287,15 @@
     <symbol id="i-reloj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
     <symbol id="i-misil" viewBox="0 0 24 24"><path d="M5 19l3-3m6.5-10.5L18 2l4 4-3.5 3.5M14.5 5.5l4 4L10 18H6v-4l8.5-8.5ZM4 14l-2 2 2 2M10 20l2 2 2-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-sim" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="2.5"/></g></symbol>
+    <symbol id="i-comparar" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16M3 8l5-4 5 4M11 16l5 4 5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arbol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="17" width="6" height="4" rx="1"/><rect x="15" y="17" width="6" height="4" rx="1"/><path d="M12 7v5M6 17v-3h12v3"/></g></symbol>
+    <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2Zm4 4a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-dado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/></g><g fill="currentColor"><circle cx="9" cy="9" r="1.4"/><circle cx="15" cy="15" r="1.4"/><circle cx="15" cy="9" r="1.4"/><circle cx="9" cy="15" r="1.4"/></g></symbol>
   </defs>
 </svg>
 
-<script type="module" src="app.js?v=20261202h"></script>
+<script type="module" src="app.js?v=20261202k"></script>
 <!-- kofi-float: botón flotante de donaciones -->
 <a id="kofi-float" href="https://ko-fi.com/davidgmri" target="_blank" rel="noopener" translate="no" title="Apoya mi trabajo con una donación en Ko-fi" aria-label="Apoya mi trabajo con una donación en Ko-fi"><span aria-hidden="true">☕</span> <span class="kofi-t">Donar en Ko-fi</span></a>
 <script>(function(){var a=document.getElementById("kofi-float");if(!a)return;var t=a.querySelector(".kofi-t"),h=document.documentElement;function f(){var en=/^en/i.test(h.lang||"");t.textContent=en?"Donate on Ko-fi":"Donar en Ko-fi";var d=en?"Support my work with a donation on Ko-fi":"Apoya mi trabajo con una donación en Ko-fi";a.title=d;a.setAttribute("aria-label",d)}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]})})();</script>
