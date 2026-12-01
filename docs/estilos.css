@@ -910,3 +910,38 @@ html.cambiando-idioma main, html.cambiando-idioma .nav { animation: cambio-idiom
   .mun-fila > span:nth-child(1) { flex: 1 1 calc(100% - 130px); }
   .mun-fila > span:nth-child(3) { padding-left: 42px; }
 }
+
+/* ===================== Penetración ===================== */
+.mun-cab, .mun-fila { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 0.85fr 0.75fr 0.75fr 1.1fr; }
+.pen { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; cursor: help; }
+.pen b { font-size: 15px; color: var(--texto); }
+.pen small { font-size: 10.5px; color: var(--texto-3); margin-right: 4px; }
+.pen-barras { display: inline-flex; align-items: flex-end; gap: 2px; height: 18px; }
+.pen-barras i { width: 4px; height: var(--h); border-radius: 2px; background: linear-gradient(var(--acento-2), var(--acento)); opacity: .85; transform-origin: bottom; animation: crecer-barra .6s var(--curva) both; }
+.pen-barras i:nth-child(2) { animation-delay: .05s; } .pen-barras i:nth-child(3) { animation-delay: .1s; } .pen-barras i:nth-child(4) { animation-delay: .15s; } .pen-barras i:nth-child(5) { animation-delay: .2s; } .pen-barras i:nth-child(6) { animation-delay: .25s; }
+@keyframes crecer-barra { from { transform: scaleY(0); } }
+.pen.vacia { color: var(--texto-3); }
+.pen-nota { margin: 6px 2px 0; font-size: 11.5px; color: var(--texto-3); }
+.mun-cinta .pen { margin-left: auto; }
+
+/* ===================== Armas de las cargas ===================== */
+.ico-arma { width: 26px; height: 26px; object-fit: contain; vertical-align: middle; margin-right: 4px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .4)); }
+.arm-item { display: inline-flex; align-items: center; gap: 2px; }
+.arm-chip .ico-arma { width: 20px; height: 20px; margin-right: 2px; }
+.arm-fichas { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.arm-ficha { padding: 10px 12px; border-radius: 12px; background: var(--superficie); border: 1px solid var(--borde); animation: subir .4s var(--curva) both; animation-delay: calc(var(--i) * 40ms + .1s); transition: transform var(--medio) var(--curva), border-color var(--medio); }
+.arm-ficha:hover { transform: translateY(-2px); border-color: var(--borde-2); }
+.arm-ficha-cab { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.arm-ficha-cab img { width: 48px; height: 48px; object-fit: contain; flex: none; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .45)); transition: transform var(--medio) var(--curva-rebote); }
+.arm-ficha:hover .arm-ficha-cab img { transform: scale(1.12) rotate(-6deg); }
+.arm-ficha-cab b { display: block; font-size: 14px; line-height: 1.25; }
+.arm-ficha-cab small { display: block; font-size: 11.5px; color: var(--texto-3); }
+.arm-ficha dl { margin: 0; display: grid; gap: 3px; }
+.arm-ficha dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; padding: 2px 0; border-bottom: 1px dashed var(--borde); }
+.arm-ficha dl div:last-child { border-bottom: 0; }
+.arm-ficha dt { color: var(--texto-3); }
+.arm-ficha dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .mun-fila > span:nth-child(6) { order: 3; margin-left: auto; }
+  .arm-fichas { grid-template-columns: 1fr; }
+}

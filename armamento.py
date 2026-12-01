@@ -37,13 +37,69 @@ CARPETAS = {
     "costera": "aces.vromfs.bin_u/gamedata/units/ships",
     "flota": "aces.vromfs.bin_u/gamedata/units/ships",
 }
-IGNORAR = re.compile(r"dummy|countermeasure|flare|chaff|smoke_grenade|_smoke$|fake|null_weapon|sensor|ircm|laser_designator|targeting_pod|_pod_sight", re.I)
+IGNORAR = re.compile(r"dummy|countermeasure|flare|chaff|smoke_grenade|_smoke$|fake|null_weapon|sensor|ircm|laser_designator|targeting_pod|_pod_sight|payloadguns|jato|booster|sepr_tank|^equipment_", re.I)
 VERSION_EXTRACCION = 2
 CONTENEDORES = "aces.vromfs.bin_u/gamedata/weapons/containers"
 # Carpetas con los archivos de cada arma (con su munición), por orden de prioridad
 ARMAS_DIRS = ["aces.vromfs.bin_u/gamedata/weapons/groundmodels_weapons", "aces.vromfs.bin_u/gamedata/weapons/navalmodels_weapons",
               "aces.vromfs.bin_u/gamedata/weapons", "aces.vromfs.bin_u/gamedata/weapons/rocketguns"]
 VERSION_MUNICION = 1
+LANZABLES = {  # prefijo de la clave del arma -> carpeta del datamine
+    "bombguns_": "aces.vromfs.bin_u/gamedata/weapons/bombguns",
+    "rocketguns_": "aces.vromfs.bin_u/gamedata/weapons/rocketguns",
+    "torpedoguns_": "aces.vromfs.bin_u/gamedata/weapons/torpedoes",
+}
+
+
+def extraer_lanzable(d):
+    """Estadísticas básicas de una bomba, cohete, misil o torpedo del datamine."""
+    for k in ("bomb", "rocket", "torpedo"):
+        if k in d:
+            x = d[k][0] if isinstance(d[k], list) else d[k]
+            if not isinstance(x, dict):
+                continue
+            guiado = None
+            for g in ("guidance", "guidanceType"):
+                if g in x:
+                    gd = x[g]
+                    guiado = (gd.get("guidanceType") if isinstance(gd, dict) else gd) or "?"
+            if not guiado and any(c in x for c in ("irSeeker", "radarSeeker", "opticalSeeker", "beamRider", "semiActiveRadar")):
+                guiado = "guided"
+            num = lambda v: v if isinstance(v, (int, float)) else None
+            return {"k": k, "m": num(x.get("mass")), "e": num(x.get("explosiveMass")), "t": x.get("explosiveType"),
+                    "c": num(x.get("caliber")), "v": num(x.get("maxSpeed") or x.get("speed")), "r": num(x.get("maxDistance") or x.get("distToLive")),
+                    "g": guiado if isinstance(guiado, str) else None, "x": 1}
+    return None
+
+
+def stats_lanzable(d):
+    st = []
+    if d.get("m"):
+        st.append(["Projectile Mass", f"{round(d['m'], 1):g} kg"])
+    if d.get("t"):
+        st.append(["Explosive Type", d["t"].replace("_", "/").upper()])
+    if d.get("e"):
+        st.append(["Explosive Mass", f"{round(d['e'], 2):g} kg"])
+    if d.get("g"):
+        st.append(["Guidance", d["g"].replace("_", " ")])
+    if d.get("v") and d["k"] != "bomb":
+        st.append(["Maximum speed", f"{round(d['v'])} m/s"])
+    if d.get("r") and d["k"] != "bomb":
+        st.append(["Range", f"{d['r'] / 1000:.1f} km"])
+    return st
+
+
+def icono_lanzable(clave, d):
+    if not d and re.search(r"cannon|machinegun|_gun|mg_?\d|_mg|browning|hispano|an_m\d|berezin|shvak|mk_?108|gsh", clave, re.I):
+        return "machine_gun"
+    k = (d or {}).get("k") or ("bomb" if clave.startswith("bombguns_") else "rocket")
+    if k == "bomb":
+        return "bombs_large" if (d or {}).get("m", 0) and d["m"] >= 400 else "bombs_middle"
+    if k == "torpedo":
+        return "torpedo"
+    if (d or {}).get("g"):
+        return "missile_type_f_air_to_air" if re.search(r"aim|r_?\d|aa|sidewinder|sparrow|mica|magic|iris|asraam|python|shafrir", clave, re.I) else "atgm"
+    return "nar_ap_middle"
 # Iconos de munición de la wiki oficial (static.encyclopedia.warthunder.com/gui_skin/<icono>.png)
 ICONOS_PROYECTIL = [  # prefijo del tipo -> icono (el primero que coincide)
     ("apds_fs", "apdsfs_tank"), ("apfsds", "apdsfs_tank"), ("apds", "apds_tank"), ("apcr", "apcr_tank"),
@@ -103,8 +159,8 @@ def icono_proyectil(tipo, calibre, en_cinta):
 
 CINTAS = [  # sufijo del nombre de la cinta -> (inglés, español)
     ("ground_targets", ("Ground targets", "Blancos terrestres")), ("ground", ("Ground targets", "Blancos terrestres")),
-    ("air_targets", ("Air targets", "Blancos aéreos")), ("armor_targets", ("Armoured targets", "Blancos blindados")),
-    ("armored_targets", ("Armoured targets", "Blancos blindados")), ("universal", ("Universal", "Universal")),
+    ("air_targets", ("Air targets", "Blancos aéreos")), ("armor_targets", ("Armored targets", "Blancos blindados")),
+    ("armored_targets", ("Armored targets", "Blancos blindados")), ("universal", ("Universal", "Universal")),
     ("fighter", ("Fighters", "Cazas")), ("bomber", ("Bombers", "Bombarderos")), ("stealth", ("Stealth", "Sigilosa")),
     ("tracers", ("Tracers", "Trazadoras")), ("tracer", ("Tracers", "Trazadoras")), ("apit", ("API-T", "API-T")),
     ("apt", ("AP-T", "AP-T")), ("heit", ("HEI-T", "HEI-T")), ("hei", ("HEI", "HEI")), ("api", ("API", "API")),
@@ -250,6 +306,9 @@ class Nombres:
             corto, completo = self.d.get(c + "/short"), self.d.get(c)
             elegido = (completo or corto) if largo else (corto or completo)
             if elegido and elegido[0]:
+                if not hasattr(self, "completo"):
+                    self.completo = {}
+                self.completo.setdefault(elegido, (completo or corto)[0])
                 return elegido
         bonito = re.sub(r"_user_(cannon|machinegun)|_naval|_user|_default", "", clave)
         bonito = bonito.replace("_", " ").strip()
@@ -413,6 +472,8 @@ def municion(arma, mods, cache, nombres):
     if not datos:
         return None
     salida, vistos = [], set()
+    # Arma de cinta (ametralladoras y cañones automáticos): cada opción es una cinta con nombre
+    de_cinta = any(len(o["b"]) > 1 for o in datos["o"])
     for o in datos["o"]:
         if o["m"] is not None and o["m"] not in mods:
             continue
@@ -427,7 +488,7 @@ def municion(arma, mods, cache, nombres):
         if clave not in vistos:
             vistos.add(clave)
             # Las cintas (varios proyectiles) llevan su nombre delante
-            salida.append([nombres.cinta(o["m"]) if len(opcion) > 1 else -1, opcion])
+            salida.append([nombres.cinta(o["m"]) if (len(opcion) > 1 or de_cinta) else -1, opcion])
     return salida or None
 
 
@@ -444,7 +505,7 @@ def generar(vehiculos=None, wpcost=None):
             cache = json.load(f)
     except (OSError, ValueError):
         cache = {}
-    arboles = {c: arbol(c) for c in sorted(set(CARPETAS.values()) | {CONTENEDORES} | set(ARMAS_DIRS))}
+    arboles = {c: arbol(c) for c in sorted(set(CARPETAS.values()) | {CONTENEDORES} | set(ARMAS_DIRS) | set(LANZABLES.values()))}
     mapa_armas = {}
     for c in reversed(ARMAS_DIRS):  # el primero de la lista tiene prioridad
         mapa_armas.update(arboles[c])
@@ -516,6 +577,7 @@ def generar(vehiculos=None, wpcost=None):
             g[i] = g.get(i, 0) + n
         return [[i, n] for i, n in g.items()]
     salida = {}
+    claves_lanz = {}
     for v in vehiculos:
         info = arboles[CARPETAS[v["c"]]].get(v["id"].lower())
         modelo = cache.get(info[0], {}).get("datos") if info else None
@@ -548,7 +610,10 @@ def generar(vehiculos=None, wpcost=None):
             if cargas:
                 r["c"] = []
                 for cg in cargas:
-                    cont = sumar([(nombres.id(kk), nn) for kk, nn in (expandir(k, n, conts) for k, n in cg["w"])])
+                    pares = [expandir(k, n, conts) for k, n in cg["w"]]
+                    for kk, _ in pares:
+                        claves_lanz.setdefault(nombres.id(kk), kk)
+                    cont = sumar([(nombres.id(kk), nn) for kk, nn in pares])
                     cont = [x for x in cont if x[0] not in fijas]  # el cañón fijo ya sale arriba
                     if cont or cg["dt"]:
                         r["c"].append(cont + ([[-1, cg["dt"]]] if cg["dt"] else []))
@@ -571,12 +636,103 @@ def generar(vehiculos=None, wpcost=None):
                 if not r["c"]:
                     del r["c"]
             if soportes:
+                for k in soportes:
+                    kk = expandir(k, 1, conts)[0]
+                    claves_lanz.setdefault(nombres.id(kk), kk)
                 r["s"] = sorted({nombres.id(expandir(k, 1, conts)[0]) for k in soportes} - fijas)
                 if not r["s"]:
                     del r["s"]
         if r:
             salida[v["id"]] = r
-    datos = {"n": nombres.tabla, "i": getattr(nombres, "iconos", []), "v": salida}
+    # ---- Penetración y estadísticas de la wiki oficial
+    ordn = {}
+    try:
+        import wiki
+        def nt(t):  # título de arma sin "(coaxial)", etc.
+            return wiki.normal_titulo(t)
+        titulo_en = lambda i: getattr(nombres, "completo", {}).get(tuple(nombres.tabla[i]), nombres.tabla[i][0])
+        necesidades, huellas = {}, {}
+        for v in vehiculos:
+            r = salida.get(v["id"])
+            info = arboles[CARPETAS[v["c"]]].get(v["id"].lower())
+            if not r:
+                continue
+            huellas[v["id"]] = info[1] if info else None
+            k = set()
+            for a in r.get("a", []):
+                for op in (a[3] if len(a) > 3 else []):
+                    nombre = nombres.tabla[op[0]][0] if op[0] >= 0 else nombres.tabla[op[1][0][0]][0]
+                    k.add(("p", nt(titulo_en(a[0])), wiki.normal(nombre)))
+            for i in {x[0] for cg in r.get("c", []) for x in cg if x[0] >= 0} | set(r.get("s", [])):
+                k.add(("o", wiki.normal(getattr(nombres, "completo", {}).get(tuple(nombres.tabla[i]), nombres.tabla[i][0]))))
+            if k:
+                necesidades[v["id"]] = k
+        pen, orden = wiki.actualizar(necesidades, huellas)
+        con_pen = 0
+        indice_corto = {}
+        for k2, x in orden.items():
+            indice_corto.setdefault(wiki.normal(re.sub(r"(bomb|bombs|rockets?|missiles?|air-to-air|air-to-ground|anti-tank|guided|torpedo|cannon|machine gun)", "", x["n"], flags=re.I)), x)
+        for r in salida.values():
+            for a in r.get("a", []):
+                for op in (a[3] if len(a) > 3 else []):
+                    nombre = nombres.tabla[op[0]][0] if op[0] >= 0 else nombres.tabla[op[1][0][0]][0]
+                    pens = pen.get((nt(titulo_en(a[0])), wiki.normal(nombre), "")) or pen.get((nt(nombres.tabla[a[0]][0]), wiki.normal(nombre), ""))
+                    if pens:
+                        op.append(pens)
+                        con_pen += 1
+            for i in {x[0] for cg in r.get("c", []) for x in cg if x[0] >= 0} | set(r.get("s", [])):
+                o = orden.get(wiki.normal(getattr(nombres, "completo", {}).get(tuple(nombres.tabla[i]), nombres.tabla[i][0])))
+                if not o:  # búsqueda flexible: el nombre corto dentro del nombre de la wiki
+                    corto = wiki.normal(nombres.tabla[i][0])
+                    if len(corto) >= 3:
+                        o = indice_corto.get(corto) or next((x for k2, x in orden.items() if corto in k2), None)
+                if o and str(i) not in ordn:
+                    ordn[str(i)] = [o["i"], o["m"], o["s"], o["n"]]
+        log(f"  wiki: penetración en {con_pen} municiones, estadísticas de {len(ordn)} armas lanzables")
+    except Exception as e:  # noqa: BLE001
+        log(f"  wiki no disponible: {e}")
+    usados = {x[0] for r in salida.values() for cg in r.get("c", []) for x in cg if x[0] >= 0} | {i for r in salida.values() for i in r.get("s", [])}
+    faltan = {}
+    for i in usados - {int(k) for k in ordn}:
+        clave = claves_lanz.get(i, "").lower()
+        encontrado = False
+        for pre, carpeta in LANZABLES.items():
+            if clave.startswith(pre):
+                info = arboles[carpeta].get(clave[len(pre):])
+                if info:
+                    faltan[i] = (clave, info)
+                encontrado = True
+                break
+        if not encontrado and clave:  # arma sacada de un contenedor: sin prefijo
+            for pre, carpeta in LANZABLES.items():
+                info = arboles[carpeta].get(clave)
+                if info:
+                    faltan[i] = (pre + clave, info)
+                    break
+    pend = [(i, c, inf) for i, (c, inf) in faltan.items() if cache.get("lanz:" + c, {}).get("sha") != inf[1]]
+    def bajar_l(t):
+        i, c, (ruta, sha) = t
+        try:
+            return c, sha, extraer_lanzable(json.loads(pedir(RAW + ruta)))
+        except Exception:  # noqa: BLE001
+            return c, sha, None
+    with cf.ThreadPoolExecutor(max_workers=16) as ex:
+        for c, sha, d in ex.map(bajar_l, pend):
+            if d:
+                cache["lanz:" + c] = {"sha": sha, "datos": d}
+    with open(CACHE, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, separators=(",", ":"))
+    extra = 0
+    for i, (c, inf) in faltan.items():
+        d = cache.get("lanz:" + c, {}).get("datos")
+        ordn[str(i)] = [icono_lanzable(c, d), f"{round(d['m'], 1):g} kg" if d and d.get("m") else None, stats_lanzable(d) if d else [], nombres.tabla[i][0]]
+        extra += 1
+    # Las que siguen sin datos llevan al menos un icono según su tipo
+    for i in usados - {int(k) for k in ordn}:
+        c = claves_lanz.get(i, "")
+        ordn[str(i)] = [icono_lanzable(c.lower(), None), None, [], nombres.tabla[i][0]]
+    log(f"  {extra} armas lanzables completadas con el datamine; {len(ordn)}/{len(usados)} con ficha")
+    datos = {"n": nombres.tabla, "i": getattr(nombres, "iconos", []), "o": ordn, "v": salida}
     ruta = os.path.join(DATOS, "armamento.json")
     nuevo = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))
     try:

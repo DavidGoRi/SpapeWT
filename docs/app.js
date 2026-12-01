@@ -1,5 +1,5 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201w";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201y";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -694,21 +694,42 @@ let promArmamento = null;
 const cargarArmamento = () => (promArmamento ||= cargarJSON("datos/armamento.json", false).catch(() => ({ n: [], v: {} })));
 /* Munición de un arma: proyectiles sueltos (cañones) o cintas (ametralladoras y cañones automáticos) */
 const iconoProy = (A, b) => (b[7] != null && A.i?.[b[7]] ? `<img class="ico-proy ${A.i[b[7]].startsWith("bullet_gun") ? "bala" : ""}" src="https://static.encyclopedia.warthunder.com/gui_skin/${encodeURIComponent(A.i[b[7]])}.png" alt="" loading="lazy">` : "");
+const DIST = [10, 100, 500, 1000, 1500, 2000];
+function celdaPen(pens) {
+  if (!pens || pens[0] == null) return `<span class="pen vacia">—</span>`;
+  const max = Math.max(...pens.filter((x) => x != null), 1);
+  const titulo = DIST.map((d, k) => `${d} m: ${pens[k] ?? "—"} mm`).join("\n");
+  return `<span class="pen" title="${esc(titulo)}"><b>${num(pens[0])}</b><small>mm</small><span class="pen-barras">${pens.map((x) => `<i style="--h:${Math.max(6, Math.round(((x || 0) / max) * 100))}%"></i>`).join("")}</span></span>`;
+}
 function tablaMunicion(opciones, nom, abierta, A) {
   const tipoChip = (b) => `<span class="tipo-proy" data-t="${esc(nom(b[1]))}" title="${esc(b[2] >= 0 ? nom(b[2]) : nom(b[1]))}">${esc(nom(b[1]))}</span>`;
   const nombreProy = (b) => { const x = nom(b[0]); return x && x !== "?" && x !== nom(b[1]) ? x : (b[2] >= 0 ? nom(b[2]) : nom(b[1])); };
-  const sueltos = opciones.filter(([c, bs]) => bs.length === 1);
-  const cintas = opciones.filter(([c, bs]) => bs.length > 1);
+  const sueltos = opciones.filter(([c]) => c < 0);
+  const cintas = opciones.filter(([c]) => c >= 0);
   let h = "";
   if (sueltos.length) {
-    h += `<div class="mun-tabla"><div class="mun-cab"><span>${t("mun.proyectil")}</span><span>${t("mun.tipo")}</span><span>${t("mun.velocidad")}</span><span>${t("mun.masa")}</span><span>${t("mun.explosivo")}</span></div>${sueltos.map(([c, [b]], k) => `<div class="mun-fila" style="--i:${k}"><span class="mun-nom">${iconoProy(A, b)}<span>${esc(nombreProy(b))}</span></span><span>${tipoChip(b)}</span><span>${b[4] ? `${num(b[4])} m/s` : "—"}</span><span>${b[5] ? `${num(b[5])} kg` : "—"}</span><span>${b[6] ? `${num(Math.round(b[6] * 1000))} g` : "—"}</span></div>`).join("")}</div>`;
+    h += `<div class="mun-tabla"><div class="mun-cab"><span>${t("mun.proyectil")}</span><span>${t("mun.tipo")}</span><span>${t("mun.velocidad")}</span><span>${t("mun.masa")}</span><span>${t("mun.explosivo")}</span><span>${t("mun.pen")}</span></div>${sueltos.map(([c, [b], pens], k) => `<div class="mun-fila" style="--i:${k}"><span class="mun-nom">${iconoProy(A, b)}<span>${esc(nombreProy(b))}</span></span><span>${tipoChip(b)}</span><span>${b[4] ? `${num(b[4])} m/s` : "—"}</span><span>${b[5] ? `${num(b[5])} kg` : "—"}</span><span>${b[6] ? `${num(Math.round(b[6] * 1000))} g` : "—"}</span>${celdaPen(pens)}</div>`).join("")}</div>
+    ${sueltos.some((o) => o[2]) ? `<p class="pen-nota">${t("mun.pennota")}</p>` : ""}`;
   }
   if (cintas.length) {
-    h += `<div class="mun-cintas">${cintas.map(([c, bs], k) => `<div class="mun-cinta" style="--i:${k}"><b>${esc(c >= 0 ? nom(c) : t("mun.cinta"))}</b><span class="mun-seq">${bs.map((b) => `<span class="mun-bala">${iconoProy(A, b)}${tipoChip(b)}</span>`).join("")}</span></div>`).join("")}</div>`;
+    h += `<div class="mun-cintas">${cintas.map(([c, bs, pens], k) => `<div class="mun-cinta" style="--i:${k}"><b>${esc(c >= 0 ? nom(c) : t("mun.cinta"))}</b>${pens ? celdaPen(pens) : ""}<span class="mun-seq">${bs.map((b) => `<span class="mun-bala">${iconoProy(A, b)}${tipoChip(b)}</span>`).join("")}</span></div>`).join("")}</div>`;
   }
   const total = sueltos.length + cintas.length;
   return `<details class="mun" ${abierta ? "open" : ""}><summary><svg><use href="#i-flecha"/></svg>${t(cintas.length && !sueltos.length ? "mun.cintas" : "mun.titulo", { n: total })}</summary>${h}</details>`;
 }
+const iconoArma = (A, n) => (n >= 0 && A.o?.[n]?.[0] ? `<img class="ico-arma" src="https://static.encyclopedia.warthunder.com/gui_skin/${encodeURIComponent(A.o[n][0])}.png" alt="" loading="lazy">` : "");
+const STATS_ES = {
+  "Projectile Mass": "Masa", "Explosive Type": "Tipo de explosivo", "Explosive Mass": "Masa explosiva", "TNT equivalent": "Equivalente en TNT",
+  "Guidance": "Guiado", "Aspect": "Aspecto", "Lock range in rear-aspect": "Fijación por detrás", "Lock range in all-aspect": "Fijación en todos los aspectos",
+  "Lock range": "Alcance de fijación", "IRCCM": "Contra-contramedidas IR", "Launch range": "Alcance de lanzamiento", "Maximum speed": "Velocidad máxima",
+  "Maximum overload": "Sobrecarga máxima", "Missile guidance time": "Tiempo de guiado", "Band": "Banda", "Shoot down": "Derriba en",
+  "Armor penetration": "Penetración", "Ammunition": "Munición", "Fuse": "Espoleta", "Fuze": "Espoleta", "Proximity fuze": "Espoleta de proximidad",
+  "Speed": "Velocidad", "Range": "Alcance", "Travel distance": "Recorrido", "Depth": "Profundidad", "Maximum speed in water": "Velocidad en el agua",
+  "Distance": "Distancia", "Mass": "Masa", "Caliber": "Calibre", "Burn time": "Tiempo de combustión", "Fuel": "Combustible", "Volume": "Volumen",
+};
+const VALORES_ES = { "All-aspects": "Todos los aspectos", "Rear-aspect": "Por detrás", "rounds": "proyectiles", "Yes": "Sí", "No": "No" };
+const trStat = (h) => (L === "es" ? STATS_ES[h] || h : h);
+const trValor = (v) => (L === "es" ? v.replace(/All-aspects|Rear-aspect|rounds|\bYes\b/g, (x) => VALORES_ES[x] || x) : v);
 async function pintarArmamento(v) {
   const A = await cargarArmamento();
   const cont = $(`#ficha-armamento[data-id="${CSS.escape(v.id)}"]`);
@@ -725,11 +746,19 @@ async function pintarArmamento(v) {
   }
   if (r.c?.length) {
     const max = 6;
-    const fila = (cg, i) => `<li class="arm-carga ${i >= max ? "oculta" : ""}" style="--i:${i % max}">${cg.map(([n, c]) => `<span><b>${c}×</b> ${esc(nom(n))}</span>`).join("")}</li>`;
+    const fila = (cg, i) => `<li class="arm-carga ${i >= max ? "oculta" : ""}" style="--i:${i % max}">${cg.map(([n, c]) => `<span class="arm-item">${iconoArma(A, n)}<b>${c}×</b> ${esc(nom(n))}</span>`).join("")}</li>`;
     partes.push(`<div class="arm-bloque" style="--i:2"><h4>${t("arm.cargas", { n: r.c.length })}</h4><ul class="arm-cargas">${r.c.map(fila).join("")}</ul>${r.c.length > max ? `<button class="boton arm-mas" data-mas>${t("arm.vertodas", { n: r.c.length })}</button>` : ""}</div>`);
   }
   if (r.s?.length) {
-    partes.push(`<div class="arm-bloque" style="--i:3"><h4>${t("arm.soportes", { n: r.s.length })}</h4><div class="chips compactos">${r.s.map((n, i) => `<span class="chip arm-chip" style="--i:${i % 20}">${esc(nom(n))}</span>`).join("")}</div></div>`);
+    partes.push(`<div class="arm-bloque" style="--i:3"><h4>${t("arm.soportes", { n: r.s.length })}</h4><div class="chips compactos">${r.s.map((n, i) => `<span class="chip arm-chip" style="--i:${i % 20}">${iconoArma(A, n)}${esc(nom(n))}</span>`).join("")}</div></div>`);
+  }
+  // Ficha de cada arma lanzable (bombas, cohetes, misiles…) con su imagen y estadísticas
+  const lanzables = [...new Set([...(r.c || []).flatMap((cg) => cg.map((x) => x[0])), ...(r.s || [])])].filter((i) => i >= 0 && A.o?.[i]);
+  if (lanzables.length) {
+    partes.push(`<div class="arm-bloque" style="--i:4"><h4>${t("arm.fichas", { n: lanzables.length })}</h4><div class="arm-fichas">${lanzables.map((i, k) => {
+      const [ico, masa, stats, nombreEn] = A.o[i];
+      return `<div class="arm-ficha" style="--i:${k % 12}"><div class="arm-ficha-cab">${ico ? `<img src="https://static.encyclopedia.warthunder.com/gui_skin/${encodeURIComponent(ico)}.png" alt="" loading="lazy">` : ""}<div><b>${esc(nom(i))}</b><small>${esc(L === "en" ? nombreEn : "")}</small></div></div><dl>${stats.map(([h, v]) => `<div><dt>${esc(trStat(h))}</dt><dd>${esc(trValor(v))}</dd></div>`).join("")}</dl></div>`;
+    }).join("")}</div></div>`);
   }
   cont.innerHTML = `<h3 class="seccion-titulo">${t("arm.titulo")}</h3>${partes.join("") || `<p class="arm-vacio">${t("arm.sin")}</p>`}`;
   $("[data-mas]", cont)?.addEventListener("click", (e) => {

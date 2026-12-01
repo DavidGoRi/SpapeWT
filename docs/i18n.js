@@ -64,6 +64,8 @@ export const TEXTOS = {
     "arm.deposito": "depósito de combustible", "arm.sin": "Este vehículo no lleva armamento propio.",
     "mun.titulo": "Munición ({n} tipos)", "mun.cintas": "Cintas de munición ({n})", "mun.cinta": "Cinta", "mun.proyectil": "Proyectil",
     "mun.tipo": "Tipo", "mun.velocidad": "Velocidad", "mun.masa": "Masa", "mun.explosivo": "Explosivo",
+    "mun.pen": "Penetración", "mun.pennota": "Penetración en mm a 10 m (las barras van de 10 a 2000 m; pasa el ratón para ver cada distancia). Datos de la wiki oficial.",
+    "arm.fichas": "Armas de las cargas ({n})",
     "ahora": "hace un momento",
   },
   en: {
@@ -130,6 +132,8 @@ export const TEXTOS = {
     "arm.deposito": "drop tank", "arm.sin": "This vehicle has no armament of its own.",
     "mun.titulo": "Ammunition ({n} types)", "mun.cintas": "Ammo belts ({n})", "mun.cinta": "Belt", "mun.proyectil": "Shell",
     "mun.tipo": "Type", "mun.velocidad": "Velocity", "mun.masa": "Mass", "mun.explosivo": "Explosive",
+    "mun.pen": "Penetration", "mun.pennota": "Penetration in mm at 10 m (bars go from 10 to 2000 m; hover to see each distance). Data from the official wiki.",
+    "arm.fichas": "Loadout weapons ({n})",
     "ahora": "just now",
   },
 };
