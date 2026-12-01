@@ -3,7 +3,7 @@
 Web personal de War Thunder, en **español o inglés** (botón ES/EN arriba), con:
 
 - **Noticias** de [warthunder.com/en/news](https://warthunder.com/en/news/) (salen antes en inglés): en español se muestran **traducidas automáticamente**, con el artículo completo dentro de la web y un botón para ver el original, filtros por categoría, búsqueda y aviso cuando sale una noticia nueva.
-- **Vehículos**: los ~3000 vehículos del juego por apartado (tierra, aviación, helicópteros, flota costera y de altura) con sus **tres BR (AB / RB / SB)** a la vista, el BR distinto en batallas de tierra y navales de los aviones que lo tienen y aviso de los BR que han cambiado, y filtros por nación, BR, rango, tipo, cómo se consigue (árbol, premium, escuadrón, evento), características (APS, VTOL…), recientes, favoritos y subárboles. Ficha con BR, precios, reparación, multiplicadores, blindaje y vehículos parecidos.
+- **Vehículos**: los ~3000 vehículos del juego por apartado (tierra, aviación, helicópteros, flota costera y de altura) con sus **tres BR (AB / RB / SB)** a la vista, el BR distinto en batallas de tierra y navales de los aviones que lo tienen, el **BR según el armamento** (armas que suben el BR si las llevas a la batalla) y aviso de los BR que han cambiado, y filtros por nación, BR, rango, tipo, cómo se consigue (árbol, premium, escuadrón, evento), características (APS, VTOL…), recientes, favoritos y subárboles. Ficha con BR, precios, reparación, multiplicadores, blindaje y vehículos parecidos.
 - **Próximos**: los vehículos anunciados en los dev blogs que todavía no están en el juego (se detectan solos).
 - **Lineups**: lineups recomendadas de todos los modos y un generador que arma una con los datos del juego para cualquier nación y BR.
 

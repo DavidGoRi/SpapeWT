@@ -436,7 +436,7 @@ document.addEventListener("visibilitychange", () => {
 /* ====================================================================== */
 /* VEHÍCULOS                                                              */
 /* ====================================================================== */
-const FILTROS_DEF = { q: "", cat: "tierra", naciones: [], modo: 1, brMin: 0, brMax: 99, rangos: [], tipos: [], obt: [], car: [], cambiados: false, nuevos: false, favs: false, ocultos: false, extranjeros: false, orden: "br-asc", vista: "rejilla" };
+const FILTROS_DEF = { q: "", cat: "tierra", naciones: [], modo: 1, brMin: 0, brMax: 99, rangos: [], tipos: [], obt: [], car: [], cambiados: false, armamento: false, nuevos: false, favs: false, ocultos: false, extranjeros: false, orden: "br-asc", vista: "rejilla" };
 const Veh = {
   f: { ...FILTROS_DEF, ...leer("filtros", {}) },
   favoritos: new Set(leer("favoritos", [])),
@@ -446,7 +446,7 @@ const Veh = {
 };
 const erABr = (er) => Math.round((1 + er / 3) * 10) / 10;
 const brAEr = (br) => Math.round((br - 1) * 3);
-const CHECKS = { cambiados: "f-cambiados", nuevos: "f-nuevos", favs: "f-favoritos", ocultos: "f-ocultos", extranjeros: "f-extranjeros" };
+const CHECKS = { cambiados: "f-cambiados", armamento: "f-armamento", nuevos: "f-nuevos", favs: "f-favoritos", ocultos: "f-ocultos", extranjeros: "f-extranjeros" };
 
 Veh.pintarSegmentos = function () {
   const f = this.f;
@@ -587,6 +587,7 @@ Veh.filtrar = function () {
     if (f.car.length && !f.car.every((c) => v.car.includes(c))) return false;
     if (f.nuevos && !v.nuevo) return false;
     if (f.cambiados && !v.cb) return false;
+    if (f.armamento && !v.brc) return false;
     if (f.favs && !this.favoritos.has(v.id)) return false;
     if (f.extranjeros && !(v.op && v.op !== v.p)) return false;
     return true;
@@ -625,7 +626,7 @@ Veh.aplicar = function (soloRepintar) {
   f.tipos.forEach((x) => act.push(["tipos", x, esc(tipo(x))]));
   f.obt.forEach((o) => act.push(["obt", o, t(`obt.${o}`)]));
   f.car.forEach((c) => act.push(["car", c, esc(tipo(c))]));
-  ["cambiados", "nuevos", "favs", "ocultos", "extranjeros"].forEach((k) => f[k] && act.push([k, "", t(`a.${k}`)]));
+  ["cambiados", "armamento", "nuevos", "favs", "ocultos", "extranjeros"].forEach((k) => f[k] && act.push([k, "", t(`a.${k}`)]));
   $("#filtros-activos").innerHTML = act.map(([k, v, x]) => `<button class="activo-chip" data-k="${k}" data-v="${esc(v)}">${x}<svg><use href="#i-x"/></svg></button>`).join("");
   $("#filtros-cuenta").textContent = act.length || "";
   $("#veh-lista").innerHTML = "";
@@ -655,11 +656,17 @@ function flechaCambio(v) {
   const total = v.br.reduce((a, b, i) => a + (b != null && v.cb.br?.[i] != null ? b - v.cb.br[i] : 0), 0);
   return total > 0 ? "▲" : total < 0 ? "▼" : "↕";
 }
+const nombreArma = (a) => (L === "es" && a.es) || a.n;
 function filaBR(v, sel) {
   const celdas = MODOS_BR.map((md, i) => `<span class="br-celda ${i === sel ? "sel" : ""}"><small>${md}</small><b>${brTxt(v.br[i])}${v.cb ? difBR(v.cb.br?.[i], v.br[i]) : ""}</b></span>`).join("");
   const extra = [];
   if (v.brt && (v.brt[1] !== v.br[1] || v.brt[2] !== v.br[2])) extra.push(`<span class="br-extra" title="${esc(t("br.tierra_t"))}"><svg><use href="#i-tanque"/></svg>${brTxt(v.brt[1])}${v.brt[2] != null && v.brt[2] !== v.brt[1] ? `<em>/</em>${brTxt(v.brt[2])}` : ""}</span>`);
   if (v.brn && (v.brn[0] !== v.br[0] || v.brn[1] !== v.br[1])) extra.push(`<span class="br-extra naval" title="${esc(t("br.naval_t"))}"><svg><use href="#i-barco"/></svg>${brTxt(v.brn[1])}</span>`);
+  if (v.brc) {
+    const maxi = v.brc[v.brc.length - 1];
+    const armas = v.brc.map((g) => `${g.armas.map(nombreArma).join(", ")} → ${brTxt(g.br[sel])}`).join("\n");
+    extra.push(`<span class="br-extra armas" title="${esc(t("brc.t") + "\n" + armas)}"><svg><use href="#i-misil"/></svg>${brTxt(maxi.br[sel])}</span>`);
+  }
   return `<div class="br-fila">${celdas}${extra.join("")}</div>`;
 }
 
@@ -706,6 +713,7 @@ function abrirVehiculo(id, conHash = true) {
         <p class="completo">${esc(v.f)}${L === "es" && v.es && v.es !== v.f ? ` · ${esc(v.es)}` : ""}</p>
         <div class="br-tabla">${MODOS_BR.map((m, i) => `<div style="--i:${i}"><small>${m}</small><b>${brTxt(v.br[i])}${v.cb ? difBR(v.cb.br?.[i], v.br[i]) : ""}</b>${v.cb && v.cb.br?.[i] != null && Math.abs(v.cb.br[i] - v.br[i]) > 0.05 ? `<span class="br-antes">${t("br.antes", { b: brTxt(v.cb.br[i]) })}</span>` : ""}</div>`).join("")}</div>
         ${v.brt ? `<p class="br-sub"><svg><use href="#i-tanque"/></svg>${t("br.tierra")}</p><div class="br-tabla">${[1, 2].map((i, k) => `<div style="--i:${k + 3}"><small>${MODOS_BR[i]}</small><b>${brTxt(v.brt[i])}${v.cb?.brt ? difBR(v.cb.brt[i], v.brt[i]) : ""}</b></div>`).join("")}</div>` : ""}
+        ${v.brc ? `<p class="br-sub"><svg><use href="#i-misil"/></svg>${t("brc.titulo")}</p><div class="brc-lista">${v.brc.map((g, k) => `<div class="brc" style="--i:${k}"><div class="brc-armas">${g.armas.map((a) => `<span class="pildora">${esc(nombreArma(a))}</span>`).join("")}</div><div class="brc-br">${MODOS_BR.map((m, i) => `<span><small>${m}</small><b>${brTxt(g.br[i])}</b></span>`).join("")}${g.brt ? `<span class="tierra"><small><svg><use href="#i-tanque"/></svg>RB</small><b>${brTxt(g.brt[1])}</b></span>` : ""}</div></div>`).join("")}<p class="brc-nota">${t("brc.nota")}</p></div>` : ""}
         ${v.brn ? `<p class="br-sub"><svg><use href="#i-barco"/></svg>${t("br.naval")}</p><div class="br-tabla">${[0, 1].map((i, k) => `<div style="--i:${k + 5}"><small>${MODOS_BR[i]}</small><b>${brTxt(v.brn[i])}</b></div>`).join("")}</div>` : ""}
         <div class="lector-acciones">
           <a class="boton primario" href="https://wiki.warthunder.com/unit/${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><svg><use href="#i-externo"/></svg>${t("d.wiki")}</a>
@@ -1040,7 +1048,7 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
   const pVeh = cargarJSON("datos/vehiculos.json", false).then((d) => {
     D.vehiculos = d.vehiculos || [];
     D.versionVeh = d.version;
-    D.vehiculos.forEach((v) => { v._q = norm(`${v.n} ${v.f} ${v.es || ""} ${v.id}`); D.porId.set(v.id, v); });
+    D.vehiculos.forEach((v) => { v._q = norm(`${v.n} ${v.f} ${v.es || ""} ${v.id}`) + (v.brc ? " " + norm(v.brc.flatMap((g) => g.armas.map((a) => a.n)).join(" ")) : ""); D.porId.set(v.id, v); });
     Veh.maxEr = Math.max(...D.vehiculos.flatMap((v) => v.br.filter(Boolean).map(brAEr)));
     if (Veh.f.brMax > Veh.maxEr) Veh.f.brMax = Veh.maxEr;
     contar($("#veh-total"), D.vehiculos.filter((v) => !v.oc).length);

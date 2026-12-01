@@ -54,6 +54,9 @@ export const TEXTOS = {
     "br.cambio": "BR cambiada", "br.subio": "Ha subido (antes {b})", "br.bajo": "Ha bajado (antes {b})", "br.antes": "antes {b}",
     "br.tierra": "BR en batallas de tierra", "br.tierra_t": "BR en batallas de tierra (RB / SB)", "br.naval": "BR en batallas navales", "br.naval_t": "BR en batallas navales (RB)",
     "br.fechas": "BR actualizadas el {a} · próxima actualización el {p}", "f.cambiados": "BR cambiada hace poco", "a.cambiados": "BR cambiada", "o.cambio": "Mayor cambio de BR",
+    "brc.titulo": "BR según el armamento", "brc.t": "BR máxima según el armamento que lleves:",
+    "brc.nota": "Si llevas a la batalla alguna de estas armas, el vehículo sube a ese BR (se aplica la subida más alta de las que lleves).",
+    "f.armamento": "BR distinta según armamento", "a.armamento": "BR según armamento",
     "ahora": "hace un momento",
   },
   en: {
@@ -110,6 +113,9 @@ export const TEXTOS = {
     "br.cambio": "BR changed", "br.subio": "Went up (was {b})", "br.bajo": "Went down (was {b})", "br.antes": "was {b}",
     "br.tierra": "BR in ground battles", "br.tierra_t": "BR in ground battles (RB / SB)", "br.naval": "BR in naval battles", "br.naval_t": "BR in naval battles (RB)",
     "br.fechas": "BRs updated on {a} · next update on {p}", "f.cambiados": "BR changed recently", "a.cambiados": "BR changed", "o.cambio": "Biggest BR change",
+    "brc.titulo": "BR depending on loadout", "brc.t": "Highest BR depending on the loadout you take:",
+    "brc.nota": "If you take any of these weapons into battle, the vehicle goes up to that BR (the highest increase among them applies).",
+    "f.armamento": "BR changes with loadout", "a.armamento": "Loadout BR",
     "ahora": "just now",
   },
 };

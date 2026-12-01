@@ -560,6 +560,36 @@ def datamine_sha():
         return None, None, None
 
 
+def leer_nombres_armas():
+    """Nombres (inglés, español) de las modificaciones y armas, p. ej. us_agm_65b -> AGM-65B."""
+    import csv
+    import io
+    texto = descargar(DATAMINE_RAW + "lang.vromfs.bin_u/lang/units_modifications.csv", timeout=120)
+    nombres = {}
+    for fila in csv.reader(io.StringIO(texto), delimiter=";"):
+        if len(fila) > 5 and fila[0].startswith("modification/") and fila[0].count("/") == 1:
+            nombres[fila[0].split("/", 1)[1]] = (fila[1], fila[5])
+    return nombres
+
+
+def br_por_armamento(w, er, ert, armas):
+    """Armas que suben el BR al equiparlas (campo addMrank del datamine, en pasos de 1/3 de BR).
+    Devuelve una lista agrupada por subida: [{"a": pasos, "br": [AB, RB, SB], "brt": [..], "armas": [{"n","es"}]}]."""
+    grupos = {}
+    for nom, m in (w.get("modifications") or {}).items():
+        if isinstance(m, dict) and m.get("addMrank"):
+            grupos.setdefault(int(m["addMrank"]), []).append(nom)
+    salida = []
+    for a, noms in sorted(grupos.items()):
+        salida.append({
+            "a": a,
+            "br": [br(x + a) if x is not None else None for x in er],
+            "brt": [br(x + a) if x is not None else None for x in ert] if ert else None,
+            "armas": [{"n": armas.get(n, (n, n))[0], "es": armas.get(n, (n, n))[1]} for n in sorted(noms)],
+        })
+    return salida or None
+
+
 def leer_nombres():
     import csv
     import io
@@ -622,6 +652,11 @@ def actualizar_vehiculos(forzar=False):
     shop = json.loads(descargar(DATAMINE_RAW + "char.vromfs.bin_u/config/shop.blkx", timeout=120))
     tags = json.loads(descargar(DATAMINE_RAW + "char.vromfs.bin_u/config/unittags.blkx", timeout=300))
     nombres = leer_nombres()
+    try:
+        armas = leer_nombres_armas()
+    except Exception as e:  # noqa: BLE001
+        log(f"  sin nombres de armas: {e}")
+        armas = {}
     arbol = recorrer_arbol(shop)
     hoy = dt.date.today()
     lista = []
@@ -644,6 +679,8 @@ def actualizar_vehiculos(forzar=False):
         er = [w.get("economicRankArcade"), w.get("economicRankHistorical"), w.get("economicRankSimulation")]
         if s["_cat"] == "tierra":
             er[2] = w.get("economicRankTankSimulation", er[2])
+        ert = [None, w.get("economicRankTankHistorical"), w.get("economicRankTankSimulation")] if w.get("economicRankTankHistorical") is not None else None
+        brc = br_por_armamento(w, er, ert, armas)
         n_corto = tuple(quitar_simbolos(x) for x in nombres.get(uid + "_shop", (uid, uid)))
         n_largo = tuple(quitar_simbolos(x) for x in nombres.get(uid + "_0", n_corto))
         fecha_sal = (t.get("releaseDate") or "")[:10]
@@ -666,6 +703,7 @@ def actualizar_vehiculos(forzar=False):
                    if w.get("economicRankTankHistorical") is not None else None,
             "brn": [br(w.get("economicRankShipArcade")), br(w.get("economicRankShipHistorical")), None]
                    if w.get("economicRankShipHistorical") is not None else None,
+            "brc": brc,
             "o": obt,
             "oro": w.get("costGold"),
             "pl": w.get("value"),

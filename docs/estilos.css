@@ -592,3 +592,16 @@ html.cambiando-idioma main, html.cambiando-idioma .nav { animation: cambio-idiom
 .fechas-br svg { width: 14px; height: 14px; color: var(--acento); }
 .rejilla-vehiculos.lista .br-fila { flex-wrap: nowrap; }
 @media (max-width: 640px) { .br-celda { min-width: 0; flex: 1; padding: 2px 3px; } .br-celda b { font-size: 12px; } .br-extra { padding: 0 5px; } }
+
+/* BR según el armamento */
+.br-extra.armas { color: var(--evento); background: rgba(180, 140, 255, .12); border-color: rgba(180, 140, 255, .3); }
+.brc-lista { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.brc { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; background: var(--superficie-2); border: 1px solid var(--borde); border-left: 3px solid var(--evento); animation: subir .5s var(--curva) both; animation-delay: calc(var(--i) * 70ms + .3s); }
+.brc-armas { display: flex; flex-wrap: wrap; gap: 4px; }
+.brc-br { display: flex; gap: 10px; }
+.brc-br span { display: flex; flex-direction: column; align-items: center; }
+.brc-br small { font-size: 10px; font-weight: 700; color: var(--texto-3); letter-spacing: .06em; display: inline-flex; align-items: center; gap: 2px; }
+.brc-br small svg { width: 11px; height: 11px; }
+.brc-br b { font-size: 16px; font-variant-numeric: tabular-nums; color: var(--evento); }
+.brc-br .tierra b { color: var(--info); }
+.brc-nota { margin: 0; font-size: 12px; color: var(--texto-3); }
