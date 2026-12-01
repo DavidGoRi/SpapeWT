@@ -1,5 +1,5 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201d";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201g";
 
 /* ====================================================================== */
 /* Utilidades                                                             */

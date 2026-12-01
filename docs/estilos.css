@@ -644,3 +644,66 @@ html.cambiando-idioma main, html.cambiando-idioma .nav { animation: cambio-idiom
 .lu-v .lu-tres { display: flex; gap: 3px; padding: 0 8px 8px; white-space: normal; overflow: visible; }
 .lu-v .lu-tres span { display: flex; flex-direction: column; align-items: center; flex: 1; padding: 2px 0; font-size: 11.5px; overflow: visible; }
 .lineup-cab .lineup-br { display: none; }
+
+/* ===================== Móvil: barra superior, categorías y lista de vehículos ===================== */
+#veh-categorias { overflow-x: auto; scrollbar-width: none; }
+#veh-categorias::-webkit-scrollbar { display: none; }
+@media (max-width: 640px) {
+  .barra { gap: 6px; padding: 0 10px; }
+  .logo svg { width: 26px; height: 26px; }
+  .nav { padding: 3px; gap: 0; }
+  .nav a { padding: 7px 10px; }
+  .nav-indicador { top: 3px; bottom: 3px; }
+  .barra-acciones { gap: 5px; }
+  .barra .boton-icono { height: 36px; min-width: 36px; padding: 0 8px; border-radius: 10px; }
+  #cambiar-tema { width: 36px; }
+  #cambiar-idioma { padding: 0 3px; }
+  #cambiar-idioma .idioma-op { width: 26px; font-size: 11px; }
+  #cambiar-idioma .idioma-pastilla { width: 26px; left: 3px; top: 5px; bottom: 5px; }
+  html[lang="en"] #cambiar-idioma .idioma-pastilla { transform: translateX(26px); }
+
+  /* Categorías: se desplazan de lado en vez de salirse */
+  #veh-categorias, #lu-modos { display: flex; width: auto; margin-inline: -14px; border-radius: 0; border-left: 0; border-right: 0; padding-inline: 10px; }
+  #veh-categorias button, #lu-modos button { padding: 8px 12px; font-size: 13px; }
+
+  /* Barra de resultados más compacta */
+  .resultados-barra { gap: 8px; }
+  .resultados-barra .cuenta { margin-right: auto; }
+  .resultados-barra .activos { order: 5; flex-basis: 100%; }
+
+  /* Lista de vehículos: imagen a la izquierda y todo lo demás apilado */
+  .rejilla-vehiculos.lista { gap: 8px; }
+  .rejilla-vehiculos.lista .vehiculo { position: relative; align-items: stretch; min-height: 0; }
+  .rejilla-vehiculos.lista .vehiculo-img { width: 104px; height: auto; min-height: 88px; flex: none; }
+  .rejilla-vehiculos.lista .vehiculo-img img { width: 94%; height: 94%; }
+  .rejilla-vehiculos.lista .vehiculo-cuerpo { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 9px 40px 9px 11px; min-width: 0; }
+  .rejilla-vehiculos.lista .vehiculo-nombre { font-size: 14px; }
+  .rejilla-vehiculos.lista .vehiculo-nombre span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rejilla-vehiculos.lista .br-fila { flex-wrap: wrap; }
+  .rejilla-vehiculos.lista .br-celda { flex: 0 0 auto; min-width: 42px; }
+  .rejilla-vehiculos.lista .vehiculo-datos { display: flex; justify-content: flex-start; }
+  .rejilla-vehiculos.lista .vehiculo-fav { position: absolute; top: 6px; right: 6px; margin: 0; order: 0; width: 30px; height: 30px; opacity: 1; transform: none; }
+
+  /* Rejilla de dos columnas: que los BR quepan */
+  .rejilla-vehiculos:not(.lista) .br-fila { gap: 3px; }
+  .rejilla-vehiculos:not(.lista) .br-extra { flex: 1 0 auto; justify-content: center; padding: 2px 5px; }
+}
+@media (max-width: 380px) {
+  .nav a { padding: 7px 8px; }
+  .logo { display: none; }
+}
+.fechas-br { display: block; }
+.fechas-br svg { vertical-align: -2px; margin-right: 5px; }
+@media (max-width: 640px) {
+  .rejilla-vehiculos.lista .vehiculo-fav { left: auto; }
+}
+@media (max-width: 380px) {
+  .logo { display: flex; }
+  .nav a { padding: 7px 8px; }
+}
+@media (max-width: 340px) { .logo { display: none; } }
+@media (max-width: 640px) {
+  .rejilla-vehiculos:not(.lista) .br-fila { flex-wrap: wrap; }
+  .rejilla-vehiculos:not(.lista) .br-celda { flex: 1 0 28%; min-width: 0; }
+  .rejilla-vehiculos:not(.lista) .br-extra { flex: 1 0 40%; min-height: 22px; }
+}
