@@ -436,7 +436,7 @@ document.addEventListener("visibilitychange", () => {
 /* ====================================================================== */
 /* VEHÍCULOS                                                              */
 /* ====================================================================== */
-const FILTROS_DEF = { q: "", cat: "tierra", naciones: [], modo: 1, brMin: 0, brMax: 99, rangos: [], tipos: [], obt: [], car: [], nuevos: false, favs: false, ocultos: false, extranjeros: false, orden: "br-asc", vista: "rejilla" };
+const FILTROS_DEF = { q: "", cat: "tierra", naciones: [], modo: 1, brMin: 0, brMax: 99, rangos: [], tipos: [], obt: [], car: [], cambiados: false, nuevos: false, favs: false, ocultos: false, extranjeros: false, orden: "br-asc", vista: "rejilla" };
 const Veh = {
   f: { ...FILTROS_DEF, ...leer("filtros", {}) },
   favoritos: new Set(leer("favoritos", [])),
@@ -446,7 +446,7 @@ const Veh = {
 };
 const erABr = (er) => Math.round((1 + er / 3) * 10) / 10;
 const brAEr = (br) => Math.round((br - 1) * 3);
-const CHECKS = { nuevos: "f-nuevos", favs: "f-favoritos", ocultos: "f-ocultos", extranjeros: "f-extranjeros" };
+const CHECKS = { cambiados: "f-cambiados", nuevos: "f-nuevos", favs: "f-favoritos", ocultos: "f-ocultos", extranjeros: "f-extranjeros" };
 
 Veh.pintarSegmentos = function () {
   const f = this.f;
@@ -586,6 +586,7 @@ Veh.filtrar = function () {
     if (f.obt.length && !f.obt.includes(v.o)) return false;
     if (f.car.length && !f.car.every((c) => v.car.includes(c))) return false;
     if (f.nuevos && !v.nuevo) return false;
+    if (f.cambiados && !v.cb) return false;
     if (f.favs && !this.favoritos.has(v.id)) return false;
     if (f.extranjeros && !(v.op && v.op !== v.p)) return false;
     return true;
@@ -604,10 +605,12 @@ Veh.ordenar = function (l) {
     reparacion: (a, b) => (a.rep[m] ?? 1e9) - (b.rep[m] ?? 1e9),
     recompensa: (a, b) => (b.mul[m] ?? 0) - (a.mul[m] ?? 0),
     arbol: (a, b) => a.p.localeCompare(b.p) || a.c.localeCompare(b.c) || a.ord - b.ord,
+    cambio: (a, b) => cambioBR(b, m) - cambioBR(a, m),
   }[this.f.orden] || (() => 0);
   return l.sort(por);
 };
 
+const cambioBR = (v, m) => (v.cb ? 1 + Math.abs((v.br[m] ?? 0) - (v.cb.br?.[m] ?? v.br[m] ?? 0)) : 0);
 Veh.aplicar = function (soloRepintar) {
   const f = this.f;
   guardar("filtros", f);
@@ -622,7 +625,7 @@ Veh.aplicar = function (soloRepintar) {
   f.tipos.forEach((x) => act.push(["tipos", x, esc(tipo(x))]));
   f.obt.forEach((o) => act.push(["obt", o, t(`obt.${o}`)]));
   f.car.forEach((c) => act.push(["car", c, esc(tipo(c))]));
-  ["nuevos", "favs", "ocultos", "extranjeros"].forEach((k) => f[k] && act.push([k, "", t(`a.${k}`)]));
+  ["cambiados", "nuevos", "favs", "ocultos", "extranjeros"].forEach((k) => f[k] && act.push([k, "", t(`a.${k}`)]));
   $("#filtros-activos").innerHTML = act.map(([k, v, x]) => `<button class="activo-chip" data-k="${k}" data-v="${esc(v)}">${x}<svg><use href="#i-x"/></svg></button>`).join("");
   $("#filtros-cuenta").textContent = act.length || "";
   $("#veh-lista").innerHTML = "";
@@ -634,13 +637,32 @@ Veh.tarjeta = function (v, i) {
   const fav = this.favoritos.has(v.id);
   const obt = v.o !== "arbol" ? `<span class="pildora ${v.o}">${t(`obt.corto.${v.o}`)}</span>` : "";
   return `<button class="vehiculo revela" style="--i:${i % 12}" data-id="${esc(v.id)}" data-o="${v.o}">
-    <div class="vehiculo-img">${silueta(v.c)}<img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span class="vehiculo-br">${brTxt(v.br[m])}</span></div>
+    <div class="vehiculo-img">${silueta(v.c)}<img src="${imgVehiculo(v.id)}" alt="" loading="lazy">${v.cb ? `<span class="vehiculo-cambio" title="${esc(t("br.cambio"))}">${flechaCambio(v)}</span>` : ""}</div>
     <span class="vehiculo-fav ${fav ? "on" : ""}" data-id="${esc(v.id)}" role="button" aria-label="★"><svg><use href="#i-estrella"/></svg></span>
     <div class="vehiculo-cuerpo">
       <div class="vehiculo-nombre">${bandera(v.p)}<span title="${esc(v.f)}">${esc(v.n)}</span></div>
+      ${filaBR(v, m)}
       <div class="vehiculo-datos"><span class="pildora">${ROMANOS[v.r] || "?"}</span><span>${esc(tipo(v.st[0]))}</span>${obt}${v.nuevo ? `<span class="pildora nuevo-v">${t("veh.nuevo")}</span>` : ""}</div>
     </div></button>`;
 };
+/* Los tres BR (AB / RB / SB) y, si son distintos, los de batallas de tierra o navales */
+function difBR(antes, ahora) {
+  if (antes == null || ahora == null || Math.abs(antes - ahora) < 0.05) return "";
+  const sube = ahora > antes;
+  return `<i class="br-dif ${sube ? "sube" : "baja"}" title="${esc(t(sube ? "br.subio" : "br.bajo", { b: brTxt(antes) }))}">${sube ? "▲" : "▼"}</i>`;
+}
+function flechaCambio(v) {
+  const total = v.br.reduce((a, b, i) => a + (b != null && v.cb.br?.[i] != null ? b - v.cb.br[i] : 0), 0);
+  return total > 0 ? "▲" : total < 0 ? "▼" : "↕";
+}
+function filaBR(v, sel) {
+  const celdas = MODOS_BR.map((md, i) => `<span class="br-celda ${i === sel ? "sel" : ""}"><small>${md}</small><b>${brTxt(v.br[i])}${v.cb ? difBR(v.cb.br?.[i], v.br[i]) : ""}</b></span>`).join("");
+  const extra = [];
+  if (v.brt && (v.brt[1] !== v.br[1] || v.brt[2] !== v.br[2])) extra.push(`<span class="br-extra" title="${esc(t("br.tierra_t"))}"><svg><use href="#i-tanque"/></svg>${brTxt(v.brt[1])}${v.brt[2] != null && v.brt[2] !== v.brt[1] ? `<em>/</em>${brTxt(v.brt[2])}` : ""}</span>`);
+  if (v.brn && (v.brn[0] !== v.br[0] || v.brn[1] !== v.br[1])) extra.push(`<span class="br-extra naval" title="${esc(t("br.naval_t"))}"><svg><use href="#i-barco"/></svg>${brTxt(v.brn[1])}</span>`);
+  return `<div class="br-fila">${celdas}${extra.join("")}</div>`;
+}
+
 Veh.pintarMas = function () {
   if (!this.montado || this.pintados >= this.lista.length) return;
   const lote = this.lista.slice(this.pintados, this.pintados + 60);
@@ -666,7 +688,7 @@ function abrirVehiculo(id, conHash = true) {
   if (v.mul[1]) datos.push([t("d.mulsl"), v.mul.map((x) => (x == null ? "—" : `×${x}`)).join(" / ")]);
   if (v.xp) datos.push([t("d.mulrp"), `×${v.xp}`]);
   if (v.tri) datos.push([t("d.tripulacion"), v.tri]);
-  if (v.brt) datos.push([t("d.brt"), brTxt(v.brt)]);
+  if (v.cb) datos.push([t("br.cambio"), new Date(v.cb.f + "T00:00:00").toLocaleDateString(locale(), { day: "numeric", month: "long" })]);
   if (v.bl) datos.push([t("d.casco"), v.bl.join(" / ") + " mm"]);
   if (v.blt) datos.push([t("d.torreta"), v.blt.join(" / ") + " mm"]);
   if (v.car.length) datos.push([t("d.caract"), esc(v.car.map(tipo).join(", "))]);
@@ -682,7 +704,9 @@ function abrirVehiculo(id, conHash = true) {
         <div class="meta">${bandera(v.p)}<span>${esc(nacion(v.p))}</span>${v.o !== "arbol" ? `<span class="pildora ${v.o}">${t(`obt.${v.o}`)}</span>` : ""}${v.nuevo ? `<span class="pildora nuevo-v">${t("veh.nuevo")}</span>` : ""}${v.oc ? `<span class="pildora">${t("d.retirado")}</span>` : ""}</div>
         <h2>${esc(v.n)}</h2>
         <p class="completo">${esc(v.f)}${L === "es" && v.es && v.es !== v.f ? ` · ${esc(v.es)}` : ""}</p>
-        <div class="br-tabla">${MODOS_BR.map((m, i) => `<div style="--i:${i}"><small>${m}</small><b>${brTxt(v.br[i])}</b></div>`).join("")}</div>
+        <div class="br-tabla">${MODOS_BR.map((m, i) => `<div style="--i:${i}"><small>${m}</small><b>${brTxt(v.br[i])}${v.cb ? difBR(v.cb.br?.[i], v.br[i]) : ""}</b>${v.cb && v.cb.br?.[i] != null && Math.abs(v.cb.br[i] - v.br[i]) > 0.05 ? `<span class="br-antes">${t("br.antes", { b: brTxt(v.cb.br[i]) })}</span>` : ""}</div>`).join("")}</div>
+        ${v.brt ? `<p class="br-sub"><svg><use href="#i-tanque"/></svg>${t("br.tierra")}</p><div class="br-tabla">${[1, 2].map((i, k) => `<div style="--i:${k + 3}"><small>${MODOS_BR[i]}</small><b>${brTxt(v.brt[i])}${v.cb?.brt ? difBR(v.cb.brt[i], v.brt[i]) : ""}</b></div>`).join("")}</div>` : ""}
+        ${v.brn ? `<p class="br-sub"><svg><use href="#i-barco"/></svg>${t("br.naval")}</p><div class="br-tabla">${[0, 1].map((i, k) => `<div style="--i:${k + 5}"><small>${MODOS_BR[i]}</small><b>${brTxt(v.brn[i])}</b></div>`).join("")}</div>` : ""}
         <div class="lector-acciones">
           <a class="boton primario" href="https://wiki.warthunder.com/unit/${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><svg><use href="#i-externo"/></svg>${t("d.wiki")}</a>
           <button class="boton" id="ficha-fav"><svg style="fill:${fav ? "currentColor" : "none"}"><use href="#i-estrella"/></svg><span>${fav ? t("d.enfav") : t("d.addfav")}</span></button>
@@ -792,7 +816,7 @@ Lu.iniciar = function () {
 Lu.brDe = function (id, modoKey) {
   const v = D.porId.get(id); const m = D.lineups.modos[modoKey];
   if (!v || !m) return null;
-  if (modoKey.startsWith("tierra") && (v.c === "aviacion" || v.c === "helicopteros") && v.brt && m.i === 1) return v.brt;
+  if (modoKey.startsWith("tierra") && v.c === "aviacion" && Array.isArray(v.brt) && v.brt[m.i] != null) return v.brt[m.i];
   return v.br[m.i];
 };
 Lu.tarjetaVeh = function (it, modoKey, tope, i) {
@@ -962,6 +986,12 @@ function textosFijos() {
   if (meta) meta.content = t("titulo.pagina");
   if (D.vehiculos.length) $("#veh-version").textContent = D.versionVeh ? `v${D.versionVeh}` : "";
 }
+function pintarFechasBR() {
+  const el = $("#veh-fechas");
+  if (!el || !D.vehActualizado) return;
+  const f = (x) => new Date(x).toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" });
+  el.innerHTML = `<svg><use href="#i-reloj"/></svg>${t("br.fechas", { a: f(D.vehActualizado), p: D.vehProxima ? f(D.vehProxima) : "—" })}`;
+}
 function repintarTodo() {
   textosFijos();
   tituloVista();
@@ -969,6 +999,7 @@ function repintarTodo() {
   if (D.noticias.length) pintarNoticias();
   if (Veh.montado) { Veh.pintarSegmentos(); Veh.pintarFiltros(); Veh.aplicar(true); }
   if (D.proximos) pintarProximos();
+  pintarFechasBR();
   if (Lu.montado) { Lu.pintarSegmentos(); Lu.pintar(); }
   requestAnimationFrame(() => { moverIndicador(); $$(".segmentos").forEach(moverPastilla); });
 }
@@ -1014,6 +1045,8 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
     if (Veh.f.brMax > Veh.maxEr) Veh.f.brMax = Veh.maxEr;
     contar($("#veh-total"), D.vehiculos.filter((v) => !v.oc).length);
     $("#veh-version").textContent = d.version ? `v${d.version}` : "";
+    D.vehActualizado = d.actualizado; D.vehProxima = d.proxima;
+    pintarFechasBR();
     Veh.listo = true;
     Veh.esperas.forEach((r) => r());
     if (vistaActual === "vehiculos") Veh.iniciar();

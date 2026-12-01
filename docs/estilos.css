@@ -568,3 +568,27 @@ html.cambiando-idioma main, html.cambiando-idioma .nav { animation: cambio-idiom
 @keyframes cambio-idioma { 40% { opacity: .1; filter: blur(6px); transform: translateY(4px); } }
 .traduccion-aviso { margin-top: 12px; font-size: 12.5px; color: var(--texto-3); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .traduccion-aviso svg { color: var(--acento); width: 15px; height: 15px; }
+
+/* Los tres BR de cada vehículo */
+.br-fila { display: flex; gap: 4px; flex-wrap: wrap; align-items: stretch; }
+.br-celda { display: inline-flex; flex-direction: column; align-items: center; min-width: 44px; padding: 3px 6px 4px; border-radius: 8px; background: var(--superficie-2); border: 1px solid var(--borde); transition: background-color var(--medio) var(--curva), border-color var(--medio), transform var(--medio) var(--curva-rebote); }
+.br-celda small { font-size: 9.5px; font-weight: 700; letter-spacing: .06em; color: var(--texto-3); line-height: 1.2; }
+.br-celda b { font-size: 13.5px; font-variant-numeric: tabular-nums; line-height: 1.2; display: inline-flex; align-items: center; gap: 2px; }
+.br-celda.sel { background: var(--acento-suave); border-color: color-mix(in srgb, var(--acento) 45%, transparent); }
+.br-celda.sel b, .br-celda.sel small { color: var(--acento); }
+.vehiculo:hover .br-celda.sel { transform: translateY(-2px); }
+.br-extra { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border-radius: 8px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--info); background: rgba(90, 169, 255, .12); border: 1px solid rgba(90, 169, 255, .25); }
+.br-extra svg { width: 14px; height: 14px; }
+.br-extra em { font-style: normal; opacity: .5; margin: 0 1px; }
+.br-extra.naval { color: var(--ok); background: rgba(61, 220, 151, .1); border-color: rgba(61, 220, 151, .25); }
+.br-dif { font-style: normal; font-size: 9px; animation: pop .5s var(--curva-rebote); }
+.br-dif.sube { color: var(--peligro); }
+.br-dif.baja { color: var(--ok); }
+.vehiculo-cambio { position: absolute; right: 10px; top: 10px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 7px; display: grid; place-items: center; font-size: 11px; font-weight: 800; background: color-mix(in srgb, var(--fondo) 75%, transparent); backdrop-filter: blur(8px); color: var(--acento); animation: latido-estado 1.8s infinite; }
+.br-tabla .br-antes { display: block; font-size: 11px; color: var(--texto-3); font-weight: 600; }
+.br-sub { margin: 10px 0 -6px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--texto-3); text-transform: uppercase; letter-spacing: .06em; }
+.br-sub svg { width: 15px; height: 15px; color: var(--info); }
+.fechas-br { margin-top: 2px; font-size: 12.5px; color: var(--texto-3); }
+.fechas-br svg { width: 14px; height: 14px; color: var(--acento); }
+.rejilla-vehiculos.lista .br-fila { flex-wrap: nowrap; }
+@media (max-width: 640px) { .br-celda { min-width: 0; flex: 1; padding: 2px 3px; } .br-celda b { font-size: 12px; } .br-extra { padding: 0 5px; } }

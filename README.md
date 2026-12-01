@@ -3,11 +3,11 @@
 Web personal de War Thunder, en **español o inglés** (botón ES/EN arriba), con:
 
 - **Noticias** de [warthunder.com/en/news](https://warthunder.com/en/news/) (salen antes en inglés): en español se muestran **traducidas automáticamente**, con el artículo completo dentro de la web y un botón para ver el original, filtros por categoría, búsqueda y aviso cuando sale una noticia nueva.
-- **Vehículos**: los ~3000 vehículos del juego por apartado (tierra, aviación, helicópteros, flota costera y de altura) con filtros por nación, BR (AB/RB/SB), rango, tipo, cómo se consigue (árbol, premium, escuadrón, evento), características (APS, VTOL…), recientes, favoritos y subárboles. Ficha con BR, precios, reparación, multiplicadores, blindaje y vehículos parecidos.
+- **Vehículos**: los ~3000 vehículos del juego por apartado (tierra, aviación, helicópteros, flota costera y de altura) con sus **tres BR (AB / RB / SB)** a la vista, el BR distinto en batallas de tierra y navales de los aviones que lo tienen y aviso de los BR que han cambiado, y filtros por nación, BR, rango, tipo, cómo se consigue (árbol, premium, escuadrón, evento), características (APS, VTOL…), recientes, favoritos y subárboles. Ficha con BR, precios, reparación, multiplicadores, blindaje y vehículos parecidos.
 - **Próximos**: los vehículos anunciados en los dev blogs que todavía no están en el juego (se detectan solos).
 - **Lineups**: lineups recomendadas de todos los modos y un generador que arma una con los datos del juego para cualquier nación y BR.
 
-Todo se actualiza solo con GitHub Actions cada 15 minutos y se publica con GitHub Pages. No hace falta tener el PC encendido.
+Las noticias se actualizan solas cada 15 minutos y los vehículos y sus BR **una vez por semana** (se puede forzar con *Run workflow → Actualizar ya los vehículos*), todo con GitHub Actions, y se publica con GitHub Pages. No hace falta tener el PC encendido.
 
 ## Cómo funciona
 
@@ -19,7 +19,7 @@ Todo se actualiza solo con GitHub Actions cada 15 minutos y se publica con GitHu
 | `.github/workflows/actualizar.yml` | Ejecuta `actualizar.py` cada 15 min y guarda los cambios. Solo hace commit si hay novedades. |
 | `docs/` | La web (HTML, CSS y JS sin dependencias). Es lo que publica GitHub Pages. |
 
-Fuentes: noticias de warthunder.com; vehículos del datamine público [gszabi99/War-Thunder-Datamine](https://github.com/gszabi99/War-Thunder-Datamine) (solo se regeneran cuando cambia); imágenes de wiki.warthunder.com.
+Fuentes: noticias de warthunder.com; vehículos del datamine público [gszabi99/War-Thunder-Datamine](https://github.com/gszabi99/War-Thunder-Datamine) (se regeneran cada 7 días); imágenes de wiki.warthunder.com.
 
 ## Publicarla en GitHub (una vez)
 

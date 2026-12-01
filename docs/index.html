@@ -69,6 +69,7 @@
       <div>
         <h1 data-i18n="nav.vehiculos">Vehículos</h1>
         <p class="sub"><span id="veh-total">…</span> <span data-i18n="veh.sub">vehículos · datos del juego</span> <span id="veh-version"></span></p>
+        <p class="sub fechas-br" id="veh-fechas"></p>
       </div>
       <div class="buscador-mini ancho"><svg><use href="#i-lupa"/></svg><input id="veh-buscar" type="search" data-i18n-ph="veh.buscar" placeholder="Buscar por nombre…" autocomplete="off"></div>
     </div>
@@ -95,6 +96,7 @@
         <div class="grupo"><h3 data-i18n="f.obtencion">Cómo se consigue</h3><div class="chips compactos" id="f-obtencion"></div></div>
         <div class="grupo"><h3 data-i18n="f.caract">Características</h3><div class="chips compactos" id="f-caract"></div></div>
         <div class="grupo"><h3 data-i18n="f.otros">Otros</h3>
+          <label class="interruptor"><input type="checkbox" id="f-cambiados"><span></span><i data-i18n="f.cambiados">BR cambiada hace poco</i></label>
           <label class="interruptor"><input type="checkbox" id="f-nuevos"><span></span><i data-i18n="f.nuevos">Añadidos hace poco</i></label>
           <label class="interruptor"><input type="checkbox" id="f-favoritos"><span></span><i data-i18n="f.favs">Solo favoritos</i></label>
           <label class="interruptor"><input type="checkbox" id="f-ocultos"><span></span><i data-i18n="f.ocultos">Incluir retirados y ocultos</i></label>
@@ -116,6 +118,7 @@
               <option value="reparacion" data-i18n="o.reparacion">Reparación más barata</option>
               <option value="recompensa" data-i18n="o.recompensa">Más recompensa (SL)</option>
               <option value="arbol" data-i18n="o.arbol">Orden del árbol</option>
+              <option value="cambio" data-i18n="o.cambio">Mayor cambio de BR</option>
             </select>
           </label>
           <div class="segmentos mini" id="veh-vista" role="tablist" aria-label="Vista">
@@ -205,6 +208,8 @@
     <symbol id="i-comentario" viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 5 3 3H7l3-3-1-5Zm3 8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-copiar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></g></symbol>
+    <symbol id="i-barco" viewBox="0 0 24 24"><path d="M2 14h20l-3 5H5l-3-5Zm3 0V11h4V8h3v3h4v3M12 8V4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
     <symbol id="i-dado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/></g><g fill="currentColor"><circle cx="9" cy="9" r="1.4"/><circle cx="15" cy="15" r="1.4"/><circle cx="15" cy="9" r="1.4"/><circle cx="9" cy="15" r="1.4"/></g></symbol>
   </defs>
 </svg>

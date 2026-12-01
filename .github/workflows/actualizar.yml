@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       forzar_vehiculos:
-        description: "Volver a generar los vehículos aunque el datamine no haya cambiado"
+        description: "Actualizar ya los vehículos y sus BR (sin esperar a que pase la semana)"
         type: boolean
         default: false
   push:

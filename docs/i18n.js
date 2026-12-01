@@ -51,6 +51,9 @@ export const TEXTOS = {
     "gen.otra": "Otra combinación", "gen.generada": "Lineup generada · {p}", "gen.vacio": "No hay vehículos de {p} para esa BR en este modo.",
     "paleta.ph": "Busca un vehículo o una noticia…", "paleta.ayuda": "Escribe el nombre de un vehículo (p. ej. «Tiger», «F-16») o de una noticia.",
     "paleta.vehiculos": "Vehículos", "paleta.noticias": "Noticias", "paleta.nada": "Sin resultados para «{q}».",
+    "br.cambio": "BR cambiada", "br.subio": "Ha subido (antes {b})", "br.bajo": "Ha bajado (antes {b})", "br.antes": "antes {b}",
+    "br.tierra": "BR en batallas de tierra", "br.tierra_t": "BR en batallas de tierra (RB / SB)", "br.naval": "BR en batallas navales", "br.naval_t": "BR en batallas navales (RB)",
+    "br.fechas": "BR actualizadas el {a} · próxima actualización el {p}", "f.cambiados": "BR cambiada hace poco", "a.cambiados": "BR cambiada", "o.cambio": "Mayor cambio de BR",
     "ahora": "hace un momento",
   },
   en: {
@@ -104,6 +107,9 @@ export const TEXTOS = {
     "gen.otra": "Another combination", "gen.generada": "Generated lineup · {p}", "gen.vacio": "No {p} vehicles at that BR in this mode.",
     "paleta.ph": "Search for a vehicle or an article…", "paleta.ayuda": "Type the name of a vehicle (e.g. “Tiger”, “F-16”) or of an article.",
     "paleta.vehiculos": "Vehicles", "paleta.noticias": "News", "paleta.nada": "No results for “{q}”.",
+    "br.cambio": "BR changed", "br.subio": "Went up (was {b})", "br.bajo": "Went down (was {b})", "br.antes": "was {b}",
+    "br.tierra": "BR in ground battles", "br.tierra_t": "BR in ground battles (RB / SB)", "br.naval": "BR in naval battles", "br.naval_t": "BR in naval battles (RB)",
+    "br.fechas": "BRs updated on {a} · next update on {p}", "f.cambiados": "BR changed recently", "a.cambiados": "BR changed", "o.cambio": "Biggest BR change",
     "ahora": "just now",
   },
 };

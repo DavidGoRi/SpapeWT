@@ -601,16 +601,23 @@ def recorrer_arbol(shop):
     return salida
 
 
+DIAS_VEHICULOS = 7   # los vehículos y sus BR se regeneran una vez por semana
+
+
 def actualizar_vehiculos(forzar=False):
     log("Vehículos…")
     ruta = os.path.join(DATOS, "vehiculos.json")
     actual = leer_json(ruta, {}) or {}
-    sha, version, fecha = datamine_sha()
-    if not forzar and sha and actual.get("sha") == sha:
-        log("  sin cambios en el datamine")
-        return actual.get("vehiculos", [])
-    if not forzar and not sha and actual.get("vehiculos"):
+    try:
+        edad = dt.datetime.utcnow() - dt.datetime.strptime(actual.get("actualizado", ""), "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        edad = None
+    if not forzar and actual.get("vehiculos") and edad is not None and edad < dt.timedelta(days=DIAS_VEHICULOS, hours=-1):
+        quedan = dt.timedelta(days=DIAS_VEHICULOS) - edad
+        log(f"  BR al día (se actualizan cada {DIAS_VEHICULOS} días; faltan {quedan.days} d {quedan.seconds // 3600} h)")
         return actual["vehiculos"]
+    sha, version, fecha = datamine_sha()
+    anteriores = {v["id"]: v for v in actual.get("vehiculos", [])}
     wpcost = json.loads(descargar(DATAMINE_RAW + "char.vromfs.bin_u/config/wpcost.blkx", timeout=300))
     shop = json.loads(descargar(DATAMINE_RAW + "char.vromfs.bin_u/config/shop.blkx", timeout=120))
     tags = json.loads(descargar(DATAMINE_RAW + "char.vromfs.bin_u/config/unittags.blkx", timeout=300))
@@ -654,7 +661,11 @@ def actualizar_vehiculos(forzar=False):
             "st": subtipos[:3] or ["Otro"],
             "r": s.get("rank") or w.get("rank"),
             "br": [br(x) for x in er],
-            "brt": br(w.get("economicRankTankHistorical")) if s["_cat"] in ("aviacion", "helicopteros") else None,
+            # BR distinta en batallas de tierra (aviones) y navales (aviones embarcados)
+            "brt": [None, br(w.get("economicRankTankHistorical")), br(w.get("economicRankTankSimulation"))]
+                   if w.get("economicRankTankHistorical") is not None else None,
+            "brn": [br(w.get("economicRankShipArcade")), br(w.get("economicRankShipHistorical")), None]
+                   if w.get("economicRankShipHistorical") is not None else None,
             "o": obt,
             "oro": w.get("costGold"),
             "pl": w.get("value"),
@@ -673,21 +684,36 @@ def actualizar_vehiculos(forzar=False):
             "ord": s["_ord"],
             "g": s["_grupo"],
         })
+    # Cambios de BR respecto a la semana anterior (se muestran durante 3 semanas)
+    hoy_txt = hoy.isoformat()
+    cambios = 0
+    for v in lista:
+        a = anteriores.get(v["id"])
+        if not a:
+            continue
+        brt_antes = a.get("brt") if isinstance(a.get("brt"), list) else None
+        if a.get("br") != v["br"] or (brt_antes and brt_antes != v["brt"]):
+            v["cb"] = {"br": a.get("br"), "brt": brt_antes, "f": hoy_txt}
+            cambios += 1
+        elif a.get("cb") and (hoy - dt.date.fromisoformat(a["cb"]["f"])).days <= 21:
+            v["cb"] = a["cb"]
     lista.sort(key=lambda v: (v["c"], v["p"], v["r"] or 0, v["br"][1] or 0, v["n"]))
     guardar_json(ruta, {
         "actualizado": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "proxima": (dt.datetime.utcnow() + dt.timedelta(days=DIAS_VEHICULOS)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "cambios_br": cambios,
         "version": version, "sha": sha, "fecha_datamine": fecha,
         "fuente": "https://github.com/gszabi99/War-Thunder-Datamine",
         "vehiculos": lista,
     }, compacto=True)
-    log(f"  {len(lista)} vehículos (versión del juego {version})")
+    log(f"  {len(lista)} vehículos (versión del juego {version}); {cambios} con BR cambiada")
     return lista
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--solo-noticias", action="store_true")
-    ap.add_argument("--forzar-vehiculos", action="store_true")
+    ap.add_argument("--forzar-vehiculos", action="store_true", help="regenera los vehículos aunque no haya pasado una semana")
     ap.add_argument("--paginas", type=int, default=4)
     a = ap.parse_args()
     os.makedirs(DATOS, exist_ok=True)
