@@ -62,6 +62,8 @@ export const TEXTOS = {
     "arm.titulo": "Armamento", "arm.montadas": "Armas montadas", "arm.municion": "{n} proyectiles", "arm.opcionales": "Cargas opcionales",
     "arm.cargas": "Cargas disponibles ({n})", "arm.vertodas": "Ver las {n} cargas", "arm.soportes": "Armas que se pueden montar en los soportes ({n})",
     "arm.deposito": "depósito de combustible", "arm.sin": "Este vehículo no lleva armamento propio.",
+    "mun.titulo": "Munición ({n} tipos)", "mun.cintas": "Cintas de munición ({n})", "mun.cinta": "Cinta", "mun.proyectil": "Proyectil",
+    "mun.tipo": "Tipo", "mun.velocidad": "Velocidad", "mun.masa": "Masa", "mun.explosivo": "Explosivo",
     "ahora": "hace un momento",
   },
   en: {
@@ -126,6 +128,8 @@ export const TEXTOS = {
     "arm.titulo": "Armament", "arm.montadas": "Mounted weapons", "arm.municion": "{n} rounds", "arm.opcionales": "Optional loadouts",
     "arm.cargas": "Available loadouts ({n})", "arm.vertodas": "See all {n} loadouts", "arm.soportes": "Weapons that can be mounted on pylons ({n})",
     "arm.deposito": "drop tank", "arm.sin": "This vehicle has no armament of its own.",
+    "mun.titulo": "Ammunition ({n} types)", "mun.cintas": "Ammo belts ({n})", "mun.cinta": "Belt", "mun.proyectil": "Shell",
+    "mun.tipo": "Type", "mun.velocidad": "Velocity", "mun.masa": "Mass", "mun.explosivo": "Explosive",
     "ahora": "just now",
   },
 };

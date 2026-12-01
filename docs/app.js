@@ -1,5 +1,5 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201r";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201w";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -692,6 +692,23 @@ Veh.pintarMas = function () {
 /* Armamento (se carga la primera vez que se abre una ficha) */
 let promArmamento = null;
 const cargarArmamento = () => (promArmamento ||= cargarJSON("datos/armamento.json", false).catch(() => ({ n: [], v: {} })));
+/* Munición de un arma: proyectiles sueltos (cañones) o cintas (ametralladoras y cañones automáticos) */
+const iconoProy = (A, b) => (b[7] != null && A.i?.[b[7]] ? `<img class="ico-proy ${A.i[b[7]].startsWith("bullet_gun") ? "bala" : ""}" src="https://static.encyclopedia.warthunder.com/gui_skin/${encodeURIComponent(A.i[b[7]])}.png" alt="" loading="lazy">` : "");
+function tablaMunicion(opciones, nom, abierta, A) {
+  const tipoChip = (b) => `<span class="tipo-proy" data-t="${esc(nom(b[1]))}" title="${esc(b[2] >= 0 ? nom(b[2]) : nom(b[1]))}">${esc(nom(b[1]))}</span>`;
+  const nombreProy = (b) => { const x = nom(b[0]); return x && x !== "?" && x !== nom(b[1]) ? x : (b[2] >= 0 ? nom(b[2]) : nom(b[1])); };
+  const sueltos = opciones.filter(([c, bs]) => bs.length === 1);
+  const cintas = opciones.filter(([c, bs]) => bs.length > 1);
+  let h = "";
+  if (sueltos.length) {
+    h += `<div class="mun-tabla"><div class="mun-cab"><span>${t("mun.proyectil")}</span><span>${t("mun.tipo")}</span><span>${t("mun.velocidad")}</span><span>${t("mun.masa")}</span><span>${t("mun.explosivo")}</span></div>${sueltos.map(([c, [b]], k) => `<div class="mun-fila" style="--i:${k}"><span class="mun-nom">${iconoProy(A, b)}<span>${esc(nombreProy(b))}</span></span><span>${tipoChip(b)}</span><span>${b[4] ? `${num(b[4])} m/s` : "—"}</span><span>${b[5] ? `${num(b[5])} kg` : "—"}</span><span>${b[6] ? `${num(Math.round(b[6] * 1000))} g` : "—"}</span></div>`).join("")}</div>`;
+  }
+  if (cintas.length) {
+    h += `<div class="mun-cintas">${cintas.map(([c, bs], k) => `<div class="mun-cinta" style="--i:${k}"><b>${esc(c >= 0 ? nom(c) : t("mun.cinta"))}</b><span class="mun-seq">${bs.map((b) => `<span class="mun-bala">${iconoProy(A, b)}${tipoChip(b)}</span>`).join("")}</span></div>`).join("")}</div>`;
+  }
+  const total = sueltos.length + cintas.length;
+  return `<details class="mun" ${abierta ? "open" : ""}><summary><svg><use href="#i-flecha"/></svg>${t(cintas.length && !sueltos.length ? "mun.cintas" : "mun.titulo", { n: total })}</summary>${h}</details>`;
+}
 async function pintarArmamento(v) {
   const A = await cargarArmamento();
   const cont = $(`#ficha-armamento[data-id="${CSS.escape(v.id)}"]`);
@@ -701,7 +718,7 @@ async function pintarArmamento(v) {
   if (!r) { cont.innerHTML = `<h3 class="seccion-titulo">${t("arm.titulo")}</h3><p class="arm-vacio">${t("arm.sin")}</p>`; return; }
   const partes = [];
   if (r.a?.length) {
-    partes.push(`<div class="arm-bloque" style="--i:0"><h4>${t("arm.montadas")}</h4><ul class="arm-lista">${r.a.map(([n, m, b], i) => `<li style="--i:${i}"><span class="arm-num">${m}×</span><span class="arm-nom">${esc(nom(n))}</span>${b ? `<span class="arm-mun">${t("arm.municion", { n: num(b) })}</span>` : ""}</li>`).join("")}</ul></div>`);
+    partes.push(`<div class="arm-bloque" style="--i:0"><h4>${t("arm.montadas")}</h4><ul class="arm-lista">${r.a.map(([n, m, b, mun], i) => `<li style="--i:${i}"><div class="arm-fila"><span class="arm-num">${m}×</span><span class="arm-nom">${esc(nom(n))}</span>${b ? `<span class="arm-mun">${t("arm.municion", { n: num(b) })}</span>` : ""}</div>${mun?.length ? tablaMunicion(mun, nom, i === 0, A) : ""}</li>`).join("")}</ul></div>`);
   }
   if (r.p?.length) {
     partes.push(`<div class="arm-bloque" style="--i:1"><h4>${t("arm.opcionales")}</h4><div class="chips compactos">${r.p.map((n, i) => `<span class="chip arm-chip" style="--i:${i}">${esc(nom(n))}</span>`).join("")}</div></div>`);

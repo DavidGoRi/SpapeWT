@@ -40,6 +40,76 @@ CARPETAS = {
 IGNORAR = re.compile(r"dummy|countermeasure|flare|chaff|smoke_grenade|_smoke$|fake|null_weapon|sensor|ircm|laser_designator|targeting_pod|_pod_sight", re.I)
 VERSION_EXTRACCION = 2
 CONTENEDORES = "aces.vromfs.bin_u/gamedata/weapons/containers"
+# Carpetas con los archivos de cada arma (con su munición), por orden de prioridad
+ARMAS_DIRS = ["aces.vromfs.bin_u/gamedata/weapons/groundmodels_weapons", "aces.vromfs.bin_u/gamedata/weapons/navalmodels_weapons",
+              "aces.vromfs.bin_u/gamedata/weapons", "aces.vromfs.bin_u/gamedata/weapons/rocketguns"]
+VERSION_MUNICION = 1
+# Iconos de munición de la wiki oficial (static.encyclopedia.warthunder.com/gui_skin/<icono>.png)
+ICONOS_PROYECTIL = [  # prefijo del tipo -> icono (el primero que coincide)
+    ("apds_fs", "apdsfs_tank"), ("apfsds", "apdsfs_tank"), ("apds", "apds_tank"), ("apcr", "apcr_tank"),
+    ("apcbc", "apcbc_tank"), ("aphebc", "aphebc_tank"), ("aphe", "aphe_tank"), ("apbc", "apbc_tank"), ("apc_", "apc_tank"),
+    ("ap_tank", "ap_tank"), ("heat_fs", "heat_fs_tank"), ("heat_mp", "heat_fs_tank"), ("he_or", "heat_fs_tank"),
+    ("heat_grenade", "heat_grenade_tank"), ("heat", "heat_tank"), ("hesh", "hesh_tank"), ("smoke", "smoke_tank"),
+    ("shrapnel", "shrapnel_tank"), ("canister", "shrapnel_tank"), ("he_frag_base_fuse", "he_frag_base_fuse_tank"),
+    ("he_grenade", "he_grenade_tank"), ("sapcbc", "sapbc_tank"), ("sapbc", "sapbc_tank"), ("sap", "sap_tank"),
+    ("atgm", "atgm"), ("sam", "sam"), ("aam", "sam"), ("rocket", "rocket_tank"), ("practice", "practice_tank"),
+    ("torpedo", "torpedo"), ("depth", "depth_charge"), ("ac_shell", "ac_shell_tank"), ("he", "he_frag_tank"),
+    ("common", "he_frag_tank"), ("special_common", "he_frag_tank"), ("frag", "he_frag_tank"), ("ap", "ap_tank"),
+]
+BALAS = {"red", "red_green", "red_blue", "red_blue_green", "black", "black_blue", "black_green", "blue", "blue_green",
+         "green", "yellow", "yellow_green", "yellow_red"}
+
+
+def icono_bala(tipo):
+    """Icono de una bala de cinta según su tipo: rojo perforante, negro núcleo duro, amarillo explosiva, azul incendiaria, verde trazadora."""
+    t = (tipo or "").lower()
+    partes = set(t.replace("-", "_").split("_"))
+    c = []
+    if "apcr" in t or "apds" in t:
+        c.append("black")
+    elif t.startswith(("ap", "sap")):
+        c.append("red")
+    explosiva = bool(partes & {"he", "frag", "mine", "hef", "hei", "hefi"}) or t.startswith("he")
+    incendiaria = bool(partes & {"i", "api", "hei", "inc", "iai"}) or t.startswith("i_")
+    trazadora = bool(partes & {"t", "tracer"}) or t.startswith("t_")
+    if explosiva:
+        if "red" in c:
+            nombre = "yellow_red"
+        elif trazadora:
+            nombre = "yellow_green"
+        else:
+            nombre = "yellow"
+    else:
+        if incendiaria:
+            c.append("blue")
+        if trazadora:
+            c.append("green")
+        nombre = "_".join(c) or "red"
+    while nombre not in BALAS and "_" in nombre:
+        nombre = nombre.rsplit("_", 1)[0]
+    return "bullet_gun_" + (nombre if nombre in BALAS else "red")
+
+
+def icono_proyectil(tipo, calibre, en_cinta):
+    t = (tipo or "").lower()
+    es_canon = t.endswith("_tank") or t.startswith(("atgm", "sam", "aam", "rocket", "torpedo", "depth", "he_frag_dist", "he_frag_radio"))
+    if en_cinta or (not es_canon and (calibre or 0) < 57):
+        return icono_bala(t)
+    for pre, ico in ICONOS_PROYECTIL:
+        if t.startswith(pre):
+            return ico
+    return "he_frag_tank"
+
+
+CINTAS = [  # sufijo del nombre de la cinta -> (inglés, español)
+    ("ground_targets", ("Ground targets", "Blancos terrestres")), ("ground", ("Ground targets", "Blancos terrestres")),
+    ("air_targets", ("Air targets", "Blancos aéreos")), ("armor_targets", ("Armoured targets", "Blancos blindados")),
+    ("armored_targets", ("Armoured targets", "Blancos blindados")), ("universal", ("Universal", "Universal")),
+    ("fighter", ("Fighters", "Cazas")), ("bomber", ("Bombers", "Bombarderos")), ("stealth", ("Stealth", "Sigilosa")),
+    ("tracers", ("Tracers", "Trazadoras")), ("tracer", ("Tracers", "Trazadoras")), ("apit", ("API-T", "API-T")),
+    ("apt", ("AP-T", "AP-T")), ("heit", ("HEI-T", "HEI-T")), ("hei", ("HEI", "HEI")), ("api", ("API", "API")),
+    ("ap", ("AP", "AP")), ("he", ("HE", "HE")),
+]
 PRESETS_BARCO = {  # nombres de las cargas opcionales de barcos y tanques
     "torpedoes": ("Torpedoes", "Torpedos"), "depth_charges": ("Depth charges", "Cargas de profundidad"),
     "mines": ("Mines", "Minas"), "rockets": ("Rockets", "Cohetes"), "bomb_mortar": ("Bomb mortar", "Mortero antisubmarino"),
@@ -152,11 +222,20 @@ class Nombres:
 
     def __init__(self):
         texto = pedir(RAW + "lang.vromfs.bin_u/lang/units_weaponry.csv")
-        self.d = {}
+        self.d, self.todo = {}, {}
         for fila in csv.reader(io.StringIO(texto), delimiter=";"):
-            if len(fila) > 5 and fila[0].startswith("weapons/"):
-                self.d[fila[0][8:].lower()] = (fila[1].strip(), fila[5].strip() or fila[1].strip())
+            if len(fila) > 5:
+                par = (fila[1].strip(), fila[5].strip() or fila[1].strip())
+                self.todo[fila[0].lower()] = par
+                if fila[0].startswith("weapons/"):
+                    self.d[fila[0][8:].lower()] = par
         self.tabla, self.indice = [], {}
+        try:
+            mods = pedir(RAW + "lang.vromfs.bin_u/lang/units_modifications.csv")
+            self.mods = {f[0][13:].lower(): (f[1].strip(), f[5].strip() or f[1].strip())
+                         for f in csv.reader(io.StringIO(mods), delimiter=";") if len(f) > 5 and f[0].startswith("modification/")}
+        except Exception:  # noqa: BLE001
+            self.mods = {}
 
     def buscar(self, clave):
         k = clave.lower()
@@ -176,12 +255,110 @@ class Nombres:
         bonito = bonito.replace("_", " ").strip()
         return (bonito, bonito)
 
+    def par_id(self, par):
+        if par not in self.indice:
+            self.indice[par] = len(self.tabla)
+            self.tabla.append(list(par))
+        return self.indice[par]
+
+    def proyectil(self, nombre):
+        """Nombre de un proyectil (p. ej. 120mm_m829a2 -> M829A2)."""
+        k = (nombre or "").lower()
+        par = self.todo.get(k) or self.todo.get(k + "/name/short") or self.todo.get(k + "/name")
+        if not par or not par[0]:
+            bonito = re.sub(r"^\d+(_\d+)?mm_", "", nombre or "?").replace("_", " ").upper()
+            par = (bonito, bonito)
+        return self.par_id(par)
+
+    def tipo(self, t):
+        """Tipo de proyectil: (abreviatura, descripción)."""
+        k = (t or "").lower()
+        corto = self.todo.get(k + "/name/short")
+        largo = self.todo.get(k + "/name")
+        if not corto:
+            b = k.replace("_tank", "").replace("_", "-").upper()
+            corto = (b, b)
+        return self.par_id(corto), self.par_id(largo) if largo else -1
+
+    def icono(self, nombre):
+        if not hasattr(self, "iconos"):
+            self.iconos, self.i_indice = [], {}
+        if nombre not in self.i_indice:
+            self.i_indice[nombre] = len(self.iconos)
+            self.iconos.append(nombre)
+        return self.i_indice[nombre]
+
+    def cinta(self, mod):
+        """Nombre de una cinta de munición (p. ej. mg131_universal -> Universal)."""
+        if mod is None:
+            return self.par_id(("Default", "Por defecto"))
+        k = mod.lower()
+        par = self.mods.get(k + "/short") or self.mods.get(k)
+        if not par or not par[0]:
+            par = next((v for suf, v in CINTAS if k.endswith("_" + suf)), None)
+        if not par:
+            b = k.split("_")[-1].upper()
+            par = (b, b)
+        return self.par_id(par)
+
     def id(self, clave):
         n = self.buscar(clave)
         if n not in self.indice:
             self.indice[n] = len(self.tabla)
             self.tabla.append(list(n))
         return self.indice[n]
+
+
+def _proyectil(x):
+    if not isinstance(x, dict):
+        return None
+    cal = x.get("caliber")
+    e = x.get("explosiveMass")
+    return {
+        "n": x.get("bulletName") or "", "t": x.get("bulletType") or "",
+        "c": round(cal * 1000, 1) if isinstance(cal, (int, float)) and cal < 1 else cal,
+        "v": round(x["speed"]) if isinstance(x.get("speed"), (int, float)) else None,
+        "w": round(x["mass"], 3) if isinstance(x.get("mass"), (int, float)) else None,
+        "e": round(e, 3) if isinstance(e, (int, float)) and e > 0 else None,
+    }
+
+
+def extraer_arma(d):
+    """Munición por defecto y opcional de un arma: [{"m": modificación o None, "b": [proyectiles]}]."""
+    opciones = []
+    def anadir(mod, bloque):
+        balas = [b for b in (_proyectil(x) for x in _lista(bloque)) if b and (b["n"] or b["t"])]
+        if balas:
+            opciones.append({"m": mod, "b": balas})
+    if "bullet" in d:
+        anadir(None, d["bullet"])
+    elif "rocket" in d:
+        anadir(None, d["rocket"])
+    for k, v in d.items():
+        if isinstance(v, dict) and k not in ("bullet", "rocket") and ("bullet" in v or "rocket" in v):
+            anadir(k, v.get("bullet") or v.get("rocket"))
+    return {"o": opciones, "x": VERSION_MUNICION}
+
+
+def resolver_armas(nombres_armas, cache, mapa):
+    pendientes = []
+    for n in nombres_armas:
+        info = mapa.get(n)
+        if info and (cache.get("arma:" + n, {}).get("sha") != info[1] or cache["arma:" + n].get("datos", {}).get("x") != VERSION_MUNICION):
+            pendientes.append((n, info))
+    log(f"  munición: {len(pendientes)} archivos de armas por descargar")
+
+    def bajar(par):
+        n, (ruta, sha) = par
+        try:
+            return n, sha, extraer_arma(json.loads(pedir(RAW + ruta)))
+        except Exception:  # noqa: BLE001
+            return n, sha, None
+
+    with cf.ThreadPoolExecutor(max_workers=16) as ex:
+        for n, sha, datos in ex.map(bajar, pendientes):
+            if datos is not None:
+                cache["arma:" + n] = {"sha": sha, "datos": datos}
 
 
 def resolver_contenedores(claves, cache, arbol_cont):
@@ -230,6 +407,30 @@ def nombre_preset(nombre):
     return None
 
 
+def municion(arma, mods, cache, nombres):
+    """Munición que puede usar este vehículo con esta arma: [[proyectil, ...], ...] (cada opción puede ser una cinta)."""
+    datos = cache.get("arma:" + arma.lower(), {}).get("datos")
+    if not datos:
+        return None
+    salida, vistos = [], set()
+    for o in datos["o"]:
+        if o["m"] is not None and o["m"] not in mods:
+            continue
+        opcion = []
+        for b in o["b"]:
+            uno = lambda x: (x[0] if x else "") if isinstance(x, list) else x
+            num = lambda x: uno(x) if isinstance(uno(x), (int, float)) else None
+            corto, largo = nombres.tipo(uno(b["t"]))
+            icono = icono_proyectil(uno(b["t"]), num(b["c"]), len(o["b"]) > 1)
+            opcion.append([nombres.proyectil(uno(b["n"])), corto, largo, num(b["c"]), num(b["v"]), num(b["w"]), num(b["e"]), nombres.icono(icono)])
+        clave = json.dumps(opcion)
+        if clave not in vistos:
+            vistos.add(clave)
+            # Las cintas (varios proyectiles) llevan su nombre delante
+            salida.append([nombres.cinta(o["m"]) if len(opcion) > 1 else -1, opcion])
+    return salida or None
+
+
 # ------------------------------------------------------------------ principal
 def generar(vehiculos=None, wpcost=None):
     if vehiculos is None:
@@ -243,7 +444,10 @@ def generar(vehiculos=None, wpcost=None):
             cache = json.load(f)
     except (OSError, ValueError):
         cache = {}
-    arboles = {c: arbol(c) for c in sorted(set(CARPETAS.values()) | {CONTENEDORES})}
+    arboles = {c: arbol(c) for c in sorted(set(CARPETAS.values()) | {CONTENEDORES} | set(ARMAS_DIRS))}
+    mapa_armas = {}
+    for c in reversed(ARMAS_DIRS):  # el primero de la lista tiene prioridad
+        mapa_armas.update(arboles[c])
     pendientes = []
     for v in vehiculos:
         carpeta = CARPETAS[v["c"]]
@@ -293,6 +497,16 @@ def generar(vehiculos=None, wpcost=None):
     with open(CACHE, "w", encoding="utf-8") as f:
         json.dump(cache, f, ensure_ascii=False, separators=(",", ":"))
     log(f"  {len(claves_cont)} contenedores resueltos")
+    # Munición de todas las armas montadas
+    nombres_armas = set()
+    for v in vehiculos:
+        info = arboles[CARPETAS[v["c"]]].get(v["id"].lower())
+        modelo = cache.get(info[0], {}).get("datos") if info else None
+        for n, _, _ in (modelo or {}).get("a", []):
+            nombres_armas.add(n.lower())
+    resolver_armas(nombres_armas, cache, mapa_armas)
+    with open(CACHE, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, separators=(",", ":"))
 
     nombres = Nombres()
 
@@ -308,7 +522,14 @@ def generar(vehiculos=None, wpcost=None):
         r = {}
         if modelo:
             if modelo["a"]:
-                r["a"] = [[nombres.id(n), m, b] for n, m, b in modelo["a"]]
+                mods = set(((wpcost.get(v["id"]) or {}).get("modifications") or {}).keys())
+                r["a"] = []
+                for n, m, b in modelo["a"]:
+                    fila = [nombres.id(n), m, b]
+                    mun = municion(n, mods, cache, nombres)
+                    if mun:
+                        fila.append(mun)
+                    r["a"].append(fila)
             if modelo["p"] and v["c"] not in ("aviacion", "helicopteros"):
                 ps = []
                 for p in modelo["p"]:
@@ -355,7 +576,7 @@ def generar(vehiculos=None, wpcost=None):
                     del r["s"]
         if r:
             salida[v["id"]] = r
-    datos = {"n": nombres.tabla, "v": salida}
+    datos = {"n": nombres.tabla, "i": getattr(nombres, "iconos", []), "v": salida}
     ruta = os.path.join(DATOS, "armamento.json")
     nuevo = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))
     try:
