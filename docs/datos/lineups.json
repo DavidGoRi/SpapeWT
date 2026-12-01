@@ -1,0 +1,1131 @@
+{
+ "modos": {
+  "tierra_rb": {
+   "nombre": "Tierra · Realista",
+   "corto": "RB",
+   "c": [
+    "tierra",
+    "aviacion",
+    "helicopteros"
+   ],
+   "i": 1
+  },
+  "tierra_ab": {
+   "nombre": "Tierra · Arcade",
+   "corto": "AB",
+   "c": [
+    "tierra",
+    "aviacion",
+    "helicopteros"
+   ],
+   "i": 0
+  },
+  "tierra_sb": {
+   "nombre": "Tierra · Simulador",
+   "corto": "SB",
+   "c": [
+    "tierra",
+    "aviacion",
+    "helicopteros"
+   ],
+   "i": 2
+  },
+  "aire_rb": {
+   "nombre": "Aire · Realista",
+   "corto": "RB",
+   "c": [
+    "aviacion"
+   ],
+   "i": 1
+  },
+  "aire_ab": {
+   "nombre": "Aire · Arcade",
+   "corto": "AB",
+   "c": [
+    "aviacion"
+   ],
+   "i": 0
+  },
+  "aire_sb": {
+   "nombre": "Aire · Simulador",
+   "corto": "SB",
+   "c": [
+    "aviacion"
+   ],
+   "i": 2
+  },
+  "naval_flota": {
+   "nombre": "Naval · Flota",
+   "corto": "RB",
+   "c": [
+    "flota",
+    "costera"
+   ],
+   "i": 1
+  },
+  "naval_costera": {
+   "nombre": "Naval · Costera",
+   "corto": "RB",
+   "c": [
+    "costera"
+   ],
+   "i": 1
+  },
+  "helis": {
+   "nombre": "Helicópteros",
+   "corto": "AB",
+   "c": [
+    "helicopteros"
+   ],
+   "i": 0
+  }
+ },
+ "lineups": [
+  {
+   "id": "tierra_rb-usa-0",
+   "modo": "tierra_rb",
+   "nacion": "usa",
+   "titulo": "Shermans clásicos",
+   "estilo": "Equilibrada",
+   "descripcion": "La BR más cómoda para aprender: blindados fiables, estabilizador vertical y un cazacarros con mucho daño.",
+   "consejos": [
+    "El estabilizador permite disparar en movimiento corto: aprovéchalo al girar esquinas.",
+    "Sal con el M24 primero para marcar enemigos y capturar.",
+    "Guarda el M19A1 para cuando aparezcan los primeros aviones de ataque."
+   ],
+   "vehiculos": [
+    {
+     "id": "us_m4a2_sherman",
+     "rol": "principal"
+    },
+    {
+     "id": "us_m4a1_1942_sherman",
+     "rol": "principal"
+    },
+    {
+     "id": "us_m4_sherman",
+     "rol": "principal"
+    },
+    {
+     "id": "us_m24_chaffee",
+     "rol": "explorador"
+    },
+    {
+     "id": "us_m10",
+     "rol": "cazacarros"
+    },
+    {
+     "id": "us_m19",
+     "rol": "antiaereo"
+    }
+   ]
+  },
+  {
+   "id": "tierra_rb-germany-1",
+   "modo": "tierra_rb",
+   "nacion": "germany",
+   "titulo": "Felinos alemanes",
+   "estilo": "Larga distancia",
+   "descripcion": "Tiger y Panther con cañones muy precisos. Juega en mapas abiertos y castiga desde lejos.",
+   "consejos": [
+    "Enseña solo la parte frontal en ángulo: el Tiger aguanta mucho con un ángulo de ~30°.",
+    "El Panther tiene el blindaje lateral débil: no te dejes flanquear.",
+    "El Zerstörer 45 también sirve contra blindados ligeros."
+   ],
+   "vehiculos": [
+    {
+     "id": "germ_pzkpfw_VI_ausf_e_tiger",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_pzkpfw_V_ausf_a_panther",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_pzkpfw_V_ausf_g_panther",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_pzkpfw_VI_ausf_h1_tiger",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_pz_IV_L70",
+     "rol": "cazacarros"
+    },
+    {
+     "id": "germ_flakpanzer_zerstorer_45",
+     "rol": "antiaereo"
+    }
+   ]
+  },
+  {
+   "id": "tierra_rb-germany-2",
+   "modo": "tierra_rb",
+   "nacion": "germany",
+   "titulo": "Tigres reales",
+   "estilo": "Blindaje",
+   "descripcion": "Mucho blindaje frontal y el 88 largo. Ideal para empujar puntos y aguantar.",
+   "consejos": [
+    "Las piezas de 88 L/71 penetran casi todo frontalmente a esta BR.",
+    "Cuidado con las bombas: el Kugelblitz debe salir pronto si ves aviones.",
+    "El Jagdtiger no tiene torreta: juega de francotirador."
+   ],
+   "vehiculos": [
+    {
+     "id": "germ_pzkpfw_VI_ausf_b_tiger_IIh",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_pzkpfw_VI_ausf_b_tiger_IIp",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_panzerjager_tiger",
+     "rol": "cazacarros"
+    },
+    {
+     "id": "germ_panzerjager_tiger_P_ferdinand",
+     "rol": "cazacarros"
+    },
+    {
+     "id": "germ_panzerjager_panther",
+     "rol": "cazacarros"
+    },
+    {
+     "id": "germ_le_kpz_m41",
+     "rol": "explorador"
+    },
+    {
+     "id": "germ_flakpanzer_IV_Kugelblitz",
+     "rol": "antiaereo"
+    }
+   ]
+  },
+  {
+   "id": "tierra_rb-ussr-3",
+   "modo": "tierra_rb",
+   "nacion": "ussr",
+   "titulo": "T-54 y la escuela soviética",
+   "estilo": "Agresiva",
+   "descripcion": "Blindaje inclinado, perfil bajo y buen daño. Una de las BR más fuertes de la URSS.",
+   "consejos": [
+    "La torreta del T-54 desvía muchos disparos: dispara y retírate.",
+    "Poca depresión del cañón: evita las crestas y las colinas.",
+    "El BMP-1 lleva ATGM: úsalo como cazacarros y explorador."
+   ],
+   "vehiculos": [
+    {
+     "id": "ussr_t_54_1951",
+     "rol": "principal"
+    },
+    {
+     "id": "ussr_t_54_1949",
+     "rol": "principal"
+    },
+    {
+     "id": "ussr_t_54_1947",
+     "rol": "principal"
+    },
+    {
+     "id": "ussr_is_4m",
+     "rol": "principal"
+    },
+    {
+     "id": "ussr_object_268",
+     "rol": "cazacarros"
+    },
+    {
+     "id": "ussr_bmp_1",
+     "rol": "explorador"
+    },
+    {
+     "id": "ussr_zsu_37_2",
+     "rol": "antiaereo"
+    }
+   ]
+  },
+  {
+   "id": "tierra_rb-britain-4",
+   "modo": "tierra_rb",
+   "nacion": "britain",
+   "titulo": "Chieftain y misiles",
+   "estilo": "Larga distancia",
+   "descripcion": "Cañones de 120 mm con munición potente, un Swingfire para emboscar y el Marksman de antiaéreo.",
+   "consejos": [
+    "El Chieftain es lento: elige una posición y quédate en ella.",
+    "El Swingfire alcanza blancos muy lejanos detrás de cobertura.",
+    "El Marksman tiene radar y 35 mm: también destroza blindados ligeros."
+   ],
+   "vehiculos": [
+    {
+     "id": "uk_chieftain_mk_5",
+     "rol": "principal"
+    },
+    {
+     "id": "uk_chieftain_mk_3",
+     "rol": "principal"
+    },
+    {
+     "id": "uk_olifant_mk_1a",
+     "rol": "principal"
+    },
+    {
+     "id": "uk_centurion_mk_10",
+     "rol": "principal"
+    },
+    {
+     "id": "uk_falcon",
+     "rol": "explorador"
+    },
+    {
+     "id": "uk_fv438_swingfire",
+     "rol": "cazacarros"
+    },
+    {
+     "id": "uk_chieftain_marksman",
+     "rol": "antiaereo"
+    }
+   ]
+  },
+  {
+   "id": "tierra_rb-israel-5",
+   "modo": "tierra_rb",
+   "nacion": "israel",
+   "titulo": "Merkava y Magach",
+   "estilo": "Equilibrada",
+   "descripcion": "Mucha munición, blindaje de torreta potente y un SPAA con radar.",
+   "consejos": [
+    "El motor del Merkava va delante: protege a la tripulación.",
+    "Aprovecha la marcha atrás rápida para salir de las esquinas.",
+    "El Machbet lleva misiles Stinger además del cañón."
+   ],
+   "vehiculos": [
+    {
+     "id": "il_merkava_mk_2b_early",
+     "rol": "principal"
+    },
+    {
+     "id": "il_merkava_mk_1b",
+     "rol": "principal"
+    },
+    {
+     "id": "il_magach_7c",
+     "rol": "principal"
+    },
+    {
+     "id": "il_magach_6c",
+     "rol": "principal"
+    },
+    {
+     "id": "il_machbet",
+     "rol": "antiaereo"
+    },
+    {
+     "id": "il_magach_6b_gal_batash",
+     "rol": "principal"
+    }
+   ]
+  },
+  {
+   "id": "tierra_rb-france-6",
+   "modo": "tierra_rb",
+   "nacion": "france",
+   "titulo": "Movilidad francesa",
+   "estilo": "Flanqueo",
+   "descripcion": "Vehículos muy rápidos con buenos cañones. Gana posiciones antes que el enemigo.",
+   "consejos": [
+    "Tu armadura es papel: dispara primero y cambia de posición.",
+    "El Vextra 105 es rapidísimo para capturar puntos al principio.",
+    "Lleva los dos antiaéreos: el Roland de lejos y el SANTAL de cerca."
+   ],
+   "vehiculos": [
+    {
+     "id": "fr_amx_40",
+     "rol": "principal"
+    },
+    {
+     "id": "fr_amx_32",
+     "rol": "principal"
+    },
+    {
+     "id": "fr_vextra_105",
+     "rol": "explorador"
+    },
+    {
+     "id": "fr_vbci",
+     "rol": "apoyo"
+    },
+    {
+     "id": "fr_vab_santal",
+     "rol": "antiaereo"
+    },
+    {
+     "id": "fr_amx_30_roland",
+     "rol": "antiaereo"
+    }
+   ]
+  },
+  {
+   "id": "tierra_rb-china-7",
+   "modo": "tierra_rb",
+   "nacion": "china",
+   "titulo": "ZTZ99 y MBT-2000",
+   "estilo": "Equilibrada",
+   "descripcion": "Carros modernos con buen blindaje y una de las mejores municiones APFSDS de su BR.",
+   "consejos": [
+    "La ZTZ99-III tiene un frontal muy resistente: enséñalo de frente.",
+    "Cuidado con la zona baja del casco, es el punto débil.",
+    "El Tor-M1 cubre a todo el equipo contra helicópteros."
+   ],
+   "vehiculos": [
+    {
+     "id": "cn_mbt2000",
+     "rol": "principal"
+    },
+    {
+     "id": "cn_ztz_99_w",
+     "rol": "principal"
+    },
+    {
+     "id": "cn_ztz_99",
+     "rol": "principal"
+    },
+    {
+     "id": "cn_tor_m1",
+     "rol": "antiaereo"
+    }
+   ]
+  },
+  {
+   "id": "tierra_rb-germany-8",
+   "modo": "tierra_rb",
+   "nacion": "germany",
+   "titulo": "Leopard de última generación",
+   "estilo": "Top tier",
+   "descripcion": "La familia Leopard 2 al completo y un antiaéreo con misiles IRIS-T.",
+   "consejos": [
+    "La munición DM53/DM73 penetra casi cualquier frontal.",
+    "La parte baja del casco y el anillo de la torreta son tus puntos débiles.",
+    "Saca el IRIS-T en cuanto veas helicópteros o aviones de ataque."
+   ],
+   "vehiculos": [
+    {
+     "id": "germ_leopard_2a7v",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_leopard_2a8",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_leopard_2a6",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_leopard_2a5_pso",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_iris_slm_fcs",
+     "rol": "antiaereo"
+    }
+   ]
+  },
+  {
+   "id": "tierra_rb-usa-9",
+   "modo": "tierra_rb",
+   "nacion": "usa",
+   "titulo": "Abrams top tier",
+   "estilo": "Top tier",
+   "descripcion": "Movilidad, marcha atrás rápida y un antiaéreo NASAMS con alcance enorme.",
+   "consejos": [
+    "La marcha atrás a ~40 km/h te deja asomarte y retirarte muy rápido.",
+    "Los depósitos de munición están en la parte trasera de la torreta.",
+    "El AH-64E castiga desde lejos con sus Hellfire."
+   ],
+   "vehiculos": [
+    {
+     "id": "us_m1a2_sep3_abrams",
+     "rol": "principal"
+    },
+    {
+     "id": "us_m1a2_sep2_abrams",
+     "rol": "principal"
+    },
+    {
+     "id": "us_m1a2_sep2_abrams_trophy",
+     "rol": "principal"
+    },
+    {
+     "id": "us_m1a2_sep_abrams",
+     "rol": "principal"
+    },
+    {
+     "id": "us_nasams_fcs",
+     "rol": "antiaereo"
+    },
+    {
+     "id": "ah_64e",
+     "rol": "heli"
+    }
+   ]
+  },
+  {
+   "id": "tierra_rb-ussr-10",
+   "modo": "tierra_rb",
+   "nacion": "ussr",
+   "titulo": "T-80BVM y T-90M",
+   "estilo": "Top tier",
+   "descripcion": "Carros muy compactos con ERA y la mejor protección frontal de la URSS.",
+   "consejos": [
+    "La marcha atrás es lenta: piensa en tu ruta de salida antes de asomarte.",
+    "La ERA aguanta muchas cargas huecas, no los dardos.",
+    "El Pantsir es de lo mejor del juego contra cualquier objetivo aéreo."
+   ],
+   "vehiculos": [
+    {
+     "id": "ussr_t_80bvm",
+     "rol": "principal"
+    },
+    {
+     "id": "ussr_t_90m_arena_m",
+     "rol": "principal"
+    },
+    {
+     "id": "ussr_t_90m_2020",
+     "rol": "principal"
+    },
+    {
+     "id": "ussr_pantsyr_sm_sv",
+     "rol": "antiaereo"
+    },
+    {
+     "id": "mi_28nm",
+     "rol": "heli"
+    }
+   ]
+  },
+  {
+   "id": "tierra_rb-sweden-11",
+   "modo": "tierra_rb",
+   "nacion": "sweden",
+   "titulo": "Strv 122 y compañía",
+   "estilo": "Top tier",
+   "descripcion": "Probablemente el mejor blindaje de torreta del juego y un antiaéreo NASAMS.",
+   "consejos": [
+    "La torreta reforzada aguanta muchos impactos: enséñala con el casco escondido.",
+    "La PLSS mejora mucho el blindaje del casco.",
+    "Suecia va muy bien en partidas largas de muchas salidas."
+   ],
+   "vehiculos": [
+    {
+     "id": "sw_strv_122b_plss",
+     "rol": "principal"
+    },
+    {
+     "id": "sw_strv_122b_plus",
+     "rol": "principal"
+    },
+    {
+     "id": "sw_strv_122",
+     "rol": "principal"
+    },
+    {
+     "id": "sw_leopard_2a8no",
+     "rol": "principal"
+    },
+    {
+     "id": "sw_nasams_fcs",
+     "rol": "antiaereo"
+    }
+   ]
+  },
+  {
+   "id": "tierra_rb-britain-12",
+   "modo": "tierra_rb",
+   "nacion": "britain",
+   "titulo": "Challenger 2 en su mejor versión",
+   "estilo": "Top tier",
+   "descripcion": "El Black Night y el 2E son de los carros más resistentes del árbol británico.",
+   "consejos": [
+    "El Black Night tiene una óptica excelente: dispara primero.",
+    "El M1A2 aporta la movilidad que le falta a los Challenger.",
+    "El Sky Sabre derriba objetivos a mucha distancia."
+   ],
+   "vehiculos": [
+    {
+     "id": "uk_challenger_2_bn",
+     "rol": "principal"
+    },
+    {
+     "id": "uk_challenger_2e",
+     "rol": "principal"
+    },
+    {
+     "id": "uk_m1a2_sep3_abrams",
+     "rol": "principal"
+    },
+    {
+     "id": "uk_sky_sabre_fcs",
+     "rol": "antiaereo"
+    },
+    {
+     "id": "ah_64e_britain",
+     "rol": "heli"
+    }
+   ]
+  },
+  {
+   "id": "tierra_ab-germany-13",
+   "modo": "tierra_ab",
+   "nacion": "germany",
+   "titulo": "Felinos en arcade",
+   "estilo": "Agresiva",
+   "descripcion": "En arcade la precisión del 88 y del 75 L/70 se nota todavía más.",
+   "consejos": [
+    "En arcade ves la marca de puntería: dispara a los puntos débiles con calma.",
+    "Usa los puntos de reaparición para jugar varios carros por partida."
+   ],
+   "vehiculos": [
+    {
+     "id": "germ_pzkpfw_VI_ausf_e_tiger",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_pzkpfw_V_ausf_g_panther",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_pzkpfw_V_ausf_a_panther",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_pzkpfw_VI_ausf_h1_tiger",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_pz_IV_L70",
+     "rol": "cazacarros"
+    }
+   ]
+  },
+  {
+   "id": "tierra_ab-ussr-14",
+   "modo": "tierra_ab",
+   "nacion": "ussr",
+   "titulo": "T-54 arcade",
+   "estilo": "Agresiva",
+   "descripcion": "Carros rápidos y difíciles de penetrar para ir directo a los puntos.",
+   "consejos": [
+    "Gira la torreta en ángulo cuando te disparen de frente.",
+    "En arcade los aviones aparecen mucho: lleva siempre un antiaéreo."
+   ],
+   "vehiculos": [
+    {
+     "id": "ussr_t_54_1951",
+     "rol": "principal"
+    },
+    {
+     "id": "ussr_t_54_1949",
+     "rol": "principal"
+    },
+    {
+     "id": "ussr_is_4m",
+     "rol": "principal"
+    },
+    {
+     "id": "ussr_t_54_1947",
+     "rol": "principal"
+    },
+    {
+     "id": "ussr_zsu_37_2",
+     "rol": "antiaereo"
+    }
+   ]
+  },
+  {
+   "id": "tierra_sb-germany-15",
+   "modo": "tierra_sb",
+   "nacion": "germany",
+   "titulo": "Simulador con Leopard",
+   "estilo": "Top tier",
+   "descripcion": "En simulador la óptica y la información cuentan más que nunca.",
+   "consejos": [
+    "No hay marcadores de enemigos: aprende las siluetas de los carros rivales.",
+    "Usa la cámara térmica para detectar motores calientes."
+   ],
+   "vehiculos": [
+    {
+     "id": "germ_leopard_2a7v",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_leopard_2a6",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_leopard_2a5_pso",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_iris_slm_fcs",
+     "rol": "antiaereo"
+    }
+   ]
+  },
+  {
+   "id": "aire_rb-usa-16",
+   "modo": "aire_rb",
+   "nacion": "usa",
+   "titulo": "Cazas de quinta línea",
+   "estilo": "Top tier",
+   "descripcion": "La familia F-15 y F/A-18 con AIM-120 y gran radar.",
+   "consejos": [
+    "Dispara el AIM-120 y gira (crank) para mantener la guía sin acercarte.",
+    "El F-15E es perfecto para atacar bases con bombas guiadas.",
+    "Mantén la velocidad: a baja velocidad los cazas rusos giran mejor."
+   ],
+   "vehiculos": [
+    {
+     "id": "f_15c_golden_eagle",
+     "rol": "caza"
+    },
+    {
+     "id": "f_15ex",
+     "rol": "caza"
+    },
+    {
+     "id": "fa_18e_block_2",
+     "rol": "caza"
+    },
+    {
+     "id": "f_16c_block_52_aesa",
+     "rol": "caza"
+    },
+    {
+     "id": "f_15e",
+     "rol": "ataque"
+    }
+   ]
+  },
+  {
+   "id": "aire_rb-ussr-17",
+   "modo": "aire_rb",
+   "nacion": "ussr",
+   "titulo": "Flankers rusos",
+   "estilo": "Top tier",
+   "descripcion": "Su-30 con R-77-1 y una maniobrabilidad excelente.",
+   "consejos": [
+    "Los Su-30 tienen empuje vectorial: muy peligrosos en combate cerrado.",
+    "El Su-34 lleva mucha carga para ataque a tierra."
+   ],
+   "vehiculos": [
+    {
+     "id": "su_30sm2",
+     "rol": "caza"
+    },
+    {
+     "id": "su_30sm",
+     "rol": "caza"
+    },
+    {
+     "id": "mig_35",
+     "rol": "caza"
+    },
+    {
+     "id": "su_34",
+     "rol": "ataque"
+    }
+   ]
+  },
+  {
+   "id": "aire_rb-germany-18",
+   "modo": "aire_rb",
+   "nacion": "germany",
+   "titulo": "Ases de la Luftwaffe",
+   "estilo": "Energía",
+   "descripcion": "Bf 109 y Fw 190 tardíos: suben muy rápido y pegan fuerte.",
+   "consejos": [
+    "Sube primero y ataca desde arriba (boom & zoom).",
+    "El cañón de 30 mm del K-4 derriba casi todo de un impacto."
+   ],
+   "vehiculos": [
+    {
+     "id": "bf-109k-4",
+     "rol": "caza"
+    },
+    {
+     "id": "bf-109g-10",
+     "rol": "caza"
+    },
+    {
+     "id": "fw-190d-12",
+     "rol": "caza"
+    },
+    {
+     "id": "fw-190d-9",
+     "rol": "caza"
+    },
+    {
+     "id": "ta-152h-1",
+     "rol": "caza"
+    }
+   ]
+  },
+  {
+   "id": "aire_rb-britain-19",
+   "modo": "aire_rb",
+   "nacion": "britain",
+   "titulo": "Spitfire y Tempest",
+   "estilo": "Giro",
+   "descripcion": "Aviones que giran muy bien y suben rápido. Perfectos para el combate cerrado.",
+   "consejos": [
+    "Fuerza al enemigo a girar contigo: pocos aviones aguantan un Spitfire.",
+    "El Tempest es muy rápido a baja altura."
+   ],
+   "vehiculos": [
+    {
+     "id": "spitfire_ix",
+     "rol": "caza"
+    },
+    {
+     "id": "tempest_mk2",
+     "rol": "caza"
+    },
+    {
+     "id": "hornet_mk3",
+     "rol": "caza"
+    },
+    {
+     "id": "spitfire_f22",
+     "rol": "caza"
+    }
+   ]
+  },
+  {
+   "id": "aire_rb-japan-20",
+   "modo": "aire_rb",
+   "nacion": "japan",
+   "titulo": "Cazas navales japoneses",
+   "estilo": "Giro",
+   "descripcion": "Zeros y Raiden con una maniobrabilidad legendaria.",
+   "consejos": [
+    "El A6M es frágil: evita los ataques de frente.",
+    "A baja velocidad casi nadie gira como un Zero."
+   ],
+   "vehiculos": [
+    {
+     "id": "a6m5_zero",
+     "rol": "caza"
+    },
+    {
+     "id": "a6m3_mod22_zero",
+     "rol": "caza"
+    },
+    {
+     "id": "j2m2",
+     "rol": "caza"
+    },
+    {
+     "id": "ki_84_ko",
+     "rol": "caza"
+    },
+    {
+     "id": "ki_61_2_early",
+     "rol": "caza"
+    }
+   ]
+  },
+  {
+   "id": "aire_rb-usa-21",
+   "modo": "aire_rb",
+   "nacion": "usa",
+   "titulo": "Era Phantom",
+   "estilo": "Energía",
+   "descripcion": "Supersónicos con misiles de primera generación.",
+   "consejos": [
+    "Los primeros AIM-9 solo funcionan bien por detrás del enemigo.",
+    "El F-104C es muy rápido pero gira fatal: no te metas en combates cerrados."
+   ],
+   "vehiculos": [
+    {
+     "id": "f-4c",
+     "rol": "caza"
+    },
+    {
+     "id": "f-104c",
+     "rol": "caza"
+    },
+    {
+     "id": "f-105d",
+     "rol": "ataque"
+    },
+    {
+     "id": "a_7d",
+     "rol": "ataque"
+    }
+   ]
+  },
+  {
+   "id": "aire_ab-germany-22",
+   "modo": "aire_ab",
+   "nacion": "germany",
+   "titulo": "Arcade con Bf 109",
+   "estilo": "Energía",
+   "descripcion": "Los 109 tardíos son de lo mejor en arcade por su subida y su cañón.",
+   "consejos": [
+    "En arcade puedes reaparecer: arriesga más en los ataques."
+   ],
+   "vehiculos": [
+    {
+     "id": "bf-109k-4",
+     "rol": "caza"
+    },
+    {
+     "id": "bf-109g-10",
+     "rol": "caza"
+    },
+    {
+     "id": "fw-190d-9",
+     "rol": "caza"
+    },
+    {
+     "id": "ta-152h-1",
+     "rol": "caza"
+    }
+   ]
+  },
+  {
+   "id": "aire_sb-britain-23",
+   "modo": "aire_sb",
+   "nacion": "britain",
+   "titulo": "Simulador con Spitfire",
+   "estilo": "Giro",
+   "descripcion": "Aviones dóciles y fáciles de controlar con vista de cabina.",
+   "consejos": [
+    "Configura bien el trim: en simulador cansa mucho mantener el avión recto."
+   ],
+   "vehiculos": [
+    {
+     "id": "spitfire_ix",
+     "rol": "caza"
+    },
+    {
+     "id": "spitfire_f22",
+     "rol": "caza"
+    },
+    {
+     "id": "tempest_mk2",
+     "rol": "caza"
+    }
+   ]
+  },
+  {
+   "id": "naval_flota-usa-24",
+   "modo": "naval_flota",
+   "nacion": "usa",
+   "titulo": "Cruceros americanos",
+   "estilo": "Potencia de fuego",
+   "descripcion": "Muchos cañones de 152 y 203 mm con una cadencia altísima.",
+   "consejos": [
+    "Apunta a la línea de flotación para hundir más rápido.",
+    "El Atlanta es un gran antiaéreo naval."
+   ],
+   "vehiculos": [
+    {
+     "id": "us_cruiser_cleveland_class_cleveland",
+     "rol": "principal"
+    },
+    {
+     "id": "us_cruiser_new_orleans_class",
+     "rol": "principal"
+    },
+    {
+     "id": "us_cruiser_brooklyn_class_brooklyn",
+     "rol": "principal"
+    },
+    {
+     "id": "us_cruiser_baltimore_class_pittsburgh",
+     "rol": "principal"
+    },
+    {
+     "id": "us_cruiser_atlanta_class_atlanta",
+     "rol": "apoyo"
+    }
+   ]
+  },
+  {
+   "id": "naval_flota-ussr-25",
+   "modo": "naval_flota",
+   "nacion": "ussr",
+   "titulo": "Cruceros soviéticos",
+   "estilo": "Potencia de fuego",
+   "descripcion": "Cruceros rápidos con buena munición y mucha antiaérea.",
+   "consejos": [
+    "Los soviéticos son rápidos: elige tú la distancia del combate."
+   ],
+   "vehiculos": [
+    {
+     "id": "ussr_cruiser_sverdlov",
+     "rol": "principal"
+    },
+    {
+     "id": "ussr_cruiser_chapayev",
+     "rol": "principal"
+    },
+    {
+     "id": "ussr_cruiser_mikhail_kutuzov",
+     "rol": "principal"
+    },
+    {
+     "id": "ussr_cruiser_kirov",
+     "rol": "principal"
+    }
+   ]
+  },
+  {
+   "id": "naval_flota-britain-26",
+   "modo": "naval_flota",
+   "nacion": "britain",
+   "titulo": "Cruceros británicos",
+   "estilo": "Equilibrada",
+   "descripcion": "Cruceros pesados y ligeros con buena tripulación y blindaje razonable.",
+   "consejos": [
+    "Enseña la proa o la popa para reducir el área de impacto."
+   ],
+   "vehiculos": [
+    {
+     "id": "uk_cruiser_fiji_class_fiji",
+     "rol": "principal"
+    },
+    {
+     "id": "uk_cruiser_southampton",
+     "rol": "principal"
+    },
+    {
+     "id": "uk_cruiser_kent",
+     "rol": "principal"
+    },
+    {
+     "id": "uk_cruiser_london",
+     "rol": "principal"
+    },
+    {
+     "id": "uk_cruiser_norfolk",
+     "rol": "principal"
+    }
+   ]
+  },
+  {
+   "id": "naval_costera-germany-27",
+   "modo": "naval_costera",
+   "nacion": "germany",
+   "titulo": "Lanchas y fragatas alemanas",
+   "estilo": "Torpedos",
+   "descripcion": "Mezcla de lanchas torpederas y fragatas para dominar los puntos de captura.",
+   "consejos": [
+    "Lanza los torpedos en abanico a los grupos de barcos.",
+    "La Köln aguanta mucho más que una lancha: úsala para capturar."
+   ],
+   "vehiculos": [
+    {
+     "id": "germ_frigate_koln",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_type153_pfeil",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_pr_206",
+     "rol": "principal"
+    },
+    {
+     "id": "germ_escort_typem1935",
+     "rol": "apoyo"
+    },
+    {
+     "id": "germ_type140_jaguar",
+     "rol": "principal"
+    }
+   ]
+  },
+  {
+   "id": "helis-usa-28",
+   "modo": "helis",
+   "nacion": "usa",
+   "titulo": "Apache y Cobra",
+   "estilo": "Misiles",
+   "descripcion": "Helicópteros con Hellfire y radar para cazar blindados desde lejos.",
+   "consejos": [
+    "Quédate detrás de colinas y asómate solo para disparar.",
+    "Lleva Stinger contra otros helicópteros."
+   ],
+   "vehiculos": [
+    {
+     "id": "ah_64e",
+     "rol": "heli"
+    },
+    {
+     "id": "ah_1z",
+     "rol": "heli"
+    },
+    {
+     "id": "ah_64d",
+     "rol": "heli"
+    }
+   ]
+  },
+  {
+   "id": "helis-ussr-29",
+   "modo": "helis",
+   "nacion": "ussr",
+   "titulo": "Cazadores rusos",
+   "estilo": "Misiles",
+   "descripcion": "Mi-28 y Ka-52 con misiles de largo alcance y gran blindaje.",
+   "consejos": [
+    "El Ka-52 no tiene rotor de cola: es muy difícil de derribar con un solo impacto."
+   ],
+   "vehiculos": [
+    {
+     "id": "mi_28nm",
+     "rol": "heli"
+    },
+    {
+     "id": "ka_52",
+     "rol": "heli"
+    },
+    {
+     "id": "mi_28n",
+     "rol": "heli"
+    }
+   ]
+  },
+  {
+   "id": "helis-france-30",
+   "modo": "helis",
+   "nacion": "france",
+   "titulo": "Tigres franceses",
+   "estilo": "Misiles",
+   "descripcion": "Los Tiger HAD tienen misiles aire-aire y aire-tierra muy buenos.",
+   "consejos": [
+    "Los Mistral son excelentes contra otros helicópteros."
+   ],
+   "vehiculos": [
+    {
+     "id": "tiger_had_block2_france",
+     "rol": "heli"
+    },
+    {
+     "id": "tiger_had_france",
+     "rol": "heli"
+    },
+    {
+     "id": "tiger_hac_france",
+     "rol": "heli"
+    }
+   ]
+  }
+ ]
+}

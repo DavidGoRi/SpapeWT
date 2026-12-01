@@ -1,0 +1,103 @@
+{
+ "actualizado": "2026-12-01T18:31:10Z",
+ "ultima_actualizacion_mayor": "2026-11-11",
+ "vehiculos": [
+  {
+   "clave": "leoparda3a1",
+   "nombre": "Leopard A3A1",
+   "tipo": "MBT",
+   "nacion": "germany",
+   "rango": 5,
+   "fecha": "2026-12-01",
+   "noticia": 10352,
+   "url": "https://warthunder.com/en/news/10352-development-work-in-progress-leopard-a3a1-en",
+   "titulo": "Work-In-Progress: Leopard A3A1",
+   "resumen": "Say hallo to a new early Leopard! It’s about time a new MBT joined the lineup in Rank V, and you can look forward to playing it in the next major update!",
+   "vistazo": [
+    "New welded turret",
+    "Fully stabilized",
+    "High mobility",
+    "No APFSDS ammo"
+   ],
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2026/12_December/Leopard/turret_wire_940_4371a4ba1337e30ca64316f1005396f8.jpg",
+   "miniatura": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/Anonce_turret_wire_a44d503ebee2b587f298da0f8ef47c87_519x293_26566687fdacd4598d309e50edeaa288.jpg",
+   "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/leopard_1a3_a5a7eb85721cea975a18623232a566d5.mp4",
+   "en_juego": null,
+   "estado": "wip",
+   "evento": false
+  },
+  {
+   "clave": "ussjuneau",
+   "nombre": "USS Juneau",
+   "tipo": "Light Cruiser",
+   "nacion": "usa",
+   "rango": 4,
+   "fecha": "2026-12-01",
+   "noticia": 10349,
+   "url": "https://warthunder.com/en/news/10349-development-uss-juneau-claa-119-anti-air-avenger-en",
+   "titulo": "USS Juneau (CLAA-119): Anti-Air Avenger",
+   "resumen": "Please welcome USS Juneau! This classic and versatile light cruiser will be making her way to War Thunder in the next major update",
+   "vistazo": [
+    "Rapid-fire 127 mm guns",
+    "Well-protected magazines",
+    "Great anti-air performance",
+    "Low penetration power"
+   ],
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2026/12_December/USS_Juneau/940x530_01_cruiser_juneau_class_98292997565ae40fe7a9f8ba63fd8b1c.jpg",
+   "miniatura": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_cruiser_juneau_class_cf18c8a778020317751bbfd91443ba3d_519x293_86d6150832d9ea6ee1baa7254dc0c137.jpg",
+   "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/uss_juneau_f8330fe634faed4588f904b0e8cb5981.mp4",
+   "en_juego": null,
+   "estado": "anunciado",
+   "evento": false
+  },
+  {
+   "clave": "vn20",
+   "nombre": "VN20",
+   "tipo": "Light Tank",
+   "nacion": "china",
+   "rango": 7,
+   "fecha": "2026-11-27",
+   "noticia": 10346,
+   "url": "https://warthunder.com/en/news/10346-development-vn20-a-big-plus-en",
+   "titulo": "VN20: A Big Plus!",
+   "resumen": "Meet the Chinese VN20, arguably the largest and heaviest infantry fighting vehicle in the game!",
+   "vistazo": [
+    "100 mm gun-launcher, 30 mm autocannon, and fire-and-forget missiles",
+    "High level of protection for its class",
+    "Very large dimensions",
+    "Adequate mobility",
+    "Automatic target tracking, laser warning system, and thermal imagers",
+    "Limited gun depression"
+   ],
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2026/11_November/VN20/Updated/940x530_01_vn_20_2b34ad4ff56df4b387b928b95f40ddaa.jpg",
+   "miniatura": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_vn_20_newa8c1d83ba8b9b548e80cb9ac8dbf238f_519x293_2dafd0a1ffed114f71b7b32e5b5397ac.jpg",
+   "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/cn_vn_20_70c243ee404d13b1f17e366571548089.mp4",
+   "en_juego": null,
+   "estado": "anunciado",
+   "evento": false
+  },
+  {
+   "clave": "pce842",
+   "nombre": "PCE-842",
+   "tipo": "event frigate",
+   "nacion": "usa",
+   "rango": 4,
+   "fecha": "2026-11-18",
+   "noticia": 10338,
+   "url": "https://warthunder.com/en/news/10338-development-pce-842-coastal-defender-en",
+   "titulo": "PCE-842: Coastal Defender",
+   "resumen": "Meet the PCE-842, a true tank of the coastal fleet. She’s a slow ship with excellent firepower, depth charges and the Hedgehog anti-submarine mortar!",
+   "vistazo": [
+    "Wide range of dual-purpose armament",
+    "Versatile selection of anti-sub weaponry",
+    "Low speed"
+   ],
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2026/11_November/PCE842/940x530_news_battleship_pr_h39_85247b52958499db64c8f02a9812b34c.jpg",
+   "miniatura": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_pce_842_class_bfd67a5be31f444a2839c92cb93ed0db_519x293_8a4e42345e60f652770d6f6731131c1e.jpg",
+   "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/us_pce_842_class_46b92a96a080adc67f662e4e77f9d1c4.mp4",
+   "en_juego": "us_pce_842_class",
+   "estado": "en_juego",
+   "evento": false
+  }
+ ]
+}

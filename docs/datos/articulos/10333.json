@@ -1,0 +1,19 @@
+{
+ "id": 10333,
+ "titulo": "Fair Play: November 2026",
+ "fecha": "2026-11-12",
+ "url": "https://warthunder.com/en/news/10333-fair-play-fair-play-november-2026-en",
+ "etiquetas": [
+  "Development",
+  "Fair Play"
+ ],
+ "html": "<div><figure><img src=\"https://staticfiles.warthunder.com/upload/image/0_Artwork_940/Ground/atomic_tank_940px_c740eed8648090cdc2d0f781813d1099.jpg\" alt=\"\" loading=\"lazy\"></figure></div>\r\n\r\n<div><p>Your reports and our anti-cheat systems continue to help us in the fight against cheaters. As is tradition, we’re sharing information about the bans issued since last <a href=\"https://warthunder.com/en/news/10250-fair-play-fair-play-september-2026-en\" target=\"_blank\" rel=\"noopener\">Fair Play</a>. If you want to help rid War Thunder of cheaters and unsportsmanlike players, you can learn how to submit a report and how our anti-cheat system works <a href=\"https://wiki.warthunder.com/mechanics/anticheat\" target=\"_blank\" rel=\"noopener\">on our wiki</a>.</p>\r\n\r\n<h2><strong>Banned accounts</strong></h2>\r\n\r\n<p>Since our last fair play update, we have banned 3,200 accounts that were found to have violated the rules, specifically paragraph 3.2.3 of the <a href=\"https://legal.gaijin.net/termsofservice\" target=\"_blank\" rel=\"noopener\">EULA</a>, namely the automation of gameplay (use of bots) and cheat software.</p>\r\n\r\n<p>Additionally, 258 accounts were banned for a week or longer for intentional teamkilling and griefing, including 17 permanent bans.</p>\r\n\r\n<p>For complete transparency, we will publish <a href=\"https://docs.google.com/spreadsheets/d/e/2PACX-1vSb9OfOUuFsZCv4_nOXdE-okkWblZ0B06X7rIX1bUJr11KsZCiHd1BaHDrBiTvFMRVWH_HAYTUkOdZm/pubhtml?gid=2101791592&amp;single=true\" target=\"_blank\" rel=\"noopener\">the full list of permanently banned players</a>. This list will be available for two weeks following the publication of this article.</p>\r\n\r\n<h2><strong>Recommendations</strong></h2>\r\n\r\n<p>We recommend that you set a strong password for your account and enable two-step authentication in <a href=\"https://login.gaijin.net/en/profile/settings/security/\" target=\"_blank\" rel=\"noopener\">your profile security settings</a>. We have the following 2FA options available: email, SMS, TOTP (<a href=\"https://support.gaijin.net/hc/en-us/articles/360001795258-Gaijin-Pass\" target=\"_blank\" rel=\"noopener\">Gaijin Pass</a>/Google Authenticator).</p>\r\n\r\n<p>We’d also suggest that you turn on 2FA for the email that is linked to your Gaijin account for additional security, as this will protect your account from fraudsters. And remember, don’t use prohibited client modifications and never share your account information with anyone.</p>\r\n\r\n<p>The War Thunder Team</p></div>",
+ "crudo_titulos": [
+  "Banned accounts",
+  "Recommendations"
+ ],
+ "crudo_vistazo": [],
+ "primer_parrafo": "Your reports and our anti-cheat systems continue to help us in the fight against cheaters. As is tradition, we’re sharing information about the bans issued since last Fair Play . If you want to help rid War Thunder of cheaters and unsportsmanlike players, you can learn how to submit a report and how our anti-cheat system works on our wiki .",
+ "primera_imagen": "https://staticfiles.warthunder.com/upload/image/0_Artwork_940/Ground/atomic_tank_940px_c740eed8648090cdc2d0f781813d1099.jpg",
+ "video": ""
+}
