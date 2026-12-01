@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=20261201z">
+<link rel="stylesheet" href="estilos.css?v=20261202b">
 <script>
   // Tema e idioma antes de pintar para que no parpadee
   (function () {
@@ -38,6 +38,7 @@
     <a href="#vehiculos" data-vista="vehiculos"><svg><use href="#i-tanque"/></svg><span data-i18n="nav.vehiculos">Vehículos</span></a>
     <a href="#proximos" data-vista="proximos"><svg><use href="#i-radar"/></svg><span data-i18n="nav.proximos">Próximos</span></a>
     <a href="#lineups" data-vista="lineups"><svg><use href="#i-capas"/></svg><span data-i18n="nav.lineups">Lineups</span></a>
+    <a href="#simulador" data-vista="simulador"><svg><use href="#i-sim"/></svg><span data-i18n="nav.simulador">Simulador</span></a>
   </nav>
   <div class="barra-acciones">
     <button class="boton-icono" id="abrir-busqueda" data-i18n-title="buscar.titulo" title="Buscar (Ctrl+K)" aria-label="Buscar"><svg><use href="#i-lupa"/></svg><kbd>Ctrl K</kbd></button>
@@ -171,6 +172,26 @@
     <div class="rejilla-lineups" id="lu-lista"></div>
     <div class="centinela" id="lu-centinela"></div>
   </section>
+  <!-- SIMULADOR -->
+  <section class="vista" id="vista-simulador" data-vista="simulador" hidden>
+    <div class="cabecera">
+      <div>
+        <h1 data-i18n="nav.simulador">Simulador</h1>
+        <p class="sub" data-i18n="sim.sub">Lineups de tierra y brackets de aire de los modos simulador: cuáles tocan hoy, cuándo cambian y qué vehículos entran.</p>
+      </div>
+    </div>
+    <div class="segmentos" id="sim-modo" role="tablist"></div>
+    <div class="sim-ahora-cont" id="sim-ahora"></div>
+    <div id="sim-calendario"></div>
+    <div id="sim-elegir"></div>
+    <div id="sim-detalle" class="sim-detalle">
+      <div class="sim-detalle-cab"><div id="sim-titulo"></div>
+        <div class="buscador-mini"><svg><use href="#i-lupa"/></svg><input id="sim-buscar" type="search" data-i18n-ph="sim.buscar" placeholder="Buscar en este bracket…" autocomplete="off"></div></div>
+      <div class="chips compactos" id="sim-filtros"></div>
+      <div id="sim-lista"></div>
+      <div id="sim-fuente"></div>
+    </div>
+  </section>
 </main>
 
 <footer class="pie">
@@ -220,11 +241,12 @@
     <symbol id="i-barco" viewBox="0 0 24 24"><path d="M2 14h20l-3 5H5l-3-5Zm3 0V11h4V8h3v3h4v3M12 8V4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-reloj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
     <symbol id="i-misil" viewBox="0 0 24 24"><path d="M5 19l3-3m6.5-10.5L18 2l4 4-3.5 3.5M14.5 5.5l4 4L10 18H6v-4l8.5-8.5ZM4 14l-2 2 2 2M10 20l2 2 2-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sim" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="2.5"/></g></symbol>
     <symbol id="i-dado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/></g><g fill="currentColor"><circle cx="9" cy="9" r="1.4"/><circle cx="15" cy="15" r="1.4"/><circle cx="15" cy="9" r="1.4"/><circle cx="9" cy="15" r="1.4"/></g></symbol>
   </defs>
 </svg>
 
-<script type="module" src="app.js?v=20261201z"></script>
+<script type="module" src="app.js?v=20261202b"></script>
 <!-- kofi-float: botón flotante de donaciones -->
 <a id="kofi-float" href="https://ko-fi.com/davidgmri" target="_blank" rel="noopener" translate="no" title="Apoya mi trabajo con una donación en Ko-fi" aria-label="Apoya mi trabajo con una donación en Ko-fi"><span aria-hidden="true">☕</span> <span class="kofi-t">Donar en Ko-fi</span></a>
 <script>(function(){var a=document.getElementById("kofi-float");if(!a)return;var t=a.querySelector(".kofi-t"),h=document.documentElement;function f(){var en=/^en/i.test(h.lang||"");t.textContent=en?"Donate on Ko-fi":"Donar en Ko-fi";var d=en?"Support my work with a donation on Ko-fi":"Apoya mi trabajo con una donación en Ko-fi";a.title=d;a.setAttribute("aria-label",d)}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]})})();</script>

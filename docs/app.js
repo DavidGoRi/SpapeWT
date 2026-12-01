@@ -1,5 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201z";
+import * as SIM from "./simulador.js?v=20261202b";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202b";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -198,7 +199,7 @@ const D = { noticias: [], vehiculos: [], porId: new Map(), proximos: null, lineu
 /* ====================================================================== */
 /* Navegación                                                             */
 /* ====================================================================== */
-const VISTAS = ["noticias", "vehiculos", "proximos", "lineups"];
+const VISTAS = ["noticias", "vehiculos", "proximos", "lineups", "simulador"];
 let vistaActual = null;
 function moverIndicador() {
   const a = $(".nav a.activo");
@@ -208,7 +209,7 @@ function moverIndicador() {
   ind.style.transform = `translateX(${a.offsetLeft}px)`;
 }
 function tituloVista() {
-  const k = { noticias: "nav.noticias", vehiculos: "nav.vehiculos", proximos: "vista.proximos", lineups: "nav.lineups" }[vistaActual] || "nav.noticias";
+  const k = { noticias: "nav.noticias", vehiculos: "nav.vehiculos", proximos: "vista.proximos", lineups: "nav.lineups", simulador: "nav.simulador" }[vistaActual] || "nav.noticias";
   document.title = `${t(k)} · SpapeWT`;
 }
 function irA() {
@@ -227,6 +228,7 @@ function irA() {
     tituloVista();
     if (v === "vehiculos") Veh.iniciar();
     if (v === "lineups") Lu.iniciar();
+    if (v === "simulador") Sim.iniciar();
   }
   if (vista === "noticia" && param) abrirNoticia(Number(param), false);
   if (vista === "vehiculo" && param) Veh.esperar().then(() => abrirVehiculo(param, false));
@@ -1185,6 +1187,173 @@ function abrirGenerador(modo, nac, br) {
 $("#abrir-generador").addEventListener("click", () => abrirGenerador());
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-generar]"); if (b) { const [m, n, br] = b.dataset.generar.split("|"); abrirGenerador(m, n, br); } });
 
+
+/* ====================================================================== */
+/* SIMULADOR: lineups de tierra y brackets de aire                        */
+/* ====================================================================== */
+const Sim = { modo: leer("sim-modo", "tierra"), sel: null, q: "", cat: "todas", nacion: "todas", montado: false, tierra: null, error: false };
+const hora = (ms) => new Date(ms).toLocaleString(locale(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const diaCorto = (ms) => new Date(ms).toLocaleDateString(locale(), { weekday: "short", day: "numeric", month: "short" });
+function cuentaAtras(hasta) {
+  let s = Math.max(0, Math.floor((hasta - Date.now()) / 1000));
+  const d = Math.floor(s / 86400); s -= d * 86400;
+  const h = Math.floor(s / 3600); s -= h * 3600;
+  const m = Math.floor(s / 60); s -= m * 60;
+  return `${d ? d + "d " : ""}${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+setInterval(() => $$("[data-hasta]").forEach((el) => { el.textContent = cuentaAtras(Number(el.dataset.hasta)); if (Number(el.dataset.hasta) <= Date.now() && Sim.montado) Sim.pintar(); }), 1000);
+
+Sim.iniciar = function () {
+  if (!D.vehiculos.length) return;
+  if (!this.montado) {
+    this.montado = true;
+    $("#sim-buscar").addEventListener("input", (e) => { this.q = norm(e.target.value); this.pintarDetalle(); });
+    $("#vista-simulador").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-sim]");
+      if (c) { this.sel = c.dataset.sim; this.q = ""; $("#sim-buscar").value = ""; this.pintar(); $("#sim-detalle").scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" }); return; }
+      const f = e.target.closest("[data-simcat]");
+      if (f) { this.cat = f.dataset.simcat; this.pintarDetalle(); return; }
+      const nn = e.target.closest("[data-simnac]");
+      if (nn) { this.nacion = nn.dataset.simnac; this.pintarDetalle(); }
+    });
+  }
+  this.pintar();
+};
+Sim.pintar = function () {
+  segmentos($("#sim-modo"), [["tierra", t("sim.tierra")], ["aire", t("sim.aire")]], this.modo, (v) => {
+    this.modo = v; this.sel = null; this.cat = "todas"; this.nacion = "todas"; guardar("sim-modo", v); this.pintar();
+  });
+  if (this.modo === "tierra") this.pintarTierra(); else this.pintarAire();
+  revelar($("#vista-simulador"));
+};
+const etiquetaLineup = (l) => `[${l}]`;
+Sim.pintarTierra = function () {
+  const rot = SIM.rotacionTierra(Date.now(), 7);
+  const ahora = rot[0];
+  if (!this.sel) this.sel = ahora.baja;
+  $("#sim-ahora").innerHTML = [["baja", ahora.baja], ["alta", ahora.alta]].map(([k, l], i) => `
+    <button class="sim-ahora revela ${this.sel === l ? "activa" : ""}" style="--i:${i}" data-sim="${l}">
+      <small>${t(k === "baja" ? "sim.bajaahora" : "sim.altaahora")}</small>
+      <b>${etiquetaLineup(l)}</b>
+      <span class="sim-rango">${this.rangoTierra(l)}</span>
+      <span class="sim-cuenta"><svg><use href="#i-reloj"/></svg>${t("sim.cambia")} <i data-hasta="${ahora.hasta}">${cuentaAtras(ahora.hasta)}</i></span>
+    </button>`).join("");
+  $("#sim-calendario").innerHTML = `<h3 class="seccion-titulo">${t("sim.proximos")}</h3><div class="sim-dias">${rot.map((d, i) => `
+    <div class="sim-dia revela ${i === 0 ? "hoy" : ""}" style="--i:${i}"><small>${i === 0 ? t("sim.hoy") : esc(diaCorto(d.desde))}</small><span>${new Date(d.desde).toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" })}</span>
+      <button class="chip ${this.sel === d.baja ? "activo" : ""}" data-sim="${d.baja}">${etiquetaLineup(d.baja)}</button><button class="chip ${this.sel === d.alta ? "activo" : ""}" data-sim="${d.alta}">${etiquetaLineup(d.alta)}</button></div>`).join("")}</div>`;
+  $("#sim-elegir").innerHTML = `<h3 class="seccion-titulo">${t("sim.todas")}</h3><div class="chips">${SIM.TODAS_TIERRA.map((l, i) => `<button class="chip ${this.sel === l ? "activo" : ""}" style="--i:${i}" data-sim="${l}">${etiquetaLineup(l)} <span class="n">${esc(this.rangoTierra(l, true))}</span></button>`).join("")}</div>`;
+  this.cargarTierra();
+};
+Sim.cargarTierra = async function () {
+  if (this.tierra) { this.pintarDetalle(); return; }
+  $("#sim-lista").innerHTML = Array.from({ length: 8 }, () => `<div class="esqueleto" style="height:120px"></div>`).join("");
+  try {
+    const d = await SIM.listaTierra();
+    this.tierra = this.emparejar(d.v);
+    this.error = false;
+  } catch (e) {
+    this.error = true;
+  }
+  if (this.modo === "tierra") { this.pintarTierra(); }
+};
+/* Empareja la lista comunitaria (nombres en inglés) con nuestros vehículos */
+Sim.emparejar = function (lista) {
+  const idx = new Map();
+  D.vehiculos.filter((v) => !v.oc).forEach((v) => {
+    for (const k of [norm(v.n), norm(v.f)]) { const c = `${v.p}|${k}`; if (!idx.has(c)) idx.set(c, v); }
+  });
+  const miembros = {};
+  SIM.TODAS_TIERRA.forEach((l) => (miembros[l] = []));
+  const vistos = new Set();
+  for (const x of lista) {
+    const v = idx.get(`${x.p}|${norm(x.n)}`) || D.vehiculos.find((y) => y.p === x.p && norm(y.n).startsWith(norm(x.n)) && norm(x.n).length > 3);
+    const ls = x.l.filter((l) => miembros[l]);
+    const avion = ["fighter", "attacker", "bomber"].includes(x.c);
+    // Los aviones entran solos en las lineups bajas según su BR de tierra (salvo que la lista diga otra cosa)
+    if (avion && v && !ls.some((l) => l.endsWith("_1"))) {
+      const b = Lu.brEn(v, "tierra_sb", 2);
+      for (const [l, [lo, hi]] of Object.entries(SIM.BR_AVIONES_BAJAS)) if (b != null && b > lo - 0.1 && b < hi + 0.1) ls.push(l);
+    }
+    for (const l of new Set(ls)) {
+      const clave = `${l}|${v ? v.id : x.n}`;
+      if (vistos.has(clave)) continue;
+      vistos.add(clave);
+      miembros[l].push({ v, n: x.n, p: x.p, c: x.c });
+    }
+  }
+  return miembros;
+};
+Sim.rangoTierra = function (l, corto) {
+  if (!this.tierra) return corto ? "" : "&nbsp;";
+  const bs = this.tierra[l].filter((m) => m.v && m.v.c === "tierra").map((m) => m.v.br[2]).filter((b) => b != null);
+  if (!bs.length) return "";
+  bs.sort((x, y) => x - y);
+  const q = (f) => bs[Math.min(bs.length - 1, Math.max(0, Math.round(f * (bs.length - 1))))];
+  const r = `${brTxt(q(0.03))}–${brTxt(q(0.97))}`;
+  return corto ? r : `BR SB ${r} · ${this.tierra[l].length} ${t("sim.vehiculos")}`;
+};
+Sim.pintarAire = function () {
+  const rot = SIM.rotacionAire();
+  const ahora = rot[0];
+  const tabla = SIM.TABLAS_AIRE[ahora.tabla];
+  if (!this.sel || !this.sel.includes("-")) this.sel = `${tabla[4][0]}-${tabla[4][1]}`;
+  $("#sim-ahora").innerHTML = `<div class="sim-ahora aire revela" style="--i:0"><small>${t("sim.aireahora")}</small>
+      <div class="chips sim-brackets">${tabla.map(([a, b], i) => `<button class="chip ${this.sel === `${a}-${b}` ? "activo" : ""}" style="--i:${i}" data-sim="${a}-${b}">${brTxt(a)}–${brTxt(b)} <span class="n">${this.cuentaAire(a, b)}</span></button>`).join("")}</div>
+      <span class="sim-cuenta"><svg><use href="#i-reloj"/></svg>${t("sim.cambia")} <i data-hasta="${ahora.hasta}">${cuentaAtras(ahora.hasta)}</i> · ${esc(hora(ahora.hasta))}</span></div>`;
+  $("#sim-calendario").innerHTML = `<h3 class="seccion-titulo">${t("sim.proximos")}</h3><div class="sim-periodos">${rot.slice(1).map((pd, i) => `
+    <div class="sim-periodo revela" style="--i:${i}"><small>${esc(diaCorto(pd.desde))} → ${esc(diaCorto(pd.hasta))}</small><div class="chips compactos">${SIM.TABLAS_AIRE[pd.tabla].map(([a, b]) => `<button class="chip ${this.sel === `${a}-${b}` ? "activo" : ""}" data-sim="${a}-${b}">${brTxt(a)}–${brTxt(b)}</button>`).join("")}</div></div>`).join("")}</div>`;
+  $("#sim-elegir").innerHTML = "";
+  this.pintarDetalle();
+};
+const avionesEnBracket = (a, b) => D.vehiculos.filter((v) => v.c === "aviacion" && !v.oc && !v.id.endsWith("_sm") && v.br[2] != null && v.br[2] >= a - 0.01 && v.br[2] <= b + 0.01);
+Sim.cuentaAire = (a, b) => avionesEnBracket(a, b).length;
+
+function tarjetaSim(m, i, sb) {
+  const v = m.v;
+  if (!v) return `<div class="sim-veh sin revela" style="--i:${i % 12}"><div class="sim-veh-img">${silueta("tierra")}</div><div><b>${esc(m.n)}</b><small>${bandera(m.p)}${esc(nacion(m.p))}</small></div></div>`;
+  const b = sb != null ? sb : v.br[2];
+  return `<button class="sim-veh revela" style="--i:${i % 12}" data-veh="${esc(v.id)}" data-o="${v.o}"><div class="sim-veh-img">${silueta(v.c)}<img src="${imgVehiculo(v.id)}" alt="" loading="lazy"></div><div><b>${esc(v.n)}</b><small>${bandera(v.p)}${esc(tipo(v.st[0]))}</small></div><span class="sim-br">${brTxt(b)}</span></button>`;
+}
+Sim.pintarDetalle = function () {
+  const cont = $("#sim-lista");
+  const q = this.q;
+  const filtraCat = (c) => this.cat === "todas" || c === this.cat;
+  if (this.modo === "aire") {
+    const [a, b] = this.sel.split("-").map(Number);
+    let lista = avionesEnBracket(a, b);
+    const nacs = PAISES.filter((p) => lista.some((v) => v.p === p));
+    if (this.nacion !== "todas") lista = lista.filter((v) => v.p === this.nacion);
+    if (q) lista = lista.filter((v) => v._q.includes(q));
+    lista.sort((x, y) => y.br[2] - x.br[2] || x.n.localeCompare(y.n));
+    $("#sim-titulo").innerHTML = `<h2>${t("sim.bracket")} ${brTxt(a)}–${brTxt(b)}</h2><p class="sub">${t("sim.airetxt", { n: num(avionesEnBracket(a, b).length) })}</p>`;
+    $("#sim-filtros").innerHTML = [["todas", t("lu.todas")], ...nacs.map((p) => [p, nacion(p)])].map(([k, x], i) => `<button class="chip ${this.nacion === k ? "activo" : ""}" style="--i:${i}" data-simnac="${k}">${k !== "todas" ? bandera(k) : ""}${esc(x)}</button>`).join("");
+    cont.className = "sim-rejilla";
+    cont.innerHTML = lista.map((v, i) => tarjetaSim({ v }, i)).join("") || `<div class="vacio"><p>${t("sim.vacio")}</p></div>`;
+    $("#sim-fuente").innerHTML = `<p class="sim-nota">${t("sim.notaaire")}</p>`;
+    revelar(cont);
+    return;
+  }
+  const l = this.sel;
+  const alta = SIM.esAlta(l);
+  $("#sim-titulo").innerHTML = `<h2>${t("sim.lineup")} ${etiquetaLineup(l)}</h2><p class="sub">${this.rangoTierra(l)}</p>`;
+  $("#sim-fuente").innerHTML = `<p class="sim-nota">${t("sim.notatierra", { web: `<a href="${SIM.WEB_WTLINEUP}" target="_blank" rel="noopener">WTLineup</a>` })}</p>`;
+  if (this.error) { cont.className = ""; cont.innerHTML = `<div class="vacio"><p>${t("sim.error")}</p><button class="boton" id="sim-reintentar">${t("sim.reintentar")}</button></div>`; $("#sim-reintentar").onclick = () => { this.tierra = null; this.cargarTierra(); }; $("#sim-filtros").innerHTML = ""; return; }
+  if (!this.tierra) return;
+  const cats = { todas: t("lu.todas"), tierra: t("cat.tierra"), aviacion: t("cat.aviacion"), helicopteros: t("cat.helicopteros") };
+  $("#sim-filtros").innerHTML = Object.entries(cats).map(([k, x], i) => `<button class="chip ${this.cat === k ? "activo" : ""}" style="--i:${i}" data-simcat="${k}">${esc(x)}</button>`).join("");
+  const miembros = this.tierra[l].filter((m) => (!q || norm(m.v ? m.v._q : m.n).includes(q) || norm(m.n).includes(q)) && filtraCat(m.v ? m.v.c : m.c === "heli" ? "helicopteros" : ["fighter", "attacker", "bomber"].includes(m.c) ? "aviacion" : "tierra"));
+  const brOrden = (m) => (m.v ? Lu.brEn(m.v, "tierra_sb", 2) ?? 0 : 0);
+  const lado = (eq) => miembros.filter((m) => SIM.equipo(m.p, alta) === eq).sort((x, y) => brOrden(y) - brOrden(x));
+  const azul = lado("azul"), rojo = lado("rojo");
+  const nAzul = alta ? t("sim.otan") : t("sim.eje"), nRojo = alta ? t("sim.pacto") : t("sim.aliados");
+  const banderas = (eq) => PAISES.filter((p) => SIM.equipo(p, alta) === eq).map(bandera).join("");
+  cont.className = "sim-equipos";
+  cont.innerHTML = [["azul", nAzul, azul], ["rojo", nRojo, rojo]].map(([eq, nombre, lista]) => `
+    <div class="sim-equipo ${eq}"><div class="sim-equipo-cab"><b>${esc(nombre)}</b><span class="sim-equipo-banderas">${banderas(eq)}</span><span class="n">${lista.length}</span></div>
+      <div class="sim-rejilla">${lista.map((m, i) => tarjetaSim(m, i, m.v ? Lu.brEn(m.v, "tierra_sb", 2) : null)).join("") || `<p class="arm-vacio">${t("sim.vacio")}</p>`}</div></div>`).join("");
+  revelar(cont);
+};
+
 /* ====================================================================== */
 /* Búsqueda global (Ctrl+K)                                               */
 /* ====================================================================== */
@@ -1255,6 +1424,7 @@ function repintarTodo() {
   if (Veh.montado) { Veh.pintarSegmentos(); Veh.pintarFiltros(); Veh.aplicar(true); }
   if (D.proximos) pintarProximos();
   pintarFechasBR();
+  if (Sim.montado) Sim.pintar();
   if (Lu.montado) { Lu.pintarSegmentos(); Lu.pintar(); }
   requestAnimationFrame(() => { moverIndicador(); $$(".segmentos").forEach(moverPastilla); });
 }
@@ -1310,4 +1480,5 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
   await Promise.all([pNoticias, pVeh, pLu]);
   await cargarProximos();
   if (vistaActual === "lineups") Lu.iniciar();
+  if (vistaActual === "simulador") Sim.iniciar();
 })();
