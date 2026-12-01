@@ -552,3 +552,6 @@ input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); opaci
   #noticias-etiquetas::-webkit-scrollbar, #lu-naciones::-webkit-scrollbar, #prox-filtros::-webkit-scrollbar { display: none; }
 }
 .modal-caja:focus, .modal-caja:focus-visible, .paleta-resultados:focus-visible { outline: none; }
+
+/* El botón de Ko-fi ocupa la esquina: los avisos van encima */
+.avisos { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }

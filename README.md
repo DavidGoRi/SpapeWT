@@ -42,6 +42,20 @@ y abre http://localhost:8642.
 
 Para cambiar las lineups, edita `LINEUPS` en `lineups_fuente.py` y ejecuta `python lineups_fuente.py`.
 
+## Autor
+
+<!-- author-section -->
+Hecho por **David Gómez Rivas**, técnico de soporte IT y sistemas. **Disponible para trabajar** en soporte IT o administración de sistemas (presencial o remoto).
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-David_G%C3%B3mez_Rivas-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/david-gomez-rivas-6026501b7/) [![Email](https://img.shields.io/badge/Email-david.gm.ri%40gmail.com-EA4335?logo=gmail&logoColor=white)](mailto:david.gm.ri@gmail.com) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Ap%C3%B3yame-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/davidgmri)
+
+Si te resulta útil, puedes [invitarme a un café en Ko-fi](https://ko-fi.com/davidgmri). Es totalmente opcional y la web seguirá siendo gratis.
+
+<!-- requests-section -->
+**¿Quieres que arregle o mejore algo?** Escríbeme a [david.gm.ri@gmail.com](mailto:david.gm.ri@gmail.com?subject=%5BSpapeWT%5D%20) indicando **de qué repositorio** se trata (este es **SpapeWT**) y **qué fallo, cambio o mejora** quieres que haga.
+
+Más proyectos en [github.com/DavidGoRi](https://github.com/DavidGoRi).
+
 ## Aviso
 
 Proyecto personal sin ánimo de lucro y no oficial. War Thunder, sus noticias e imágenes son de Gaijin Entertainment; la web solo enlaza a ellas y siempre muestra el enlace a la noticia original.
