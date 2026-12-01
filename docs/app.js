@@ -1,5 +1,5 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201y";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201z";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -712,7 +712,7 @@ function tablaMunicion(opciones, nom, abierta, A) {
     ${sueltos.some((o) => o[2]) ? `<p class="pen-nota">${t("mun.pennota")}</p>` : ""}`;
   }
   if (cintas.length) {
-    h += `<div class="mun-cintas">${cintas.map(([c, bs, pens], k) => `<div class="mun-cinta" style="--i:${k}"><b>${esc(c >= 0 ? nom(c) : t("mun.cinta"))}</b>${pens ? celdaPen(pens) : ""}<span class="mun-seq">${bs.map((b) => `<span class="mun-bala">${iconoProy(A, b)}${tipoChip(b)}</span>`).join("")}</span></div>`).join("")}</div>`;
+    h += `<div class="mun-cintas">${cintas.map(([c, bs, pens], k) => `<div class="mun-cinta" style="--i:${k}"><b>${esc(c >= 0 ? nom(c) : t("mun.cinta"))}</b><span class="mun-seq">${bs.map((b) => `<span class="mun-bala">${iconoProy(A, b)}${tipoChip(b)}</span>`).join("")}</span>${celdaPen(pens)}</div>`).join("")}</div>`;
   }
   const total = sueltos.length + cintas.length;
   return `<details class="mun" ${abierta ? "open" : ""}><summary><svg><use href="#i-flecha"/></svg>${t(cintas.length && !sueltos.length ? "mun.cintas" : "mun.titulo", { n: total })}</summary>${h}</details>`;

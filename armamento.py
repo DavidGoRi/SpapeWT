@@ -38,12 +38,53 @@ CARPETAS = {
     "flota": "aces.vromfs.bin_u/gamedata/units/ships",
 }
 IGNORAR = re.compile(r"dummy|countermeasure|flare|chaff|smoke_grenade|_smoke$|fake|null_weapon|sensor|ircm|laser_designator|targeting_pod|_pod_sight|payloadguns|jato|booster|sepr_tank|^equipment_", re.I)
-VERSION_EXTRACCION = 2
+VERSION_EXTRACCION = 3
 CONTENEDORES = "aces.vromfs.bin_u/gamedata/weapons/containers"
 # Carpetas con los archivos de cada arma (con su munición), por orden de prioridad
 ARMAS_DIRS = ["aces.vromfs.bin_u/gamedata/weapons/groundmodels_weapons", "aces.vromfs.bin_u/gamedata/weapons/navalmodels_weapons",
               "aces.vromfs.bin_u/gamedata/weapons", "aces.vromfs.bin_u/gamedata/weapons/rocketguns"]
 VERSION_MUNICION = 1
+PRESETS = "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets"
+
+
+def extraer_preset(d):
+    """Armas de un archivo de carga (weaponpresets/<carga>.blkx): {clave_con_prefijo: cantidad}."""
+    cuenta = {}
+    def recorrer(o):
+        if isinstance(o, dict):
+            blk = o.get("blk")
+            if isinstance(blk, str) and blk and not o.get("dummy"):
+                b = blk.lower().replace("\\", "/")
+                nombre = b.split("/")[-1].rsplit(".", 1)[0]
+                if "/bombguns/" in b:
+                    pre = "bombguns_"
+                elif "/rocketguns/" in b:
+                    pre = "rocketguns_"
+                elif "/containers/" in b:
+                    pre = "containers_"
+                elif "/torpedoes/" in b or "/torpedoguns/" in b:
+                    pre = "torpedoguns_"
+                elif "drop_tank" in b or "/fuel_tanks/" in b:
+                    pre = "drop_tank_"
+                else:
+                    pre = "weapons_"
+                k = pre + nombre
+                if not IGNORAR.search(k):
+                    if pre == "weapons_":
+                        n = 1  # armas de tubo: una por montaje (las balas no son la cantidad)
+                    else:
+                        bl = o.get("bullets") or 1
+                        n = int(bl) if isinstance(bl, (int, float)) else 1
+                    cuenta[k] = cuenta.get(k, 0) + n
+            for v in o.values():
+                recorrer(v)
+        elif isinstance(o, list):
+            for x in o:
+                recorrer(x)
+    recorrer(d)
+    return cuenta
+
+
 LANZABLES = {  # prefijo de la clave del arma -> carpeta del datamine
     "bombguns_": "aces.vromfs.bin_u/gamedata/weapons/bombguns",
     "rocketguns_": "aces.vromfs.bin_u/gamedata/weapons/rocketguns",
@@ -194,12 +235,23 @@ def pedir(url, binario=False, intentos=4, json_api=False):
             time.sleep(2 + 3 * i)
 
 
+_TREES = {}
+
+
+def _tree(sha):
+    if sha not in _TREES:
+        _TREES[sha] = json.loads(pedir(API + f"git/trees/{sha}", json_api=True))["tree"]
+    return _TREES[sha]
+
+
 def arbol(carpeta):
     """{nombre_en_minúsculas: (ruta, sha)} de una carpeta del datamine."""
-    padre, nombre = carpeta.rsplit("/", 1)
-    listado = json.loads(pedir(API + f"contents/{padre}", json_api=True))
-    sha = next(x["sha"] for x in listado if x["name"] == nombre)
-    t = json.loads(pedir(API + f"git/trees/{sha}", json_api=True))
+    if "raiz" not in _TREES:
+        _TREES["raiz"] = json.loads(pedir(API + "commits/master", json_api=True))["commit"]["tree"]["sha"]
+    sha = _TREES["raiz"]
+    for parte in carpeta.split("/"):
+        sha = next(x["sha"] for x in _tree(sha) if x["path"] == parte and x["type"] == "tree")
+    t = {"tree": _tree(sha)}
     return {x["path"][:-5].lower(): (f"{carpeta}/{x['path']}", x["sha"]) for x in t["tree"] if x["path"].endswith(".blkx")}
 
 
@@ -243,21 +295,27 @@ def extraer_modelo(d):
     for s in _lista(ws):
         if isinstance(s, dict) and s.get("index") == 0:
             _armas_en(s.get("WeaponPreset"), armas)
-    presets = []
+    presets, archivos = [], {}
     for p in _lista((d.get("weapon_presets") or {}).get("preset")):
-        if isinstance(p, dict) and p.get("name") and "default" not in p["name"]:
-            presets.append(p["name"])
-    return {"a": agrupar(armas), "p": presets, "x": VERSION_EXTRACCION}
+        if isinstance(p, dict) and p.get("name"):
+            if "default" not in p["name"]:
+                presets.append(p["name"])
+            if isinstance(p.get("blk"), str):
+                archivos[p["name"].lower()] = p["blk"].split("/")[-1].rsplit(".", 1)[0].lower()
+    return {"a": agrupar(armas), "p": presets, "pp": archivos, "x": VERSION_EXTRACCION}
 
 
-def cargas_avion(w):
-    """De wpcost: cargas (presets con sum_weapons) y armas montables por soporte."""
+def cargas_avion(w, presets=None):
+    """De wpcost: cargas (presets con sum_weapons, o leídas de su archivo) y armas montables por soporte."""
     cargas = []
     for nom, p in (w.get("weapons") or {}).items():
-        if isinstance(p, dict) and isinstance(p.get("sum_weapons"), dict):
-            contenido = [[k, int(v)] for k, v in p["sum_weapons"].items()
+        if not isinstance(p, dict):
+            continue
+        suma = p.get("sum_weapons") if isinstance(p.get("sum_weapons"), dict) else (presets or {}).get(nom.lower())
+        if isinstance(suma, dict) and (isinstance(p.get("sum_weapons"), dict) or "weaponmask" in p or "totalBombRocketMass" in p or nom.lower() in (presets or {})):
+            contenido = [[k, int(v)] for k, v in suma.items()
                          if isinstance(v, (int, float)) and not IGNORAR.search(k) and not k.startswith("drop_tank")]
-            depositos = sum(1 for k in p["sum_weapons"] if k.startswith("drop_tank"))
+            depositos = sum(1 for k in suma if k.startswith("drop_tank"))
             if contenido or depositos:
                 cargas.append({"n": nom, "w": contenido, "dt": depositos})
     soportes = set()
@@ -541,11 +599,50 @@ def generar(vehiculos=None, wpcost=None):
     with open(CACHE, "w", encoding="utf-8") as f:
         json.dump(cache, f, ensure_ascii=False, separators=(",", ":"))
 
+    # Cargas sin lista de armas en wpcost: se leen de su archivo
+    arbol_presets = arbol(PRESETS)
+    pend_p = []
+    archivo_de = {}  # vehículo -> {carga: archivo}
+    for v in vehiculos:
+        if v["c"] in ("aviacion", "helicopteros"):
+            info_m = arboles[CARPETAS[v["c"]]].get(v["id"].lower())
+            modelo = cache.get(info_m[0], {}).get("datos", {}) if info_m else {}
+            mapa = modelo.get("pp", {})
+            archivo_de[v["id"]] = mapa
+            for nom, p in ((wpcost.get(v["id"]) or {}).get("weapons") or {}).items():
+                if isinstance(p, dict) and "sum_weapons" not in p:
+                    arch = mapa.get(nom.lower(), nom.lower())
+                    info = arbol_presets.get(arch)
+                    if info and cache.get("preset:" + arch, {}).get("sha") != info[1]:
+                        pend_p.append((arch, info))
+    pend_p = list(dict.fromkeys(pend_p))
+    log(f"  {len(pend_p)} archivos de carga por descargar")
+    def bajar_p(t):
+        nom, (ruta, sha) = t
+        try:
+            return nom, sha, extraer_preset(json.loads(pedir(RAW + ruta)))
+        except Exception:  # noqa: BLE001
+            return nom, sha, None
+    with cf.ThreadPoolExecutor(max_workers=16) as ex:
+        for nom, sha, d in ex.map(bajar_p, pend_p):
+            if d is not None:
+                cache["preset:" + nom] = {"sha": sha, "datos": d}
+    por_archivo = {k[7:]: v["datos"] for k, v in cache.items() if k.startswith("preset:")}
+    def presets_de(vid):
+        """{nombre de carga: armas} para un vehículo, usando el archivo de cada carga."""
+        mapa = archivo_de.get(vid, {})
+        res = {}
+        for nom in ((wpcost.get(vid) or {}).get("weapons") or {}):
+            arch = mapa.get(nom.lower(), nom.lower())
+            if arch in por_archivo:
+                res[nom.lower()] = por_archivo[arch]
+        return res
+
     # Contenedores que usan las cargas de los aviones
     claves_cont = set()
     for v in vehiculos:
         if v["c"] in ("aviacion", "helicopteros"):
-            cargas, soportes = cargas_avion(wpcost.get(v["id"]) or {})
+            cargas, soportes = cargas_avion(wpcost.get(v["id"]) or {}, presets_de(v["id"]))
             claves_cont.update(k for cg in cargas for k, _ in cg["w"] if k.lower().startswith("containers_"))
             claves_cont.update(k for k in soportes if k.lower().startswith("containers_"))
     conts = resolver_contenedores(claves_cont, cache, arboles[CONTENEDORES])
@@ -605,7 +702,7 @@ def generar(vehiculos=None, wpcost=None):
                         ps.append(nombres.id(p))
                 r["p"] = list(dict.fromkeys(ps))
         if v["c"] in ("aviacion", "helicopteros"):
-            cargas, soportes = cargas_avion(wpcost.get(v["id"]) or {})
+            cargas, soportes = cargas_avion(wpcost.get(v["id"]) or {}, presets_de(v["id"]))
             fijas = {x[0] for x in r.get("a", [])}
             if cargas:
                 r["c"] = []
@@ -628,6 +725,9 @@ def generar(vehiculos=None, wpcost=None):
                 # Un arma que está en todas las cargas (normalmente el cañón) es fija
                 if len(unicas) > 1:
                     comunes = set.intersection(*[{x[0] for x in cg if x[0] != -1} for cg in unicas])
+                    # Solo cañones y ametralladoras pasan a "armas montadas"; las bombas y cohetes siguen siendo carga
+                    comunes = {c for c in comunes if claves_lanz.get(c, "").lower().startswith("weapons_")
+                               or re.search(r"cannon|machine gun|cañón|ametralladora", " ".join(nombres.tabla[c]), re.I)}
                     for c in comunes:
                         n = max(x[1] for cg in unicas for x in cg if x[0] == c)
                         r.setdefault("a", []).append([c, n, 0])

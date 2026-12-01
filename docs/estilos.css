@@ -945,3 +945,14 @@ html.cambiando-idioma main, html.cambiando-idioma .nav { animation: cambio-idiom
   .mun-fila > span:nth-child(6) { order: 3; margin-left: auto; }
   .arm-fichas { grid-template-columns: 1fr; }
 }
+
+/* Filas de las cintas: nombre | secuencia de balas | penetración */
+.mun-cinta { display: grid; grid-template-columns: minmax(90px, 140px) minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.mun-cinta b { min-width: 0; }
+.mun-cinta .pen { margin-left: 0; justify-self: end; }
+@media (max-width: 640px) {
+  .mun-cinta { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n p" "s s"; row-gap: 6px; }
+  .mun-cinta b { grid-area: n; flex-basis: auto; }
+  .mun-cinta .pen { grid-area: p; }
+  .mun-cinta .mun-seq { grid-area: s; }
+}
