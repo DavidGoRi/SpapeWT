@@ -538,7 +538,7 @@ CARACTERISTICAS = {"has_aps": "APS", "scout": "Explorador", "carrier_take_off": 
 
 def quitar_simbolos(nombre):
     """El juego marca los vehículos con glifos propios (▄ ◍ ◄ ◔ ◊…) que la web no puede dibujar."""
-    n = re.sub(r"[▀-➿-←-⇿]", "", nombre or "")
+    n = re.sub("[▀-➿-←-⇿␀-␿⋠-⋿]", "", nombre or "")
     return re.sub(r"\s+", " ", n).strip()
 
 

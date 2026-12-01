@@ -1,5 +1,5 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201d";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -827,12 +827,32 @@ Lu.brDe = function (id, modoKey) {
   if (modoKey.startsWith("tierra") && v.c === "aviacion" && Array.isArray(v.brt) && v.brt[m.i] != null) return v.brt[m.i];
   return v.br[m.i];
 };
+/* BR del vehículo en el modo i (0 AB, 1 RB, 2 SB) dentro de un tipo de batalla: en tierra, los aviones usan su BR de tierra */
+Lu.brEn = function (v, modoKey, i) {
+  if (modoKey.startsWith("tierra") && v.c === "aviacion" && Array.isArray(v.brt) && v.brt[i] != null) return v.brt[i];
+  return v.br[i];
+};
+Lu.filaTres = function (brs, sel) {
+  return `<span class="lu-tres">${MODOS_BR.map((m, i) => `<span class="${i === sel ? "sel" : ""}"><i>${m}</i>${brTxt(brs[i])}</span>`).join("")}</span>`;
+};
 Lu.tarjetaVeh = function (it, modoKey, tope, i) {
   const v = D.porId.get(it.id);
   if (!v) return "";
   const b = this.brDe(it.id, modoKey);
   const fuera = tope != null && b != null && b < tope - 1.01;
-  return `<button class="lu-v ${fuera ? "fuera" : ""}" style="--i:${i}" data-veh="${esc(v.id)}" title="${esc(v.f)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span>${esc(v.n)}</span><small>${esc(rol(it.rol))}<b>${brTxt(b)}</b></small></button>`;
+  const sel = D.lineups.modos[modoKey]?.i ?? 1;
+  return `<button class="lu-v ${fuera ? "fuera" : ""}" style="--i:${i}" data-veh="${esc(v.id)}" title="${esc(v.f)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span>${esc(v.n)}</span><small>${esc(rol(it.rol))}</small>${this.filaTres([0, 1, 2].map((k) => this.brEn(v, modoKey, k)), sel)}</button>`;
+};
+Lu.cabeceraTres = function (items, modoKey) {
+  const vs = items.map((x) => D.porId.get(x.id)).filter(Boolean);
+  if (!vs.length) return "";
+  const sel = D.lineups.modos[modoKey]?.i ?? 1;
+  return `<div class="lu-cab-tres">${MODOS_BR.map((m, i) => {
+    const bs = vs.map((v) => this.brEn(v, modoKey, i)).filter((b) => b != null);
+    if (!bs.length) return "";
+    const hi = Math.max(...bs), lo = Math.min(...bs);
+    return `<span class="${i === sel ? "sel" : ""}"><small>${m}</small><b>${brTxt(hi)}</b>${lo !== hi ? `<em>${t("lu.desde", { b: brTxt(lo) })}</em>` : ""}</span>`;
+  }).join("")}</div>`;
 };
 Lu.pintar = function () {
   const todas = D.lineups.lineups.filter((l) => l.modo === this.modo);
@@ -849,6 +869,7 @@ Lu.pintar = function () {
     return `<article class="lineup revela" style="--i:${i % 6}" data-id="${esc(l.id)}">
       <div class="lineup-cab">${bandera(l.nacion)}<div><h3>${esc(luTexto(l, "titulo"))}</h3><div class="meta"><span>${esc(nacion(l.nacion))}</span><span class="pildora">${esc(luTexto(l, "estilo"))}</span><span>${t("lu.vehiculos", { n: l.vehiculos.length })}</span></div></div>
         <div class="lineup-br"><small>BR ${esc(corto)}</small><b>${brTxt(tope)}</b><small>${min != null && min !== tope ? t("lu.desde", { b: brTxt(min) }) : ""}</small></div></div>
+      ${this.cabeceraTres(l.vehiculos, l.modo)}
       <p>${esc(luTexto(l, "descripcion"))}</p>
       <div class="lineup-vehiculos">${l.vehiculos.map((x, j) => this.tarjetaVeh(x, l.modo, desfase ? tope : null, j)).join("")}</div>
       ${desfase ? `<p class="aviso-br">${t("lu.desfase")}</p>` : ""}
@@ -906,6 +927,7 @@ function pintarGenerador() {
   const brs = elegidos.map((x) => Lu.brDe(x.id, Gen.modo));
   $("#gen-resultado").innerHTML = elegidos.length
     ? `<div class="lineup"><div class="lineup-cab">${bandera(Gen.nacion)}<div><h3>${t("gen.generada", { p: esc(nacion(Gen.nacion)) })}</h3><div class="meta"><span>${esc(modoNombre(Gen.modo))}</span><span>${t("lu.vehiculos", { n: elegidos.length })}</span></div></div><div class="lineup-br"><small>BR ${corto}</small><b>${brTxt(Math.max(...brs))}</b><small>${t("lu.desde", { b: brTxt(Math.min(...brs)) })}</small></div></div>
+       ${Lu.cabeceraTres(elegidos, Gen.modo)}
        <div class="lineup-vehiculos">${elegidos.map((x, i) => Lu.tarjetaVeh(x, Gen.modo, null, i)).join("")}</div></div>`
     : `<div class="vacio"><svg><use href="#i-radar"/></svg><p>${t("gen.vacio", { p: esc(nacion(Gen.nacion)) })}</p></div>`;
 }
