@@ -1,5 +1,5 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201p";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261201r";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -689,6 +689,37 @@ Veh.pintarMas = function () {
   revelar($("#veh-lista"));
 };
 
+/* Armamento (se carga la primera vez que se abre una ficha) */
+let promArmamento = null;
+const cargarArmamento = () => (promArmamento ||= cargarJSON("datos/armamento.json", false).catch(() => ({ n: [], v: {} })));
+async function pintarArmamento(v) {
+  const A = await cargarArmamento();
+  const cont = $(`#ficha-armamento[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  const r = A.v[v.id];
+  const nom = (i) => (i === -1 ? t("arm.deposito") : (A.n[i] || ["?", "?"])[L === "es" ? 1 : 0]);
+  if (!r) { cont.innerHTML = `<h3 class="seccion-titulo">${t("arm.titulo")}</h3><p class="arm-vacio">${t("arm.sin")}</p>`; return; }
+  const partes = [];
+  if (r.a?.length) {
+    partes.push(`<div class="arm-bloque" style="--i:0"><h4>${t("arm.montadas")}</h4><ul class="arm-lista">${r.a.map(([n, m, b], i) => `<li style="--i:${i}"><span class="arm-num">${m}×</span><span class="arm-nom">${esc(nom(n))}</span>${b ? `<span class="arm-mun">${t("arm.municion", { n: num(b) })}</span>` : ""}</li>`).join("")}</ul></div>`);
+  }
+  if (r.p?.length) {
+    partes.push(`<div class="arm-bloque" style="--i:1"><h4>${t("arm.opcionales")}</h4><div class="chips compactos">${r.p.map((n, i) => `<span class="chip arm-chip" style="--i:${i}">${esc(nom(n))}</span>`).join("")}</div></div>`);
+  }
+  if (r.c?.length) {
+    const max = 6;
+    const fila = (cg, i) => `<li class="arm-carga ${i >= max ? "oculta" : ""}" style="--i:${i % max}">${cg.map(([n, c]) => `<span><b>${c}×</b> ${esc(nom(n))}</span>`).join("")}</li>`;
+    partes.push(`<div class="arm-bloque" style="--i:2"><h4>${t("arm.cargas", { n: r.c.length })}</h4><ul class="arm-cargas">${r.c.map(fila).join("")}</ul>${r.c.length > max ? `<button class="boton arm-mas" data-mas>${t("arm.vertodas", { n: r.c.length })}</button>` : ""}</div>`);
+  }
+  if (r.s?.length) {
+    partes.push(`<div class="arm-bloque" style="--i:3"><h4>${t("arm.soportes", { n: r.s.length })}</h4><div class="chips compactos">${r.s.map((n, i) => `<span class="chip arm-chip" style="--i:${i % 20}">${esc(nom(n))}</span>`).join("")}</div></div>`);
+  }
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("arm.titulo")}</h3>${partes.join("") || `<p class="arm-vacio">${t("arm.sin")}</p>`}`;
+  $("[data-mas]", cont)?.addEventListener("click", (e) => {
+    $$(".arm-carga.oculta", cont).forEach((x) => x.classList.remove("oculta"));
+    e.currentTarget.remove();
+  });
+}
 function abrirVehiculo(id, conHash = true) {
   const v = D.porId.get(id);
   if (!v) return;
@@ -733,11 +764,13 @@ function abrirVehiculo(id, conHash = true) {
       </div>
     </div>
     <div class="datos-tabla">${datos.map(([a, x], i) => `<div class="dato" style="--i:${i}"><small>${a}</small><b>${x}</b></div>`).join("")}</div>
+    <div id="ficha-armamento" data-id="${esc(v.id)}"><h3 class="seccion-titulo">${t("arm.titulo")}</h3><div class="esqueleto" style="height:90px;border-radius:12px"></div></div>
     ${enLineups.length ? `<h3 class="seccion-titulo">${t("d.enlineups")}</h3><div class="chips">${enLineups.map((l, i) => `<button class="chip" style="--i:${i}" data-lineup="${esc(l.id)}">${bandera(l.nacion)}${esc(luTexto(l, "titulo"))}</button>`).join("")}</div>` : ""}
     <div class="lector-acciones"><button class="boton" data-lineups-veh="${esc(v.id)}"><svg><use href="#i-capas"/></svg>${t("d.verlineups")}</button></div>
     ${parecidos.length ? `<h3 class="seccion-titulo">${t("d.parecidos", { p: esc(nacion(v.p)) })}</h3><div class="mini-lista">${parecidos.map((x, i) => `<button class="mini" style="--i:${i}" data-veh="${esc(x.id)}"><img src="${imgVehiculo(x.id)}" alt="" loading="lazy"><span>${esc(x.n)} <small>${brTxt(x.br[1])}</small></span></button>`).join("")}</div>` : ""}
   </div>`, { hash: conHash ? `#vehiculo/${v.id}` : undefined });
   if (!conHash && hashAntesModal == null) hashAntesModal = "#vehiculos";
+  pintarArmamento(v);
   $("#ficha-fav").onclick = (e) => {
     if (Veh.favoritos.has(v.id)) Veh.favoritos.delete(v.id); else Veh.favoritos.add(v.id);
     guardar("favoritos", [...Veh.favoritos]);

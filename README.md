@@ -3,7 +3,7 @@
 Web personal de War Thunder, en **español o inglés** (botón ES/EN arriba), con:
 
 - **Noticias** de [warthunder.com/en/news](https://warthunder.com/en/news/) (salen antes en inglés): en español se muestran **traducidas automáticamente**, con el artículo completo dentro de la web y un botón para ver el original, filtros por categoría, búsqueda y aviso cuando sale una noticia nueva.
-- **Vehículos**: los ~3000 vehículos del juego por apartado (tierra, aviación, helicópteros, flota costera y de altura) con sus **tres BR (AB / RB / SB)** a la vista, el BR distinto en batallas de tierra y navales de los aviones que lo tienen, el **BR según el armamento** (armas que suben el BR si las llevas a la batalla) y aviso de los BR que han cambiado, y filtros por nación, BR, rango, tipo, cómo se consigue (árbol, premium, escuadrón, evento), características (APS, VTOL…), recientes, favoritos y subárboles. Ficha con BR, precios, reparación, multiplicadores, blindaje y vehículos parecidos.
+- **Vehículos**: los ~3000 vehículos del juego por apartado (tierra, aviación, helicópteros, flota costera y de altura) con sus **tres BR (AB / RB / SB)** a la vista, el BR distinto en batallas de tierra y navales de los aviones que lo tienen, el **BR según el armamento** (armas que suben el BR si las llevas a la batalla) y aviso de los BR que han cambiado, y filtros por nación, BR, rango, tipo, cómo se consigue (árbol, premium, escuadrón, evento), características (APS, VTOL…), recientes, favoritos y subárboles. Ficha con BR, precios, reparación, multiplicadores, blindaje, **armamento** (armas montadas con su munición, cargas disponibles y armas que se pueden montar en cada soporte) y vehículos parecidos.
 - **Próximos**: los vehículos anunciados en los dev blogs que todavía no están en el juego (se detectan solos).
 - **Lineups**: más de 5000, cientos en cada modo (tierra, aire, naval y helicópteros en AB/RB/SB), para cada nación y BR, en versiones solo árbol, con premium, blindaje, movilidad, cazas, ataque…; más 31 revisadas a mano (★) y un generador.
 
@@ -15,6 +15,7 @@ Las noticias se actualizan solas cada 15 minutos y los vehículos y sus BR **una
 |---|---|
 | `actualizar.py` | Descarga noticias, artículos, próximos vehículos y vehículos (solo biblioteca estándar de Python). Escribe en `docs/datos/`. |
 | `traductor.py` | Traduce al español cada noticia nueva (título, resumen y artículo) con el traductor gratuito de Google, sin clave. Protege los nombres de los vehículos y guarda una caché en `traducciones.json`. |
+| `armamento.py` | Saca el armamento de los 3342 vehículos de sus archivos de modelo del datamine (con caché por archivo: solo baja los que cambian) y traduce los nombres con el archivo de idiomas del juego. |
 | `lineups_auto.py` | Genera cientos de lineups por modo con reglas (1.0 de BR, variedad de tipos, antiaéreo y apoyo aéreo en tierra). Se rehacen cuando cambian los vehículos. |
 | `lineups_fuente.py` | Lineups recomendadas escritas con nombres; las convierte a IDs del juego y avisa si alguna deja de existir. |
 | `.github/workflows/actualizar.yml` | Ejecuta `actualizar.py` cada 15 min y guarda los cambios. Solo hace commit si hay novedades. |

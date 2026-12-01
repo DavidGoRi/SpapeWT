@@ -59,6 +59,9 @@ export const TEXTOS = {
     "f.armamento": "BR distinta según armamento", "a.armamento": "BR según armamento",
     "lu.buscar": "Buscar por vehículo…", "lu.brdesde": "BR desde", "lu.brhasta": "hasta", "lu.cuenta": "lineups", "lu.brcualquiera": "Cualquiera",
     "lu.recomendada": "Recomendada", "lu.recomendadas": "Recomendadas", "d.verlineups": "Ver lineups con este vehículo",
+    "arm.titulo": "Armamento", "arm.montadas": "Armas montadas", "arm.municion": "{n} proyectiles", "arm.opcionales": "Cargas opcionales",
+    "arm.cargas": "Cargas disponibles ({n})", "arm.vertodas": "Ver las {n} cargas", "arm.soportes": "Armas que se pueden montar en los soportes ({n})",
+    "arm.deposito": "depósito de combustible", "arm.sin": "Este vehículo no lleva armamento propio.",
     "ahora": "hace un momento",
   },
   en: {
@@ -120,6 +123,9 @@ export const TEXTOS = {
     "f.armamento": "BR changes with loadout", "a.armamento": "Loadout BR",
     "lu.buscar": "Search by vehicle…", "lu.brdesde": "BR from", "lu.brhasta": "to", "lu.cuenta": "lineups", "lu.brcualquiera": "Any",
     "lu.recomendada": "Recommended", "lu.recomendadas": "Recommended", "d.verlineups": "See lineups with this vehicle",
+    "arm.titulo": "Armament", "arm.montadas": "Mounted weapons", "arm.municion": "{n} rounds", "arm.opcionales": "Optional loadouts",
+    "arm.cargas": "Available loadouts ({n})", "arm.vertodas": "See all {n} loadouts", "arm.soportes": "Weapons that can be mounted on pylons ({n})",
+    "arm.deposito": "drop tank", "arm.sin": "This vehicle has no armament of its own.",
     "ahora": "just now",
   },
 };

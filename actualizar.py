@@ -745,6 +745,11 @@ def actualizar_vehiculos(forzar=False):
         "vehiculos": lista,
     }, compacto=True)
     log(f"  {len(lista)} vehículos (versión del juego {version}); {cambios} con BR cambiada")
+    try:
+        import armamento
+        armamento.generar(lista, wpcost)
+    except Exception as e:  # noqa: BLE001
+        log(f"  ERROR armamento: {e}")
     return lista
 
 

@@ -798,3 +798,47 @@ html.cambiando-idioma main, html.cambiando-idioma .nav { animation: cambio-idiom
 .desborda-izq { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px); mask-image: linear-gradient(90deg, transparent, #000 48px); }
 .desborda-der.desborda-izq { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
 .lu-barra .selector span { white-space: nowrap; }
+
+/* ===================== Armamento en la ficha ===================== */
+#ficha-armamento { margin-top: 4px; }
+.arm-bloque { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: var(--superficie-2); border: 1px solid var(--borde); animation: subir .5s var(--curva) both; animation-delay: calc(var(--i) * 80ms); }
+.arm-bloque h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--texto-3); }
+.arm-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.arm-lista li { display: flex; align-items: baseline; gap: 10px; padding: 7px 10px; border-radius: 10px; background: var(--superficie); border: 1px solid var(--borde); animation: subir .4s var(--curva) both; animation-delay: calc(var(--i) * 40ms + .1s); }
+.arm-num { font-weight: 800; color: var(--acento); min-width: 26px; font-variant-numeric: tabular-nums; }
+.arm-nom { font-weight: 600; flex: 1; min-width: 0; }
+.arm-mun { font-size: 12px; color: var(--texto-3); white-space: nowrap; }
+.arm-cargas { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.arm-carga { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 12px; border-radius: 10px; background: var(--superficie); border: 1px solid var(--borde); border-left: 3px solid var(--acento); font-size: 13.5px; animation: subir .4s var(--curva) both; animation-delay: calc(var(--i) * 40ms + .1s); }
+.arm-carga b { color: var(--acento); font-variant-numeric: tabular-nums; }
+.arm-carga.oculta { display: none; }
+.arm-mas { margin-top: 10px; }
+.arm-chip { cursor: default; }
+.arm-vacio { color: var(--texto-3); font-size: 14px; margin: 0; }
+
+/* ===================== Ficha del vehículo en móvil ===================== */
+.mini-lista { scrollbar-width: none; }
+.mini-lista::-webkit-scrollbar { display: none; }
+@media (max-width: 640px) {
+  .ficha-cab { gap: 14px; }
+  .ficha-img { aspect-ratio: 16 / 9; border-radius: 14px; }
+  .ficha h2 { font-size: 24px; margin-top: 4px; }
+  .ficha .completo { font-size: 12.5px; margin-bottom: 8px; }
+  .br-tabla { gap: 6px; margin: 10px 0; }
+  .br-tabla div { padding: 8px 6px; border-radius: 10px; }
+  .br-tabla b { font-size: 19px; }
+  .br-sub { margin-top: 6px; font-size: 11px; }
+  .brc { padding: 9px 10px; }
+  .brc-br { gap: 8px; width: 100%; justify-content: space-between; }
+  .ficha .lector-acciones .boton { flex: 1 1 auto; justify-content: center; }
+  .datos-tabla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
+  .dato { padding: 9px 11px; border-radius: 10px; }
+  .dato small { font-size: 11px; }
+  .dato b { font-size: 13.5px; overflow-wrap: anywhere; }
+  .seccion-titulo { margin: 22px 0 10px; font-size: 12px; }
+  .arm-bloque { padding: 12px; }
+  .arm-lista li { flex-wrap: wrap; gap: 2px 8px; }
+  .arm-mun { flex-basis: 100%; padding-left: 34px; white-space: normal; }
+  .arm-carga { font-size: 13px; gap: 3px 10px; }
+  .mini { flex-basis: 128px; }
+}
