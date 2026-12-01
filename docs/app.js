@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261202d";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202d";
+import * as SIM from "./simulador.js?v=20261202h";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202h";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -154,7 +154,7 @@ function segmentos(cont, opciones, actual, alCambiar) {
   };
 }
 /* Marca las barras que se desplazan de lado para mostrar un degradado en el borde */
-const BARRAS_DESPL = "#lu-modos, #veh-categorias, #noticias-etiquetas, #lu-naciones, #lu-variantes, #prox-filtros";
+const BARRAS_DESPL = "#arm-modo, #sim-modo, #arm-clases, #lu-modos, #veh-categorias, #noticias-etiquetas, #lu-naciones, #lu-variantes, #prox-filtros";
 function marcarDesborde(el) {
   if (!el) return;
   const hay = el.scrollWidth > el.clientWidth + 2;
@@ -199,7 +199,7 @@ const D = { noticias: [], vehiculos: [], porId: new Map(), proximos: null, lineu
 /* ====================================================================== */
 /* Navegación                                                             */
 /* ====================================================================== */
-const VISTAS = ["noticias", "vehiculos", "proximos", "lineups", "simulador"];
+const VISTAS = ["noticias", "vehiculos", "armamento", "proximos", "lineups", "simulador"];
 let vistaActual = null;
 function moverIndicador() {
   const a = $(".nav a.activo");
@@ -209,7 +209,7 @@ function moverIndicador() {
   ind.style.transform = `translateX(${a.offsetLeft}px)`;
 }
 function tituloVista() {
-  const k = { noticias: "nav.noticias", vehiculos: "nav.vehiculos", proximos: "vista.proximos", lineups: "nav.lineups", simulador: "nav.simulador" }[vistaActual] || "nav.noticias";
+  const k = { noticias: "nav.noticias", vehiculos: "nav.vehiculos", proximos: "vista.proximos", lineups: "nav.lineups", simulador: "nav.simulador", armamento: "nav.armamento" }[vistaActual] || "nav.noticias";
   document.title = `${t(k)} · SpapeWT`;
 }
 function irA() {
@@ -229,6 +229,7 @@ function irA() {
     if (v === "vehiculos") Veh.iniciar();
     if (v === "lineups") Lu.iniciar();
     if (v === "simulador") Sim.iniciar();
+    if (v === "armamento") Arm.iniciar();
   }
   if (vista === "noticia" && param) abrirNoticia(Number(param), false);
   if (vista === "vehiculo" && param) Veh.esperar().then(() => abrirVehiculo(param, false));
@@ -1213,6 +1214,8 @@ Sim.iniciar = function () {
       if (c) { this.sel = c.dataset.sim; this.q = ""; $("#sim-buscar").value = ""; this.pintar(); $("#sim-detalle").scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" }); return; }
       const f = e.target.closest("[data-simcat]");
       if (f) { this.cat = f.dataset.simcat; this.pintarDetalle(); return; }
+      const ld = e.target.closest("[data-simlado]");
+      if (ld) { this.lado = ld.dataset.simlado; this.pintarDetalle(); return; }
       const nn = e.target.closest("[data-simnac]");
       if (nn) { this.nacion = nn.dataset.simnac; this.pintarDetalle(); }
     });
@@ -1347,12 +1350,205 @@ Sim.pintarDetalle = function () {
   const azul = lado("azul"), rojo = lado("rojo");
   const nAzul = alta ? t("sim.otan") : t("sim.eje"), nRojo = alta ? t("sim.pacto") : t("sim.aliados");
   const banderas = (eq) => PAISES.filter((p) => SIM.equipo(p, alta) === eq).map(bandera).join("");
-  cont.className = "sim-equipos";
-  cont.innerHTML = [["azul", nAzul, azul], ["rojo", nRojo, rojo]].map(([eq, nombre, lista]) => `
+  cont.className = `sim-equipos ver-${this.lado || "azul"}`;
+  cont.innerHTML = `<div class="sim-lados"><button class="${(this.lado || "azul") === "azul" ? "activo" : ""}" data-simlado="azul">${esc(nAzul)} <span class="n">${azul.length}</span></button><button class="${this.lado === "rojo" ? "activo" : ""}" data-simlado="rojo">${esc(nRojo)} <span class="n">${rojo.length}</span></button></div>` + [["azul", nAzul, azul], ["rojo", nRojo, rojo]].map(([eq, nombre, lista]) => `
     <div class="sim-equipo ${eq}"><div class="sim-equipo-cab"><b>${esc(nombre)}</b><span class="sim-equipo-banderas">${banderas(eq)}</span><span class="n">${lista.length}</span></div>
       <div class="sim-rejilla">${lista.map((m, i) => tarjetaSim(m, i, m.v ? Lu.brEn(m.v, "tierra_sb", 2) : null)).join("") || `<p class="arm-vacio">${t("sim.vacio")}</p>`}</div></div>`).join("");
   revelar(cont);
 };
+
+
+/* ====================================================================== */
+/* ARMAMENTO: catálogo de toda la munición y las armas                     */
+/* ====================================================================== */
+const Arm = { modo: leer("arm-modo", "tierra"), clase: "todas", tipo: "todas", nacion: "todas", q: "", orden: "pen", lista: [], pintados: 0, montado: false, idx: null };
+const GRUPO = { tierra: "tierra", flota: "naval", costera: "naval", aviacion: "aire", helicopteros: "aire" };
+function claseLanzable(ico, nombre) {
+  const i = (ico || "").toLowerCase(), n = (nombre || "").toLowerCase();
+  if (/torpedo/.test(i + n)) return "torpedos";
+  if (/^ptb|drop/.test(i)) return "depositos";
+  if (/bomb|glide/.test(i)) return "bombas";
+  if (/air_to_air|missile_type|sam\b|^sam|midrange/.test(i)) return "aa";
+  if (/atgm|agm|guided/.test(i) || /\bagm|kh-|hellfire|maverick|vikhr|ataka|shturm|9m1/.test(n)) return "ag";
+  if (/rocket|nar_/.test(i)) return "cohetes";
+  if (/machine_gun/.test(i)) return "canones";
+  return "otros";
+}
+Arm.construir = async function () {
+  if (this.idx) return this.idx;
+  const A = await cargarArmamento();
+  const nom = (i) => (i === -1 ? "" : (A.n[i] || ["?", "?"])[L === "es" ? 1 : 0]);
+  const idx = { tierra: new Map(), naval: new Map(), aire: new Map(), A };
+  for (const [vid, r] of Object.entries(A.v)) {
+    const v = D.porId.get(vid);
+    if (!v || v.oc) continue;
+    const g = GRUPO[v.c];
+    const M = idx[g];
+    for (const a of r.a || []) {
+      const opciones = a.length > 3 ? a[3] : [];
+      const cintas = opciones.filter((op) => op[0] >= 0);
+      for (const op of opciones.filter((o) => o[0] < 0)) {
+        const b = op[1][0];
+        const k = `p|${b[0]}|${b[1]}|${b[3]}`;
+        let it = M.get(k);
+        if (!it) M.set(k, (it = { k, clase: "proy", n: b[0], t: b[1], tl: b[2], cal: b[3], vel: b[4], masa: b[5], exp: b[6], ico: b[7], pen: op[2] || null, usos: new Set(), armas: new Set() }));
+        if (!it.pen && op[2]) it.pen = op[2];
+        it.usos.add(vid); it.armas.add(a[0]);
+      }
+      if (cintas.length) {
+        const k = `c|${a[0]}`;
+        let it = M.get(k);
+        if (!it) M.set(k, (it = { k, clase: "auto", arma: a[0], cal: cintas[0][1][0][3], vel: cintas[0][1][0][4], cintas: new Map(), usos: new Set(), pen: null }));
+        for (const op of cintas) {
+          const ck = `${op[0]}|${op[1].map((b) => b[1]).join(",")}`;
+          if (!it.cintas.has(ck)) it.cintas.set(ck, op);
+          if (op[2] && (!it.pen || (op[2][0] || 0) > (it.pen[0] || 0))) it.pen = op[2];
+        }
+        it.usos.add(vid);
+      }
+    }
+    if (g === "aire") {
+      const ids = new Set([...(r.c || []).flatMap((cg) => cg.map((x) => x[0])), ...(r.s || [])].filter((i) => i >= 0));
+      for (const i of ids) {
+        const o = A.o?.[i];
+        const k = `l|${i}`;
+        let it = M.get(k);
+        if (!it) M.set(k, (it = { k, clase: claseLanzable(o?.[0], (A.n[i] || [""])[0]), id: i, ico: o?.[0], masaTxt: o?.[1], stats: o?.[2] || [], usos: new Set() }));
+        it.usos.add(vid);
+      }
+    }
+  }
+  idx.nom = nom;
+  this.idx = idx;
+  return idx;
+};
+const ARM_CLASES = {
+  tierra: ["proy", "auto"], naval: ["proy", "auto"],
+  aire: ["bombas", "cohetes", "aa", "ag", "torpedos", "canones", "auto", "depositos", "otros"],
+};
+Arm.iniciar = async function () {
+  if (!D.vehiculos.length) return;
+  if (!this.montado) {
+    this.montado = true;
+    let tq;
+    $("#arm-buscar").addEventListener("input", (e) => { clearTimeout(tq); tq = setTimeout(() => { this.q = norm(e.target.value); this.aplicar(); }, 150); });
+    $("#arm-orden").addEventListener("change", (e) => { this.orden = e.target.value; this.aplicar(); });
+    $("#vista-armamento").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-armcl]");
+      if (c) { this.clase = c.dataset.armcl; this.tipo = "todas"; this.aplicar(); return; }
+      const tp = e.target.closest("[data-armtipo]");
+      if (tp) { this.tipo = tp.dataset.armtipo; this.aplicar(); return; }
+      const nc = e.target.closest("[data-armnac]");
+      if (nc) { this.nacion = nc.dataset.armnac; this.aplicar(); return; }
+      const it = e.target.closest("[data-armit]");
+      if (it) abrirArma(it.dataset.armit);
+    });
+    new IntersectionObserver((ents) => { if (ents[0].isIntersecting) this.pintarMas(); }, { rootMargin: "700px" }).observe($("#arm-centinela"));
+  }
+  this.pintar();
+};
+Arm.pintar = async function () {
+  segmentos($("#arm-modo"), [["tierra", t("armc.tierra")], ["naval", t("armc.naval")], ["aire", t("armc.aire")]], this.modo, (v) => {
+    this.modo = v; this.clase = "todas"; this.tipo = "todas"; this.nacion = "todas"; guardar("arm-modo", v); this.aplicar();
+  });
+  $("#arm-lista").innerHTML = Array.from({ length: 9 }, () => `<div class="esqueleto" style="height:150px"></div>`).join("");
+  await this.construir();
+  this.aplicar();
+};
+Arm.items = function () { return [...this.idx[this.modo].values()]; };
+Arm.nombre = function (it) {
+  const nom = this.idx.nom;
+  if (it.clase === "proy") { const x = nom(it.n); return x && x !== "?" && x !== nom(it.t) ? x : it.tl >= 0 ? nom(it.tl) : nom(it.t); }
+  if (it.clase === "auto") return nom(it.arma);
+  return nom(it.id);
+};
+Arm.aplicar = function () {
+  if (!this.idx) return;
+  const nom = this.idx.nom;
+  const todos = this.items();
+  // Clases (proyectiles / automáticas / bombas…)
+  const clases = ARM_CLASES[this.modo].filter((c) => todos.some((x) => x.clase === c));
+  $("#arm-clases").innerHTML = [["todas", t("lu.todas"), todos.length], ...clases.map((c) => [c, t(`armc.cl.${c}`), todos.filter((x) => x.clase === c).length])]
+    .map(([k, x, n], i) => `<button class="chip ${this.clase === k ? "activo" : ""}" style="--i:${i}" data-armcl="${k}">${esc(x)} <span class="n">${num(n)}</span></button>`).join("");
+  let lista = todos.filter((x) => this.clase === "todas" || x.clase === this.clase);
+  // Tipos de proyectil (solo para proyectiles)
+  const tipos = {};
+  lista.filter((x) => x.clase === "proy").forEach((x) => { const tt = nom(x.t); tipos[tt] = (tipos[tt] || 0) + 1; });
+  const tiposOrden = Object.entries(tipos).sort((a, b) => b[1] - a[1]).slice(0, 18);
+  $("#arm-tipos").innerHTML = tiposOrden.length > 1 ? [["todas", t("lu.todas")], ...tiposOrden.map(([k]) => [k, k])].map(([k, x], i) => `<button class="chip ${this.tipo === k ? "activo" : ""}" style="--i:${i}" data-armtipo="${esc(k)}">${esc(x)}${tipos[k] ? ` <span class="n">${tipos[k]}</span>` : ""}</button>`).join("") : "";
+  if (this.tipo !== "todas") lista = lista.filter((x) => x.clase === "proy" && nom(x.t) === this.tipo);
+  // Naciones de los vehículos que la usan
+  const nacs = PAISES.filter((p) => lista.some((x) => [...x.usos].some((id) => D.porId.get(id)?.p === p)));
+  $("#arm-naciones").innerHTML = [["todas", t("lu.todas")], ...nacs.map((p) => [p, nacion(p)])].map(([k, x], i) => `<button class="chip ${this.nacion === k ? "activo" : ""}" style="--i:${i}" data-armnac="${k}">${k !== "todas" ? bandera(k) : ""}${esc(x)}</button>`).join("");
+  if (this.nacion !== "todas") lista = lista.filter((x) => [...x.usos].some((id) => D.porId.get(id)?.p === this.nacion));
+  if (this.q) lista = lista.filter((x) => norm(this.nombre(x) + " " + (x.t != null ? nom(x.t) : "") + " " + (x.clase === "proy" ? [...x.armas].map(nom).join(" ") : "")).includes(this.q));
+  const pen0 = (x) => (x.pen ? x.pen[0] || 0 : -1);
+  const cmp = {
+    pen: (a, b) => pen0(b) - pen0(a),
+    cal: (a, b) => (b.cal || 0) - (a.cal || 0),
+    vel: (a, b) => (b.vel || 0) - (a.vel || 0),
+    masa: (a, b) => (b.masa || 0) - (a.masa || 0),
+    exp: (a, b) => (b.exp || 0) - (a.exp || 0),
+    usos: (a, b) => b.usos.size - a.usos.size,
+    nombre: (a, b) => this.nombre(a).localeCompare(this.nombre(b), locale()),
+  }[this.orden] || (() => 0);
+  this.lista = lista.sort((a, b) => cmp(a, b) || b.usos.size - a.usos.size);
+  contar($("#arm-cuenta"), this.lista.length, 400);
+  $("#arm-lista").innerHTML = this.lista.length ? "" : `<div class="vacio"><svg><use href="#i-radar"/></svg><p>${t("sim.vacio")}</p></div>`;
+  this.pintados = 0;
+  this.pintarMas();
+};
+const imgGui = (ico, cls = "") => (ico ? `<img class="${cls}" src="https://static.encyclopedia.warthunder.com/gui_skin/${encodeURIComponent(ico)}.png" alt="" loading="lazy">` : "");
+Arm.tarjeta = function (it, i) {
+  const nom = this.idx.nom, A = this.idx.A;
+  const usos = `<span class="arm-usos"><svg><use href="#i-tanque"/></svg>${num(it.usos.size)}</span>`;
+  if (it.clase === "proy") {
+    return `<button class="arm-card revela" style="--i:${i % 12}" data-armit="${esc(it.k)}">
+      <div class="arm-card-cab">${imgGui(A.i?.[it.ico], "arm-card-ico" + (A.i?.[it.ico]?.startsWith("bullet") ? " bala" : ""))}<div><b>${esc(this.nombre(it))}</b><small><span class="tipo-proy" data-t="${esc(nom(it.t))}">${esc(nom(it.t))}</span> ${it.cal ? `${num(it.cal)} mm` : ""}</small></div>${usos}</div>
+      <div class="arm-card-datos"><span><small>${t("mun.pen")}</small>${celdaPen(it.pen)}</span><span><small>${t("mun.velocidad")}</small><b>${it.vel ? `${num(it.vel)} m/s` : "—"}</b></span><span><small>${t("mun.masa")}</small><b>${it.masa ? `${num(it.masa)} kg` : "—"}</b></span><span><small>${t("mun.explosivo")}</small><b>${it.exp ? `${num(Math.round(it.exp * 1000))} g` : "—"}</b></span></div></button>`;
+  }
+  if (it.clase === "auto") {
+    const tiposCintas = [...new Set([...it.cintas.values()].flatMap((op) => op[1].map((b) => nom(b[1]))))].slice(0, 8);
+    return `<button class="arm-card revela" style="--i:${i % 12}" data-armit="${esc(it.k)}">
+      <div class="arm-card-cab">${imgGui("machine_gun", "arm-card-ico")}<div><b>${esc(this.nombre(it))}</b><small>${t("armc.cintasN", { n: it.cintas.size })}${it.cal ? ` · ${num(it.cal)} mm` : ""}</small></div>${usos}</div>
+      <div class="arm-card-datos"><span><small>${t("armc.penmax")}</small>${celdaPen(it.pen)}</span><span class="ancho"><small>${t("mun.tipo")}</small><span class="mun-seq">${tiposCintas.map((x) => `<span class="tipo-proy" data-t="${esc(x)}">${esc(x)}</span>`).join("")}</span></span></div></button>`;
+  }
+  const st = (it.stats || []).slice(0, 4);
+  return `<button class="arm-card revela" style="--i:${i % 12}" data-armit="${esc(it.k)}">
+    <div class="arm-card-cab">${imgGui(it.ico, "arm-card-ico")}<div><b>${esc(this.nombre(it))}</b><small>${esc(t(`armc.cl.${it.clase}`))}${it.masaTxt ? ` · ${esc(it.masaTxt)}` : ""}</small></div>${usos}</div>
+    ${st.length ? `<dl class="arm-card-stats">${st.map(([h, v]) => `<div><dt>${esc(trStat(h))}</dt><dd>${esc(trValor(v))}</dd></div>`).join("")}</dl>` : ""}</button>`;
+};
+Arm.pintarMas = function () {
+  if (!this.idx || this.pintados >= this.lista.length) return;
+  const lote = this.lista.slice(this.pintados, this.pintados + 48);
+  $("#arm-lista").insertAdjacentHTML("beforeend", lote.map((x, i) => this.tarjeta(x, i)).join(""));
+  this.pintados += lote.length;
+  revelar($("#arm-lista"));
+};
+function abrirArma(k) {
+  const idx = Arm.idx;
+  const it = idx[Arm.modo].get(k) || idx.tierra.get(k) || idx.naval.get(k) || idx.aire.get(k);
+  if (!it) return;
+  const nom = idx.nom, A = idx.A;
+  const vehs = [...it.usos].map((id) => D.porId.get(id)).filter(Boolean).sort((a, b) => (b.br[1] || 0) - (a.br[1] || 0));
+  let cuerpo = "";
+  if (it.clase === "proy") {
+    cuerpo = `<div class="datos-tabla">${[[t("mun.tipo"), it.tl >= 0 ? nom(it.tl) : nom(it.t)], [t("armc.calibre"), it.cal ? `${num(it.cal)} mm` : "—"], [t("mun.velocidad"), it.vel ? `${num(it.vel)} m/s` : "—"], [t("mun.masa"), it.masa ? `${num(it.masa)} kg` : "—"], [t("mun.explosivo"), it.exp ? `${num(Math.round(it.exp * 1000))} g` : "—"], [t("armc.armas"), [...it.armas].map(nom).join(", ")]].map(([a, b], i) => `<div class="dato" style="--i:${i}"><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join("")}</div>
+      ${it.pen ? `<h3 class="seccion-titulo">${t("armc.pendist")}</h3><div class="pen-tabla">${DIST.map((d, i) => `<div style="--i:${i}"><small>${d} m</small><b>${it.pen[i] ?? "—"}</b><span class="pen-barra" style="--h:${Math.round(((it.pen[i] || 0) / Math.max(...it.pen.filter((x) => x != null), 1)) * 100)}%"></span></div>`).join("")}</div>` : ""}`;
+  } else if (it.clase === "auto") {
+    cuerpo = `<h3 class="seccion-titulo">${t("mun.cintas", { n: it.cintas.size })}</h3><div class="mun-cintas">${[...it.cintas.values()].map((op, i) => `<div class="mun-cinta" style="--i:${i}"><b>${esc(nom(op[0]))}</b><span class="mun-seq">${op[1].map((b) => `<span class="mun-bala">${iconoProy(A, b)}<span class="tipo-proy" data-t="${esc(nom(b[1]))}">${esc(nom(b[1]))}</span></span>`).join("")}</span>${celdaPen(op[2])}</div>`).join("")}</div>`;
+  } else {
+    cuerpo = it.stats?.length ? `<dl class="arm-modal-stats">${it.stats.map(([h, v], i) => `<div style="--i:${i}"><dt>${esc(trStat(h))}</dt><dd>${esc(trValor(v))}</dd></div>`).join("")}</dl>` : "";
+  }
+  const icono = it.clase === "proy" ? A.i?.[it.ico] : it.clase === "auto" ? "machine_gun" : it.ico;
+  abrirModal(`<div class="ficha arm-modal">
+    <div class="arm-modal-cab">${imgGui(icono, "arm-modal-ico")}<div><div class="meta"><span class="pildora">${esc(it.clase === "proy" ? nom(it.t) : t(`armc.cl.${it.clase}`))}</span></div><h2>${esc(Arm.nombre(it))}</h2><p class="completo">${t("armc.usadapor", { n: num(vehs.length) })}</p></div></div>
+    ${cuerpo}
+    <h3 class="seccion-titulo">${t("armc.vehiculos", { n: num(vehs.length) })}</h3>
+    <div class="sim-rejilla">${vehs.slice(0, 120).map((v, i) => tarjetaSim({ v }, i, v.br[1])).join("")}</div>
+    ${vehs.length > 120 ? `<p class="sim-nota">${t("armc.ymas", { n: num(vehs.length - 120) })}</p>` : ""}
+  </div>`);
+}
 
 /* ====================================================================== */
 /* Búsqueda global (Ctrl+K)                                               */
@@ -1425,6 +1621,7 @@ function repintarTodo() {
   if (D.proximos) pintarProximos();
   pintarFechasBR();
   if (Sim.montado) Sim.pintar();
+  if (Arm.montado && Arm.idx) Arm.pintar();
   if (Lu.montado) { Lu.pintarSegmentos(); Lu.pintar(); }
   requestAnimationFrame(() => { moverIndicador(); $$(".segmentos").forEach(moverPastilla); });
 }
@@ -1481,4 +1678,5 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
   await cargarProximos();
   if (vistaActual === "lineups") Lu.iniciar();
   if (vistaActual === "simulador") Sim.iniciar();
+  if (vistaActual === "armamento") Arm.iniciar();
 })();

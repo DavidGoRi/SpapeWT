@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=20261202d">
+<link rel="stylesheet" href="estilos.css?v=20261202h">
 <script>
   // Tema e idioma antes de pintar para que no parpadee
   (function () {
@@ -36,6 +36,7 @@
     <span class="nav-indicador" aria-hidden="true"></span>
     <a href="#noticias" data-vista="noticias"><svg><use href="#i-noticias"/></svg><span data-i18n="nav.noticias">Noticias</span></a>
     <a href="#vehiculos" data-vista="vehiculos"><svg><use href="#i-tanque"/></svg><span data-i18n="nav.vehiculos">Vehículos</span></a>
+    <a href="#armamento" data-vista="armamento"><svg><use href="#i-misil"/></svg><span data-i18n="nav.armamento">Armamento</span></a>
     <a href="#proximos" data-vista="proximos"><svg><use href="#i-radar"/></svg><span data-i18n="nav.proximos">Próximos</span></a>
     <a href="#lineups" data-vista="lineups"><svg><use href="#i-capas"/></svg><span data-i18n="nav.lineups">Lineups</span></a>
     <a href="#simulador" data-vista="simulador"><svg><use href="#i-sim"/></svg><span data-i18n="nav.simulador">Simulador</span></a>
@@ -172,6 +173,37 @@
     <div class="rejilla-lineups" id="lu-lista"></div>
     <div class="centinela" id="lu-centinela"></div>
   </section>
+  <!-- ARMAMENTO -->
+  <section class="vista" id="vista-armamento" data-vista="armamento" hidden>
+    <div class="cabecera">
+      <div>
+        <h1 data-i18n="nav.armamento">Armamento</h1>
+        <p class="sub" data-i18n="armc.sub">Toda la munición y las armas del juego: proyectiles de tanques y barcos, cintas, bombas, cohetes y misiles, con su penetración, estadísticas y los vehículos que las usan.</p>
+      </div>
+      <div class="buscador-mini ancho"><svg><use href="#i-lupa"/></svg><input id="arm-buscar" type="search" data-i18n-ph="armc.buscar" placeholder="Buscar munición o arma…" autocomplete="off"></div>
+    </div>
+    <div class="segmentos" id="arm-modo" role="tablist"></div>
+    <div class="chips" id="arm-clases"></div>
+    <div class="chips compactos arm-tipos" id="arm-tipos"></div>
+    <div class="chips compactos chips-naciones arm-naciones" id="arm-naciones"></div>
+    <div class="resultados-barra">
+      <p class="cuenta"><b id="arm-cuenta">0</b> <span data-i18n="veh.resultados">resultados</span></p>
+      <label class="selector"><span data-i18n="veh.ordenar">Ordenar</span>
+        <select id="arm-orden">
+          <option value="pen" data-i18n="armc.o.pen">Más penetración</option>
+          <option value="cal" data-i18n="armc.o.cal">Mayor calibre</option>
+          <option value="vel" data-i18n="armc.o.vel">Más velocidad</option>
+          <option value="masa" data-i18n="armc.o.masa">Más masa</option>
+          <option value="exp" data-i18n="armc.o.exp">Más explosivo</option>
+          <option value="usos" data-i18n="armc.o.usos">Más vehículos</option>
+          <option value="nombre" data-i18n="o.nombre">Nombre</option>
+        </select>
+      </label>
+    </div>
+    <div class="arm-rejilla" id="arm-lista"></div>
+    <div class="centinela" id="arm-centinela"></div>
+  </section>
+
   <!-- SIMULADOR -->
   <section class="vista" id="vista-simulador" data-vista="simulador" hidden>
     <div class="cabecera">
@@ -246,7 +278,7 @@
   </defs>
 </svg>
 
-<script type="module" src="app.js?v=20261202d"></script>
+<script type="module" src="app.js?v=20261202h"></script>
 <!-- kofi-float: botón flotante de donaciones -->
 <a id="kofi-float" href="https://ko-fi.com/davidgmri" target="_blank" rel="noopener" translate="no" title="Apoya mi trabajo con una donación en Ko-fi" aria-label="Apoya mi trabajo con una donación en Ko-fi"><span aria-hidden="true">☕</span> <span class="kofi-t">Donar en Ko-fi</span></a>
 <script>(function(){var a=document.getElementById("kofi-float");if(!a)return;var t=a.querySelector(".kofi-t"),h=document.documentElement;function f(){var en=/^en/i.test(h.lang||"");t.textContent=en?"Donate on Ko-fi":"Donar en Ko-fi";var d=en?"Support my work with a donation on Ko-fi":"Apoya mi trabajo con una donación en Ko-fi";a.title=d;a.setAttribute("aria-label",d)}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]})})();</script>
