@@ -1,5 +1,5 @@
 /* SpapeWT · service worker: app instalable, funciona sin conexión con los últimos datos y avisa de noticias */
-const VERSION = "spapewt-20261202l";
+const VERSION = "spapewt-20261202m";
 const BASE = ["./", "index.html", "estilos.css", "app.js", "i18n.js", "simulador.js", "icono.svg", "icono-192.png", "icono-512.png", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {

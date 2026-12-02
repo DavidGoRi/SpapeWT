@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261202l";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202l";
+import * as SIM from "./simulador.js?v=20261202m";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202m";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -355,9 +355,11 @@ $("#vista-noticias").addEventListener("keydown", (e) => {
 
 let lectorActual = null; // { n, art, enOriginal }
 async function abrirNoticia(id, conHash = true) {
-  let n = D.noticias.find((x) => x.id === id);
+  // Con un enlace directo, la noticia se abre cuando ya se han cargado las noticias
+  for (let i = 0; i < 60 && !D.noticias.length; i++) await new Promise((r) => setTimeout(r, 150));
+  let n = D.noticias.find((x) => String(x.id) === String(id));
   if (!n) {
-    const p = D.proximos?.vehiculos.find((x) => x.noticia === id);
+    const p = D.proximos?.vehiculos.find((x) => String(x.noticia) === String(id));
     if (!p) return;
     n = { id, titulo: p.titulo, titulo_es: p.titulo_es, url: p.url, imagen: p.miniatura, etiqueta: "Development", fecha: p.fecha };
   }
@@ -366,7 +368,7 @@ async function abrirNoticia(id, conHash = true) {
   if (!conHash && hashAntesModal == null) hashAntesModal = "#noticias";
   try {
     lectorActual.art = await cargarJSON(`datos/articulos/${id}.json`, false);
-    if (lectorActual?.n.id === id) pintarCuerpoArticulo();
+    if (String(lectorActual?.n.id) === String(id)) pintarCuerpoArticulo();
   } catch (err) {
     const cont = $("#articulo");
     if (cont) cont.innerHTML = `<p>${t("not.fallo")} <a href="${esc(n.url)}" target="_blank" rel="noopener">${t("not.abrela")}</a>.</p>`;
@@ -1623,6 +1625,7 @@ Cmp.pintarBandeja = function () {
   if (!b) { b = document.createElement("div"); b.id = "cmp-bandeja"; b.className = "cmp-bandeja"; document.body.appendChild(b); }
   const vs = this.ids.map((id) => D.porId.get(id)).filter(Boolean);
   b.classList.toggle("visible", vs.length > 0);
+  document.body.classList.toggle("con-bandeja", vs.length > 0);
   b.innerHTML = vs.length ? `${vs.map((v) => `<span class="cmp-mini" title="${esc(v.n)}"><img src="${imgVehiculo(v.id)}" alt=""><button data-cmpquitar="${esc(v.id)}" aria-label="×">×</button></span>`).join("")}
     <button class="boton primario" data-cmpabrir ${vs.length < 2 ? "disabled" : ""}>${t("cmp.comparar")} (${vs.length})</button><button class="boton-icono" data-cmplimpiar aria-label="${esc(t("f.limpiar"))}"><svg><use href="#i-x"/></svg></button>` : "";
 };
@@ -1970,7 +1973,7 @@ async function pintarDuelo(v) {
       ${r ? `<div class="duelo-res">${bloque(v, mio, r, 0)}${bloque(r, suyo, v, 1)}</div>` : ""}
       <p class="pen-nota">${t("duelo.nota")}</p>
     </div>`;
-  segmentos($("#duelo-dist", cont), DIST.map((d) => [d, `${d} m`]), Duelo.dist, (d) => { Duelo.dist = Number(d); guardar("duelo-dist", Duelo.dist); pintarDuelo(v); });
+  segmentos($("#duelo-dist", cont), DIST.map((d) => [d, d >= 1000 ? `${num(d / 1000)} km` : `${d} m`]), Duelo.dist, (d) => { Duelo.dist = Number(d); guardar("duelo-dist", Duelo.dist); pintarDuelo(v); });
   requestAnimationFrame(() => moverPastilla($("#duelo-dist", cont)));
   const inp = $("[data-duelo-rival]", cont);
   inp.addEventListener("change", () => {
@@ -2251,7 +2254,7 @@ Nov.pintarPrevistos = function () {
       return `<${v ? `button data-veh="${esc(v.id)}"` : "div"} class="prev-fila ${est}" style="--i:${i % 20}">
         ${v ? `<img src="${imgVehiculo(v.id)}" alt="" loading="lazy">` : `<span class="prev-sin"></span>`}
         <span class="prev-n">${v ? bandera(v.p) : ""}<b>${esc(v ? v.n : f.n)}</b>${f.nota ? `<small>${esc(f.nota)}</small>` : ""}</span>
-        <span class="prev-brs">${celda(f.ab, "AB")}${celda(f.rb, f.c === "aviones" ? "RB" : f.c === "tierra" ? "RB/SB" : "RB")}${celda(f.rbt, "RB 🛡")}${celda(f.sb, "SB")}</span>
+        <span class="prev-brs">${celda(f.ab, "AB")}${celda(f.rb, f.c === "aviones" ? "RB" : f.c === "tierra" ? "RB/SB" : "RB")}${celda(f.rbt, t("prev.rbt"))}${celda(f.sb, "SB")}</span>
         <span class="estado ${est === "aplicado" ? "en_juego" : est === "pendiente" ? "anunciado" : "wip"}">${t(`prev.est.${est}`)}</span>
       </${v ? "button" : "div"}>`;
     }).join("")}</div>
