@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261202p";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202p";
+import * as SIM from "./simulador.js?v=20261202q";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202q";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -3175,10 +3175,10 @@ function planoSvg(m, g) {
     const [px, pz] = P(cx, cz);
     vb = [px - lado / 2, pz - lado / 2, lado, lado];
   } else if (g && VMapa.ver === "zona") {
-    const pts = [...g.c.map((c) => c.slice(0, 2)), ...g.s1, ...g.s2].map(([x, z]) => P(x, z));
+    const pts = [...g.c.map((c) => c.slice(0, 2)), ...g.s1, ...g.s2, ...(g.o1 || []).map((o) => o.slice(0, 2)), ...(g.o2 || []).map((o) => o.slice(0, 2))].map(([x, z]) => P(x, z));
     if (pts.length) {
       const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]);
-      const lado = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs), 600) * 1.3;
+      const lado = Math.min(Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs), m.c === "aire" ? 8000 : 600) * 1.25, Math.max(W, H));
       vb = [(Math.max(...xs) + Math.min(...xs)) / 2 - lado / 2, (Math.max(...zs) + Math.min(...zs)) / 2 - lado / 2, lado, lado];
     }
   }
@@ -3200,6 +3200,12 @@ function planoSvg(m, g) {
       return pts.map(([x, z]) => { const [px, pz] = P(x, z); return `<circle cx="${px}" cy="${pz}" r="${esc1 * 0.55}" class="${cls}"/>`; }).join("")
         + `<g class="mapa-base ${cls}" transform="translate(${bx} ${bz})"><circle r="${esc1 * 2.4}"/><text y="${esc1 * 0.9}" style="font-size:${esc1 * 2.4}px">${txt}</text></g>`;
     };
+    // Aire: objetivos de cada equipo (bases, aeródromos, zonas de bombardeo)
+    const obj = (lista, cls) => (lista || []).map(([x, z, r]) => {
+      const [px, pz] = P(x, z), lado = Math.max(r * 1.6, esc1 * 2.2);
+      return `<rect class="mapa-obj ${cls}" x="${px - lado / 2}" y="${pz - lado / 2}" width="${lado}" height="${lado}" transform="rotate(45 ${px} ${pz})"/>`;
+    }).join("");
+    capa += obj(g.o1, "eq1") + obj(g.o2, "eq2");
     capa += base(g.s1, "eq1", "1") + base(g.s2, "eq2", "2");
     const letras = "ABCDEFGHIJKL";
     const caps = [...g.c].sort((a, b) => a[0] - b[0]);
@@ -3226,7 +3232,7 @@ function pintarMapa(conHash) {
     ${va.length ? `<p class="mapa-ayuda">${t("mapa.variantes", { n: va.length })}</p><div class="chips mapa-vars">${va.map((x, i) => `<button class="chip ${i === VMapa.v ? "activo" : ""}" style="--i:${i}" data-mapav="${i}">${esc(nom(x))}</button>`).join("")}</div>` : ""}
     <div class="mapa-ctrl">${bts.length ? `<div class="segmentos mini" id="mapa-bt"></div>` : ""}${m.co && (g?.a || g) ? `<div class="segmentos mini" id="mapa-ver"></div>` : ""}</div>
     <div class="mapa-vista">${m.tex && m.co ? planoSvg(m, g) : m.tex ? `<img class="mapa-sola" src="${imgMapa(m.tex)}" alt="">` : `<div class="vacio"><p>${t("mapa.sinimg")}</p></div>`}</div>
-    ${g ? `<div class="mapa-leyenda"><span class="ley-cap">${t("mapa.captura", { n: g.c.length })}</span>${g.s1.length ? `<span class="ley-eq1">${t("mapa.eq1")}</span>` : ""}${g.s2.length ? `<span class="ley-eq2">${t("mapa.eq2")}</span>` : ""}${g.a ? `<span class="ley-zona">${t("mapa.limite")}</span>` : ""}</div>` : ""}
+    ${g ? `<div class="mapa-leyenda"><span class="ley-cap">${t("mapa.captura", { n: g.c.length })}</span>${g.s1.length || g.o1?.length ? `<span class="ley-eq1">${t("mapa.eq1")}</span>` : ""}${g.s2.length || g.o2?.length ? `<span class="ley-eq2">${t("mapa.eq2")}</span>` : ""}${g.a ? `<span class="ley-zona">${t("mapa.limite")}</span>` : ""}${g.o1?.length || g.o2?.length ? `<span class="ley-obj">${t("mapa.objetivos")}</span>` : ""}</div>` : ""}
     <h3 class="seccion-titulo">${t("mapa.modos")}</h3>
     <ul class="mapa-modos ancho">${m.modos.map((x) => `<li><span>${esc(nom(x))}${x.n > 1 ? ` <small>×${x.n}</small>` : ""}</span><span class="mapa-b">${x.b.map((b) => `<i>${b}</i>`).join("")}</span></li>`).join("")}</ul>
     <p class="pen-nota">${t("mapa.nota")}</p>

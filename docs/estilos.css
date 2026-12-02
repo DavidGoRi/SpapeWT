@@ -1636,3 +1636,12 @@ circle.eq2 { fill: #ff5d6c; stroke: #fff; stroke-width: 1px; vector-effect: non-
 .ley-eq1::before { background: #2b7de9; } .ley-eq2::before { background: #e23b4b; }
 .ley-zona::before { border-radius: 2px !important; border: 2px dashed #ff5d6c; }
 .mapa-modos.ancho { padding: 0; }
+
+.mapa-modal-cab { padding-right: 56px; }
+.mapa-vista { max-height: 62vh; }
+.mapa-obj { stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.mapa-obj.eq1 { fill: rgba(43, 125, 233, .55); } .mapa-obj.eq2 { fill: rgba(226, 59, 75, .55); }
+.ley-obj::before { border-radius: 2px !important; transform: rotate(45deg) scale(.8); background: linear-gradient(135deg, #2b7de9 50%, #e23b4b 50%); }
+@media (max-width: 640px) { .mapa-modal-cab { padding-right: 44px; } .mapa-modal-cab .boton span { display: none; } .mapa-vista { max-height: none; } }
+@media (min-width: 641px) { .mapa-vista { width: min(100%, 62vh); } }
+.mapa-obj.eq1 { fill: rgba(43, 125, 233, .38); } .mapa-obj.eq2 { fill: rgba(226, 59, 75, .38); }

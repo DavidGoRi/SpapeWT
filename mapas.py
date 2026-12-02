@@ -31,7 +31,7 @@ MODOS_AIRE = {"arcade": "AB", "historical": "RB", "simulator": "SB"}
 PLANTILLA = {"arcade": "AB", "realistic": "RB", "hardcore": "SB"}
 CACHE = os.path.join(RAIZ, "cache_mapas.json")
 IMAGENES = os.path.join(DATOS, "mapas")
-VERSION_GEO = 1
+VERSION_GEO = 2
 
 
 def log(*a):
@@ -127,8 +127,9 @@ def tipo_batalla(nombre):
     return None
 
 
-def extraer_geo(d):
-    """De una misión o plantilla: límites (cajas 'battle'), zonas de captura y bases de cada equipo, por tipo de batalla."""
+def extraer_geo(d, aire=False):
+    """De una misión o plantilla: límites (cajas 'battle'), zonas de captura, salidas de cada equipo
+    y, en aire, los objetivos (bases y aeródromos) de cada equipo."""
     res = []
     for nombre, a in (d.get("areas") or {}).items():
         if not isinstance(a, dict) or not isinstance(a.get("tm"), list) or len(a["tm"]) < 4:
@@ -137,6 +138,17 @@ def extraer_geo(d):
         t = (a.get("type") or "").lower()
         tm = a["tm"]
         bt = tipo_batalla(n)
+        eq = "1" if re.search(r"(^|_)t1(_|$)", n) else "2" if re.search(r"(^|_)t2(_|$)", n) else None
+        if aire:
+            if "exit" in n or "spectator" in n:
+                continue
+            if "capture" in n and t in ("cylinder", "sphere"):
+                res.append(["c", bt, *_pos(tm), round(min(_largo(tm[0]), 9000))])
+            elif eq and re.search(r"bomb_area|bombing_zone|defend_point|attack_point|airfield|(^|_)base", n):
+                res.append(["o" + eq, bt, *_pos(tm), round(min(max(_largo(tm[0]), 150), 3000)) if t != "point" else 300])
+            elif eq and "spawn" in n:
+                res.append(["s" + eq, bt, *_pos(tm)])
+            continue
         if "battle" in n and "area" in n.replace("battlearea", "battle_area") and t == "box":
             ang = round(math.degrees(math.atan2(tm[0][2], tm[0][0])), 1)
             res.append(["a", bt, *_pos(tm), round(_largo(tm[0])), round(_largo(tm[2])), ang])
@@ -144,13 +156,21 @@ def extraer_geo(d):
             r = _largo(tm[0]) if t in ("cylinder", "sphere", "point") else 40
             res.append(["c", bt, *_pos(tm), round(min(max(r, 10), 400))])
         elif "spawn" in n and not re.search(r"air|heli|plane|bomber|fighter|aaa", n):
-            eq = "1" if re.search(r"(^|_)t1(_|$)", n) else "2" if re.search(r"(^|_)t2(_|$)", n) else None
             if eq:
                 res.append(["s" + eq, bt, *_pos(tm)])
     return res
 
 
-def combinar(geos, bts):
+def unicos(pts, dist):
+    """Quita los puntos repetidos (a menos de `dist` metros de otro ya guardado)."""
+    out = []
+    for q in pts:
+        if all((q[0] - o[0]) ** 2 + (q[1] - o[1]) ** 2 > dist * dist for o in out):
+            out.append(q)
+    return out
+
+
+def combinar(geos, bts, aire=False):
     """Agrupa los elementos por tipo de batalla; los que no dicen de cuál valen para todas."""
     out = {}
     for bt in bts:
@@ -158,34 +178,18 @@ def combinar(geos, bts):
         cajas = [g for g in el if g[0] == "a"]
         propia = [g for g in cajas if g[1] == bt] or cajas
         caja = max(propia, key=lambda g: g[4] * g[5]) if propia else None
-        vistos, caps = set(), []
-        for g in el:
-            if g[0] == "c":
-                k = (round(g[2] / 25), round(g[3] / 25))
-                if k not in vistos:
-                    vistos.add(k)
-                    caps.append(g[2:5])
-        # Si hay zonas propias de este tipo de batalla, se quedan solo esas
+        # Zonas propias de este tipo de batalla si las hay; si no, las comunes
         propias = [g[2:5] for g in el if g[0] == "c" and g[1] == bt]
-        if propias:
-            vistos, caps = set(), []
-            for c in propias:
-                k = (round(c[0] / 25), round(c[1] / 25))
-                if k not in vistos:
-                    vistos.add(k)
-                    caps.append(c)
+        todas = propias or [g[2:5] for g in el if g[0] == "c"]
+        caps = unicos(todas, max(60, min(c[2] for c in todas) * 1.5) if todas else 60)
         bases = {}
-        for eq in ("s1", "s2"):
-            pts = [g[2:4] for g in el if g[0] == eq and g[1] == bt] or [g[2:4] for g in el if g[0] == eq]
-            vistos, uni = set(), []
-            for q in pts:
-                k = (round(q[0] / 30), round(q[1] / 30))
-                if k not in vistos:
-                    vistos.add(k)
-                    uni.append(q)
-            bases[eq] = uni[:24]
-        if caja or caps or bases["s1"]:
-            out[bt] = {"a": caja[2:] if caja else None, "c": caps[:12], "s1": bases["s1"], "s2": bases["s2"]}
+        for eq in ("s1", "s2", "o1", "o2"):
+            pts = [g[2:] for g in el if g[0] == eq and g[1] == bt] or [g[2:] for g in el if g[0] == eq]
+            bases[eq] = unicos(pts, 600 if aire else 30)[:24]
+        if caja or caps or bases["s1"] or bases["o1"]:
+            out[bt] = {"a": caja[2:] if caja else None, "c": caps[:12], "s1": [q[:2] for q in bases["s1"]], "s2": [q[:2] for q in bases["s2"]]}
+            if bases["o1"] or bases["o2"]:
+                out[bt]["o1"], out[bt]["o2"] = bases["o1"], bases["o2"]
     return out
 
 
@@ -213,10 +217,14 @@ def bajar_varios(rutas_sha, cache, extraer, prefijo=""):
     return len(pend)
 
 
-def info_mision(d):
+def info_mision(d, aire=False):
     ms = ((d.get("mission_settings") or {}).get("mission") or {})
     nivel = (ms.get("level") or "").split("/")[-1].rsplit(".", 1)[0]
-    return {"lv": nivel, "g": extraer_geo(d)}
+    return {"lv": nivel, "g": extraer_geo(d, aire)}
+
+
+def info_mision_aire(d):
+    return info_mision(d, True)
 
 
 def info_nivel(d):
@@ -364,6 +372,32 @@ def generar():
         md = mapa(clave, "aire")["modos"].setdefault(k, {"en": en, "es": es, "b": set(), "n": 0})
         md["b"].add(MODOS_AIRE[partes[0]])
         md["n"] += 1
+        mapa(clave, "aire").setdefault("_arch", []).append((MODOS_AIRE[partes[0]], k, en, es, p))
+    # ---- planos de aire: una variante por modo, con cada tipo de batalla en el que se juega
+    rutas_a = sorted({(x[4], sha_mis[x[4]]) for (c2, _), m in mapas.items() if c2 == "aire" for x in m.get("_arch", [])})
+    n = bajar_varios(rutas_a, cache, info_mision_aire, "mis.vromfs.bin_u/")
+    log(f"  mapas de aire: {n} misiones descargadas (el resto en caché)")
+    niv_a = {cache.get(x[4], {}).get("d", {}).get("lv") for (c2, _), m in mapas.items() if c2 == "aire" for x in m.get("_arch", [])} - {None, ""}
+    bajar_varios([(f"aces.vromfs.bin_u/levels/{lv}.blkx", arbol_aces.get(f"levels/{lv}.blkx")) for lv in niv_a if f"levels/{lv}.blkx" in arbol_aces], cache, info_nivel)
+    with open(CACHE, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, separators=(",", ":"))
+    for (c2, clave), m in mapas.items():
+        if c2 != "aire":
+            continue
+        por_modo, lv = {}, None
+        for bt, k, en, es, ruta in m.pop("_arch", []):
+            info = cache.get(ruta, {}).get("d") or {}
+            lv = lv or info.get("lv")
+            plano = combinar([[g[0], bt, *g[2:]] for g in info.get("g", [])], [bt], aire=True).get(bt)
+            if plano and not re.fullmatch(r"[A-Z0-9 #]+", es):
+                v = por_modo.setdefault(k, {"k": f"{clave}_{k}", "en": en, "es": es, "g": {}})
+                if bt not in v["g"] or len(plano["c"]) + len(plano.get("o1", [])) > len(v["g"][bt]["c"]) + len(v["g"][bt].get("o1", [])):
+                    v["g"][bt] = plano
+        nv = cache.get(f"aces.vromfs.bin_u/levels/{lv}.blkx", {}).get("d") or {}
+        tex = next((x for x in (nv.get("cm"), f"{lv}_map") if x and x in texturas), None)
+        if tex:
+            m["tex"], m["co"], m["lv"] = tex, nv.get("m"), lv
+        m["va"] = sorted(por_modo.values(), key=lambda v: v["es"]) if tex and nv.get("m") else []
     try:
         with open(os.path.join(IMAGENES, "indice.json"), encoding="utf-8") as f:
             texturas = json.load(f)
