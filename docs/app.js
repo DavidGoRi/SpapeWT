@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261202s";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202s";
+import * as SIM from "./simulador.js?v=20261202t";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202t";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -3223,7 +3223,7 @@ function planoSvg(m, g) {
     capa += obj(g.o1, "eq1") + obj(g.o2, "eq2");
     capa += base(g.s1, "eq1", "1") + base(g.s2, "eq2", "2");
     const letras = "ABCDEFGHIJKL";
-    const caps = [...g.c].sort((a, b) => a[0] - b[0]);
+    const caps = [...g.c].sort((a, b) => (a[3] ?? 0) - (b[3] ?? 0) || a[0] - b[0]); // A, B, C según su número en el juego
     capa += caps.map(([x, z, r], i) => {
       const [px, pz] = P(x, z);
       return `<g class="mapa-cap" style="--i:${i}"><circle cx="${px}" cy="${pz}" r="${Math.max(r, esc1 * 1.6)}" style="stroke-width:${esc1 * 0.35}"/><text x="${px}" y="${pz + esc1 * 1}" style="font-size:${esc1 * 3}px">${caps.length > 1 ? letras[i] : "★"}</text></g>`;
