@@ -748,7 +748,7 @@ def actualizar_vehiculos(forzar=False):
     log(f"  {len(lista)} vehículos (versión del juego {version}); {cambios} con BR cambiada")
     try:  # historial de BR: se anota el BR de esta semana si ha cambiado
         import historial
-        h, c = historial.anotar(hoy.isoformat(), {v["id"]: v["br"] for v in lista})
+        h, c = historial.anotar(hoy.isoformat(), {v["id"]: v["br"] for v in lista}, version=version)
         historial.guardar(h)
         log(f"  historial de BR: {c} cambios anotados")
     except Exception as e:  # noqa: BLE001
@@ -768,40 +768,54 @@ def main():
     ap.add_argument("--paginas", type=int, default=4)
     a = ap.parse_args()
     os.makedirs(DATOS, exist_ok=True)
-    errores = 0
-    noticias = []
-    try:
-        noticias = actualizar_noticias(a.paginas)
-    except Exception as e:  # noqa: BLE001
-        errores += 1
-        log(f"ERROR noticias: {e}")
-        noticias = (leer_json(os.path.join(DATOS, "noticias.json"), {}) or {}).get("noticias", [])
-    vehiculos = []
-    if a.solo_noticias:
-        vehiculos = (leer_json(os.path.join(DATOS, "vehiculos.json"), {}) or {}).get("vehiculos", [])
-    else:
-        try:
-            vehiculos = actualizar_vehiculos(a.forzar_vehiculos)
-        except Exception as e:  # noqa: BLE001
-            errores += 1
-            log(f"ERROR vehículos: {e}")
-            vehiculos = (leer_json(os.path.join(DATOS, "vehiculos.json"), {}) or {}).get("vehiculos", [])
-    try:
-        actualizar_proximos(noticias, vehiculos)
-    except Exception as e:  # noqa: BLE001
-        errores += 1
-        log(f"ERROR próximos: {e}")
-    # La hora de la última comprobación se guarda como mucho una vez por hora (un commit por hora)
     estado = leer_json(os.path.join(DATOS, "estado.json"), {}) or {}
+    fuentes = json.loads(json.dumps(estado.get("fuentes", {}))) if isinstance(estado.get("fuentes"), dict) else {}
     ahora = dt.datetime.utcnow()
+    ahora_txt = ahora.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def paso(clave, funcion, defecto):
+        """Ejecuta un paso y anota en el estado cuándo fue bien por última vez o qué falló."""
+        f = fuentes.setdefault(clave, {})
+        try:
+            r = funcion()
+            f["ok"] = ahora_txt
+            f.pop("error", None)
+            return r
+        except Exception as e:  # noqa: BLE001
+            log(f"ERROR {clave}: {e}")
+            f["error"] = str(e)[:200]
+            f["fallo"] = ahora_txt
+            return defecto()
+
+    noticias_previas = lambda: (leer_json(os.path.join(DATOS, "noticias.json"), {}) or {}).get("noticias", [])
+    vehiculos_previos = lambda: (leer_json(os.path.join(DATOS, "vehiculos.json"), {}) or {}).get("vehiculos", [])
+    noticias = paso("noticias", lambda: actualizar_noticias(a.paginas), noticias_previas)
+    if a.solo_noticias:
+        vehiculos = vehiculos_previos()
+    else:
+        vehiculos = paso("vehiculos", lambda: actualizar_vehiculos(a.forzar_vehiculos), vehiculos_previos)
+    paso("proximos", lambda: actualizar_proximos(noticias, vehiculos), lambda: None)
+    import novedades
+    paso("eventos", lambda: novedades.eventos(noticias, vehiculos), lambda: None)
+    paso("previstos", lambda: novedades.previstos(vehiculos), lambda: None)
+    # Fecha de los datos de cada fuente (para la página de estado)
+    for clave, archivo in (("noticias", "noticias.json"), ("vehiculos", "vehiculos.json"), ("proximos", "proximos.json"),
+                           ("eventos", "eventos.json"), ("previstos", "previstos.json"),):
+        d = leer_json(os.path.join(DATOS, archivo), {}) or {}
+        if isinstance(d, dict) and d.get("actualizado"):
+            fuentes.setdefault(clave, {})["datos"] = d["actualizado"]
+    errores = sum(1 for f in fuentes.values() if f.get("error"))
+    # El estado se guarda como mucho una vez por hora (un commit por hora), salvo si cambian los errores
     try:
         antes = dt.datetime.strptime(estado.get("ultima_ejecucion", ""), "%Y-%m-%dT%H:%M:%SZ")
     except ValueError:
         antes = None
-    if antes is None or (ahora - antes).total_seconds() > 55 * 60 or estado.get("errores") != errores:
-        estado.update({"ultima_ejecucion": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"), "errores": errores})
+    errores_antes = sorted(k for k, f in (estado.get("fuentes") or {}).items() if isinstance(f, dict) and f.get("error"))
+    errores_ahora = sorted(k for k, f in fuentes.items() if f.get("error"))
+    if antes is None or (ahora - antes).total_seconds() > 55 * 60 or errores_antes != errores_ahora or "fuentes" not in estado:
+        estado.update({"ultima_ejecucion": ahora_txt, "errores": errores, "fuentes": fuentes})
         guardar_json(os.path.join(DATOS, "estado.json"), estado)
-    return 1 if errores == 3 else 0
+    return 1 if errores >= 3 else 0
 
 
 if __name__ == "__main__":

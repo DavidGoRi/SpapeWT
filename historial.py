@@ -65,9 +65,11 @@ def guardar(h):
         json.dump(h, f, ensure_ascii=False, separators=(",", ":"))
 
 
-def anotar(fecha, brs, h=None):
+def anotar(fecha, brs, h=None, version=None):
     """Añade los BR de una fecha a quien haya cambiado respecto a su último registro."""
     h = h or leer()
+    if version:  # versión del juego de esa fecha (para las notas de parche)
+        h.setdefault("versiones", {})[fecha] = version
     cambios = 0
     for uid, b in brs.items():
         lista = h["v"].setdefault(uid, [])
@@ -109,7 +111,7 @@ def reconstruir(meses=18, cada_dias=21):
         except Exception as e:  # noqa: BLE001
             log(f"  {fecha} {msg}: {e}")
             continue
-        h, c = anotar(fecha, brs_de(wp, ids), h)
+        h, c = anotar(fecha, brs_de(wp, ids), h, msg)
         log(f"  [{i}/{len(elegidos)}] {fecha} {msg}: {c} cambios")
     h["desde"] = elegidos[0][0] if elegidos else None
     guardar(h)

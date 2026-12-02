@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261202k";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202k";
+import * as SIM from "./simulador.js?v=20261202l";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202l";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -154,7 +154,7 @@ function segmentos(cont, opciones, actual, alCambiar) {
   };
 }
 /* Marca las barras que se desplazan de lado para mostrar un degradado en el borde */
-const BARRAS_DESPL = "#arm-modo, #sim-modo, #arm-clases, #lu-modos, #veh-categorias, #noticias-etiquetas, #lu-naciones, #lu-variantes, #prox-filtros";
+const BARRAS_DESPL = "#nov-seg, #prev-cats, #prev-estados, #par-cats, #arm-modo, #sim-modo, #arm-clases, #lu-modos, #veh-categorias, #noticias-etiquetas, #lu-naciones, #lu-variantes, #prox-filtros";
 function marcarDesborde(el) {
   if (!el) return;
   const hay = el.scrollWidth > el.clientWidth + 2;
@@ -209,13 +209,16 @@ function moverIndicador() {
   ind.style.transform = `translateX(${a.offsetLeft}px)`;
 }
 function tituloVista() {
-  const k = { noticias: "nav.noticias", vehiculos: "nav.vehiculos", proximos: "vista.proximos", lineups: "nav.lineups", simulador: "nav.simulador", armamento: "nav.armamento" }[vistaActual] || "nav.noticias";
+  const k = { noticias: "nav.noticias", vehiculos: "nav.vehiculos", proximos: "nav.proximos", lineups: "nav.lineups", simulador: "nav.simulador", armamento: "nav.armamento" }[vistaActual] || "nav.noticias";
   document.title = `${t(k)} · SpapeWT`;
 }
 function irA() {
   const [vista, param] = decodeURIComponent(location.hash.slice(1)).split("/");
-  const v = VISTAS.includes(vista) ? vista : vista === "noticia" ? "noticias" : vista === "vehiculo" ? "vehiculos" : "noticias";
-  if (modal.open && vista !== "noticia" && vista !== "vehiculo") { hashAntesModal = null; cerrarModal(); }
+  const ruta = decodeURIComponent(location.hash.slice(1));
+  const resto = ruta.slice(vista.length + 1);
+  const ENMODAL = ["noticia", "vehiculo", "comparar", "lineup", "estado"];
+  const v = VISTAS.includes(vista) ? vista : vista === "noticia" ? "noticias" : vista === "vehiculo" || vista === "comparar" ? "vehiculos" : vista === "lineup" ? "lineups" : vista === "estado" ? vistaActual || "noticias" : "noticias";
+  if (modal.open && !ENMODAL.includes(vista)) { hashAntesModal = null; cerrarModal(); }
   if (v !== vistaActual) {
     vistaActual = v;
     $$(".vista").forEach((s) => (s.hidden = s.dataset.vista !== v));
@@ -233,7 +236,23 @@ function irA() {
   }
   if (vista === "noticia" && param) abrirNoticia(Number(param), false);
   if (vista === "vehiculo" && param) Veh.esperar().then(() => abrirVehiculo(param, false));
+  if (vista === "comparar" && param) Veh.esperar().then(() => {
+    const ids = param.split(",").filter((id) => D.porId.has(id)).slice(0, 3);
+    if (ids.length > 1) { Cmp.ids = ids; Cmp.guardar(); abrirComparador(); }
+  });
+  if (vista === "lineup" && resto) Veh.esperar().then(esperarLineups).then(() => abrirLineupCompartida(resto));
+  if (vista === "estado") abrirEstado();
+  if (vista === "vehiculos" && resto) Veh.esperar().then(() => {
+    Veh.f = enlaceAFiltros(resto);
+    if (Veh.montado) Veh.sincronizar(); else Veh.iniciar();
+    history.replaceState(null, "", "#vehiculos");
+  });
+  if (vista === "proximos") {
+    const seg = ["parches", "eventos", "previstos"].includes(param) ? param : "proximos";
+    if (seg !== Nov.seg || !param) { Nov.seg = seg; if (Nov.listo) Nov.mostrar(); }
+  }
 }
+const esperarLineups = () => new Promise((r) => { const f = () => (D.lineups ? r() : setTimeout(f, 120)); f(); });
 window.addEventListener("hashchange", irA);
 
 /* ====================================================================== */
@@ -440,7 +459,7 @@ async function cargarNoticias(inicial) {
 function pintarHora() {
   if (!D.actualizado) return;
   $("#noticias-hora").textContent = t("not.comprobado", { t: haceCuanto(D.actualizado) });
-  $("#pie-estado").textContent = t("pie.estado", { t: haceCuanto(D.actualizado) });
+  $("#pie-estado").innerHTML = `${esc(t("pie.estado", { t: haceCuanto(D.actualizado) }))} · <a href="#estado">${esc(t("est.enlace"))}</a>`;
 }
 setInterval(pintarHora, 30000);
 setInterval(() => cargarNoticias(false), 3 * 60 * 1000);
@@ -632,7 +651,10 @@ Veh.ordenar = function (l) {
     recompensa: (a, b) => (b.mul[m] ?? 0) - (a.mul[m] ?? 0),
     arbol: (a, b) => a.p.localeCompare(b.p) || a.c.localeCompare(b.c) || a.ord - b.ord,
     cambio: (a, b) => cambioBR(b, m) - cambioBR(a, m),
+    rentable: (a, b) => (slNeto(b, m) ?? -1e9) - (slNeto(a, m) ?? -1e9),
+    puntuacion: (a, b) => (b._pt ?? -1) - (a._pt ?? -1) || brv(a) - brv(b),
   }[this.f.orden] || (() => 0);
+  if (this.f.orden === "puntuacion" && !Rank.todos) Rank.calcularTodos().then(() => this.aplicar());
   return l.sort(por);
 };
 
@@ -820,15 +842,21 @@ function abrirVehiculo(id, conHash = true) {
         ${v.brt ? `<p class="br-sub"><svg><use href="#i-tanque"/></svg>${t("br.tierra")}</p><div class="br-tabla">${[1, 2].map((i, k) => `<div style="--i:${k + 3}"><small>${MODOS_BR[i]}</small><b>${brTxt(v.brt[i])}${v.cb?.brt ? difBR(v.cb.brt[i], v.brt[i]) : ""}</b></div>`).join("")}</div>` : ""}
         ${v.brc ? `<p class="br-sub"><svg><use href="#i-misil"/></svg>${t("brc.titulo")}</p><div class="brc-lista">${v.brc.map((g, k) => `<div class="brc" style="--i:${k}"><div class="brc-armas">${g.armas.map((a) => `<span class="pildora">${esc(nombreArma(a))}</span>`).join("")}</div><div class="brc-br">${MODOS_BR.map((m, i) => `<span><small>${m}</small><b>${brTxt(g.br[i])}</b></span>`).join("")}${g.brt ? `<span class="tierra"><small><svg><use href="#i-tanque"/></svg>RB</small><b>${brTxt(g.brt[1])}</b></span>` : ""}</div></div>`).join("")}<p class="brc-nota">${t("brc.nota")}</p></div>` : ""}
         ${v.brn ? `<p class="br-sub"><svg><use href="#i-barco"/></svg>${t("br.naval")}</p><div class="br-tabla">${[0, 1].map((i, k) => `<div style="--i:${k + 5}"><small>${MODOS_BR[i]}</small><b>${brTxt(v.brn[i])}</b></div>`).join("")}</div>` : ""}
+        <div class="ficha-avisos">${pildorasFicha(v)}</div>
         <div class="lector-acciones">
           <a class="boton primario" href="https://wiki.warthunder.com/unit/${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><svg><use href="#i-externo"/></svg>${t("d.wiki")}</a>
           <button class="boton" id="ficha-fav"><svg style="fill:${fav ? "currentColor" : "none"}"><use href="#i-estrella"/></svg><span>${fav ? t("d.enfav") : t("d.addfav")}</span></button>
           <button class="boton ${Cmp.ids.includes(v.id) ? "on" : ""}" data-cmp="${esc(v.id)}"><svg><use href="#i-comparar"/></svg><span>${Cmp.ids.includes(v.id) ? t("cmp.quitar") : t("cmp.anadir")}</span></button>
+          <button class="boton" data-compartir="vehiculo" data-valor="${esc(v.id)}"><svg><use href="#i-compartir"/></svg><span>${t("comp.boton")}</span></button>
+          <button class="boton" data-imagen="vehiculo" data-valor="${esc(v.id)}"><svg><use href="#i-descargar"/></svg><span>${t("img.boton")}</span></button>
         </div>
       </div>
     </div>
     <div class="datos-tabla">${datos.map(([a, x], i) => `<div class="dato" style="--i:${i}"><small>${a}</small><b>${x}</b></div>`).join("")}</div>
     <div id="ficha-hist" data-id="${esc(v.id)}"></div>
+    <div id="ficha-rank" data-id="${esc(v.id)}"></div>
+    <div id="ficha-duelo" data-id="${esc(v.id)}"></div>
+    <div id="ficha-eco" data-id="${esc(v.id)}"></div>
     <div id="ficha-calc" data-id="${esc(v.id)}"></div>
     <div id="ficha-armamento" data-id="${esc(v.id)}"><h3 class="seccion-titulo">${t("arm.titulo")}</h3><div class="esqueleto" style="height:90px;border-radius:12px"></div></div>
     ${enLineups.length ? `<h3 class="seccion-titulo">${t("d.enlineups")}</h3><div class="chips">${enLineups.map((l, i) => `<button class="chip" style="--i:${i}" data-lineup="${esc(l.id)}">${bandera(l.nacion)}${esc(luTexto(l, "titulo"))}</button>`).join("")}</div>` : ""}
@@ -839,6 +867,9 @@ function abrirVehiculo(id, conHash = true) {
   pintarArmamento(v);
   pintarHistorial(v);
   pintarCalculadora(v);
+  pintarPuesto(v);
+  pintarDuelo(v);
+  pintarEconomia(v);
   $("#ficha-fav").onclick = (e) => {
     if (Veh.favoritos.has(v.id)) Veh.favoritos.delete(v.id); else Veh.favoritos.add(v.id);
     guardar("favoritos", [...Veh.favoritos]);
@@ -1082,7 +1113,7 @@ Lu.tarjeta = function (l, i) {
     <div class="lineup-vehiculos">${l.vehiculos.map((x, j) => this.tarjetaVeh(x, l.modo, desfase ? tope : null, j)).join("")}</div>
     ${desfase ? `<p class="aviso-br">${t("lu.desfase")}</p>` : ""}
     ${consejos.length ? `<details class="consejos"><summary><svg><use href="#i-flecha"/></svg>${t("lu.consejos", { n: consejos.length })}</summary><ul>${consejos.map((c, k) => `<li style="--i:${k}">${esc(c)}</li>`).join("")}</ul></details>` : ""}
-    <div class="lineup-pie"><button class="boton" data-generar="${esc(l.modo)}|${esc(l.nacion)}|${tope ?? ""}"><svg><use href="#i-dado"/></svg>${t("lu.parecida")}</button></div>
+    <div class="lineup-pie"><button class="boton" data-compartir="lineup" data-valor="${esc(l.modo)}/${esc(l.vehiculos.map((x) => x.id).join(","))}" aria-label="${esc(t("comp.boton"))}"><svg><use href="#i-compartir"/></svg>${t("comp.boton")}</button><button class="boton" data-generar="${esc(l.modo)}|${esc(l.nacion)}|${tope ?? ""}"><svg><use href="#i-dado"/></svg>${t("lu.parecida")}</button></div>
   </article>`;
 };
 Lu.pintar = async function (cambioModo) {
@@ -1646,6 +1677,7 @@ async function abrirComparador() {
   };
   abrirModal(`<div class="cmp">
     <h2>${t("cmp.titulo")}</h2>
+    <div class="lector-acciones cmp-acciones"><button class="boton" data-compartir="comparar"><svg><use href="#i-compartir"/></svg><span>${t("comp.boton")}</span></button><button class="boton" data-imagen="comparar"><svg><use href="#i-descargar"/></svg><span>${t("img.boton")}</span></button></div>
     <div class="cmp-tabla" style="--n:${vs.length}">
       <div class="cmp-esquina"></div>
       ${vs.map((v, i) => `<div class="cmp-cab" style="--i:${i}"><div class="cmp-img">${silueta(v.c)}<img src="${imgVehiculo(v.id)}" alt=""></div><b>${esc(v.n)}</b><small>${bandera(v.p)}${esc(nacion(v.p))}</small><button class="enlace" data-veh="${esc(v.id)}">${t("cmp.ficha")}</button></div>`).join("")}
@@ -1653,7 +1685,7 @@ async function abrirComparador() {
         const m = mejor(vals, modo);
         return `<div class="cmp-et" style="--i:${k}">${esc(et)}</div>${vals.map((x, i) => `<div class="cmp-val ${m != null && x === m ? "mejor" : ""}" style="--i:${k}">${fmt(x, i)}</div>`).join("")}`;
       }).join("")}
-    </div></div>`);
+    </div></div>`, { hash: `#comparar/${vs.map((v) => v.id).join(",")}` });
 }
 
 /* ====================================================================== */
@@ -1850,6 +1882,601 @@ document.addEventListener("click", async (e) => {
 });
 
 /* ====================================================================== */
+/* MUNICIÓN PRINCIPAL (para el duelo, la puntuación y la imagen)          */
+/* ====================================================================== */
+/* Proyectiles del arma principal con penetración: [{nom, tipo, pens[6], vel}] */
+function proyectilesDe(A, id) {
+  const r = A.v[id];
+  if (!r?.a) return [];
+  const nom = (i) => (A.n[i] || ["?", "?"])[L === "es" ? 1 : 0];
+  for (const a of r.a) {
+    const lista = [];
+    for (const [c, bs, pens] of a[3] || []) {
+      if (!pens || pens[0] == null) continue;
+      const b = bs[0];
+      const n0 = nom(b[0]);
+      const nombre = c >= 0 ? nom(c) : (n0 && n0 !== "?" && n0 !== nom(b[1]) ? n0 : (b[2] >= 0 ? nom(b[2]) : nom(b[1])));
+      lista.push({ nom: nombre, tipo: nom(b[1]), pens, vel: Math.max(...bs.map((x) => x[4] || 0)) || null });
+    }
+    if (lista.length) return lista.sort((x, y) => y.pens[0] - x.pens[0]);
+  }
+  return [];
+}
+const penA = (p, d) => { // penetración a una distancia (interpola entre las 6 de la tabla)
+  const k = DIST.findIndex((x) => x >= d);
+  if (k <= 0) return p.pens[0];
+  if (k < 0) return p.pens[p.pens.length - 1];
+  const [d0, d1, a, b] = [DIST[k - 1], DIST[k], p.pens[k - 1], p.pens[k]];
+  return a == null || b == null ? a ?? b : Math.round(a + ((b - a) * (d - d0)) / (d1 - d0));
+};
+
+/* ====================================================================== */
+/* DUELO DE PENETRACIÓN (ficha de tanques)                                */
+/* ====================================================================== */
+const Duelo = { rival: null, dist: leer("duelo-dist", 500), proy: 0 };
+function zonasBlindaje(v) {
+  const z = [];
+  if (v.bl) { z.push(["duelo.cascof", v.bl[0]]); if (v.bl[1] != null) z.push(["duelo.lateral", v.bl[1]]); if (v.bl[2] != null) z.push(["duelo.trasera", v.bl[2]]); }
+  if (v.blt) { z.splice(1, 0, ["duelo.torretaf", v.blt[0]]); }
+  return z.filter(([, mm]) => mm != null && mm > 0);
+}
+function veredicto(pen, mm) {
+  if (pen == null) return ["nada", "—"];
+  if (pen >= mm * 1.1) return ["si", t("duelo.si")];
+  if (pen >= mm * 0.9) return ["justo", t("duelo.justo")];
+  return ["no", t("duelo.no")];
+}
+async function pintarDuelo(v) {
+  const cont = $(`#ficha-duelo[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  if (v.c !== "tierra") { cont.innerHTML = ""; return; }
+  const A = await cargarArmamento();
+  const mios = proyectilesDe(A, v.id);
+  if (!mios.length && !zonasBlindaje(v).length) { cont.innerHTML = ""; return; }
+  const m = 1;
+  const cerca = D.vehiculos.filter((x) => x.c === "tierra" && !x.oc && x.p !== v.p && !x.id.endsWith("_sm") && x.bl && Math.abs((x.br[m] ?? 0) - (v.br[m] ?? 0)) <= 0.71);
+  const vistos = new Set();
+  const rivalesTipicos = cerca.sort((a, b) => Math.max(b.bl[0], b.blt?.[0] || 0) - Math.max(a.bl[0], a.blt?.[0] || 0))
+    .filter((x) => !vistos.has(x.n) && vistos.add(x.n)).slice(0, 8);
+  if (!Duelo.rival || !D.porId.get(Duelo.rival) || D.porId.get(Duelo.rival).c !== "tierra" || Duelo.rival === v.id) Duelo.rival = rivalesTipicos[0]?.id || null;
+  if (Duelo.proy >= mios.length) Duelo.proy = 0;
+  const r = D.porId.get(Duelo.rival);
+  const suyos = r ? proyectilesDe(A, r.id) : [];
+  const mio = mios[Duelo.proy];
+  const suyo = suyos[0];
+  const bloque = (atac, proy, defen, k) => {
+    if (!defen) return "";
+    const zonas = zonasBlindaje(defen);
+    const pen = proy ? penA(proy, Duelo.dist) : null;
+    return `<div class="duelo-lado" style="--i:${k}">
+      <div class="duelo-tit"><img src="${imgVehiculo(atac.id)}" alt="" loading="lazy"><b>${esc(atac.n)}</b><svg><use href="#i-flecha"/></svg><img src="${imgVehiculo(defen.id)}" alt="" loading="lazy"><b>${esc(defen.n)}</b></div>
+      <p class="duelo-proy">${proy ? `${esc(proy.nom)} <span class="tipo-proy" data-t="${esc(proy.tipo)}">${esc(proy.tipo)}</span> · <b>${num(pen)} mm</b> ${t("duelo.a", { d: num(Duelo.dist) })}` : t("duelo.sinpen")}</p>
+      ${zonas.length ? `<ul class="duelo-zonas">${zonas.map(([k2, mm], i) => {
+        const [cls, txt] = veredicto(pen, mm);
+        const pct = pen == null ? 0 : Math.min(100, Math.round((pen / Math.max(mm, 1)) * 50));
+        return `<li class="${cls}" style="--i:${i}"><span>${t(k2)}</span><span class="duelo-mm">${mm} mm</span><span class="duelo-barra"><i style="--p:${pct}%"></i></span><b>${txt}</b></li>`;
+      }).join("")}</ul>` : `<p class="duelo-proy">${t("duelo.sinblindaje")}</p>`}
+    </div>`;
+  };
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("duelo.titulo")}</h3>
+    <div class="duelo">
+      <div class="duelo-ctrl">
+        <label class="duelo-buscar"><span>${t("duelo.rival")}</span><input type="search" list="duelo-lista" placeholder="${esc(t("duelo.buscar"))}" value="${esc(r ? `${r.n} · ${nacion(r.p)}` : "")}" data-duelo-rival></label>
+        <datalist id="duelo-lista">${D.vehiculos.filter((x) => x.c === "tierra" && !x.oc && x.id !== v.id).map((x) => `<option value="${esc(`${x.n} · ${nacion(x.p)}`)}">BR ${brTxt(x.br[1])}</option>`).join("")}</datalist>
+        ${mios.length > 1 ? `<label><span>${t("duelo.municion")}</span><select data-duelo-proy>${mios.map((p, i) => `<option value="${i}" ${i === Duelo.proy ? "selected" : ""}>${esc(p.nom)} (${esc(p.tipo)}) · ${num(p.pens[0])} mm</option>`).join("")}</select></label>` : ""}
+        <div class="segmentos mini" id="duelo-dist"></div>
+      </div>
+      ${rivalesTipicos.length ? `<div class="chips compactos duelo-tipicos"><small>${t("duelo.tipicos")}</small>${rivalesTipicos.map((x, i) => `<button class="chip ${x.id === Duelo.rival ? "activo" : ""}" style="--i:${i}" data-duelo-id="${esc(x.id)}">${bandera(x.p)}${esc(x.n)} <span class="n">${brTxt(x.br[1])}</span></button>`).join("")}</div>` : ""}
+      ${r ? `<div class="duelo-res">${bloque(v, mio, r, 0)}${bloque(r, suyo, v, 1)}</div>` : ""}
+      <p class="pen-nota">${t("duelo.nota")}</p>
+    </div>`;
+  segmentos($("#duelo-dist", cont), DIST.map((d) => [d, `${d} m`]), Duelo.dist, (d) => { Duelo.dist = Number(d); guardar("duelo-dist", Duelo.dist); pintarDuelo(v); });
+  requestAnimationFrame(() => moverPastilla($("#duelo-dist", cont)));
+  const inp = $("[data-duelo-rival]", cont);
+  inp.addEventListener("change", () => {
+    const x = D.vehiculos.find((y) => y.c === "tierra" && `${y.n} · ${nacion(y.p)}` === inp.value) || D.vehiculos.find((y) => y.c === "tierra" && norm(y.n) === norm(inp.value.split(" · ")[0]));
+    if (x) { Duelo.rival = x.id; pintarDuelo(v); }
+  });
+  $("[data-duelo-proy]", cont)?.addEventListener("change", (e) => { Duelo.proy = Number(e.target.value); pintarDuelo(v); });
+  $$("[data-duelo-id]", cont).forEach((b) => b.addEventListener("click", () => { Duelo.rival = b.dataset.dueloId; pintarDuelo(v); }));
+  revelar(cont);
+}
+
+/* ====================================================================== */
+/* ECONOMÍA: SL ganados o perdidos por batalla                            */
+/* ====================================================================== */
+const Eco = { base: leer("eco-base", [3000, 6000, 8000]), muerte: leer("eco-muerte", 60), prem: leer("eco-prem", false), modo: null };
+const slNeto = (v, m) => {
+  if (v.mul?.[m] == null || v.br[m] == null) return null;
+  return Math.round(Eco.base[m] * v.mul[m] * (Eco.prem ? 2 : 1) - (v.rep?.[m] || 0) * (Eco.muerte / 100));
+};
+function pintarEconomia(v) {
+  const cont = $(`#ficha-eco[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  if (!v.mul?.some((x) => x != null)) { cont.innerHTML = ""; return; }
+  const m = Eco.modo ?? Veh.f.modo ?? 1;
+  const neto = slNeto(v, m);
+  const ganado = Math.round(Eco.base[m] * (v.mul[m] || 0) * (Eco.prem ? 2 : 1));
+  const rep = Math.round((v.rep[m] || 0) * (Eco.muerte / 100));
+  const precio = v.o === "arbol" ? v.pl : null;
+  const parecidos = D.vehiculos.filter((x) => x.c === v.c && !x.oc && !x.id.endsWith("_sm") && x.br[m] != null && v.br[m] != null && Math.abs(x.br[m] - v.br[m]) <= 0.31 && slNeto(x, m) != null)
+    .sort((a, b) => slNeto(b, m) - slNeto(a, m));
+  const puesto = parecidos.findIndex((x) => x.id === v.id) + 1;
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("eco.titulo")}</h3>
+    <div class="eco">
+      <div class="eco-ctrl">
+        <div class="segmentos mini" id="eco-modo"></div>
+        <label>${t("eco.base")} <input type="number" min="0" step="500" value="${Eco.base[m]}" data-eco="base"></label>
+        <label>${t("eco.muerte")} <span class="eco-pct"><input type="number" min="0" max="100" step="5" value="${Eco.muerte}" data-eco="muerte"> %</span></label>
+        <label class="interruptor"><input type="checkbox" data-eco="prem" ${Eco.prem ? "checked" : ""}><span></span><i>${t("eco.prem")}</i></label>
+      </div>
+      <div class="eco-res">
+        <div class="eco-n ${neto >= 0 ? "gana" : "pierde"}"><small>${t("eco.neto")}</small><b>${neto >= 0 ? "+" : ""}${num(neto)}</b><span>SL</span></div>
+        <div><small>${t("eco.ganas")}</small><b>+${num(ganado)}</b><span>×${v.mul[m] ?? "—"}</span></div>
+        <div><small>${t("eco.reparas")}</small><b>−${num(rep)}</b><span>${num(v.rep[m])} SL ${t("eco.completa")}</span></div>
+        <div><small>${t("eco.diez")}</small><b>${neto >= 0 ? "+" : ""}${num(neto * 10)}</b><span>SL</span></div>
+        ${precio ? `<div><small>${t("eco.paga")}</small><b>${neto > 0 ? num(Math.ceil(precio / neto)) : "∞"}</b><span>${t("eco.batallas")}</span></div>` : ""}
+      </div>
+      ${parecidos.length > 1 ? `<p class="eco-puesto">${t("eco.puesto", { p: puesto, n: parecidos.length, b: brTxt(v.br[m]), m: MODOS_BR[m] })}</p>
+      <div class="mini-lista eco-top">${parecidos.slice(0, 6).map((x, i) => `<button class="mini ${x.id === v.id ? "yo" : ""}" style="--i:${i}" data-veh="${esc(x.id)}"><img src="${imgVehiculo(x.id)}" alt="" loading="lazy"><span>${esc(x.n)} <small class="${slNeto(x, m) >= 0 ? "gana" : "pierde"}">${slNeto(x, m) >= 0 ? "+" : ""}${num(slNeto(x, m))} SL</small></span></button>`).join("")}</div>` : ""}
+      <p class="pen-nota">${t("eco.nota")}</p>
+    </div>`;
+  segmentos($("#eco-modo", cont), MODOS_BR.map((x, i) => [i, x]), m, (x) => { Eco.modo = Number(x); pintarEconomia(v); });
+  requestAnimationFrame(() => moverPastilla($("#eco-modo", cont)));
+  $$("[data-eco]", cont).forEach((inp) => inp.addEventListener("change", () => {
+    const k = inp.dataset.eco;
+    if (k === "base") { Eco.base[m] = Math.max(0, Number(inp.value) || 0); guardar("eco-base", Eco.base); }
+    if (k === "muerte") { Eco.muerte = Math.min(100, Math.max(0, Number(inp.value) || 0)); guardar("eco-muerte", Eco.muerte); }
+    if (k === "prem") { Eco.prem = inp.checked; guardar("eco-prem", Eco.prem); }
+    pintarEconomia(v);
+  }));
+}
+
+/* ====================================================================== */
+/* PUESTO POR BR: puntuación objetiva de los tanques                      */
+/* ====================================================================== */
+const Rank = { listo: false, datos: new Map() };
+Rank.preparar = async function () {
+  if (this.listo) return;
+  const A = await cargarArmamento();
+  for (const v of D.vehiculos) {
+    if (v.c !== "tierra") continue;
+    const ps = proyectilesDe(A, v.id);
+    this.datos.set(v.id, {
+      pen: ps.length ? Math.max(...ps.map((p) => p.pens[0])) : null,
+      arm: v.bl ? Math.max(v.bl[0] || 0, v.blt?.[0] || 0) : null,
+      vel: ps.length ? Math.max(...ps.map((p) => p.vel || 0)) || null : null,
+    });
+  }
+  this.listo = true;
+};
+/* Percentil de cada dato entre los tanques de BR parecido (±0.3) y media de los tres */
+Rank.calcularTodos = async function () { // puntuación de todos los tanques (para ordenar la lista)
+  await this.preparar();
+  if (this.todos) return;
+  for (const v of D.vehiculos) {
+    if (v.c !== "tierra" || v.oc || v.br[1] == null) continue;
+    v._pt = this.puntuar(this.grupo(v, 1)).get(v.id)?.total ?? null;
+  }
+  this.todos = true;
+};
+Rank.grupo = function (v, m) {
+  return D.vehiculos.filter((x) => x.c === "tierra" && !x.oc && !x.id.endsWith("_sm") && x.br[m] != null && v.br[m] != null && Math.abs(x.br[m] - v.br[m]) <= 0.31);
+};
+Rank.puntuar = function (grupo) {
+  const pct = (k) => {
+    const vals = grupo.map((x) => this.datos.get(x.id)?.[k]).filter((x) => x != null).sort((a, b) => a - b);
+    return (x) => (x == null || vals.length < 2 ? null : vals.filter((y) => y < x).length / (vals.length - 1) + vals.filter((y) => y === x).length / (2 * (vals.length - 1)) - 1 / (2 * (vals.length - 1)));
+  };
+  const fs = { pen: pct("pen"), arm: pct("arm"), vel: pct("vel") };
+  const res = new Map();
+  for (const x of grupo) {
+    const d = this.datos.get(x.id) || {};
+    const p = { pen: fs.pen(d.pen), arm: fs.arm(d.arm), vel: fs.vel(d.vel) };
+    const vs = Object.values(p).filter((y) => y != null);
+    res.set(x.id, { ...p, total: vs.length ? Math.round((vs.reduce((a, b) => a + b, 0) / vs.length) * 100) : null, d });
+  }
+  return res;
+};
+async function pintarPuesto(v) {
+  const cont = $(`#ficha-rank[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  if (v.c !== "tierra" || v.br[1] == null) { cont.innerHTML = ""; return; }
+  await Rank.preparar();
+  const m = 1;
+  const grupo = Rank.grupo(v, m);
+  const pts = Rank.puntuar(grupo);
+  const orden = grupo.filter((x) => pts.get(x.id)?.total != null).sort((a, b) => pts.get(b.id).total - pts.get(a.id).total);
+  const yo = pts.get(v.id);
+  if (!yo || yo.total == null || orden.length < 3) { cont.innerHTML = ""; return; }
+  const puesto = orden.findIndex((x) => x.id === v.id) + 1;
+  const lo = Math.min(...grupo.map((x) => x.br[m])), hi = Math.max(...grupo.map((x) => x.br[m]));
+  const barra = (k, et, val) => `<div class="rank-barra"><span>${et}</span><span class="rank-pista"><i style="--p:${Math.round((yo[k] ?? 0) * 100)}%"></i></span><b>${val}</b></div>`;
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("rank.titulo")}</h3>
+    <div class="rank">
+      <div class="rank-cab"><div class="rank-puesto"><b data-contar="${puesto}">${puesto}</b><small>/ ${orden.length}</small></div>
+        <p>${t("rank.texto", { a: brTxt(lo), b: brTxt(hi), n: orden.length, s: yo.total })}</p></div>
+      ${barra("pen", t("rank.pen"), yo.d.pen != null ? `${num(yo.d.pen)} mm` : "—")}
+      ${barra("arm", t("rank.arm"), yo.d.arm != null ? `${num(yo.d.arm)} mm` : "—")}
+      ${barra("vel", t("rank.vel"), yo.d.vel != null ? `${num(yo.d.vel)} m/s` : "—")}
+      <div class="mini-lista">${orden.slice(0, 5).map((x, i) => `<button class="mini ${x.id === v.id ? "yo" : ""}" style="--i:${i}" data-veh="${esc(x.id)}"><img src="${imgVehiculo(x.id)}" alt="" loading="lazy"><span>${i + 1}. ${esc(x.n)} <small>${pts.get(x.id).total} ${t("rank.pts")}</small></span></button>`).join("")}</div>
+      <p class="pen-nota">${t("rank.nota")}</p>
+    </div>`;
+  $$("[data-contar]", cont).forEach((b) => contar(b, Number(b.dataset.contar), 700));
+}
+
+/* ====================================================================== */
+/* NOVEDADES: BR previstos, eventos y ofertas                             */
+/* ====================================================================== */
+const Nov = { seg: "proximos", previstos: null, eventos: null, porVeh: new Map(), ofertas: new Map(), cat: "todas", prevEstado: "pendiente", parchesCat: "todas" };
+Nov.cargar = async function () {
+  const [p, e] = await Promise.all([
+    cargarJSON("datos/previstos.json").catch(() => null),
+    cargarJSON("datos/eventos.json").catch(() => null),
+  ]);
+  this.previstos = p; this.eventos = e;
+  this.porVeh = new Map();
+  for (const f of p?.filas || []) if (f.id) this.porVeh.set(f.id, f);
+  this.ofertas = new Map();
+  const ahora = Date.now();
+  for (const ev of e?.eventos || []) {
+    const fin = new Date(ev.fin).getTime();
+    if (fin <= ahora) continue;
+    for (const id of ev.v || []) if (!this.ofertas.has(id) || new Date(this.ofertas.get(id).fin) > fin) this.ofertas.set(id, ev);
+  }
+};
+/* Estado de un cambio previsto: "aplicado" (el BR ya es el nuevo), "pendiente" (sigue el anterior) o "distinto" */
+Nov.estadoPrevisto = function (f) {
+  const v = D.porId.get(f.id);
+  if (!v) return "distinto";
+  const pares = [["ab", v.br[0]], ["rb", f.c === "aviones" ? v.br[1] : v.br[1]], ["sb", v.br[2]], ["rbt", v.brt?.[1]]].filter(([k]) => f[k]);
+  if (!pares.length) return "distinto";
+  if (pares.every(([k, b]) => b != null && Math.abs(b - f[k][1]) < 0.05)) return "aplicado";
+  if (pares.some(([k, b]) => b != null && Math.abs(b - f[k][0]) < 0.05)) return "pendiente";
+  return "distinto";
+};
+const titEvento = (e) => (L === "es" && e.titulo_es) || e.titulo;
+function pildorasFicha(v) {
+  const h = [];
+  const f = Nov.porVeh.get(v.id);
+  if (f) {
+    const est = Nov.estadoPrevisto(f);
+    if (est === "pendiente") {
+      const cambios = [["AB", f.ab], ["RB", f.rb], ["SB", f.sb]].filter(([, x]) => x).map(([m, x]) => `${m} ${brTxt(x[0])}→<b>${brTxt(x[1])}</b>`).join(" · ");
+      h.push(`<a class="ficha-aviso previsto" href="#proximos/previstos"><svg><use href="#i-reloj"/></svg><span>${t("prev.ficha")}: ${cambios}</span></a>`);
+    }
+  }
+  const ev = Nov.ofertas.get(v.id);
+  if (ev) h.push(`<button class="ficha-aviso oferta" data-noticia="${ev.id}"><svg><use href="#i-campana"/></svg><span>${t("ev.ficha", { e: esc(titEvento(ev)) })} · <b data-hasta="${new Date(ev.fin).getTime()}">${cuentaAtras(new Date(ev.fin).getTime())}</b></span></button>`);
+  return h.join("");
+}
+Nov.pintarSeg = function () {
+  segmentos($("#nov-seg"), [["proximos", t("nov.proximos")], ["parches", t("nov.parches")], ["eventos", t("nov.eventos")], ["previstos", t("nov.previstos")]], this.seg, (s) => {
+    this.seg = s; history.replaceState(null, "", s === "proximos" ? "#proximos" : `#proximos/${s}`); this.mostrar();
+  });
+};
+Nov.mostrar = function () {
+  this.pintarSeg();
+  $$("[data-nov]").forEach((el) => (el.hidden = el.dataset.nov !== this.seg));
+  if (this.seg === "parches") this.pintarParches();
+  if (this.seg === "eventos") this.pintarEventos();
+  if (this.seg === "previstos") this.pintarPrevistos();
+  revelar($("#vista-proximos"));
+};
+const CATS_NOV = { todas: null, tierra: ["tierra"], aire: ["aviacion", "helicopteros"], naval: ["flota", "costera"] };
+const chipsCat = (sel, attr) => Object.keys(CATS_NOV).map((k, i) => `<button class="chip ${sel === k ? "activo" : ""}" style="--i:${i}" ${attr}="${k}">${t(`nov.cat.${k}`)}</button>`).join("");
+Nov.pintarParches = async function () {
+  const cont = $("#nov-parches");
+  if (!cont.innerHTML) cont.innerHTML = `<div class="esqueleto" style="height:300px;border-radius:18px"></div>`;
+  const H = await cargarHistorial();
+  const cats = CATS_NOV[this.parchesCat];
+  const porFecha = new Map();
+  for (const [id, pts] of Object.entries(H.v || {})) {
+    const v = D.porId.get(id);
+    if (!v || (cats && !cats.includes(v.c))) continue;
+    pts.forEach((p, i) => {
+      if (p[0] === H.desde) return;
+      if (!porFecha.has(p[0])) porFecha.set(p[0], { nuevos: [], suben: [], bajan: [] });
+      const g = porFecha.get(p[0]);
+      if (i === 0) { g.nuevos.push({ v, p }); return; }
+      const ant = pts[i - 1];
+      const suma = [1, 2, 3].reduce((s, k) => s + ((p[k] ?? 0) - (ant[k] ?? 0)), 0);
+      (suma >= 0 ? g.suben : g.bajan).push({ v, p, ant });
+    });
+  }
+  const fechas = [...porFecha.keys()].sort().reverse();
+  const tarjetaCambio = ({ v, p, ant }, i) => `<button class="parche-v" style="--i:${i % 16}" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span><b>${esc(v.n)}</b><small>${bandera(v.p)}${ant ? MODOS_BR.map((md, k) => (ant[k + 1] !== p[k + 1] ? `${md} ${brTxt(ant[k + 1])}→${brTxt(p[k + 1])}` : "")).filter(Boolean).join(" · ") : `BR ${MODOS_BR.map((md, k) => brTxt(p[k + 1])).join(" / ")}`}</small></span></button>`;
+  const bloque = (lista, clave, abierto) => (lista.length ? `<details class="parche-bloque ${clave}" ${abierto ? "open" : ""}><summary><svg><use href="#i-flecha"/></svg>${t(`par.${clave}`, { n: lista.length })}</summary><div class="parche-lista">${lista.map(tarjetaCambio).join("")}</div></details>` : "");
+  cont.innerHTML = `<div class="chips" id="par-cats">${chipsCat(this.parchesCat, "data-parcat")}</div>
+    <p class="nov-nota">${t("par.nota", { d: fechaLarga(H.desde || "2025-05-22") })}</p>
+    <div class="parches">${fechas.map((f, i) => {
+      const g = porFecha.get(f);
+      const ver = H.versiones?.[f];
+      return `<article class="parche revela" style="--i:${i % 6}">
+        <div class="parche-cab"><div><small>${esc(fechaLarga(f))}</small><h3>${ver ? t("par.version", { v: esc(ver) }) : esc(fechaLarga(f))}</h3></div>
+          <div class="parche-cuentas">${g.nuevos.length ? `<span class="nuevo">+${g.nuevos.length} ${t("par.vehs")}</span>` : ""}${g.suben.length ? `<span class="sube">▲ ${g.suben.length}</span>` : ""}${g.bajan.length ? `<span class="baja">▼ ${g.bajan.length}</span>` : ""}</div></div>
+        ${bloque(g.nuevos, "nuevos", i === 0)}${bloque(g.suben, "suben", false)}${bloque(g.bajan, "bajan", false)}
+      </article>`;
+    }).join("") || `<div class="vacio"><p>${t("sim.vacio")}</p></div>`}</div>`;
+  revelar(cont);
+};
+Nov.pintarEventos = function () {
+  const cont = $("#nov-eventos");
+  const ahora = Date.now();
+  const evs = (this.eventos?.eventos || []).filter((e) => new Date(e.fin).getTime() > ahora - 86400000);
+  const activos = evs.filter((e) => new Date(e.fin).getTime() > ahora && (!e.inicio || new Date(e.inicio).getTime() <= ahora));
+  const futuros = evs.filter((e) => e.inicio && new Date(e.inicio).getTime() > ahora);
+  const seVan = [...this.ofertas.entries()].map(([id, e]) => ({ v: D.porId.get(id), e })).filter((x) => x.v && (!x.e.inicio || new Date(x.e.inicio).getTime() <= ahora))
+    .sort((a, b) => new Date(a.e.fin) - new Date(b.e.fin));
+  const tarjeta = (e, i, futuro) => {
+    const fin = new Date(e.fin).getTime(), ini = e.inicio ? new Date(e.inicio).getTime() : null;
+    const total = ini ? fin - ini : null;
+    const pct = total ? Math.max(0, Math.min(100, ((ahora - ini) / total) * 100)) : null;
+    const vs = (e.v || []).map((id) => D.porId.get(id)).filter(Boolean);
+    return `<article class="evento revela ${fin < ahora ? "acabado" : ""}" style="--i:${i % 6}">
+      <button class="evento-img" data-noticia="${e.id}"><img src="${esc(e.imagen)}" alt="" loading="lazy"><span class="pildora">${esc(etiqueta(e.etiqueta))}</span></button>
+      <div class="evento-cuerpo">
+        <h3><button class="enlace" data-noticia="${e.id}">${esc(titEvento(e))}</button></h3>
+        <p class="evento-fechas">${ini ? `${esc(hora(ini))} → ` : `${t("ev.hasta")} `}${esc(hora(fin))}</p>
+        ${fin < ahora ? `<p class="evento-cuenta fin">${t("ev.acabado")}</p>` : futuro ? `<p class="evento-cuenta">${t("ev.empieza")} <b data-hasta="${ini}">${cuentaAtras(ini)}</b></p>` : `<p class="evento-cuenta">${t("ev.quedan")} <b data-hasta="${fin}">${cuentaAtras(fin)}</b></p>`}
+        ${pct != null && !futuro ? `<div class="evento-barra"><i style="--p:${pct.toFixed(1)}%"></i></div>` : ""}
+        ${vs.length ? `<div class="chips compactos">${vs.map((v, k) => `<button class="chip" style="--i:${k}" data-veh="${esc(v.id)}">${bandera(v.p)}${esc(v.n)}</button>`).join("")}</div>` : ""}
+      </div></article>`;
+  };
+  cont.innerHTML = `${seVan.length ? `<h3 class="seccion-titulo">${t("ev.sevan")}</h3><p class="nov-nota">${t("ev.sevan.sub")}</p>
+    <div class="sevan">${seVan.map(({ v, e }, i) => `<button class="sevan-v revela" style="--i:${i % 8}" data-veh="${esc(v.id)}" data-o="${v.o}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span class="sevan-n">${bandera(v.p)}<b>${esc(v.n)}</b></span><small>${t(`obt.${v.o}`)} · BR ${brTxt(v.br[1])}</small><span class="sevan-t"><svg><use href="#i-reloj"/></svg><b data-hasta="${new Date(e.fin).getTime()}">${cuentaAtras(new Date(e.fin).getTime())}</b></span></button>`).join("")}</div>` : ""}
+    <h3 class="seccion-titulo">${t("ev.activos", { n: activos.length })}</h3>
+    ${activos.length ? `<div class="eventos">${activos.map((e, i) => tarjeta(e, i, false)).join("")}</div>` : `<div class="vacio"><svg><use href="#i-campana"/></svg><p>${t("ev.vacio")}</p></div>`}
+    ${futuros.length ? `<h3 class="seccion-titulo">${t("ev.futuros")}</h3><div class="eventos">${futuros.map((e, i) => tarjeta(e, i, true)).join("")}</div>` : ""}
+    <p class="nov-nota">${t("ev.nota")}</p>`;
+  revelar(cont);
+};
+Nov.pintarPrevistos = function () {
+  const cont = $("#nov-previstos");
+  const P = this.previstos;
+  if (!P?.filas?.length) { cont.innerHTML = `<div class="vacio"><svg><use href="#i-reloj"/></svg><p>${t("prev.vacio")}</p></div>`; return; }
+  const cats = { todas: null, tierra: ["tierra"], aire: ["aviones"], naval: ["barcos"] }[this.cat];
+  const filas = P.filas.filter((f) => !cats || cats.includes(f.c)).map((f) => ({ f, est: f.id ? this.estadoPrevisto(f) : "distinto" }));
+  const cuenta = (e) => filas.filter((x) => x.est === e).length;
+  const lista = filas.filter((x) => this.prevEstado === "todos" || x.est === this.prevEstado);
+  const celda = (x, m) => (x ? `<span class="prev-br ${x[1] > x[0] ? "sube" : x[1] < x[0] ? "baja" : ""}"><small>${m}</small>${brTxt(x[0])}<i>→</i><b>${brTxt(x[1])}</b></span>` : "");
+  cont.innerHTML = `<div class="prev-cab">
+      <div><h3>${esc(P.titulo)}</h3><p class="nov-nota">${t("prev.fuente", { f: fechaLarga(P.fecha) })} · <a href="${esc(P.url)}" target="_blank" rel="noopener">${t("prev.foro")}</a> · <a href="${esc(P.hoja)}" target="_blank" rel="noopener">${t("prev.hoja")}</a></p></div>
+    </div>
+    <div class="chips" id="prev-cats">${chipsCat(this.cat, "data-prevcat")}</div>
+    <div class="chips" id="prev-estados">${[["pendiente", cuenta("pendiente")], ["aplicado", cuenta("aplicado")], ["todos", filas.length]].map(([k, n], i) => `<button class="chip ${this.prevEstado === k ? "activo" : ""}" style="--i:${i}" data-prevest="${k}">${t(`prev.${k}`)} <span class="n">${n}</span></button>`).join("")}</div>
+    ${this.prevEstado === "pendiente" && !cuenta("pendiente") ? `<p class="nov-nota destacada">${t("prev.todos_aplicados")}</p>` : ""}
+    <div class="prev-lista">${lista.slice(0, 400).map(({ f, est }, i) => {
+      const v = f.id && D.porId.get(f.id);
+      return `<${v ? `button data-veh="${esc(v.id)}"` : "div"} class="prev-fila ${est}" style="--i:${i % 20}">
+        ${v ? `<img src="${imgVehiculo(v.id)}" alt="" loading="lazy">` : `<span class="prev-sin"></span>`}
+        <span class="prev-n">${v ? bandera(v.p) : ""}<b>${esc(v ? v.n : f.n)}</b>${f.nota ? `<small>${esc(f.nota)}</small>` : ""}</span>
+        <span class="prev-brs">${celda(f.ab, "AB")}${celda(f.rb, f.c === "aviones" ? "RB" : f.c === "tierra" ? "RB/SB" : "RB")}${celda(f.rbt, "RB 🛡")}${celda(f.sb, "SB")}</span>
+        <span class="estado ${est === "aplicado" ? "en_juego" : est === "pendiente" ? "anunciado" : "wip"}">${t(`prev.est.${est}`)}</span>
+      </${v ? "button" : "div"}>`;
+    }).join("")}</div>
+    ${P.notas?.length ? `<h3 class="seccion-titulo">${t("prev.notas")}</h3><ul class="prev-notas">${P.notas.map((n) => `<li>${n.id ? `<button class="enlace" data-veh="${esc(n.id)}">${esc(n.n)}</button>` : `<b>${esc(n.n)}</b>`}: ${esc(n.t)}</li>`).join("")}</ul>` : ""}`;
+  revelar(cont);
+};
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-parcat]"); if (a) { Nov.parchesCat = a.dataset.parcat; Nov.pintarParches(); return; }
+  const b = e.target.closest("[data-prevcat]"); if (b) { Nov.cat = b.dataset.prevcat; Nov.pintarPrevistos(); return; }
+  const c = e.target.closest("[data-prevest]"); if (c) { Nov.prevEstado = c.dataset.prevest; Nov.pintarPrevistos(); }
+});
+
+/* ====================================================================== */
+/* COMPARTIR: enlaces a una ficha, una comparación, una lineup o búsqueda */
+/* ====================================================================== */
+const urlBase = () => location.origin + location.pathname;
+async function compartir(hash, titulo) {
+  const url = urlBase() + hash;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: titulo, url }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(url); aviso(t("comp.copiado"), { icono: "i-copiar", ms: 2500 }); }
+  catch (e) { prompt(t("comp.copia"), url); }
+}
+/* Filtros de vehículos <-> texto del enlace (solo lo que no es por defecto) */
+const CLAVES_F = { q: "q", cat: "c", naciones: "n", modo: "m", brMin: "b0", brMax: "b1", rangos: "r", tipos: "t", obt: "o", car: "k", cambiados: "cb", armamento: "ar", arma: "a", nuevos: "nv", favs: "fv", ocultos: "oc", extranjeros: "ex", orden: "s", vista: "v" };
+function filtrosAEnlace(f) {
+  const p = new URLSearchParams();
+  for (const [k, c] of Object.entries(CLAVES_F)) {
+    const x = f[k], d = FILTROS_DEF[k];
+    if (k === "brMax" && x >= Veh.maxEr) continue;
+    if (Array.isArray(x)) { if (x.length) p.set(c, x.join(",")); }
+    else if (typeof x === "boolean") { if (x) p.set(c, "1"); }
+    else if (x !== d && x !== "" && x != null) p.set(c, x);
+  }
+  return p.toString();
+}
+function enlaceAFiltros(txt) {
+  const p = new URLSearchParams(txt);
+  const f = { ...FILTROS_DEF, brMax: Veh.maxEr, vista: Veh.f.vista };
+  for (const [k, c] of Object.entries(CLAVES_F)) {
+    if (!p.has(c)) continue;
+    const x = p.get(c), d = FILTROS_DEF[k];
+    if (Array.isArray(d)) f[k] = x.split(",").filter(Boolean).map((y) => (k === "rangos" ? Number(y) : y));
+    else if (typeof d === "boolean") f[k] = x === "1";
+    else if (typeof d === "number") f[k] = Number(x);
+    else f[k] = x;
+  }
+  return f;
+}
+Veh.sincronizar = function () { // vuelve a pintar los controles con los filtros actuales
+  if (!this.montado) return;
+  const f = this.f;
+  $("#veh-buscar").value = f.q; $("#veh-orden").value = f.orden; $("#f-arma").value = f.arma || "";
+  Object.entries(CHECKS).forEach(([k, id]) => ($(`#${id}`).checked = f[k]));
+  const [rMin, rMax] = $$("#f-br input");
+  rMin.value = f.brMin; rMax.value = f.brMax; rMin.dispatchEvent(new Event("input"));
+  this.pintarSegmentos(); this.pintarFiltros();
+  if (f.arma) cargarIndiceArmas().then(() => this.aplicar()); else this.aplicar();
+};
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-compartir]");
+  if (!b) return;
+  const [tipoC, x] = [b.dataset.compartir, b.dataset.valor];
+  if (tipoC === "vehiculo") { const v = D.porId.get(x); compartir(`#vehiculo/${x}`, v ? `${v.n} · SpapeWT` : "SpapeWT"); }
+  if (tipoC === "comparar") compartir(`#comparar/${Cmp.ids.join(",")}`, `${t("cmp.titulo")} · SpapeWT`);
+  if (tipoC === "busqueda") compartir(`#vehiculos/${filtrosAEnlace(Veh.f)}`, `${t("nav.vehiculos")} · SpapeWT`);
+  if (tipoC === "lineup") compartir(`#lineup/${x}`, `Lineup · SpapeWT`);
+});
+/* Lineup compartida: modo/ids separados por comas */
+function abrirLineupCompartida(param) {
+  const [modo, lista] = param.split("/");
+  const ids = (lista || "").split(",").filter((id) => D.porId.has(id));
+  if (!ids.length || !D.lineups?.modos?.[modo]) return;
+  const items = ids.map((id) => ({ id, rol: "" }));
+  abrirModal(`<div class="lu-compartida"><h2>${t("comp.lineup")}</h2><p class="meta">${esc(modoNombre(modo))} · ${t("lu.vehiculos", { n: ids.length })}</p>
+    ${Lu.cabeceraTres(items, modo)}
+    <div class="lineup-vehiculos">${items.map((x, j) => Lu.tarjetaVeh(x, modo, null, j)).join("")}</div>
+    <div class="lector-acciones"><button class="boton" data-compartir="lineup" data-valor="${esc(param)}"><svg><use href="#i-compartir"/></svg>${t("comp.boton")}</button></div></div>`, { hash: `#lineup/${param}` });
+}
+
+/* ====================================================================== */
+/* IMAGEN PARA REDES (canvas)                                             */
+/* ====================================================================== */
+const imgDatamine = (id) => `https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/master/atlases.vromfs.bin_u/units/${encodeURIComponent(id.toLowerCase())}.png`;
+const cargarImagen = (src) => new Promise((res) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+const COLORES_IMG = { fondo1: "#0b0f14", fondo2: "#16202b", texto: "#e9eef4", suave: "#8b98a8", acento: "#f5a524", linea: "rgba(255,255,255,.08)" };
+function fondoImagen(ctx, W, H) {
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, COLORES_IMG.fondo1); g.addColorStop(1, COLORES_IMG.fondo2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const r = ctx.createRadialGradient(W * 0.8, H * 0.2, 10, W * 0.8, H * 0.2, W * 0.6);
+  r.addColorStop(0, "rgba(245,165,36,.18)"); r.addColorStop(1, "rgba(245,165,36,0)");
+  ctx.fillStyle = r; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = COLORES_IMG.acento; ctx.fillRect(0, 0, W, 8);
+  ctx.font = "800 30px system-ui, sans-serif"; ctx.fillStyle = COLORES_IMG.texto; ctx.textBaseline = "alphabetic";
+  ctx.fillText("Spape", 48, H - 40); const w = ctx.measureText("Spape").width;
+  ctx.fillStyle = COLORES_IMG.acento; ctx.fillText("WT", 48 + w, H - 40);
+  ctx.font = "500 20px system-ui, sans-serif"; ctx.fillStyle = COLORES_IMG.suave; ctx.textAlign = "right";
+  ctx.fillText(location.host + location.pathname.replace(/index\.html$/, ""), W - 48, H - 42); ctx.textAlign = "left";
+}
+function textoAjustado(ctx, txt, x, y, maxW, tam, peso = 800) {
+  let s = tam;
+  do { ctx.font = `${peso} ${s}px system-ui, sans-serif`; s -= 2; } while (ctx.measureText(txt).width > maxW && s > 18);
+  ctx.fillText(txt, x, y);
+}
+function dibujarImagen(ctx, img, x, y, w, h) {
+  if (!img) return;
+  const k = Math.min(w / img.width, h / img.height);
+  ctx.drawImage(img, x + (w - img.width * k) / 2, y + (h - img.height * k) / 2, img.width * k, img.height * k);
+}
+async function datosImagen(v) {
+  const A = await cargarArmamento();
+  const ps = proyectilesDe(A, v.id);
+  const filas = [[t("d.rango"), ROMANOS[v.r] || "?"], [t("d.tipo"), v.st.map(tipo).slice(0, 2).join(" · ")]];
+  if (ps.length) filas.push([t("armc.penmax"), `${num(ps[0].pens[0])} mm`]);
+  if (v.bl) filas.push([t("d.casco"), v.bl.join(" / ") + " mm"]);
+  filas.push([t("cmp.reprb"), `${num(v.rep[1])} SL`]);
+  if (v.oro) filas.push([t("d.precio"), `${num(v.oro)} GE`]);
+  return filas;
+}
+async function imagenVehiculo(v) {
+  const W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  fondoImagen(ctx, W, H);
+  const [img, filas] = await Promise.all([cargarImagen(imgDatamine(v.id)), datosImagen(v)]);
+  dibujarImagen(ctx, img, 600, 70, 560, 330);
+  ctx.fillStyle = COLORES_IMG.suave; ctx.font = "600 24px system-ui, sans-serif";
+  ctx.fillText(`${nacion(v.p)} · ${t(`obt.${v.o}`)}`, 48, 92);
+  ctx.fillStyle = COLORES_IMG.texto; textoAjustado(ctx, v.n, 48, 160, 540, 64);
+  MODOS_BR.forEach((m, i) => {
+    const x = 48 + i * 170, y = 200;
+    ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.beginPath(); ctx.roundRect(x, y, 150, 104, 18); ctx.fill();
+    ctx.fillStyle = COLORES_IMG.suave; ctx.font = "700 20px system-ui, sans-serif"; ctx.fillText(m, x + 20, y + 34);
+    ctx.fillStyle = i === 1 ? COLORES_IMG.acento : COLORES_IMG.texto; ctx.font = "800 46px system-ui, sans-serif"; ctx.fillText(brTxt(v.br[i]), x + 20, y + 86);
+  });
+  filas.slice(0, 6).forEach(([a, b], i) => {
+    const x = 48 + (i % 2) * 280, y = 360 + Math.floor(i / 2) * 64;
+    ctx.fillStyle = COLORES_IMG.suave; ctx.font = "600 18px system-ui, sans-serif"; ctx.fillText(a, x, y);
+    ctx.fillStyle = COLORES_IMG.texto; textoAjustado(ctx, String(b), x, y + 30, 260, 26, 700);
+  });
+  return c;
+}
+async function imagenComparacion(vs) {
+  const W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  fondoImagen(ctx, W, H);
+  const A = await cargarArmamento();
+  const imgs = await Promise.all(vs.map((v) => cargarImagen(imgDatamine(v.id))));
+  const col = (W - 96) / vs.length;
+  ctx.fillStyle = COLORES_IMG.texto; ctx.font = "800 34px system-ui, sans-serif"; ctx.fillText(t("cmp.titulo"), 48, 70);
+  const filas = [["BR AB", (v) => brTxt(v.br[0])], ["BR RB", (v) => brTxt(v.br[1])], ["BR SB", (v) => brTxt(v.br[2])],
+    [t("armc.penmax"), (v) => { const p = proyectilesDe(A, v.id); return p.length ? `${num(p[0].pens[0])} mm` : "—"; }],
+    [t("d.casco"), (v) => (v.bl ? `${v.bl[0]} mm` : "—")], [t("cmp.reprb"), (v) => `${num(v.rep[1])} SL`]];
+  vs.forEach((v, i) => {
+    const x = 48 + i * col;
+    if (i) { ctx.fillStyle = COLORES_IMG.linea; ctx.fillRect(x - 10, 100, 2, 440); }
+    dibujarImagen(ctx, imgs[i], x, 96, col - 30, 150);
+    ctx.fillStyle = COLORES_IMG.texto; textoAjustado(ctx, v.n, x, 284, col - 30, 32);
+    ctx.fillStyle = COLORES_IMG.suave; ctx.font = "600 18px system-ui, sans-serif"; ctx.fillText(nacion(v.p), x, 310);
+    filas.forEach(([et, fn], k) => {
+      const y = 350 + k * 32;
+      ctx.fillStyle = COLORES_IMG.suave; ctx.font = "600 17px system-ui, sans-serif"; ctx.fillText(et, x, y);
+      ctx.fillStyle = k === 1 ? COLORES_IMG.acento : COLORES_IMG.texto; ctx.font = "700 19px system-ui, sans-serif";
+      ctx.textAlign = "right"; ctx.fillText(fn(v), x + col - 40, y); ctx.textAlign = "left";
+    });
+  });
+  return c;
+}
+async function descargarCanvas(c, nombre) {
+  const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+  if (!blob) { aviso(t("img.error"), { icono: "i-x", ms: 3000 }); return; }
+  const archivo = new File([blob], nombre, { type: "image/png" });
+  if (navigator.canShare?.({ files: [archivo] }) && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ files: [archivo], title: "SpapeWT" }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  aviso(t("img.lista"), { icono: "i-descargar", ms: 2500 });
+}
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-imagen]");
+  if (!b || b.disabled) return;
+  b.disabled = true; b.classList.add("cargando");
+  try {
+    if (b.dataset.imagen === "vehiculo") { const v = D.porId.get(b.dataset.valor); if (v) await descargarCanvas(await imagenVehiculo(v), `spapewt-${v.id}.png`); }
+    else { const vs = Cmp.ids.map((id) => D.porId.get(id)).filter(Boolean); if (vs.length > 1) await descargarCanvas(await imagenComparacion(vs), `spapewt-comparacion.png`); }
+  } catch (err) { aviso(t("img.error"), { icono: "i-x", ms: 3000 }); }
+  b.disabled = false; b.classList.remove("cargando");
+});
+
+/* ====================================================================== */
+/* ESTADO DE LOS DATOS                                                    */
+/* ====================================================================== */
+const FUENTES = ["noticias", "vehiculos", "proximos", "eventos", "previstos"];
+async function abrirEstado() {
+  abrirModal(`<div class="estado-pag"><h2>${t("est.titulo")}</h2><p class="meta">${t("est.sub")}</p><div class="esqueleto" style="height:260px;border-radius:14px"></div></div>`, { estrecha: true, hash: "#estado" });
+  const [E, runs] = await Promise.all([
+    cargarJSON("datos/estado.json").catch(() => null),
+    fetch("https://api.github.com/repos/DavidGoRi/SpapeWT/actions/runs?per_page=6").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ]);
+  if (location.hash !== "#estado") return;
+  const F = E?.fuentes || {};
+  const fila = (k, i) => {
+    const f = F[k] || {};
+    const ok = !f.error;
+    return `<li class="est-fila ${ok ? "ok" : "mal"}" style="--i:${i}"><span class="est-punto"></span><span class="est-n"><b>${t(`est.f.${k}`)}</b><small>${f.datos ? t("est.datos", { t: haceCuanto(f.datos) }) : "—"}</small></span>
+      <span class="est-t">${ok ? (f.ok ? t("est.ok", { t: haceCuanto(f.ok) }) : "—") : `${t("est.fallo", { t: haceCuanto(f.fallo) })}<small>${esc(f.error)}</small>`}</span></li>`;
+  };
+  const ejec = (runs?.workflow_runs || []).map((r, i) => {
+    const est = r.status !== "completed" ? "curso" : r.conclusion === "success" ? "ok" : "mal";
+    return `<li class="est-fila ${est}" style="--i:${i}"><span class="est-punto"></span><span class="est-n"><b>${esc(r.event === "schedule" ? t("est.auto") : r.event === "push" ? t("est.push") : t("est.manual"))}</b><small>${esc(haceCuanto(r.run_started_at || r.created_at))}</small></span>
+      <span class="est-t"><a href="${esc(r.html_url)}" target="_blank" rel="noopener">${t(`est.run.${est}`)}</a></span></li>`;
+  }).join("");
+  const errores = FUENTES.filter((k) => F[k]?.error).length;
+  $("#modal-contenido").innerHTML = `<div class="estado-pag"><h2>${t("est.titulo")}</h2><p class="meta">${t("est.sub")}</p>
+    <div class="est-resumen ${errores ? "mal" : "ok"}"><svg><use href="#${errores ? "i-x" : "i-check"}"/></svg><span>${errores ? t("est.errores", { n: errores }) : t("est.todo")}</span><small>${E?.ultima_ejecucion ? t("est.ultima", { t: haceCuanto(E.ultima_ejecucion) }) : ""}</small></div>
+    <h3 class="seccion-titulo">${t("est.fuentes")}</h3><ul class="est-lista">${FUENTES.map(fila).join("")}</ul>
+    <h3 class="seccion-titulo">${t("est.ejecuciones")}</h3>${ejec ? `<ul class="est-lista">${ejec}</ul>` : `<p class="nov-nota">${t("est.singh")}</p>`}
+    <p class="nov-nota">${t("est.nota")}</p></div>`;
+  revelar(modal);
+}
+
+/* ====================================================================== */
 /* Búsqueda global (Ctrl+K)                                               */
 /* ====================================================================== */
 const paleta = $("#paleta");
@@ -1918,6 +2545,7 @@ function repintarTodo() {
   if (D.noticias.length) pintarNoticias();
   if (Veh.montado) { Veh.pintarSegmentos(); Veh.pintarFiltros(); Veh.aplicar(true); }
   if (D.proximos) pintarProximos();
+  if (Nov.listo) Nov.mostrar();
   pintarFechasBR();
   if (Sim.montado) Sim.pintar();
   if (Arm.montado && Arm.idx) Arm.pintar();
@@ -1937,6 +2565,9 @@ $("#cambiar-idioma").addEventListener("click", () => {
       if (h.startsWith("#noticia/") && lectorActual) { lectorActual.enOriginal = L === "en"; pintarLector(false); if (lectorActual.art) pintarCuerpoArticulo(); }
       else if (h.startsWith("#vehiculo/")) abrirVehiculo(h.split("/")[1], false);
       else if (Gen.abierto) abrirGenerador();
+      else if (h.startsWith("#comparar/")) abrirComparador();
+      else if (h.startsWith("#estado")) abrirEstado();
+      else if (h.startsWith("#lineup/")) abrirLineupCompartida(decodeURIComponent(h.slice(8)));
     }
     repintarTodo();
   };
@@ -1979,6 +2610,9 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
   const pLu = cargarJSON("datos/lineups.json").then((d) => (D.lineups = d)).catch(() => (D.lineups = { modos: {}, lineups: [] }));
   await Promise.all([pNoticias, pVeh, pLu]);
   await cargarProximos();
+  await Nov.cargar();
+  Nov.listo = true;
+  Nov.mostrar();
   if (vistaActual === "lineups") Lu.iniciar();
   if (vistaActual === "simulador") Sim.iniciar();
   if (vistaActual === "armamento") Arm.iniciar();

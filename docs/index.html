@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=20261202k">
+<link rel="stylesheet" href="estilos.css?v=20261202l">
 <script>
   // Tema e idioma antes de pintar para que no parpadee
   (function () {
@@ -41,7 +41,7 @@
     <a href="#noticias" data-vista="noticias"><svg><use href="#i-noticias"/></svg><span data-i18n="nav.noticias">Noticias</span></a>
     <a href="#vehiculos" data-vista="vehiculos"><svg><use href="#i-tanque"/></svg><span data-i18n="nav.vehiculos">Vehículos</span></a>
     <a href="#armamento" data-vista="armamento"><svg><use href="#i-misil"/></svg><span data-i18n="nav.armamento">Armamento</span></a>
-    <a href="#proximos" data-vista="proximos"><svg><use href="#i-radar"/></svg><span data-i18n="nav.proximos">Próximos</span></a>
+    <a href="#proximos" data-vista="proximos"><svg><use href="#i-radar"/></svg><span data-i18n="nav.proximos">Novedades</span></a>
     <a href="#lineups" data-vista="lineups"><svg><use href="#i-capas"/></svg><span data-i18n="nav.lineups">Lineups</span></a>
     <a href="#simulador" data-vista="simulador"><svg><use href="#i-sim"/></svg><span data-i18n="nav.simulador">Simulador</span></a>
   </nav>
@@ -135,8 +135,11 @@
               <option value="recompensa" data-i18n="o.recompensa">Más recompensa (SL)</option>
               <option value="arbol" data-i18n="o.arbol">Orden del árbol</option>
               <option value="cambio" data-i18n="o.cambio">Mayor cambio de BR</option>
+              <option value="rentable" data-i18n="o.rentable">Más rentable (SL netos)</option>
+              <option value="puntuacion" data-i18n="o.puntuacion">Mejor puntuación a su BR (tanques)</option>
             </select>
           </label>
+          <button class="boton-icono" data-compartir="busqueda" data-i18n-title="comp.busqueda" data-i18n-aria="comp.busqueda" title="Compartir esta búsqueda" aria-label="Compartir esta búsqueda"><svg><use href="#i-compartir"/></svg></button>
           <div class="segmentos mini" id="veh-vista" role="tablist" aria-label="Vista">
             <button data-v="rejilla" aria-label="Rejilla" class="activo"><svg><use href="#i-rejilla"/></svg></button>
             <button data-v="lista" aria-label="Lista"><svg><use href="#i-lista"/></svg></button>
@@ -155,14 +158,21 @@
   <section class="vista" id="vista-proximos" data-vista="proximos" hidden>
     <div class="cabecera">
       <div>
-        <h1 data-i18n="prox.titulo">Próxima actualización</h1>
-        <p class="sub" data-i18n="prox.sub">Vehículos anunciados en los dev blogs oficiales que aún no están en el juego.</p>
+        <h1 data-i18n="nov.titulo">Novedades</h1>
+        <p class="sub" data-i18n="nov.sub">Lo que llega, lo que ha cambiado, los eventos activos y los BR que va a cambiar Gaijin.</p>
       </div>
     </div>
-    <div class="estadisticas" id="prox-estadisticas"></div>
-    <div class="chips" id="prox-filtros"></div>
-    <div class="linea-tiempo" id="prox-lista"></div>
-    <div id="prox-disponibles"></div>
+    <div class="segmentos" id="nov-seg" role="tablist"></div>
+    <div data-nov="proximos">
+      <p class="sub nov-intro" data-i18n="prox.sub">Vehículos anunciados en los dev blogs oficiales que aún no están en el juego.</p>
+      <div class="estadisticas" id="prox-estadisticas"></div>
+      <div class="chips" id="prox-filtros"></div>
+      <div class="linea-tiempo" id="prox-lista"></div>
+      <div id="prox-disponibles"></div>
+    </div>
+    <div data-nov="parches" id="nov-parches" hidden></div>
+    <div data-nov="eventos" id="nov-eventos" hidden></div>
+    <div data-nov="previstos" id="nov-previstos" hidden></div>
   </section>
 
   <!-- LINEUPS -->
@@ -291,11 +301,13 @@
     <symbol id="i-arbol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="17" width="6" height="4" rx="1"/><rect x="15" y="17" width="6" height="4" rx="1"/><path d="M12 7v5M6 17v-3h12v3"/></g></symbol>
     <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2Zm4 4a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-compartir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-dado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/></g><g fill="currentColor"><circle cx="9" cy="9" r="1.4"/><circle cx="15" cy="15" r="1.4"/><circle cx="15" cy="9" r="1.4"/><circle cx="9" cy="15" r="1.4"/></g></symbol>
   </defs>
 </svg>
 
-<script type="module" src="app.js?v=20261202k"></script>
+<script type="module" src="app.js?v=20261202l"></script>
 <!-- kofi-float: botón flotante de donaciones -->
 <a id="kofi-float" href="https://ko-fi.com/davidgmri" target="_blank" rel="noopener" translate="no" title="Apoya mi trabajo con una donación en Ko-fi" aria-label="Apoya mi trabajo con una donación en Ko-fi"><span aria-hidden="true">☕</span> <span class="kofi-t">Donar en Ko-fi</span></a>
 <script>(function(){var a=document.getElementById("kofi-float");if(!a)return;var t=a.querySelector(".kofi-t"),h=document.documentElement;function f(){var en=/^en/i.test(h.lang||"");t.textContent=en?"Donate on Ko-fi":"Donar en Ko-fi";var d=en?"Support my work with a donation on Ko-fi":"Apoya mi trabajo con una donación en Ko-fi";a.title=d;a.setAttribute("aria-label",d)}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]})})();</script>
