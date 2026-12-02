@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261202u";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202u";
+import * as SIM from "./simulador.js?v=20261202v";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202v";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -66,7 +66,7 @@ function contar(el, hasta, ms = 900) {
   requestAnimationFrame(paso);
 }
 async function cargarJSON(ruta, fresco = true) {
-  const r = await fetch(ruta + (fresco ? `?t=${Date.now()}` : ""), { cache: "no-store" });
+  const r = await fetch(ruta + (fresco ? `?t=${Date.now()}` : ""), { cache: fresco ? "no-store" : "default" });
   if (!r.ok) throw new Error(`${ruta}: ${r.status}`);
   return r.json();
 }
@@ -253,7 +253,7 @@ function irA() {
     history.replaceState(null, "", "#vehiculos");
   });
   if (vista === "proximos") {
-    const seg = ["parches", "eventos", "previstos"].includes(param) ? param : "proximos";
+    const seg = ["parches", "eventos", "previstos", "tendencias"].includes(param) ? param : "proximos";
     if (seg !== Nov.seg || !param) { Nov.seg = seg; if (Nov.listo) Nov.mostrar(); }
   }
 }
@@ -694,7 +694,7 @@ Veh.tarjeta = function (v, i) {
   const m = this.f.modo;
   const fav = this.favoritos.has(v.id);
   const obt = v.o !== "arbol" ? `<span class="pildora ${v.o}">${t(`obt.corto.${v.o}`)}</span>` : "";
-  return `<button class="vehiculo revela" style="--i:${i % 12}" data-id="${esc(v.id)}" data-o="${v.o}">
+  return `<button class="vehiculo revela ${Notas.datos[v.id] ? "con-nota" : ""}" style="--i:${i % 12}" data-id="${esc(v.id)}" data-o="${v.o}">
     <div class="vehiculo-img">${silueta(v.c)}<img src="${imgVehiculo(v.id)}" alt="" loading="lazy">${v.cb ? `<span class="vehiculo-cambio" title="${esc(t("br.cambio"))}">${flechaCambio(v)}</span>` : ""}</div>
     <span class="vehiculo-fav ${fav ? "on" : ""}" data-id="${esc(v.id)}" role="button" aria-label="★"><svg><use href="#i-estrella"/></svg></span>
     <div class="vehiculo-cuerpo">
@@ -888,11 +888,13 @@ function abrirVehiculo(id, conHash = true) {
     </div>
     <div class="datos-tabla">${datos.map(([a, x], i) => `<div class="dato" style="--i:${i}"><small>${a}</small><b>${x}</b></div>`).join("")}</div>
     <div id="ficha-guia" data-id="${esc(v.id)}"></div>
+    <div id="ficha-notas" data-id="${esc(v.id)}"></div>
     <div id="ficha-hist" data-id="${esc(v.id)}"></div>
     <div id="ficha-rank" data-id="${esc(v.id)}"></div>
     <div id="ficha-mm" data-id="${esc(v.id)}"></div>
     <div id="ficha-duelo" data-id="${esc(v.id)}"></div>
     <div id="ficha-tray" data-id="${esc(v.id)}"></div>
+    <div id="ficha-municion" data-id="${esc(v.id)}"></div>
     <div id="ficha-eco" data-id="${esc(v.id)}"></div>
     <div id="ficha-ofertas" data-id="${esc(v.id)}"></div>
     <div id="ficha-calc" data-id="${esc(v.id)}"></div>
@@ -909,6 +911,8 @@ function abrirVehiculo(id, conHash = true) {
   pintarPuesto(v);
   pintarRivales(v);
   pintarTrayectoria(v);
+  pintarMunicionRec(v);
+  pintarNotas(v);
   pintarDuelo(v);
   pintarEconomia(v);
   pintarOfertas(v);
@@ -1155,7 +1159,7 @@ Lu.tarjeta = function (l, i) {
     <div class="lineup-vehiculos">${l.vehiculos.map((x, j) => this.tarjetaVeh(x, l.modo, desfase ? tope : null, j)).join("")}</div>
     ${desfase ? `<p class="aviso-br">${t("lu.desfase")}</p>` : ""}
     ${consejos.length ? `<details class="consejos"><summary><svg><use href="#i-flecha"/></svg>${t("lu.consejos", { n: consejos.length })}</summary><ul>${consejos.map((c, k) => `<li style="--i:${k}">${esc(c)}</li>`).join("")}</ul></details>` : ""}
-    <div class="lineup-pie"><button class="boton" data-compartir="lineup" data-valor="${esc(l.modo)}/${esc(l.vehiculos.map((x) => x.id).join(","))}" aria-label="${esc(t("comp.boton"))}"><svg><use href="#i-compartir"/></svg>${t("comp.boton")}</button><button class="boton" data-generar="${esc(l.modo)}|${esc(l.nacion)}|${tope ?? ""}"><svg><use href="#i-dado"/></svg>${t("lu.parecida")}</button></div>
+    <div class="lineup-pie"><button class="boton" data-lucmp="${esc(l.modo)}/${esc(l.vehiculos.map((x) => x.id).join(","))}" data-titulo="${esc(luTexto(l, "titulo"))}"><svg><use href="#i-comparar"/></svg>${t("lcmp.boton")}</button><button class="boton" data-compartir="lineup" data-valor="${esc(l.modo)}/${esc(l.vehiculos.map((x) => x.id).join(","))}" aria-label="${esc(t("comp.boton"))}"><svg><use href="#i-compartir"/></svg>${t("comp.boton")}</button><button class="boton" data-generar="${esc(l.modo)}|${esc(l.nacion)}|${tope ?? ""}"><svg><use href="#i-dado"/></svg>${t("lu.parecida")}</button></div>
   </article>`;
 };
 Lu.pintar = async function (cambioModo) {
@@ -1321,6 +1325,7 @@ Sim.pintar = function () {
     this.modo = v; this.sel = null; this.cat = "todas"; this.nacion = "todas"; guardar("sim-modo", v); this.pintar();
   });
   if (this.modo === "tierra") this.pintarTierra(); else this.pintarAire();
+  this.pintarFavs();
   revelar($("#vista-simulador"));
 };
 const etiquetaLineup = (l) => (Sim.tierra ? Sim.rangoTierra(l, true) || "…" : "…");
@@ -1352,6 +1357,7 @@ Sim.cargarTierra = async function () {
     this.error = true;
   }
   if (this.modo === "tierra") { this.pintarTierra(); }
+  this.pintarFavs();
 };
 /* Empareja la lista comunitaria (nombres en inglés) con nuestros vehículos */
 Sim.emparejar = function (lista) {
@@ -1966,7 +1972,7 @@ function proyectilesDe(A, id) {
       const b = bs[0];
       const n0 = nom(b[0]);
       const nombre = c >= 0 ? nom(c) : (n0 && n0 !== "?" && n0 !== nom(b[1]) ? n0 : (b[2] >= 0 ? nom(b[2]) : nom(b[1])));
-      lista.push({ nom: nombre, tipo: nom(b[1]), pens, vel: Math.max(...bs.map((x) => x[4] || 0)) || null, cal: b[3], masa: b[5], cx: b[8] ?? null });
+      lista.push({ nom: nombre, tipo: nom(b[1]), pens, vel: Math.max(...bs.map((x) => x[4] || 0)) || null, cal: b[3], masa: b[5], cx: b[8] ?? null, exp: b[6] || 0 });
     }
     if (lista.length) return lista.sort((x, y) => y.pens[0] - x.pens[0]);
   }
@@ -2449,7 +2455,7 @@ document.addEventListener("click", (e) => {
 const SECCIONES_PALETA = () => [
   ["#noticias", t("nav.noticias"), "i-noticias"], ["#vehiculos", t("nav.vehiculos"), "i-tanque"], ["#armamento", t("nav.armamento"), "i-misil"],
   ["#proximos", t("nov.proximos"), "i-radar"], ["#proximos/parches", t("nov.parches"), "i-radar"], ["#proximos/eventos", t("nov.eventos"), "i-campana"],
-  ["#proximos/previstos", t("nov.previstos"), "i-reloj"], ["#lineups", t("nav.lineups"), "i-capas"], ["#simulador", t("nav.simulador"), "i-sim"], ["#estado", t("est.titulo"), "i-check"],
+  ["#proximos/previstos", t("nov.previstos"), "i-reloj"], ["#proximos/tendencias", t("nov.tendencias"), "i-radar"], ["#lineups", t("nav.lineups"), "i-capas"], ["#simulador", t("nav.simulador"), "i-sim"], ["#estado", t("est.titulo"), "i-check"],
   ["#mapas", t("nav.mapas"), "i-mapa"], ["#resumen", t("res.titulo"), "i-noticias"], ...SEG_HER.map((k) => [`#herramientas/${k}`, t(`her.${k}`), "i-herramienta"]),
 ];
 function resultadosExtra(q, i0) {
@@ -2540,7 +2546,7 @@ function pildorasFicha(v) {
   return h.join("");
 }
 Nov.pintarSeg = function () {
-  segmentos($("#nov-seg"), [["proximos", t("nov.proximos")], ["parches", t("nov.parches")], ["eventos", t("nov.eventos")], ["previstos", t("nov.previstos")]], this.seg, (s) => {
+  segmentos($("#nov-seg"), [["proximos", t("nov.proximos")], ["parches", t("nov.parches")], ["eventos", t("nov.eventos")], ["previstos", t("nov.previstos")], ["tendencias", t("nov.tendencias")]], this.seg, (s) => {
     this.seg = s; history.replaceState(null, "", s === "proximos" ? "#proximos" : `#proximos/${s}`); this.mostrar();
   });
 };
@@ -2550,6 +2556,7 @@ Nov.mostrar = function () {
   if (this.seg === "parches") this.pintarParches();
   if (this.seg === "eventos") this.pintarEventos();
   if (this.seg === "previstos") this.pintarPrevistos();
+  if (this.seg === "tendencias") this.pintarTendencias();
   revelar($("#vista-proximos"));
 };
 const CATS_NOV = { todas: null, tierra: ["tierra"], aire: ["aviacion", "helicopteros"], naval: ["flota", "costera"] };
@@ -2954,7 +2961,7 @@ async function pintarTrayectoria(v) {
 /* y mapas                                                                */
 /* ====================================================================== */
 const Her = { seg: "plan", montado: false, plan: leer("plan", []), farm: { cat: "tierra", nacion: "todas", modo: 1 }, esc: { cat: "todas" }, ge: { eur: leer("ge-eur", 6.6), cat: "todas", q: "" }, pr: { modo: "tierra_rb", nacion: "germany", br: 6.7 }, mapas: { cat: "tierra", q: "" }, datosMapas: null };
-const SEG_HER = ["plan", "farm", "esc", "ge", "pr"];
+const SEG_HER = ["plan", "nac", "farm", "esc", "ge", "pr", "datos"];
 Her.iniciar = function () {
   if (!D.vehiculos.length) return;
   if (!this.montado) {
@@ -2968,7 +2975,7 @@ Her.iniciar = function () {
 Her.mostrar = function () {
   segmentos($("#her-seg"), SEG_HER.map((k) => [k, t(`her.${k}`)]), this.seg, (s) => { this.seg = s; history.replaceState(null, "", `#herramientas/${s}`); this.mostrar(); });
   const cont = $("#her-cont");
-  const f = { plan: this.pintarPlan, farm: this.pintarFarm, esc: this.pintarEsc, ge: this.pintarGe, pr: this.pintarPr, mapas: this.pintarMapas }[this.seg];
+  const f = { plan: this.pintarPlan, nac: this.pintarNaciones, farm: this.pintarFarm, esc: this.pintarEsc, ge: this.pintarGe, pr: this.pintarPr, datos: this.pintarDatos, mapas: this.pintarMapas }[this.seg];
   Promise.resolve(f.call(this, cont)).then(() => revelar(cont));
 };
 const chipsSel = (ops, sel, attr) => ops.map(([k, x], i) => `<button class="chip ${String(sel) === String(k) ? "activo" : ""}" style="--i:${i}" ${attr}="${esc(k)}">${x}</button>`).join("");
@@ -3034,6 +3041,7 @@ Her.pintarPlan = function (cont) {
     <h3 class="seccion-titulo">${t("plan.orden")}</h3>
     <ol class="inv-cadena plan-pasos">${lista.map((x, i) => `<li style="--i:${i % 20}" class="${this.plan.includes(x.id) ? "objetivo" : ""}"><span class="plan-n">${i + 1}</span><img src="${imgVehiculo(x.id)}" alt="" loading="lazy"><span class="inv-n"><button class="enlace" data-veh="${esc(x.id)}">${esc(x.n)}</button> <small>${bandera(x.p)} ${ROMANOS[x.r]} · BR ${brTxt(x.br[1])}</small></span><span class="inv-c">${num(x.rp || 0)} RP<small>${x.pl ? `${num(x.pl)} SL` : ""}</small></span></li>`).join("") || `<li>${t("plan.hecho")}</li>`}</ol>
     <p class="pen-nota">${t("plan.nota")}</p>` : `<div class="vacio"><svg><use href="#i-arbol"/></svg><p>${t("plan.vacio")}</p></div>`}`;
+  if (lista.length) htmlRangosPlan([...lista, ...objetivos]).then((h) => { const ol = $(".plan-pasos", cont); if (h && ol) ol.insertAdjacentHTML("beforebegin", h); });
 };
 /* Farmear RP: multiplicador de RP del vehículo */
 Her.pintarFarm = function (cont) {
@@ -3330,6 +3338,384 @@ document.addEventListener("click", (e) => {
 });
 
 /* ====================================================================== */
+/* MUNICIÓN RECOMENDADA (ficha de tanques)                                */
+/* ====================================================================== */
+async function pintarMunicionRec(v) {
+  const cont = $(`#ficha-municion[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  if (v.c !== "tierra") { cont.innerHTML = ""; return; }
+  const A = await cargarArmamentoDe([v.id]);
+  const ps = proyectilesDe(A, v.id);
+  if (ps.length < 1) { cont.innerHTML = ""; return; }
+  await Rank.preparar();
+  // Blindaje frontal típico de los rivales: mediana de los tanques de otras naciones de su BR (±1.0)
+  const rivales = D.vehiculos.filter((x) => x.c === "tierra" && !x.oc && x.p !== v.p && x.br[1] != null && v.br[1] != null && Math.abs(x.br[1] - v.br[1]) <= 1.01)
+    .map((x) => Rank.datos.get(x.id)?.arm).filter((x) => x).sort((a, b) => a - b);
+  const pesado = rivales.length ? rivales[Math.floor(rivales.length * 0.75)] : 100;
+  const medio = rivales.length ? rivales[Math.floor(rivales.length * 0.5)] : 60;
+  const filas = [[100, t("mr.cerca")], [500, t("mr.media")], [1000, t("mr.lejos")], [2000, t("mr.muylejos")]].map(([d, et]) => {
+    const pens = ps.map((p) => [p, penA(p, d)]).filter(([, x]) => x != null);
+    const mejor = pens.sort((a, b) => b[1] - a[1])[0];
+    // Contra blindaje medio: la que perfore con más explosivo; si ninguna, la de más penetración
+    const perforan = pens.filter(([, x]) => x >= medio * 1.1);
+    // Prioridad: perforante con carga explosiva (APHE/APCBC…) > subcalibre (APFSDS/APDS/APCR) > HESH > HEAT y HE
+    const prio = (p) => { const tt = (p.tipo || "").toUpperCase(); return /HEAT|^HE$|HE-|HEF/.test(tt) && !/APHE/.test(tt) ? 1 : /HESH/.test(tt) ? 1.5 : /FSDS|APDS|APCR|HVAP/.test(tt) ? 2 : p.exp > 0 ? 3 : 2; };
+    const conExp = perforan.slice().sort((a, b) => prio(b[0]) - prio(a[0]) || (b[0].exp || 0) - (a[0].exp || 0) || b[1] - a[1])[0];
+    return { d, et, mejor, comoda: conExp || mejor, pesadoOk: mejor && mejor[1] >= pesado * 1.1 };
+  });
+  const etq = (p) => `${esc(p.nom)} <span class="tipo-proy" data-t="${esc(p.tipo)}">${esc(p.tipo)}</span>`;
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("mr.titulo")}</h3>
+    <div class="mr">
+      <p class="mr-sub">${t("mr.sub", { m: num(medio), p: num(pesado) })}</p>
+      <div class="mr-tabla"><span>${t("tray.dist")}</span><span>${t("mr.contrapesado")}</span><span>${t("mr.contramedio")}</span>
+        ${filas.map((f, i) => `<b style="--i:${i}">${f.et}<small>${f.d >= 1000 ? num(f.d / 1000) + " km" : f.d + " m"}</small></b>
+          <span class="${f.pesadoOk ? "ok" : "mal"}">${f.mejor ? `${etq(f.mejor[0])} <em>${num(f.mejor[1])} mm</em>` : "—"}${f.pesadoOk ? "" : `<small>${t("mr.nopesado")}</small>`}</span>
+          <span>${f.comoda ? `${etq(f.comoda[0])} <em>${num(f.comoda[1])} mm</em>` : "—"}</span>`).join("")}</div>
+      <p class="pen-nota">${t("mr.nota")}</p>
+    </div>`;
+}
+
+/* ====================================================================== */
+/* NOTAS PERSONALES de cada vehículo                                      */
+/* ====================================================================== */
+const Notas = { datos: leer("notas", {}) };
+function pintarNotas(v) {
+  const cont = $(`#ficha-notas[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("notas.titulo")}</h3>
+    <div class="notas"><textarea rows="3" maxlength="2000" placeholder="${esc(t("notas.ph"))}" data-nota="${esc(v.id)}">${esc(Notas.datos[v.id] || "")}</textarea><small class="notas-estado"></small></div>`;
+  const ta = $("textarea", cont);
+  let tm;
+  ta.addEventListener("input", () => {
+    clearTimeout(tm);
+    tm = setTimeout(() => {
+      const x = ta.value.trim();
+      if (x) Notas.datos[v.id] = x; else delete Notas.datos[v.id];
+      guardar("notas", Notas.datos);
+      $(".notas-estado", cont).textContent = t("notas.guardada");
+      $$(`.vehiculo[data-id="${CSS.escape(v.id)}"]`).forEach((c) => c.classList.toggle("con-nota", !!x));
+    }, 400);
+  });
+}
+
+/* ====================================================================== */
+/* SIMULADOR: tus favoritos en las próximas rotaciones                    */
+/* ====================================================================== */
+Sim.ranurasFavoritos = function () {
+  const favs = [...Veh.favoritos].map((id) => D.porId.get(id)).filter(Boolean);
+  const out = [];
+  if (!favs.length) return { favs, out };
+  if (this.tierra) {
+    for (const d of SIM.rotacionTierra(Date.now(), 7)) {
+      for (const l of [d.baja, d.alta]) {
+        const ids = new Set(this.tierra[l].filter((m) => m.v).map((m) => m.v.id));
+        const vs = favs.filter((v) => ids.has(v.id));
+        if (vs.length) out.push({ tipo: "tierra", desde: d.desde, hasta: d.hasta, etiqueta: `BR ${etiquetaLineup(l)}`, l, vs });
+      }
+    }
+  }
+  for (const pd of SIM.rotacionAire(Date.now(), 5)) {
+    for (const [a, b] of SIM.TABLAS_AIRE[pd.tabla]) {
+      const vs = favs.filter((v) => v.c === "aviacion" && v.br[2] != null && v.br[2] >= a - 0.01 && v.br[2] <= b + 0.01);
+      if (vs.length) out.push({ tipo: "aire", desde: pd.desde, hasta: pd.hasta, etiqueta: `${t("sim.bracket")} ${brTxt(a)}–${brTxt(b)}`, sel: `${a}-${b}`, vs });
+    }
+  }
+  return { favs, out: out.sort((x, y) => x.desde - y.desde) };
+};
+Sim.pintarFavs = function () {
+  const cont = $("#sim-favs");
+  if (!cont) return;
+  const { favs, out } = this.ranurasFavoritos();
+  if (!favs.length) { cont.innerHTML = `<p class="nov-nota">${t("simf.sinfavs")}</p>`; return; }
+  const ahora = Date.now();
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("simf.titulo")}</h3>
+    ${out.length ? `<div class="simf">${out.slice(0, 12).map((r, i) => `<div class="simf-fila revela ${r.desde <= ahora ? "ahora" : ""}" style="--i:${i}">
+      <div class="simf-cuando"><b>${r.desde <= ahora ? t("sim.hoy") : esc(diaCorto(r.desde))}</b><small>${t(r.tipo === "tierra" ? "sim.tierra" : "sim.aire")} · ${esc(r.etiqueta)}</small></div>
+      <div class="chips compactos">${r.vs.map((v) => `<button class="chip" data-veh="${esc(v.id)}">${bandera(v.p)}${esc(v.n)}</button>`).join("")}</div>
+      ${r.desde > ahora ? `<span class="simf-t" data-hasta="${r.desde}">${cuentaAtras(r.desde)}</span>` : `<span class="simf-t ya">${t("simf.ahora")}</span>`}</div>`).join("")}</div>
+      <div class="lector-acciones"><button class="boton" data-simics><svg><use href="#i-reloj"/></svg>${t("cal.todos")}</button>${"Notification" in window ? `<button class="boton ${Avisos.activos ? "on" : ""}" data-simaviso><svg><use href="#i-campana"/></svg>${Avisos.activos ? t("simf.avisando") : t("simf.avisar")}</button>` : ""}</div>`
+    : `<p class="nov-nota">${t("simf.ninguno", { n: favs.length })}</p>`}
+    <p class="pen-nota">${t(this.tierra ? "simf.nota" : "simf.notacarga")}</p>`;
+  revelar(cont);
+};
+Sim.avisoDiario = async function () {
+  if (!Avisos.activos || !Veh.favoritos.size) return;
+  const hoy = new Date().toISOString().slice(0, 10);
+  if (leer("simf-dia", "") === hoy) return;
+  try { if (!this.tierra) this.tierra = this.emparejar((await SIM.listaTierra()).v); } catch (e) { /* sin lista de tierra */ }
+  const ahora = Date.now();
+  const hoyR = this.ranurasFavoritos().out.filter((r) => r.desde <= ahora && r.hasta > ahora);
+  if (!hoyR.length) return;
+  guardar("simf-dia", hoy);
+  notificar(t("simf.notif"), hoyR.map((r) => `${r.etiqueta}: ${r.vs.map((v) => v.n).join(", ")}`).join(" · ").slice(0, 160), "#simulador");
+};
+document.addEventListener("click", async (e) => {
+  if (e.target.closest("[data-simics]")) {
+    const { out } = Sim.ranurasFavoritos();
+    const evs = out.filter((r) => r.hasta > Date.now()).map((r, i) => ({ id: `sim-${r.tipo}-${r.desde}-${i}`, inicio: new Date(r.desde).toISOString(), fin: new Date(r.hasta).toISOString(),
+      titulo: `SB ${r.etiqueta}: ${r.vs.map((v) => v.n).join(", ")}`, titulo_es: `SB ${r.etiqueta}: ${r.vs.map((v) => v.n).join(", ")}`, url: location.origin + location.pathname + "#simulador" }));
+    descargarIcs(evs, "spapewt-simulador.ics");
+    return;
+  }
+  if (e.target.closest("[data-simaviso]")) { await alternarAvisos(); Sim.pintarFavs(); Sim.avisoDiario(); }
+});
+
+/* ====================================================================== */
+/* COMPARAR LINEUPS                                                       */
+/* ====================================================================== */
+const LCmp = { sel: [] };
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-lucmp]");
+  if (!b) return;
+  const [modo, ids] = b.dataset.lucmp.split("/");
+  const clave = b.dataset.lucmp;
+  const i = LCmp.sel.findIndex((x) => x.clave === clave);
+  if (i >= 0) LCmp.sel.splice(i, 1);
+  else {
+    if (LCmp.sel.length && LCmp.sel[0].modo.split("_")[0] !== modo.split("_")[0]) { aviso(t("lcmp.otromodo"), { icono: "i-capas", ms: 3000 }); return; }
+    LCmp.sel.push({ clave, modo, ids: ids.split(","), titulo: b.dataset.titulo || "Lineup" });
+    if (LCmp.sel.length > 2) LCmp.sel.shift();
+  }
+  $$("[data-lucmp]").forEach((x) => x.classList.toggle("on", LCmp.sel.some((s) => s.clave === x.dataset.lucmp)));
+  if (LCmp.sel.length === 2) abrirCmpLineups();
+  else if (LCmp.sel.length === 1) aviso(t("lcmp.elige"), { icono: "i-capas", ms: 3000 });
+});
+async function abrirCmpLineups() {
+  await Rank.calcularTodos();
+  const cols = LCmp.sel.map((s) => {
+    const md = D.lineups.modos[s.modo] || {}, mi = md.i ?? 1;
+    const vs = s.ids.map((id) => D.porId.get(id)).filter(Boolean);
+    const brs = vs.map((v) => Lu.brEn(v, s.modo, mi)).filter((x) => x != null);
+    const d = vs.map((v) => Rank.datos.get(v.id) || {});
+    const media = (arr) => (arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null);
+    return {
+      s, vs, mi,
+      brMax: brs.length ? Math.max(...brs) : null, brMin: brs.length ? Math.min(...brs) : null,
+      pts: media(vs.map((v) => v._pt).filter((x) => x != null)),
+      pen: Math.max(0, ...d.map((x) => x.pen || 0)) || null,
+      arm: Math.max(0, ...d.map((x) => x.arm || 0)) || null,
+      vel: media(d.map((x) => x.vmax).filter((x) => x)),
+      rep: vs.reduce((a, v) => a + (v.rep?.[mi] || 0), 0),
+      sl: media(vs.map((v) => slNeto(v, mi)).filter((x) => x != null)),
+      aa: vs.some((v) => v.st.some((x) => /antia/i.test(x))), aire: vs.some((v) => v.c === "aviacion" || v.c === "helicopteros"),
+    };
+  });
+  const filas = [
+    [t("lcmp.vehs"), (c) => c.vs.length, null],
+    [t("lcmp.brmax"), (c) => c.brMax, null, brTxt],
+    [t("lcmp.brmin"), (c) => c.brMin, "max", brTxt],
+    [t("lcmp.pts"), (c) => c.pts, "max", (x) => `${num(Math.round(x))}/100`],
+    [t("lcmp.pen"), (c) => c.pen, "max", (x) => `${num(x)} mm`],
+    [t("lcmp.arm"), (c) => c.arm, "max", (x) => `${num(x)} mm`],
+    [t("lcmp.vel"), (c) => c.vel, "max", (x) => `${num(Math.round(x))} km/h`],
+    [t("lcmp.rep"), (c) => c.rep, "min", (x) => `${num(x)} SL`],
+    [t("lcmp.sl"), (c) => c.sl, "max", (x) => `${x >= 0 ? "+" : ""}${num(Math.round(x))} SL`],
+    [t("lcmp.aa"), (c) => (c.aa ? 1 : 0), "max", (x) => (x ? "✓" : "—")],
+    [t("lcmp.aire"), (c) => (c.aire ? 1 : 0), "max", (x) => (x ? "✓" : "—")],
+  ];
+  abrirModal(`<div class="lcmp"><h2>${t("lcmp.titulo")}</h2>
+    <div class="cmp-tabla" style="--n:2">
+      <div class="cmp-esquina"></div>
+      ${cols.map((c, i) => `<div class="cmp-cab lcmp-cab" style="--i:${i}"><b>${esc(c.s.titulo)}</b><small>${esc(modoNombre(c.s.modo))}</small><div class="lcmp-imgs">${c.vs.slice(0, 6).map((v) => `<img src="${imgVehiculo(v.id)}" alt="" title="${esc(v.n)}" loading="lazy">`).join("")}</div></div>`).join("")}
+      ${filas.map(([et, f, modo, fmt], k) => {
+        const vals = cols.map(f);
+        const nums = vals.filter((x) => typeof x === "number");
+        const m = modo && nums.length === 2 && nums[0] !== nums[1] ? (modo === "max" ? Math.max(...nums) : Math.min(...nums)) : null;
+        return `<div class="cmp-et" style="--i:${k}">${esc(et)}</div>${vals.map((x) => `<div class="cmp-val ${m != null && x === m ? "mejor" : ""}" style="--i:${k}">${x == null ? "—" : (fmt || ((y) => y))(x)}</div>`).join("")}`;
+      }).join("")}
+    </div>
+    <p class="pen-nota">${t("lcmp.nota")}</p></div>`);
+  LCmp.sel = [];
+  $$("[data-lucmp]").forEach((x) => x.classList.remove("on"));
+}
+
+/* ====================================================================== */
+/* NACIONES: resumen de cada árbol                                        */
+/* ====================================================================== */
+let promRangos = null;
+const cargarRangos = () => (promRangos ||= cargarJSON("datos/rangos.json", false).catch(() => ({})));
+Her.nac = { p: leer("her-nac", "germany"), cat: "tierra" };
+Her.pintarNaciones = async function (cont) {
+  const f = this.nac;
+  const [RG] = await Promise.all([cargarRangos(), Rank.calcularTodos()]);
+  const req = RG[f.p]?.[f.cat] || [];
+  const vs = D.vehiculos.filter((v) => v.p === f.p && v.c === f.cat && !v.oc);
+  const arbol = vs.filter((v) => v.o === "arbol");
+  const tengo = arbol.filter((v) => Inv.tengo.has(v.id));
+  const rangos = [...new Set(vs.map((v) => v.r))].sort((a, b) => a - b);
+  const m = 1;
+  const mejor = (lista) => lista.filter((v) => v._pt != null).sort((a, b) => b._pt - a._pt)[0];
+  const prem = vs.filter((v) => v.o !== "arbol" && slNeto(v, m) != null).sort((a, b) => slNeto(b, m) - slNeto(a, m)).slice(0, 6);
+  cont.innerHTML = `<p class="nov-nota">${t("nac.sub")}</p>
+    <div class="chips">${chipsSel(PAISES.map((p) => [p, `${bandera(p)}${esc(nacion(p))}`]), f.p, 'data-hk="nac.p" data-hv')}</div>
+    <div class="chips">${chipsSel(CATS_HER.map(([k, x]) => [k, t(x)]).filter(([k]) => D.vehiculos.some((v) => v.p === f.p && v.c === k)), f.cat, 'data-hk="nac.cat" data-hv')}</div>
+    <div class="inv-totales nac-tot">
+      <div><small>${t("nac.vehs")}</small><b>${num(vs.length)}</b><span>${t("nac.dearbol", { n: num(arbol.length) })}</span></div>
+      <div><small>${t("nac.tengo")}</small><b>${num(tengo.length)}</b><span>${arbol.length ? Math.round((tengo.length / arbol.length) * 100) : 0} %</span></div>
+      <div><small>${t("nac.br")}</small><b>${brTxt(Math.min(...vs.map((v) => v.br[m] ?? 99)))}–${brTxt(Math.max(...vs.map((v) => v.br[m] ?? 0)))}</b><span>RB</span></div>
+    </div>
+    <h3 class="seccion-titulo">${t("nac.porrango")}</h3>
+    <div class="nac-rangos">${rangos.map((r, i) => {
+      const enR = arbol.filter((v) => v.r === r), mio = enR.filter((v) => Inv.tengo.has(v.id)).length;
+      const need = req[r - 1];
+      const mj = mejor(vs.filter((v) => v.r === r));
+      return `<div class="nac-rango revela" style="--i:${i}">
+        <span class="nac-r">${ROMANOS[r]}</span>
+        <span class="nac-prog"><span class="rank-pista"><i style="--p:${enR.length ? Math.round((mio / enR.length) * 100) : 0}%"></i></span><small>${t("nac.tienes", { a: mio, b: enR.length })}${need ? ` · ${t("nac.abre", { n: need, r: ROMANOS[r + 1] || "" })}${mio >= need ? " ✓" : ""}` : ""}</small></span>
+        ${mj ? `<button class="mini nac-mejor" data-veh="${esc(mj.id)}"><img src="${imgVehiculo(mj.id)}" alt="" loading="lazy"><span>${esc(mj.n)} <small>${mj._pt} ${t("rank.pts")}</small></span></button>` : "<span></span>"}
+      </div>`;
+    }).join("")}</div>
+    ${prem.length ? `<h3 class="seccion-titulo">${t("nac.prem")}</h3><div class="mini-lista">${prem.map((v, i) => `<button class="mini" style="--i:${i}" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span>${esc(v.n)} <small class="${slNeto(v, m) >= 0 ? "gana" : "pierde"}">${slNeto(v, m) >= 0 ? "+" : ""}${num(slNeto(v, m))} SL</small></span></button>`).join("")}</div>` : ""}
+    <div class="lector-acciones"><a class="boton" href="#vehiculos" data-arbolde="${esc(f.p)}|${esc(f.cat)}"><svg><use href="#i-arbol"/></svg>${t("nac.verarbol")}</a></div>
+    <p class="pen-nota">${t("nac.nota")}</p>`;
+};
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-arbolde]");
+  if (!a) return;
+  const [p, c] = a.dataset.arbolde.split("|");
+  Veh.f.cat = c; Veh.f.naciones = [p]; Veh.f.vista = "arbol"; Arbol.nacion = p;
+  if (Veh.montado) setTimeout(() => Veh.sincronizar(), 200);
+});
+
+/* ====================================================================== */
+/* MIS DATOS: exportar e importar (favoritos, planificador, notas…)       */
+/* ====================================================================== */
+const misClaves = () => Object.keys(localStorage).filter((k) => k.startsWith("wtr-") && !k.startsWith("wtr-sim-tierra"));
+async function codigoDatos() {
+  const datos = Object.fromEntries(misClaves().map((k) => [k, localStorage.getItem(k)]));
+  const txt = JSON.stringify({ v: 1, d: datos });
+  if ("CompressionStream" in window) {
+    const buf = await new Response(new Blob([txt]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer();
+    return "SWT1:" + btoa(String.fromCharCode(...new Uint8Array(buf)));
+  }
+  return "SWT0:" + btoa(unescape(encodeURIComponent(txt)));
+}
+async function leerCodigo(cod) {
+  cod = cod.trim();
+  let txt;
+  if (cod.startsWith("SWT1:")) {
+    const bin = Uint8Array.from(atob(cod.slice(5)), (c) => c.charCodeAt(0));
+    txt = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  } else if (cod.startsWith("SWT0:")) txt = decodeURIComponent(escape(atob(cod.slice(5))));
+  else txt = cod;
+  const o = JSON.parse(txt);
+  if (!o || typeof o.d !== "object") throw new Error("formato");
+  return o.d;
+}
+Her.pintarDatos = function (cont) {
+  const n = (k, def) => { const x = leer(k, def); return Array.isArray(x) ? x.length : Object.keys(x || {}).length; };
+  cont.innerHTML = `<p class="nov-nota">${t("datos.sub")}</p>
+    <div class="inv-totales nac-tot">
+      <div><small>${t("datos.favs")}</small><b>${n("favoritos", [])}</b></div>
+      <div><small>${t("datos.inv")}</small><b>${n("investigados", [])}</b></div>
+      <div><small>${t("datos.plan")}</small><b>${n("plan", [])}</b></div>
+      <div><small>${t("datos.notas")}</small><b>${n("notas", {})}</b></div>
+    </div>
+    <h3 class="seccion-titulo">${t("datos.exportar")}</h3>
+    <div class="lector-acciones"><button class="boton primario" data-datos="archivo"><svg><use href="#i-descargar"/></svg>${t("datos.archivo")}</button><button class="boton" data-datos="copiar"><svg><use href="#i-copiar"/></svg>${t("datos.copiar")}</button></div>
+    <h3 class="seccion-titulo">${t("datos.importar")}</h3>
+    <textarea class="datos-codigo" rows="3" placeholder="${esc(t("datos.pega"))}"></textarea>
+    <div class="lector-acciones"><button class="boton" data-datos="pegar">${t("datos.usarcodigo")}</button><label class="boton"><svg><use href="#i-descargar"/></svg>${t("datos.abrir")}<input type="file" accept=".json,.txt" hidden data-datosarchivo></label></div>
+    ${Object.keys(Notas.datos).length ? `<h3 class="seccion-titulo">${t("datos.misnotas")}</h3><ul class="ofertas">${Object.entries(Notas.datos).map(([id, x], i) => { const v = D.porId.get(id); return v ? `<li class="oferta" style="--i:${i}"><img class="datos-mini" src="${imgVehiculo(id)}" alt=""><span class="oferta-t"><button class="enlace" data-veh="${esc(id)}">${esc(v.n)}</button><small>${esc(x)}</small></span></li>` : ""; }).join("")}</ul>` : ""}
+    <p class="pen-nota">${t("datos.nota")}</p>`;
+};
+async function importarDatos(d) {
+  const ks = Object.keys(d).filter((k) => k.startsWith("wtr-"));
+  if (!ks.length) throw new Error("vacío");
+  if (!confirm(t("datos.confirmar", { n: ks.length }))) return;
+  ks.forEach((k) => localStorage.setItem(k, d[k]));
+  aviso(t("datos.importados"), { icono: "i-check", ms: 2500 });
+  setTimeout(() => location.reload(), 900);
+}
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-datos]");
+  if (!b) return;
+  try {
+    if (b.dataset.datos === "archivo") {
+      const txt = JSON.stringify({ v: 1, d: Object.fromEntries(misClaves().map((k) => [k, localStorage.getItem(k)])) }, null, 1);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([txt], { type: "application/json" }));
+      a.download = `spapewt-mis-datos-${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    } else if (b.dataset.datos === "copiar") {
+      const cod = await codigoDatos();
+      await navigator.clipboard.writeText(cod).catch(() => prompt(t("comp.copia"), cod));
+      aviso(t("datos.copiado"), { icono: "i-copiar", ms: 2500 });
+    } else if (b.dataset.datos === "pegar") {
+      await importarDatos(await leerCodigo($(".datos-codigo").value));
+    }
+  } catch (err) { aviso(t("datos.error"), { icono: "i-x", ms: 3500 }); }
+});
+document.addEventListener("change", async (e) => {
+  const inp = e.target.closest("[data-datosarchivo]");
+  if (!inp || !inp.files[0]) return;
+  try { await importarDatos(await leerCodigo(await inp.files[0].text())); } catch (err) { aviso(t("datos.error"), { icono: "i-x", ms: 3500 }); }
+});
+
+/* ====================================================================== */
+/* TENDENCIAS DE BR POR NACIÓN                                            */
+/* ====================================================================== */
+const COLOR_NAC = { usa: "#5aa9ff", germany: "#9aa3ad", ussr: "#e23b4b", britain: "#2b7de9", japan: "#ff8fa3", china: "#f5c451", italy: "#3ddc97", france: "#7d8cff", sweden: "#ffd23f", israel: "#7fd6ff" };
+Nov.tendCat = "tierra";
+Nov.pintarTendencias = async function () {
+  const cont = $("#nov-tendencias");
+  if (!cont.innerHTML) cont.innerHTML = `<div class="esqueleto" style="height:300px;border-radius:18px"></div>`;
+  const H = await cargarHistorial();
+  const cats = { tierra: ["tierra"], aire: ["aviacion", "helicopteros"], naval: ["flota", "costera"] }[this.tendCat];
+  const fechas = [...new Set(Object.values(H.v || {}).flatMap((pts) => pts.map((p) => p[0])))].filter((f) => f !== H.desde).sort();
+  const serie = Object.fromEntries(PAISES.map((p) => [p, Object.fromEntries(fechas.map((f) => [f, { suma: 0, sube: 0, baja: 0 }]))]));
+  for (const [id, pts] of Object.entries(H.v || {})) {
+    const v = D.porId.get(id);
+    if (!v || !cats.includes(v.c) || !serie[v.p]) continue;
+    for (let i = 1; i < pts.length; i++) {
+      const dlt = (pts[i][2] ?? 0) - (pts[i - 1][2] ?? 0);
+      const s = serie[v.p][pts[i][0]];
+      if (!s || Math.abs(dlt) < 0.05) continue;
+      s.suma += dlt; if (dlt > 0) s.sube++; else s.baja++;
+    }
+  }
+  const acum = Object.fromEntries(PAISES.map((p) => { let a = 0; return [p, fechas.map((f) => (a += serie[p][f].suma))]; }));
+  const todos = Object.values(acum).flat();
+  const lo = Math.min(0, ...todos), hi = Math.max(0.5, ...todos);
+  const W = 680, Hh = 260, pl = 40, pr = 12, pt = 12, pb = 26;
+  const X = (i) => pl + (fechas.length > 1 ? i / (fechas.length - 1) : 0) * (W - pl - pr);
+  const Y = (x) => pt + (1 - (x - lo) / (hi - lo || 1)) * (Hh - pt - pb);
+  const totales = PAISES.map((p) => ({ p, sube: fechas.reduce((a, f) => a + serie[p][f].sube, 0), baja: fechas.reduce((a, f) => a + serie[p][f].baja, 0), neto: acum[p][acum[p].length - 1] || 0 }))
+    .sort((a, b) => b.neto - a.neto);
+  const ticks = [lo, 0, hi].filter((x, i, a) => a.indexOf(x) === i);
+  cont.innerHTML = `<div class="chips">${[["tierra", t("nov.cat.tierra")], ["aire", t("nov.cat.aire")], ["naval", t("nov.cat.naval")]].map(([k, x], i) => `<button class="chip ${this.tendCat === k ? "activo" : ""}" style="--i:${i}" data-tendcat="${k}">${x}</button>`).join("")}</div>
+    <p class="nov-nota">${t("tend.sub", { d: fechaLarga(H.desde || "2025-05-22") })}</p>
+    <div class="tend"><svg viewBox="0 0 ${W} ${Hh}" class="hist-svg" role="img">
+      ${ticks.map((x) => `<line x1="${pl}" x2="${W - pr}" y1="${Y(x)}" y2="${Y(x)}" class="hist-rejilla"/><text x="${pl - 6}" y="${Y(x) + 4}" class="hist-eje" text-anchor="end">${x > 0 ? "+" : ""}${num(Math.round(x * 10) / 10)}</text>`).join("")}
+      ${fechas.length ? `<text x="${pl}" y="${Hh - 6}" class="hist-eje">${esc(new Date(fechas[0]).toLocaleDateString(locale(), { month: "short", year: "2-digit" }))}</text><text x="${W - pr}" y="${Hh - 6}" class="hist-eje" text-anchor="end">${esc(new Date(fechas[fechas.length - 1]).toLocaleDateString(locale(), { month: "short", year: "2-digit" }))}</text>` : ""}
+      ${PAISES.map((p) => `<path d="${acum[p].map((x, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(x).toFixed(1)}`).join("")}" class="cmun-linea tend-linea" style="stroke:${COLOR_NAC[p]}" pathLength="1"><title>${esc(nacion(p))}</title></path>`).join("")}
+    </svg></div>
+    <div class="tend-tabla">${totales.map((x, i) => `<div class="tend-fila" style="--i:${i}"><i style="background:${COLOR_NAC[x.p]}"></i>${bandera(x.p)}<span>${esc(nacion(x.p))}</span><b class="${x.neto > 0.05 ? "sube" : x.neto < -0.05 ? "baja" : ""}">${x.neto > 0 ? "+" : ""}${num(Math.round(x.neto * 10) / 10)}</b><small>▲ ${x.sube} · ▼ ${x.baja}</small></div>`).join("")}</div>
+    <p class="pen-nota">${t("tend.nota")}</p>`;
+  revelar(cont);
+};
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-tendcat]"); if (b) { Nov.tendCat = b.dataset.tendcat; Nov.pintarTendencias(); } });
+
+/* Planificador: requisitos para abrir cada rango */
+async function htmlRangosPlan(lista) {
+  const RG = await cargarRangos();
+  const grupos = new Map();
+  for (const x of lista) { const k = `${x.p}|${x.c}`; if (!grupos.has(k)) grupos.set(k, Math.max(...lista.filter((y) => y.p === x.p && y.c === x.c).map((y) => y.r))); }
+  const filas = [];
+  for (const [k, rmax] of grupos) {
+    const [p, c] = k.split("|");
+    const req = RG[p]?.[c] || [];
+    for (let r = 2; r <= rmax; r++) {
+      const need = req[r - 2];
+      if (!need) continue;
+      const tengo = D.vehiculos.filter((v) => v.p === p && v.c === c && v.r === r - 1 && Inv.tengo.has(v.id)).length;
+      filas.push(`<li class="${tengo >= need ? "hecho" : ""}">${bandera(p)} ${esc(t(`cat.${c}`))} · ${t("nac.abre", { n: need, r: ROMANOS[r] })}: <b>${Math.min(tengo, need)}/${need}</b>${tengo >= need ? " ✓" : ""}</li>`);
+    }
+  }
+  return filas.length ? `<h3 class="seccion-titulo">${t("plan.rangos")}</h3><ul class="plan-rangos">${filas.join("")}</ul>` : "";
+}
+
+/* ====================================================================== */
 /* Búsqueda global (Ctrl+K)                                               */
 /* ====================================================================== */
 const paleta = $("#paleta");
@@ -3455,6 +3841,7 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
   const pVeh = cargarJSON("datos/vehiculos.json", false).then((d) => {
     D.vehiculos = d.vehiculos || [];
     D.versionVeh = d.version;
+    D.vehiculos.forEach((v) => { v.car ||= []; v.f ||= v.n; }); // el archivo no trae los campos vacíos
     D.vehiculos.forEach((v) => { v._q = norm(`${v.n} ${v.f} ${v.es || ""} ${v.id}`) + (v.brc ? " " + norm(v.brc.flatMap((g) => g.armas.map((a) => a.n)).join(" ")) : ""); D.porId.set(v.id, v); });
     Veh.maxEr = Math.max(...D.vehiculos.flatMap((v) => v.br.filter(Boolean).map(brAEr)));
     if (Veh.f.brMax > Veh.maxEr) Veh.f.brMax = Veh.maxEr;
@@ -3478,4 +3865,5 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
   if (vistaActual === "armamento") Arm.iniciar();
   if (vistaActual === "herramientas") Her.iniciar();
   if (vistaActual === "mapas") Mapas.iniciar();
+  setTimeout(() => Sim.avisoDiario(), 4000);
 })();

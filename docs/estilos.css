@@ -1656,3 +1656,62 @@ circle.eq2 { fill: #ff5d6c; stroke: #fff; stroke-width: 1px; vector-effect: non-
 .mapa-desc { margin: 4px 0 10px; padding: 10px 14px; border-radius: 12px; background: var(--superficie-2); border: 1px solid var(--borde); color: var(--texto-2); font-size: 13.5px; animation: subir .35s var(--curva) both; }
 .mapa-desc b { color: var(--texto); }
 .mapa-desc.evento { border-style: dashed; }
+
+/* ===================== Munición recomendada, notas, favoritos en simulador, comparar lineups, naciones, datos, tendencias ===================== */
+.mr, .notas, .simf { min-width: 0; }
+.mr { background: var(--superficie-2); border: 1px solid var(--borde); border-radius: 16px; padding: 16px; }
+.mr-sub { margin: 0 0 10px; font-size: 13px; color: var(--texto-2); }
+.mr-tabla { display: grid; grid-template-columns: minmax(80px, auto) minmax(0, 1fr) minmax(0, 1fr); gap: 6px; font-size: 13px; }
+.mr-tabla > span:nth-child(-n+3) { font-size: 11.5px; color: var(--texto-3); font-weight: 700; }
+.mr-tabla > * { padding: 8px 10px; border-radius: 10px; background: var(--superficie); min-width: 0; }
+.mr-tabla > b { display: flex; flex-direction: column; font-size: 13px; }
+.mr-tabla > b small { color: var(--texto-3); font-weight: 600; }
+.mr-tabla em { font-style: normal; font-weight: 700; color: var(--texto); }
+.mr-tabla .ok { box-shadow: inset 3px 0 0 var(--ok); } .mr-tabla .mal { box-shadow: inset 3px 0 0 var(--peligro); }
+.mr-tabla small { display: block; font-size: 11.5px; color: var(--texto-3); margin-top: 2px; }
+.notas textarea, .datos-codigo { width: 100%; min-height: 70px; resize: vertical; background: var(--superficie-2); border: 1px solid var(--borde-2); color: var(--texto); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 14px; }
+.notas textarea:focus, .datos-codigo:focus { outline: 2px solid var(--acento-suave); border-color: var(--acento); }
+.notas-estado { color: var(--ok); font-size: 12px; }
+.vehiculo.con-nota .vehiculo-img::after { content: "✎"; position: absolute; left: 8px; bottom: 6px; font-size: 13px; padding: 2px 7px; border-radius: 8px; background: rgba(0, 0, 0, .55); color: #fff; }
+.simf { display: grid; gap: 8px; }
+.simf-fila { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: var(--superficie); border: 1px solid var(--borde); }
+.simf-fila.ahora { border-color: var(--acento); box-shadow: 0 0 0 2px var(--acento-suave); }
+.simf-cuando { display: flex; flex-direction: column; min-width: 0; }
+.simf-cuando small { color: var(--texto-3); font-size: 12px; }
+.simf-t { color: var(--acento); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 13px; }
+.simf-t.ya { color: var(--ok); }
+.lineup-pie .boton.on { border-color: var(--acento); color: var(--acento); }
+.lcmp h2 { margin: 0 0 14px; }
+.lcmp-cab b { font-size: 14px; text-align: center; }
+.lcmp-imgs { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin-top: 6px; }
+.lcmp-imgs img { width: 44px; height: 26px; object-fit: contain; }
+.nac-tot { margin: 8px 0 4px; }
+.nac-rangos { display: grid; gap: 8px; }
+.nac-rango { display: grid; grid-template-columns: 44px minmax(0, 1fr) 190px; gap: 12px; align-items: center; padding: 8px 12px; border-radius: 14px; background: var(--superficie); border: 1px solid var(--borde); }
+.nac-r { font-weight: 800; font-size: 18px; color: var(--acento); text-align: center; }
+.nac-prog { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.nac-prog small { color: var(--texto-3); font-size: 12px; }
+.nac-mejor { flex: none !important; width: 100%; display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: center; }
+.nac-mejor img { aspect-ratio: auto; height: 40px; }
+.nac-mejor span { padding: 4px 8px !important; white-space: normal !important; }
+.nac-mejor small { display: block; }
+.plan-rangos { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 6px; font-size: 13.5px; }
+.plan-rangos li { padding: 8px 12px; border-radius: 10px; background: var(--superficie-2); border: 1px solid var(--borde); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.plan-rangos li.hecho { border-color: color-mix(in srgb, var(--ok) 40%, var(--borde)); }
+.plan-rangos b { margin-left: auto; }
+.datos-mini { width: 62px; height: 34px; object-fit: contain; }
+.tend { background: var(--superficie); border: 1px solid var(--borde); border-radius: 16px; padding: 12px; }
+.tend-linea { stroke-width: 2.5; }
+.tend-tabla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 6px; margin-top: 12px; }
+.tend-fila { display: grid; grid-template-columns: 10px auto minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 12px; background: var(--superficie-2); font-size: 13.5px; animation: entrar-lado .4s var(--curva) both; animation-delay: calc(var(--i) * 40ms); }
+.tend-fila i { width: 10px; height: 10px; border-radius: 50%; }
+.tend-fila b.sube { color: var(--peligro); } .tend-fila b.baja { color: var(--ok); }
+.tend-fila small { color: var(--texto-3); font-size: 11.5px; }
+@media (max-width: 640px) {
+  .mr-tabla { grid-template-columns: 70px minmax(0, 1fr) minmax(0, 1fr); font-size: 12px; }
+  .mr-tabla > * { padding: 6px; }
+  .simf-fila { grid-template-columns: minmax(0, 1fr) auto; }
+  .simf-fila .chips { grid-column: 1 / -1; grid-row: 2; }
+  .nac-rango { grid-template-columns: 34px minmax(0, 1fr); }
+  .nac-mejor { grid-column: 1 / -1; }
+}

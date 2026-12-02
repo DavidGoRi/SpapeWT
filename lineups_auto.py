@@ -173,6 +173,8 @@ def generar_modo(modo, vehiculos):
 def main():
     with open(os.path.join(DATOS, "vehiculos.json"), encoding="utf-8") as f:
         vehiculos = json.load(f)["vehiculos"]
+    from vehiculos_util import completar
+    completar(vehiculos)
     carpeta = os.path.join(DATOS, "lineups")
     os.makedirs(carpeta, exist_ok=True)
     total = 0

@@ -23,6 +23,11 @@ Web personal de War Thunder, en **español o inglés** (botón ES/EN arriba), co
 - **Herramientas**: planificador de investigación con varios objetivos, vehículos para **farmear RP**, vehículos de **escuadrón** con su puntuación, precios en **Golden Eagles y euros** (con el descuento de las ofertas) y **partida rápida** (lineup con los mejor puntuados para tu nación y BR).
 - **Mapas** (apartado propio): los mapas del juego con su imagen táctica real; solo los modos de las batallas aleatorias normales (en tierra y naval: Dominación, Conquista y Batalla) con una explicación de cada uno; al pulsar uno se ve cada variante (zonas de captura, salidas de cada equipo y límites de la zona de combate) en AB, RB y SB; en los de aire, además, los objetivos de cada equipo (bases, aeródromos y zonas de bombardeo) de cada modo.
 - **Resumen de la semana** (botón en Noticias): noticias, eventos que terminan, ofertas, cambios de BR, vehículos nuevos y BR previstos pendientes.
+- **Más en la ficha**: **munición recomendada** según la distancia y el blindaje de los rivales de su BR, y **notas personales** de cada vehículo.
+- **Simulador**: tus **favoritos** en las próximas rotaciones de tierra y aire, con aviso diario y archivo de calendario.
+- **Comparar lineups**: dos lineups lado a lado (BR, puntuación, penetración, blindaje, velocidad, reparación y SL).
+- **Herramientas, además**: **Naciones** (cuánto tienes investigado, qué hace falta para abrir cada rango y lo mejor de cada uno), requisitos de rango en el planificador y **Mis datos** (exportar e importar favoritos, investigados, planificador, notas y ajustes con un archivo o un código).
+- **Tendencias** (en Novedades): cuánto ha subido o bajado el BR de cada nación con el tiempo.
 - **Comparar munición**: hasta 4 proyectiles en una gráfica de penetración por distancia (desde el apartado Armamento).
 - **Calendario de eventos** con barras en el tiempo y botón para añadir cada evento (o todos) al calendario del móvil o del PC (archivo .ics, con aviso el día antes).
 - **Buscador global (Ctrl+K)**: vehículos, noticias, apartados, munición y armas, lineups y eventos.
@@ -47,6 +52,7 @@ Las noticias se actualizan solas cada 15 minutos y los vehículos y sus BR **una
 | `novedades.py` | Historial de ofertas (`docs/datos/ofertas.json`; `--historial-ofertas N` lo rellena leyendo N páginas antiguas de noticias). Eventos y ofertas con fecha de fin (de los artículos ya descargados) y BR previstos: busca el último anuncio en el foro oficial y lee la tabla de Google que enlaza, como mucho cada 6 h. |
 | `mapas.py` | Mapas de tierra, aire y naval con sus modos y, de cada variante, las zonas de captura, las salidas de cada equipo y los límites en AB/RB/SB (de las misiones del datamine, con caché en `cache_mapas.json`). Se rehace cada semana con los vehículos. |
 | `extraer_mapas.py` | Saca las imágenes tácticas reales de **tu instalación de War Thunder** (`content/base/res/locations_maps.dxp.bin`, texturas DXT comprimidas con Oodle; usa la librería `oo2core` que trae el juego) y las guarda en `docs/datos/mapas/`. Se ejecuta a mano en el PC cuando salen mapas nuevos: `python extraer_mapas.py`. |
+| `vehiculos_util.py` | `vehiculos.json` se guarda sin los campos vacíos (pesa un 29 % menos); `completar()` los repone para los scripts. |
 | `historial.py` | Historial de BR: `--reconstruir` lee versiones antiguas del datamine; cada semana se anotan los cambios nuevos. |
 | `lineups_auto.py` | Genera cientos de lineups por modo con reglas (1.0 de BR, variedad de tipos, antiaéreo y apoyo aéreo en tierra). Se rehacen cuando cambian los vehículos. |
 | `lineups_fuente.py` | Lineups recomendadas escritas con nombres; las convierte a IDs del juego y avisa si alguna deja de existir. |

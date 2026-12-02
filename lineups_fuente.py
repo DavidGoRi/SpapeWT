@@ -229,6 +229,8 @@ def norm(s):
 def main():
     with open(os.path.join(RAIZ, "docs", "datos", "vehiculos.json"), encoding="utf-8") as f:
         vehiculos = json.load(f)["vehiculos"]
+    from vehiculos_util import completar
+    completar(vehiculos)
     salida, fallos = [], 0
     for i, lu in enumerate(LINEUPS):
         modo = MODOS[lu["modo"]]

@@ -25,6 +25,7 @@ import urllib.request
 from html.parser import HTMLParser
 
 import traductor
+from vehiculos_util import compactar, completar
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 DATOS = os.path.join(RAIZ, "docs", "datos")
@@ -654,9 +655,9 @@ def actualizar_vehiculos(forzar=False):
     if not forzar and actual.get("vehiculos") and edad is not None and edad < dt.timedelta(days=DIAS_VEHICULOS, hours=-1):
         quedan = dt.timedelta(days=DIAS_VEHICULOS) - edad
         log(f"  BR al día (se actualizan cada {DIAS_VEHICULOS} días; faltan {quedan.days} d {quedan.seconds // 3600} h)")
-        return actual["vehiculos"]
+        return completar(actual["vehiculos"])
     sha, version, fecha = datamine_sha()
-    anteriores = {v["id"]: v for v in actual.get("vehiculos", [])}
+    anteriores = {v["id"]: v for v in completar(actual.get("vehiculos", []))}
     wpcost = json.loads(descargar(DATAMINE_RAW + "char.vromfs.bin_u/config/wpcost.blkx", timeout=300))
     shop = json.loads(descargar(DATAMINE_RAW + "char.vromfs.bin_u/config/shop.blkx", timeout=120))
     tags = json.loads(descargar(DATAMINE_RAW + "char.vromfs.bin_u/config/unittags.blkx", timeout=300))
@@ -757,7 +758,7 @@ def actualizar_vehiculos(forzar=False):
         "cambios_br": cambios,
         "version": version, "sha": sha, "fecha_datamine": fecha,
         "fuente": "https://github.com/gszabi99/War-Thunder-Datamine",
-        "vehiculos": lista,
+        "vehiculos": [compactar(v) for v in lista],
     }, compacto=True)
     log(f"  {len(lista)} vehículos (versión del juego {version}); {cambios} con BR cambiada")
     try:  # historial de BR: se anota el BR de esta semana si ha cambiado
@@ -772,6 +773,14 @@ def actualizar_vehiculos(forzar=False):
         armamento.generar(lista, wpcost)
     except Exception as e:  # noqa: BLE001
         log(f"  ERROR armamento: {e}")
+    try:  # cuántos vehículos de un rango hacen falta para abrir el siguiente
+        rk = json.loads(descargar(DATAMINE_RAW + "char.vromfs.bin_u/config/rank.blkx", timeout=120)).get("needBuyToOpenNextInEra", {})
+        tipos = {"tierra": "Tank", "aviacion": "Aircraft", "helicopteros": "Helicopter", "flota": "Ship", "costera": "Boat"}
+        rangos = {pais.replace("country_", ""): {c: [v.get(f"needBuyToOpenNextInEra{t}{r}") for r in range(1, 9)] for c, t in tipos.items()}
+                  for pais, v in rk.items() if isinstance(v, dict)}
+        guardar_json(os.path.join(DATOS, "rangos.json"), rangos, compacto=True)
+    except Exception as e:  # noqa: BLE001
+        log(f"  ERROR rangos: {e}")
     try:
         import mapas
         mapas.generar()
@@ -807,7 +816,7 @@ def main():
             return defecto()
 
     noticias_previas = lambda: (leer_json(os.path.join(DATOS, "noticias.json"), {}) or {}).get("noticias", [])
-    vehiculos_previos = lambda: (leer_json(os.path.join(DATOS, "vehiculos.json"), {}) or {}).get("vehiculos", [])
+    vehiculos_previos = lambda: completar((leer_json(os.path.join(DATOS, "vehiculos.json"), {}) or {}).get("vehiculos", []))
     noticias = paso("noticias", lambda: actualizar_noticias(a.paginas), noticias_previas)
     if a.solo_noticias:
         vehiculos = vehiculos_previos()

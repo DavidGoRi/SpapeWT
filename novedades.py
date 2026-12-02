@@ -430,9 +430,11 @@ def previstos(vehiculos, forzar=False):
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 2 and sys.argv[1] == "--historial-ofertas":
-        historial_ofertas(int(sys.argv[2]), (leer_json(os.path.join(DATOS, "vehiculos.json"), {}) or {}).get("vehiculos", []))
+        from vehiculos_util import completar
+        historial_ofertas(int(sys.argv[2]), completar((leer_json(os.path.join(DATOS, "vehiculos.json"), {}) or {}).get("vehiculos", [])))
         sys.exit(0)
-    vs = (leer_json(os.path.join(DATOS, "vehiculos.json"), {}) or {}).get("vehiculos", [])
+    from vehiculos_util import completar
+    vs = completar((leer_json(os.path.join(DATOS, "vehiculos.json"), {}) or {}).get("vehiculos", []))
     ns = (leer_json(os.path.join(DATOS, "noticias.json"), {}) or {}).get("noticias", [])
     eventos(ns, vs)
     previstos(vs, forzar=True)

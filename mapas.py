@@ -35,7 +35,7 @@ QUITAR = type("Quitar", (), {"match": staticmethod(lambda cod: not PERMITIDOS.ma
 AIRE_QUITAR = {"aconq"}
 CACHE = os.path.join(RAIZ, "cache_mapas.json")
 IMAGENES = os.path.join(DATOS, "mapas")
-VERSION_GEO = 7
+VERSION_GEO = 8
 
 
 def log(*a):
@@ -151,7 +151,7 @@ def extraer_geo(d, aire=False):
             if "capture" in n and t in ("cylinder", "sphere"):
                 num = re.findall(r"(\d+)", n)
                 res.append(["c", bt, *_pos(tm), round(min(_largo(tm[0]), 9000)), int(num[-1]) if num else 0])
-            elif eq and re.search(r"bomb_area|bombing_zone|defend_point|attack_point|airfield|(^|_)base", n):
+            elif eq and re.search(r"bomb_area|bomb_zone|bombing_zone|defend_point|attack_point|airfield|(^|_)base", n) and not re.search(r"aaa|_point_\d", n):
                 res.append(["o" + eq, bt, *_pos(tm), round(min(max(_largo(tm[0]), 150), 3000)) if t != "point" else 300])
             elif eq and "spawn" in n:
                 res.append(["s" + eq, bt, *_pos(tm)])
@@ -233,7 +233,10 @@ def info_mision(d, aire=False):
     nivel = (ms.get("level") or "").split("/")[-1].rsplit(".", 1)[0]
     imp = (d.get("imports") or {}).get("import_record") or []
     imp = imp if isinstance(imp, list) else [imp]
-    lim = [x["file"] for x in imp if isinstance(x, dict) and isinstance(x.get("file"), str) and "battlearea" in x["file"].lower() and "exclude" not in x["file"].lower()]
+    if aire:
+        lim = [x["file"] for x in imp if isinstance(x, dict) and isinstance(x.get("file"), str) and "/cta/planes/" in x["file"].lower()]
+    else:
+        lim = [x["file"] for x in imp if isinstance(x, dict) and isinstance(x.get("file"), str) and "battlearea" in x["file"].lower() and "exclude" not in x["file"].lower()]
     return {"lv": nivel, "g": extraer_geo(d, aire), "im": lim}
 
 
@@ -408,6 +411,16 @@ def generar():
     rutas_a = sorted({(x[4], sha_mis[x[4]]) for (c2, _), m in mapas.items() if c2 == "aire" for x in m.get("_arch", [])})
     n = bajar_varios(rutas_a, cache, info_mision_aire, "mis.vromfs.bin_u/")
     log(f"  mapas de aire: {n} misiones descargadas (el resto en caché)")
+    rutas_pa = set()
+    for (c2, _), m in mapas.items():
+        if c2 == "aire":
+            for x in m.get("_arch", []):
+                for f in (cache.get(x[4], {}).get("d") or {}).get("im", []):
+                    q = sha_min.get(f.lower().replace(".blk", ".blkx"))
+                    if q:
+                        rutas_pa.add(q)
+    n = bajar_varios(sorted(rutas_pa), cache, info_mision_aire, "mis.vromfs.bin_u/")
+    log(f"  mapas de aire: {n} partes importadas descargadas")
     niv_a = {cache.get(x[4], {}).get("d", {}).get("lv") for (c2, _), m in mapas.items() if c2 == "aire" for x in m.get("_arch", [])} - {None, ""}
     bajar_varios([(f"aces.vromfs.bin_u/levels/{lv}.blkx", arbol_aces.get(f"levels/{lv}.blkx")) for lv in niv_a if f"levels/{lv}.blkx" in arbol_aces], cache, info_nivel)
     with open(CACHE, "w", encoding="utf-8") as f:
@@ -419,7 +432,12 @@ def generar():
         for bt, k, en, es, ruta in m.pop("_arch", []):
             info = cache.get(ruta, {}).get("d") or {}
             lv = lv or info.get("lv")
-            plano = combinar([[g[0], bt, *g[2:]] for g in info.get("g", [])], [bt], aire=True).get(bt)
+            geos = list(info.get("g", []))
+            for f in info.get("im", []):
+                q = sha_min.get(f.lower().replace(".blk", ".blkx"))
+                if q:
+                    geos += (cache.get(q[0], {}).get("d") or {}).get("g", [])
+            plano = combinar([[g[0], bt, *g[2:]] for g in geos], [bt], aire=True).get(bt)
             if plano and not re.fullmatch(r"[A-Z0-9 #]+", es):
                 v = por_modo.setdefault(k, {"k": f"{clave}_{k}", "en": en, "es": es, "g": {}})
                 if bt not in v["g"] or len(plano["c"]) + len(plano.get("o1", [])) > len(v["g"][bt]["c"]) + len(v["g"][bt].get("o1", [])):

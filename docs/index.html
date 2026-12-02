@@ -7,14 +7,15 @@
 <meta name="description" content="Noticias de War Thunder al momento, todos los vehículos con filtros, próximos vehículos anunciados y lineups recomendadas.">
 <meta name="theme-color" content="#0b0d11">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="datos/vehiculos.json" as="fetch" crossorigin="anonymous">
+  <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icono-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SpapeWT">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=20261202u">
+<link rel="stylesheet" href="estilos.css?v=20261202v">
 <script>
   // Tema e idioma antes de pintar para que no parpadee
   (function () {
@@ -176,6 +177,7 @@
     <div data-nov="parches" id="nov-parches" hidden></div>
     <div data-nov="eventos" id="nov-eventos" hidden></div>
     <div data-nov="previstos" id="nov-previstos" hidden></div>
+    <div data-nov="tendencias" id="nov-tendencias" hidden></div>
   </section>
 
   <!-- LINEUPS -->
@@ -247,7 +249,7 @@
     <div class="cabecera">
       <div>
         <h1 data-i18n="nav.herramientas">Herramientas</h1>
-        <p class="sub" data-i18n="her.sub">Planificador de investigación, farmeo de RP, escuadrón, precios en Golden Eagles y partida rápida.</p>
+        <p class="sub" data-i18n="her.sub">Planificador de investigación, naciones, farmeo de RP, escuadrón, precios en Golden Eagles, partida rápida y tus datos.</p>
       </div>
     </div>
     <div class="segmentos" id="her-seg" role="tablist"></div>
@@ -264,6 +266,7 @@
     </div>
     <div class="segmentos" id="sim-modo" role="tablist"></div>
     <div class="sim-ahora-cont" id="sim-ahora"></div>
+    <div id="sim-favs"></div>
     <div id="sim-calendario"></div>
     <div id="sim-elegir"></div>
     <div id="sim-detalle" class="sim-detalle">
@@ -336,7 +339,7 @@
   </defs>
 </svg>
 
-<script type="module" src="app.js?v=20261202u"></script>
+<script type="module" src="app.js?v=20261202v"></script>
 <!-- kofi-float: botón flotante de donaciones -->
 <a id="kofi-float" href="https://ko-fi.com/davidgmri" target="_blank" rel="noopener" translate="no" title="Apoya mi trabajo con una donación en Ko-fi" aria-label="Apoya mi trabajo con una donación en Ko-fi"><span aria-hidden="true">☕</span> <span class="kofi-t">Donar en Ko-fi</span></a>
 <script>(function(){var a=document.getElementById("kofi-float");if(!a)return;var t=a.querySelector(".kofi-t"),h=document.documentElement;function f(){var en=/^en/i.test(h.lang||"");t.textContent=en?"Donate on Ko-fi":"Donar en Ko-fi";var d=en?"Support my work with a donation on Ko-fi":"Apoya mi trabajo con una donación en Ko-fi";a.title=d;a.setAttribute("aria-label",d)}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]})})();</script>

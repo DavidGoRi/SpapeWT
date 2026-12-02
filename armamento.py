@@ -606,6 +606,8 @@ def generar(vehiculos=None, wpcost=None):
     if vehiculos is None:
         with open(os.path.join(DATOS, "vehiculos.json"), encoding="utf-8") as f:
             vehiculos = json.load(f)["vehiculos"]
+        from vehiculos_util import completar
+        completar(vehiculos)
     if wpcost is None:
         log("  descargando wpcost…")
         wpcost = json.loads(pedir(RAW + "char.vromfs.bin_u/config/wpcost.blkx"))
