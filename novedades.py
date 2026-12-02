@@ -162,7 +162,7 @@ def vehiculos_en(texto, nombres):
 def eventos(noticias, vehiculos, ahora=None):
     ahora = ahora or dt.datetime.utcnow()
     nombres = indice_nombres(vehiculos)
-    lista = []
+    lista, registros = [], []
     for n in noticias:
         if n.get("etiqueta") not in ETIQUETAS_EVENTO:
             continue
@@ -175,10 +175,14 @@ def eventos(noticias, vehiculos, ahora=None):
         except ValueError:
             ref = ahora
         ini, fin = fechas_evento(texto, ref)
-        if not fin or fin < ahora - dt.timedelta(days=3):
+        if not fin:
             continue
         # Vehículos: los del título y de la primera parte del texto (luego suelen venir listas de premios)
         ids = vehiculos_en(n["titulo"] + "\n" + texto[:2500], nombres)
+        if ids:
+            registros.append(registro_oferta(n, texto, ini, fin, ids))
+        if fin < ahora - dt.timedelta(days=3):
+            continue
         lista.append({
             "id": n["id"], "titulo": n["titulo"], "titulo_es": n.get("titulo_es"),
             "etiqueta": n.get("etiqueta"), "url": n.get("url"), "imagen": n.get("imagen"),
@@ -188,10 +192,74 @@ def eventos(noticias, vehiculos, ahora=None):
             "v": ids[:12],
         })
     lista.sort(key=lambda e: e["fin"])
+    anotar_ofertas(registros)
     datos = {"actualizado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"), "eventos": lista}
     guardar(os.path.join(DATOS, "eventos.json"), datos)
     log(f"  {len(lista)} eventos u ofertas con fecha de fin ({sum(1 for e in lista if e['v'])} con vehículos)")
     return lista
+
+
+# ---------------------------------------------------------------- historial de ofertas
+
+P_DESCUENTO = re.compile(r"(\d{1,2})\s?%\s*(?:discount|off)\b|discount of (\d{1,2})\s?%", re.I)
+
+
+def registro_oferta(n, texto, ini, fin, ids):
+    ds = [int(a or b) for a, b in P_DESCUENTO.findall(texto[:4000])]
+    return {"n": n["id"], "t": n["titulo"], "u": n.get("url"), "e": n.get("etiqueta"),
+            "i": ini.strftime("%Y-%m-%d") if ini else (n.get("fecha") or None), "f": fin.strftime("%Y-%m-%d"),
+            "d": max(ds) if ds else 0, "v": ids[:12]}
+
+
+def anotar_ofertas(registros):
+    """docs/datos/ofertas.json: {"o": {id noticia: oferta}, "v": {vehículo: [ids de noticia]}}. Solo se añade."""
+    ruta = os.path.join(DATOS, "ofertas.json")
+    h = leer_json(ruta, {}) or {}
+    ofs = h.get("o", {})
+    for r in registros:
+        ofs[str(r["n"])] = {k: v for k, v in r.items() if k != "n"}
+    por_v = {}
+    for nid, r in sorted(ofs.items(), key=lambda x: x[1]["f"]):
+        for uid in r["v"]:
+            por_v.setdefault(uid, []).append(nid)
+    guardar(ruta, {"actualizado": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "o": ofs, "v": por_v})
+    return len(ofs)
+
+
+def historial_ofertas(paginas, vehiculos):
+    """Relleno inicial: lee páginas antiguas de noticias y apunta las ofertas y eventos con vehículos."""
+    import actualizar as A
+    nombres = indice_nombres(vehiculos)
+    registros = []
+    for p in range(1, paginas + 1):
+        url = f"{A.WEB}/en/news/" if p == 1 else f"{A.WEB}/en/news/page/{p}"
+        try:
+            items = A.leer_listado(url)
+        except Exception as e:  # noqa: BLE001
+            log(f"  página {p}: {e}")
+            continue
+        for n in items:
+            if n.get("etiqueta") not in ETIQUETAS_EVENTO:
+                continue
+            art = leer_json(os.path.join(ARTICULOS, f"{n['id']}.json"))
+            if not art:
+                try:
+                    art = A.leer_articulo(n)
+                except Exception:  # noqa: BLE001
+                    continue
+                time.sleep(0.8)
+            texto = texto_plano(art.get("html") or "")
+            try:
+                ref = dt.datetime.fromisoformat(n.get("fecha") or "")
+            except ValueError:
+                continue
+            ini, fin = fechas_evento(texto, ref)
+            ids = vehiculos_en(n["titulo"] + "\n" + texto[:2500], nombres) if fin else []
+            if ids:
+                registros.append(registro_oferta(n, texto, ini, fin, ids))
+        log(f"  página {p}: {len(registros)} ofertas con vehículos")
+        time.sleep(0.8)
+    log(f"  historial de ofertas: {anotar_ofertas(registros)} en total")
 
 
 # ---------------------------------------------------------------- BR previstos (foro)
@@ -331,6 +399,10 @@ def previstos(vehiculos, forzar=False):
 
 
 if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 2 and sys.argv[1] == "--historial-ofertas":
+        historial_ofertas(int(sys.argv[2]), (leer_json(os.path.join(DATOS, "vehiculos.json"), {}) or {}).get("vehiculos", []))
+        sys.exit(0)
     vs = (leer_json(os.path.join(DATOS, "vehiculos.json"), {}) or {}).get("vehiculos", [])
     ns = (leer_json(os.path.join(DATOS, "noticias.json"), {}) or {}).get("noticias", [])
     eventos(ns, vs)

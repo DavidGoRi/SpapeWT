@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261202m";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202m";
+import * as SIM from "./simulador.js?v=20261202n";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202n";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -733,6 +733,22 @@ Veh.pintarMas = function () {
 /* Armamento (se carga la primera vez que se abre una ficha) */
 let promArmamento = null;
 const cargarArmamento = () => (promArmamento ||= cargarJSON("datos/armamento.json", false).catch(() => ({ n: [], v: {} })));
+/* La ficha solo baja el trozo de armamento de sus vehículos (unos 80 KB en vez de todo el archivo) */
+const trozoDe = (id) => [...id].reduce((s, c) => s + c.charCodeAt(0), 0) % 64;
+const trozosArm = new Map();
+async function cargarArmamentoDe(ids) {
+  if (promArmamento) return cargarArmamento();
+  const ks = [...new Set(ids.filter(Boolean).map(trozoDe))];
+  try {
+    const partes = await Promise.all(ks.map((k) => {
+      if (!trozosArm.has(k)) trozosArm.set(k, cargarJSON(`datos/armamento/${k}.json`, false).catch((e) => { trozosArm.delete(k); throw e; }));
+      return trozosArm.get(k);
+    }));
+    const A = { n: {}, i: {}, o: {}, v: {} };
+    for (const x of partes) { Object.assign(A.n, x.n); Object.assign(A.i, x.i); Object.assign(A.o, x.o); Object.assign(A.v, x.v); }
+    return A;
+  } catch (e) { return cargarArmamento(); }
+}
 /* Munición de un arma: proyectiles sueltos (cañones) o cintas (ametralladoras y cañones automáticos) */
 const iconoProy = (A, b) => (b[7] != null && A.i?.[b[7]] ? `<img class="ico-proy ${A.i[b[7]].startsWith("bullet_gun") ? "bala" : ""}" src="https://static.encyclopedia.warthunder.com/gui_skin/${encodeURIComponent(A.i[b[7]])}.png" alt="" loading="lazy">` : "");
 const DIST = [10, 100, 500, 1000, 1500, 2000];
@@ -772,7 +788,7 @@ const VALORES_ES = { "All-aspects": "Todos los aspectos", "Rear-aspect": "Por de
 const trStat = (h) => (L === "es" ? STATS_ES[h] || h : h);
 const trValor = (v) => (L === "es" ? v.replace(/All-aspects|Rear-aspect|rounds|\bYes\b/g, (x) => VALORES_ES[x] || x) : v);
 async function pintarArmamento(v) {
-  const A = await cargarArmamento();
+  const A = await cargarArmamentoDe([v.id]);
   const cont = $(`#ficha-armamento[data-id="${CSS.escape(v.id)}"]`);
   if (!cont) return;
   const r = A.v[v.id];
@@ -827,6 +843,17 @@ function abrirVehiculo(id, conHash = true) {
   if (v.cb) datos.push([t("br.cambio"), new Date(v.cb.f + "T00:00:00").toLocaleDateString(locale(), { day: "numeric", month: "long" })]);
   if (v.bl) datos.push([t("d.casco"), v.bl.join(" / ") + " mm"]);
   if (v.blt) datos.push([t("d.torreta"), v.blt.join(" / ") + " mm"]);
+  if (v.fv) {
+    if (v.fv[0]) datos.push([t("d.velmax"), `${num(v.fv[0])} km/h${v.fv[1] ? ` <small>${t("d.a", { m: num(v.fv[1]) })}</small>` : ""}`]);
+    if (v.fv[2]) datos.push([t("d.giro"), `${num(v.fv[2])} s`]);
+    if (v.fv[3]) datos.push([t("d.trepada"), `${num(v.fv[3])} m/s`]);
+    if (v.fv[4]) datos.push([t("d.alabeo"), `${num(v.fv[4])} °/s`]);
+    if (v.fv[5]) datos.push([t("d.techo"), `${num(v.fv[5])} m`]);
+  }
+  if (v.nv) {
+    datos.push([t("d.velmax"), `${num(v.nv[0])} km/h <small>(${num(Math.round(v.nv[0] / 1.852))} kn)</small>`]);
+    if (v.nv[1]) datos.push([t("d.desplaz"), `${num(v.nv[1])} t`]);
+  }
   if (v.car.length) datos.push([t("d.caract"), esc(v.car.map(tipo).join(", "))]);
   if (v.fs) datos.push([t("d.llego"), fechaLarga(v.fs)]);
   const parecidos = D.vehiculos.filter((x) => x.id !== v.id && x.p === v.p && x.c === v.c && !x.oc && Math.abs((x.br[1] ?? 0) - (v.br[1] ?? 0)) <= 0.31)
@@ -857,8 +884,10 @@ function abrirVehiculo(id, conHash = true) {
     <div class="datos-tabla">${datos.map(([a, x], i) => `<div class="dato" style="--i:${i}"><small>${a}</small><b>${x}</b></div>`).join("")}</div>
     <div id="ficha-hist" data-id="${esc(v.id)}"></div>
     <div id="ficha-rank" data-id="${esc(v.id)}"></div>
+    <div id="ficha-mm" data-id="${esc(v.id)}"></div>
     <div id="ficha-duelo" data-id="${esc(v.id)}"></div>
     <div id="ficha-eco" data-id="${esc(v.id)}"></div>
+    <div id="ficha-ofertas" data-id="${esc(v.id)}"></div>
     <div id="ficha-calc" data-id="${esc(v.id)}"></div>
     <div id="ficha-armamento" data-id="${esc(v.id)}"><h3 class="seccion-titulo">${t("arm.titulo")}</h3><div class="esqueleto" style="height:90px;border-radius:12px"></div></div>
     ${enLineups.length ? `<h3 class="seccion-titulo">${t("d.enlineups")}</h3><div class="chips">${enLineups.map((l, i) => `<button class="chip" style="--i:${i}" data-lineup="${esc(l.id)}">${bandera(l.nacion)}${esc(luTexto(l, "titulo"))}</button>`).join("")}</div>` : ""}
@@ -870,8 +899,10 @@ function abrirVehiculo(id, conHash = true) {
   pintarHistorial(v);
   pintarCalculadora(v);
   pintarPuesto(v);
+  pintarRivales(v);
   pintarDuelo(v);
   pintarEconomia(v);
+  pintarOfertas(v);
   $("#ficha-fav").onclick = (e) => {
     if (Veh.favoritos.has(v.id)) Veh.favoritos.delete(v.id); else Veh.favoritos.add(v.id);
     guardar("favoritos", [...Veh.favoritos]);
@@ -1548,6 +1579,7 @@ Arm.aplicar = function () {
   }[this.orden] || (() => 0);
   this.lista = lista.sort((a, b) => cmp(a, b) || b.usos.size - a.usos.size);
   contar($("#arm-cuenta"), this.lista.length, 400);
+  MCmp.pintarBarra();
   $("#arm-lista").innerHTML = this.lista.length ? "" : `<div class="vacio"><svg><use href="#i-radar"/></svg><p>${t("sim.vacio")}</p></div>`;
   this.pintados = 0;
   this.pintarMas();
@@ -1596,7 +1628,8 @@ function abrirArma(k) {
   }
   const icono = it.clase === "proy" ? A.i?.[it.ico] : it.clase === "auto" ? "machine_gun" : it.ico;
   abrirModal(`<div class="ficha arm-modal">
-    <div class="arm-modal-cab">${imgGui(icono, "arm-modal-ico")}<div><div class="meta"><span class="pildora">${esc(it.clase === "proy" ? nom(it.t) : t(`armc.cl.${it.clase}`))}</span></div><h2>${esc(Arm.nombre(it))}</h2><p class="completo">${t("armc.usadapor", { n: num(vehs.length) })}</p></div></div>
+    <div class="arm-modal-cab">${imgGui(icono, "arm-modal-ico")}<div><div class="meta"><span class="pildora">${esc(it.clase === "proy" ? nom(it.t) : t(`armc.cl.${it.clase}`))}</span></div><h2>${esc(Arm.nombre(it))}</h2><p class="completo">${t("armc.usadapor", { n: num(vehs.length) })}</p>
+      ${it.pen ? `<div class="lector-acciones"><button class="boton ${MCmp.ks.includes(it.k) ? "on" : ""}" data-cmun="${esc(it.k)}"><svg><use href="#i-comparar"/></svg><span>${MCmp.ks.includes(it.k) ? t("cmun.quitar") : t("cmun.anadir")}</span></button>${MCmp.ks.length > 1 ? `<button class="boton" data-cmunabrir><svg><use href="#i-comparar"/></svg>${t("cmun.ver")}</button>` : ""}</div>` : ""}</div></div>
     ${cuerpo}
     <h3 class="seccion-titulo">${t("armc.vehiculos", { n: num(vehs.length) })}</h3>
     <div class="sim-rejilla">${vehs.slice(0, 120).map((v, i) => tarjetaSim({ v }, i, v.br[1])).join("")}</div>
@@ -1644,7 +1677,9 @@ document.addEventListener("click", (e) => {
 async function abrirComparador() {
   const vs = Cmp.ids.map((id) => D.porId.get(id)).filter(Boolean);
   if (vs.length < 2) return;
-  const A = await cargarArmamento();
+  const A = await cargarArmamentoDe(vs.map((v) => v.id));
+  await Rank.preparar();
+  const dd = vs.map((v) => (METRICAS[v.c] ? Rank.datosDe(v) : {}));
   const nomA = (i) => (A.n[i] || ["?", "?"])[L === "es" ? 1 : 0];
   const principal = (v) => {
     const a = A.v[v.id]?.a?.[0];
@@ -1666,6 +1701,14 @@ async function abrirComparador() {
     [t("d.casco"), vs.map((v) => v.bl?.[0] ?? null), "max", (x) => (x == null ? "—" : `${x} mm`)],
     [t("d.torreta"), vs.map((v) => v.blt?.[0] ?? null), "max", (x) => (x == null ? "—" : `${x} mm`)],
     [t("d.tripulacion"), vs.map((v) => v.tri ?? null), null, (x) => (x == null ? "—" : x)],
+    [t("rank.pw"), dd.map((d, i) => (vs[i].c === "tierra" ? d.pw ?? null : null)), "max", (x) => (x == null ? "—" : `${num(Math.round(x * 10) / 10)} hp/t`)],
+    [t("d.velmax"), vs.map((v, i) => dd[i].vmax ?? v.nv?.[0] ?? null), "max", (x) => (x == null ? "—" : `${num(Math.round(x))} km/h`)],
+    [t("cmp.vrev"), dd.map((d) => d.vrev ?? null), "max", (x) => (x == null ? "—" : `${num(Math.round(x))} km/h`)],
+    [t("d.giro"), dd.map((d) => d.giro ?? null), "min", (x) => (x == null ? "—" : `${num(x)} s`)],
+    [t("d.trepada"), dd.map((d) => d.trepa ?? null), "max", (x) => (x == null ? "—" : `${num(x)} m/s`)],
+    [t("d.alabeo"), dd.map((d) => d.alabeo ?? null), "max", (x) => (x == null ? "—" : `${num(x)} °/s`)],
+    [t("d.techo"), dd.map((d) => d.techo ?? null), "max", (x) => (x == null ? "—" : `${num(x)} m`)],
+    [t("d.desplaz"), vs.map((v) => v.nv?.[1] ?? null), null, (x) => (x == null ? "—" : `${num(x)} t`)],
     [t("cmp.reprb"), vs.map((v) => v.rep[1]), "min", (x) => (x == null ? "—" : `${num(x)} SL`)],
     [t("cmp.mulrb"), vs.map((v) => v.mul[1]), "max", (x) => (x == null ? "—" : `×${x}`)],
     [t("d.mulrp"), vs.map((v) => v.xp), "max", (x) => (x == null ? "—" : `×${x}`)],
@@ -1684,7 +1727,7 @@ async function abrirComparador() {
     <div class="cmp-tabla" style="--n:${vs.length}">
       <div class="cmp-esquina"></div>
       ${vs.map((v, i) => `<div class="cmp-cab" style="--i:${i}"><div class="cmp-img">${silueta(v.c)}<img src="${imgVehiculo(v.id)}" alt=""></div><b>${esc(v.n)}</b><small>${bandera(v.p)}${esc(nacion(v.p))}</small><button class="enlace" data-veh="${esc(v.id)}">${t("cmp.ficha")}</button></div>`).join("")}
-      ${filas.map(([et, vals, modo, fmt], k) => {
+      ${filas.filter(([, vals]) => vals.some((x) => x != null && x !== "—")).map(([et, vals, modo, fmt], k) => {
         const m = mejor(vals, modo);
         return `<div class="cmp-et" style="--i:${k}">${esc(et)}</div>${vals.map((x, i) => `<div class="cmp-val ${m != null && x === m ? "mejor" : ""}" style="--i:${k}">${fmt(x, i)}</div>`).join("")}`;
       }).join("")}
@@ -1916,7 +1959,8 @@ const penA = (p, d) => { // penetración a una distancia (interpola entre las 6 
 /* ====================================================================== */
 /* DUELO DE PENETRACIÓN (ficha de tanques)                                */
 /* ====================================================================== */
-const Duelo = { rival: null, dist: leer("duelo-dist", 500), proy: 0 };
+const Duelo = { rival: null, dist: leer("duelo-dist", 500), proy: 0, ang: leer("duelo-ang", 0) };
+const efectivo = (mm) => (Duelo.ang ? Math.round(mm / Math.cos((Duelo.ang * Math.PI) / 180)) : mm);
 function zonasBlindaje(v) {
   const z = [];
   if (v.bl) { z.push(["duelo.cascof", v.bl[0]]); if (v.bl[1] != null) z.push(["duelo.lateral", v.bl[1]]); if (v.bl[2] != null) z.push(["duelo.trasera", v.bl[2]]); }
@@ -1933,7 +1977,7 @@ async function pintarDuelo(v) {
   const cont = $(`#ficha-duelo[data-id="${CSS.escape(v.id)}"]`);
   if (!cont) return;
   if (v.c !== "tierra") { cont.innerHTML = ""; return; }
-  const A = await cargarArmamento();
+  let A = await cargarArmamentoDe([v.id]);
   const mios = proyectilesDe(A, v.id);
   if (!mios.length && !zonasBlindaje(v).length) { cont.innerHTML = ""; return; }
   const m = 1;
@@ -1944,6 +1988,7 @@ async function pintarDuelo(v) {
   if (!Duelo.rival || !D.porId.get(Duelo.rival) || D.porId.get(Duelo.rival).c !== "tierra" || Duelo.rival === v.id) Duelo.rival = rivalesTipicos[0]?.id || null;
   if (Duelo.proy >= mios.length) Duelo.proy = 0;
   const r = D.porId.get(Duelo.rival);
+  if (r) A = await cargarArmamentoDe([v.id, r.id]);
   const suyos = r ? proyectilesDe(A, r.id) : [];
   const mio = mios[Duelo.proy];
   const suyo = suyos[0];
@@ -1954,10 +1999,11 @@ async function pintarDuelo(v) {
     return `<div class="duelo-lado" style="--i:${k}">
       <div class="duelo-tit"><img src="${imgVehiculo(atac.id)}" alt="" loading="lazy"><b>${esc(atac.n)}</b><svg><use href="#i-flecha"/></svg><img src="${imgVehiculo(defen.id)}" alt="" loading="lazy"><b>${esc(defen.n)}</b></div>
       <p class="duelo-proy">${proy ? `${esc(proy.nom)} <span class="tipo-proy" data-t="${esc(proy.tipo)}">${esc(proy.tipo)}</span> · <b>${num(pen)} mm</b> ${t("duelo.a", { d: num(Duelo.dist) })}` : t("duelo.sinpen")}</p>
-      ${zonas.length ? `<ul class="duelo-zonas">${zonas.map(([k2, mm], i) => {
+      ${zonas.length ? `<ul class="duelo-zonas">${zonas.map(([k2, mm0], i) => {
+        const mm = efectivo(mm0);
         const [cls, txt] = veredicto(pen, mm);
         const pct = pen == null ? 0 : Math.min(100, Math.round((pen / Math.max(mm, 1)) * 50));
-        return `<li class="${cls}" style="--i:${i}"><span>${t(k2)}</span><span class="duelo-mm">${mm} mm</span><span class="duelo-barra"><i style="--p:${pct}%"></i></span><b>${txt}</b></li>`;
+        return `<li class="${cls}" style="--i:${i}"><span>${t(k2)}</span><span class="duelo-mm" title="${Duelo.ang ? esc(t("duelo.efectivo", { mm: mm0, a: Duelo.ang })) : ""}">${mm} mm</span><span class="duelo-barra"><i style="--p:${pct}%"></i></span><b>${txt}</b></li>`;
       }).join("")}</ul>` : `<p class="duelo-proy">${t("duelo.sinblindaje")}</p>`}
     </div>`;
   };
@@ -1968,13 +2014,15 @@ async function pintarDuelo(v) {
         <datalist id="duelo-lista">${D.vehiculos.filter((x) => x.c === "tierra" && !x.oc && x.id !== v.id).map((x) => `<option value="${esc(`${x.n} · ${nacion(x.p)}`)}">BR ${brTxt(x.br[1])}</option>`).join("")}</datalist>
         ${mios.length > 1 ? `<label><span>${t("duelo.municion")}</span><select data-duelo-proy>${mios.map((p, i) => `<option value="${i}" ${i === Duelo.proy ? "selected" : ""}>${esc(p.nom)} (${esc(p.tipo)}) · ${num(p.pens[0])} mm</option>`).join("")}</select></label>` : ""}
         <div class="segmentos mini" id="duelo-dist"></div>
+        <label class="duelo-ang"><span>${t("duelo.angulo")}</span><div class="segmentos mini" id="duelo-angs"></div></label>
       </div>
       ${rivalesTipicos.length ? `<div class="chips compactos duelo-tipicos"><small>${t("duelo.tipicos")}</small>${rivalesTipicos.map((x, i) => `<button class="chip ${x.id === Duelo.rival ? "activo" : ""}" style="--i:${i}" data-duelo-id="${esc(x.id)}">${bandera(x.p)}${esc(x.n)} <span class="n">${brTxt(x.br[1])}</span></button>`).join("")}</div>` : ""}
       ${r ? `<div class="duelo-res">${bloque(v, mio, r, 0)}${bloque(r, suyo, v, 1)}</div>` : ""}
       <p class="pen-nota">${t("duelo.nota")}</p>
     </div>`;
   segmentos($("#duelo-dist", cont), DIST.map((d) => [d, d >= 1000 ? `${num(d / 1000)} km` : `${d} m`]), Duelo.dist, (d) => { Duelo.dist = Number(d); guardar("duelo-dist", Duelo.dist); pintarDuelo(v); });
-  requestAnimationFrame(() => moverPastilla($("#duelo-dist", cont)));
+  segmentos($("#duelo-angs", cont), [0, 30, 45, 60].map((a) => [a, `${a}°`]), Duelo.ang, (a) => { Duelo.ang = Number(a); guardar("duelo-ang", Duelo.ang); pintarDuelo(v); });
+  requestAnimationFrame(() => { moverPastilla($("#duelo-dist", cont)); moverPastilla($("#duelo-angs", cont)); });
   const inp = $("[data-duelo-rival]", cont);
   inp.addEventListener("change", () => {
     const x = D.vehiculos.find((y) => y.c === "tierra" && `${y.n} · ${nacion(y.p)}` === inp.value) || D.vehiculos.find((y) => y.c === "tierra" && norm(y.n) === norm(inp.value.split(" · ")[0]));
@@ -2036,55 +2084,74 @@ function pintarEconomia(v) {
 }
 
 /* ====================================================================== */
-/* PUESTO POR BR: puntuación objetiva de los tanques                      */
+/* PUESTO POR BR: puntuación objetiva (tanques y aviones)                 */
 /* ====================================================================== */
-const Rank = { listo: false, datos: new Map() };
+let promResumen = null;
+/* resumen.json -> {id: [penetración, vel. proyectil, caballos, toneladas, vel. máx., vel. atrás]} */
+const cargarResumen = () => (promResumen ||= cargarJSON("datos/resumen.json", false).catch(() => ({})));
+const fmtKmh = (x) => `${num(Math.round(x))} km/h`;
+/* [clave, texto, dirección (1 más es mejor, -1 menos es mejor), formato] */
+const METRICAS = {
+  tierra: [["pen", "rank.pen", 1, (x) => `${num(x)} mm`], ["arm", "rank.arm", 1, (x) => `${num(x)} mm`], ["vel", "rank.vel", 1, (x) => `${num(x)} m/s`],
+    ["pw", "rank.pw", 1, (x) => `${num(Math.round(x * 10) / 10)} hp/t`], ["vmax", "rank.vmax", 1, fmtKmh]],
+  aviacion: [["vmax", "rank.vmax", 1, fmtKmh], ["giro", "rank.giro", -1, (x) => `${num(x)} s`], ["trepa", "rank.trepa", 1, (x) => `${num(x)} m/s`], ["alabeo", "rank.alabeo", 1, (x) => `${num(x)} °/s`]],
+};
+METRICAS.helicopteros = METRICAS.aviacion.filter(([k]) => k !== "alabeo");
+const Rank = { listo: false, datos: new Map(), R: {} };
+Rank.datosDe = function (v) {
+  const r = this.R[v.id] || [];
+  if (v.c === "tierra") return {
+    pen: r[0] ?? null, vel: r[1] ?? null,
+    arm: v.bl ? Math.max(v.bl[0] || 0, v.blt?.[0] || 0) || null : null,
+    pw: r[2] && r[3] ? r[2] / r[3] : null, vmax: r[4] ?? null, vrev: r[5] ?? null, hp: r[2] ?? null, t: r[3] ?? null,
+  };
+  const f = v.fv || [];
+  return { vmax: f[0] ?? null, alt: f[1] ?? null, giro: f[2] ?? null, trepa: f[3] ?? null, alabeo: f[4] ?? null, techo: f[5] ?? null, pw: f[6] ?? null };
+};
 Rank.preparar = async function () {
   if (this.listo) return;
-  const A = await cargarArmamento();
-  for (const v of D.vehiculos) {
-    if (v.c !== "tierra") continue;
-    const ps = proyectilesDe(A, v.id);
-    this.datos.set(v.id, {
-      pen: ps.length ? Math.max(...ps.map((p) => p.pens[0])) : null,
-      arm: v.bl ? Math.max(v.bl[0] || 0, v.blt?.[0] || 0) : null,
-      vel: ps.length ? Math.max(...ps.map((p) => p.vel || 0)) || null : null,
-    });
-  }
+  this.R = await cargarResumen();
+  for (const v of D.vehiculos) if (METRICAS[v.c]) this.datos.set(v.id, this.datosDe(v));
   this.listo = true;
 };
-/* Percentil de cada dato entre los tanques de BR parecido (±0.3) y media de los tres */
-Rank.calcularTodos = async function () { // puntuación de todos los tanques (para ordenar la lista)
+Rank.grupo = function (v, m) {
+  return D.vehiculos.filter((x) => x.c === v.c && !x.oc && !x.id.endsWith("_sm") && x.br[m] != null && v.br[m] != null && Math.abs(x.br[m] - v.br[m]) <= 0.31);
+};
+/* Percentil de cada dato entre los vehículos de BR parecido (±0.3) y media de todos */
+Rank.puntuar = function (grupo) {
+  const mets = METRICAS[grupo[0]?.c] || [];
+  const fs = {};
+  for (const [k, , dir] of mets) {
+    const vals = grupo.map((x) => this.datos.get(x.id)?.[k]).filter((x) => x != null).sort((a, b) => a - b);
+    fs[k] = (x) => {
+      if (x == null || vals.length < 2) return null;
+      const menores = vals.filter((y) => y < x).length, iguales = vals.filter((y) => y === x).length;
+      const p = (menores + (iguales - 1) / 2) / (vals.length - 1);
+      return dir > 0 ? p : 1 - p;
+    };
+  }
+  const res = new Map();
+  for (const x of grupo) {
+    const d = this.datos.get(x.id) || {};
+    const p = Object.fromEntries(mets.map(([k]) => [k, fs[k](d[k])]));
+    const vs = Object.values(p).filter((y) => y != null);
+    res.set(x.id, { p, total: vs.length >= 2 ? Math.round((vs.reduce((a, b) => a + b, 0) / vs.length) * 100) : null, d });
+  }
+  return res;
+};
+Rank.calcularTodos = async function () { // puntuación de todos (para ordenar la lista)
   await this.preparar();
   if (this.todos) return;
   for (const v of D.vehiculos) {
-    if (v.c !== "tierra" || v.oc || v.br[1] == null) continue;
+    if (!METRICAS[v.c] || v.oc || v.br[1] == null) continue;
     v._pt = this.puntuar(this.grupo(v, 1)).get(v.id)?.total ?? null;
   }
   this.todos = true;
 };
-Rank.grupo = function (v, m) {
-  return D.vehiculos.filter((x) => x.c === "tierra" && !x.oc && !x.id.endsWith("_sm") && x.br[m] != null && v.br[m] != null && Math.abs(x.br[m] - v.br[m]) <= 0.31);
-};
-Rank.puntuar = function (grupo) {
-  const pct = (k) => {
-    const vals = grupo.map((x) => this.datos.get(x.id)?.[k]).filter((x) => x != null).sort((a, b) => a - b);
-    return (x) => (x == null || vals.length < 2 ? null : vals.filter((y) => y < x).length / (vals.length - 1) + vals.filter((y) => y === x).length / (2 * (vals.length - 1)) - 1 / (2 * (vals.length - 1)));
-  };
-  const fs = { pen: pct("pen"), arm: pct("arm"), vel: pct("vel") };
-  const res = new Map();
-  for (const x of grupo) {
-    const d = this.datos.get(x.id) || {};
-    const p = { pen: fs.pen(d.pen), arm: fs.arm(d.arm), vel: fs.vel(d.vel) };
-    const vs = Object.values(p).filter((y) => y != null);
-    res.set(x.id, { ...p, total: vs.length ? Math.round((vs.reduce((a, b) => a + b, 0) / vs.length) * 100) : null, d });
-  }
-  return res;
-};
 async function pintarPuesto(v) {
   const cont = $(`#ficha-rank[data-id="${CSS.escape(v.id)}"]`);
   if (!cont) return;
-  if (v.c !== "tierra" || v.br[1] == null) { cont.innerHTML = ""; return; }
+  if (!METRICAS[v.c] || v.br[1] == null) { cont.innerHTML = ""; return; }
   await Rank.preparar();
   const m = 1;
   const grupo = Rank.grupo(v, m);
@@ -2094,19 +2161,276 @@ async function pintarPuesto(v) {
   if (!yo || yo.total == null || orden.length < 3) { cont.innerHTML = ""; return; }
   const puesto = orden.findIndex((x) => x.id === v.id) + 1;
   const lo = Math.min(...grupo.map((x) => x.br[m])), hi = Math.max(...grupo.map((x) => x.br[m]));
-  const barra = (k, et, val) => `<div class="rank-barra"><span>${et}</span><span class="rank-pista"><i style="--p:${Math.round((yo[k] ?? 0) * 100)}%"></i></span><b>${val}</b></div>`;
+  const barra = ([k, et, , fmt]) => {
+    let val = yo.d[k] != null ? fmt(yo.d[k]) : "—";
+    if (k === "vmax" && v.c === "tierra" && yo.d.vrev) val += ` <small>/ −${num(Math.round(yo.d.vrev))}</small>`;
+    return `<div class="rank-barra"><span>${t(et)}</span><span class="rank-pista"><i style="--p:${Math.round((yo.p[k] ?? 0) * 100)}%"></i></span><b>${val}</b></div>`;
+  };
+  const extra = v.c === "tierra" && yo.d.hp ? `<p class="rank-extra">${t("rank.motor", { hp: num(yo.d.hp), t: num(yo.d.t) })}</p>` : "";
   cont.innerHTML = `<h3 class="seccion-titulo">${t("rank.titulo")}</h3>
     <div class="rank">
       <div class="rank-cab"><div class="rank-puesto"><b data-contar="${puesto}">${puesto}</b><small>/ ${orden.length}</small></div>
         <p>${t("rank.texto", { a: brTxt(lo), b: brTxt(hi), n: orden.length, s: yo.total })}</p></div>
-      ${barra("pen", t("rank.pen"), yo.d.pen != null ? `${num(yo.d.pen)} mm` : "—")}
-      ${barra("arm", t("rank.arm"), yo.d.arm != null ? `${num(yo.d.arm)} mm` : "—")}
-      ${barra("vel", t("rank.vel"), yo.d.vel != null ? `${num(yo.d.vel)} m/s` : "—")}
+      ${METRICAS[v.c].map(barra).join("")}${extra}
       <div class="mini-lista">${orden.slice(0, 5).map((x, i) => `<button class="mini ${x.id === v.id ? "yo" : ""}" style="--i:${i}" data-veh="${esc(x.id)}"><img src="${imgVehiculo(x.id)}" alt="" loading="lazy"><span>${i + 1}. ${esc(x.n)} <small>${pts.get(x.id).total} ${t("rank.pts")}</small></span></button>`).join("")}</div>
-      <p class="pen-nota">${t("rank.nota")}</p>
+      <p class="pen-nota">${t(v.c === "tierra" ? "rank.nota" : "rank.nota.aire")}</p>
     </div>`;
   $$("[data-contar]", cont).forEach((b) => contar(b, Number(b.dataset.contar), 700));
 }
+
+/* ====================================================================== */
+/* CONTRA QUIÉN JUEGAS: BR del emparejamiento (±1.0) y rivales            */
+/* ====================================================================== */
+const Mm = { modo: null };
+async function pintarRivales(v) {
+  const cont = $(`#ficha-mm[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  const m = Mm.modo ?? Veh.f.modo ?? 1;
+  const b = v.br[m];
+  if (b == null) { cont.innerHTML = ""; return; }
+  await Rank.preparar();
+  const lo = Math.max(1, Math.round((b - 1) * 10) / 10), hi = Math.round((b + 1) * 10) / 10;
+  const todos = D.vehiculos.filter((x) => x.c === v.c && !x.oc && !x.id.endsWith("_sm") && x.br[m] != null && x.br[m] >= lo - 0.01 && x.br[m] <= hi + 0.01);
+  const rivales = todos.filter((x) => x.p !== v.p);
+  // Cuántos vehículos hay en cada BR del rango
+  const porBr = new Map();
+  todos.forEach((x) => porBr.set(x.br[m], (porBr.get(x.br[m]) || 0) + 1));
+  const brs = [...porBr.keys()].sort((a, c) => a - c);
+  const maxN = Math.max(...porBr.values(), 1);
+  const porNac = PAISES.map((p) => [p, rivales.filter((x) => x.p === p).length]).filter(([, n]) => n).sort((a, c) => c[1] - a[1]);
+  const maxNac = Math.max(...porNac.map(([, n]) => n), 1);
+  const yo = Rank.datos.get(v.id) || {};
+  const vistos = new Set();
+  const unico = (x) => !vistos.has(x.n) && vistos.add(x.n);
+  let grupos = [];
+  if (v.c === "tierra" && yo.pen && yo.arm) {
+    const amenazas = rivales.filter((x) => { const d = Rank.datos.get(x.id) || {}; return d.pen >= yo.arm * 1.1 && d.arm >= yo.pen * 0.9; })
+      .sort((a, c) => c.br[m] - a.br[m]).filter(unico).slice(0, 10);
+    vistos.clear();
+    const presas = rivales.filter((x) => { const d = Rank.datos.get(x.id) || {}; return d.arm && yo.pen >= d.arm * 1.1 && (d.pen ?? 0) < yo.arm * 0.9; })
+      .sort((a, c) => c.br[m] - a.br[m]).filter(unico).slice(0, 10);
+    grupos = [["mm.amenazas", amenazas, (x) => `${num(Rank.datos.get(x.id)?.pen)} mm`], ["mm.presas", presas, (x) => `${num(Rank.datos.get(x.id)?.arm)} mm`]];
+  } else if ((v.c === "aviacion" || v.c === "helicopteros") && yo.vmax) {
+    const rapidos = rivales.filter((x) => (Rank.datos.get(x.id)?.vmax || 0) > yo.vmax * 1.03).sort((a, c) => Rank.datos.get(c.id).vmax - Rank.datos.get(a.id).vmax).filter(unico).slice(0, 10);
+    vistos.clear();
+    const giran = yo.giro ? rivales.filter((x) => (Rank.datos.get(x.id)?.giro || 99) < yo.giro * 0.92).sort((a, c) => Rank.datos.get(a.id).giro - Rank.datos.get(c.id).giro).filter(unico).slice(0, 10) : [];
+    grupos = [["mm.rapidos", rapidos, (x) => fmtKmh(Rank.datos.get(x.id).vmax)], ["mm.giran", giran, (x) => `${num(Rank.datos.get(x.id).giro)} s`]];
+  }
+  const lista = ([k, vs, fmt]) => (vs.length ? `<p class="mm-sub">${t(k, { n: vs.length })}</p><div class="mini-lista">${vs.map((x, i) => `<button class="mini" style="--i:${i}" data-veh="${esc(x.id)}"><img src="${imgVehiculo(x.id)}" alt="" loading="lazy"><span>${esc(x.n)} <small>${brTxt(x.br[m])} · ${fmt(x)}</small></span></button>`).join("")}</div>` : "");
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("mm.titulo")}</h3>
+    <div class="mm">
+      <div class="mm-cab"><div class="segmentos mini" id="mm-modo"></div><p>${t("mm.texto", { a: brTxt(lo), b: brTxt(hi), n: num(rivales.length), k: porNac.length })}</p></div>
+      <div class="mm-brs">${brs.map((x, i) => `<div class="mm-br ${Math.abs(x - b) < 0.05 ? "yo" : ""}" style="--i:${i}" title="${num(porBr.get(x))}"><span style="--h:${Math.max(6, Math.round((porBr.get(x) / maxN) * 100))}%"></span><small>${brTxt(x)}</small></div>`).join("")}</div>
+      <div class="mm-nac">${porNac.map(([p, n], i) => `<div class="mm-nac-f" style="--i:${i}">${bandera(p)}<span>${esc(nacion(p))}</span><span class="rank-pista"><i style="--p:${Math.round((n / maxNac) * 100)}%"></i></span><b>${n}</b></div>`).join("")}</div>
+      ${grupos.map(lista).join("")}
+      <p class="pen-nota">${t(v.c === "tierra" ? "mm.nota" : "mm.nota.aire")}</p>
+    </div>`;
+  segmentos($("#mm-modo", cont), MODOS_BR.map((x, i) => [i, x]), m, (x) => { Mm.modo = Number(x); pintarRivales(v); });
+  requestAnimationFrame(() => moverPastilla($("#mm-modo", cont)));
+}
+
+/* ====================================================================== */
+/* HISTORIAL DE OFERTAS                                                   */
+/* ====================================================================== */
+let promOfertas = null;
+const cargarOfertas = () => (promOfertas ||= cargarJSON("datos/ofertas.json").catch(() => ({ o: {}, v: {} })));
+const fechaCorta = (iso) => new Date(iso + "T00:00:00").toLocaleDateString(locale(), { day: "numeric", month: "short", year: "numeric" });
+function filaOferta(o, nid, i, conVeh) {
+  const noticia = D.noticias.find((n) => String(n.id) === String(nid));
+  const enLista = !!noticia;
+  const etq = o.d ? `<span class="oferta-desc">−${o.d} %</span>` : `<span class="oferta-desc otra">${t(o.e === "Event" ? "of.evento" : "of.vuelve")}</span>`;
+  const vs = conVeh ? (o.v || []).map((id) => D.porId.get(id)).filter(Boolean) : [];
+  const titulo = esc(noticia ? tituloN(noticia) : o.t);
+  return `<li class="oferta" style="--i:${i % 16}">${etq}<span class="oferta-t">${enLista ? `<button class="enlace" data-noticia="${esc(nid)}">${titulo}</button>` : o.u ? `<a href="${esc(o.u)}" target="_blank" rel="noopener">${titulo}</a>` : titulo}
+    <small>${o.i ? `${esc(fechaCorta(o.i))} → ` : ""}${esc(fechaCorta(o.f))}</small>${vs.length ? `<span class="chips compactos">${vs.map((v) => `<button class="chip" data-veh="${esc(v.id)}">${bandera(v.p)}${esc(v.n)}</button>`).join("")}</span>` : ""}</span></li>`;
+}
+async function pintarOfertas(v) {
+  const cont = $(`#ficha-ofertas[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  const O = await cargarOfertas();
+  const ids = (O.v?.[v.id] || []).filter((nid) => O.o[nid]);
+  if (!ids.length) { cont.innerHTML = v.o === "premium" || v.o === "evento" ? `<h3 class="seccion-titulo">${t("of.titulo")}</h3><p class="nov-nota">${t("of.nunca")}</p>` : ""; return; }
+  const ofs = ids.map((nid) => [nid, O.o[nid]]).sort((a, b) => b[1].f.localeCompare(a[1].f));
+  const hoy = new Date().toISOString().slice(0, 10);
+  const ahora = ofs.find(([, o]) => o.f >= hoy && (!o.i || o.i <= hoy));
+  const maxD = Math.max(...ofs.map(([, o]) => o.d || 0));
+  const ult = ofs.find(([, o]) => o.f < hoy);
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("of.titulo")}</h3>
+    <div class="ofertas-res">
+      <div><small>${t("of.veces")}</small><b>${ofs.length}</b></div>
+      <div><small>${t("of.maxdesc")}</small><b>${maxD ? `−${maxD} %` : "—"}</b></div>
+      <div><small>${ahora ? t("of.ahora") : t("of.ultima")}</small><b>${ahora ? `<span data-hasta="${new Date(ahora[1].f + "T11:00:00Z").getTime()}">${cuentaAtras(new Date(ahora[1].f + "T11:00:00Z").getTime())}</span>` : ult ? esc(diaRelativo(ult[1].f)) : "—"}</b></div>
+    </div>
+    <ul class="ofertas">${ofs.map(([nid, o], i) => filaOferta(o, nid, i, false)).join("")}</ul>
+    <p class="pen-nota">${t("of.nota")}</p>`;
+}
+
+/* ====================================================================== */
+/* CALENDARIO DE EVENTOS y archivo .ics                                   */
+/* ====================================================================== */
+function calendarioEventos(evs) {
+  const DIA = 86400000;
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const t0 = hoy.getTime() - 7 * DIA, t1 = hoy.getTime() + 28 * DIA;
+  const visibles = evs.filter((e) => new Date(e.fin).getTime() > t0 && (!e.inicio || new Date(e.inicio).getTime() < t1))
+    .sort((a, b) => new Date(a.inicio || a.fecha) - new Date(b.inicio || b.fecha));
+  if (!visibles.length) return "";
+  const X = (ms) => Math.max(0, Math.min(100, ((ms - t0) / (t1 - t0)) * 100));
+  const semanas = [];
+  for (let d = t0; d <= t1; d += 7 * DIA) semanas.push(d);
+  return `<h3 class="seccion-titulo">${t("cal.titulo")}</h3>
+    <div class="cal">
+      <div class="cal-eje">${semanas.map((d) => `<span style="left:${X(d)}%">${esc(new Date(d).toLocaleDateString(locale(), { day: "numeric", month: "short" }))}</span>`).join("")}</div>
+      <div class="cal-filas">
+        <i class="cal-hoy" style="left:${X(Date.now())}%"><b>${t("sim.hoy")}</b></i>
+        ${visibles.map((e, i) => {
+          const a = X(new Date(e.inicio || e.fecha + "T00:00:00").getTime()), b = X(new Date(e.fin).getTime());
+          const fin = new Date(e.fin).getTime() < Date.now();
+          const corta = b - a < 22 ? (a > 55 ? "corta izq" : "corta") : "";
+          return `<button class="cal-barra ${fin ? "fin" : ""} ${e.etiqueta === "Shop" ? "tienda" : ""} ${corta}" style="--i:${i};left:${a}%;width:${Math.max(2.5, b - a)}%" data-noticia="${esc(e.id)}" title="${esc(titEvento(e))}"><span>${esc(titEvento(e))}</span></button>`;
+        }).join("")}
+      </div>
+      <div class="lector-acciones"><button class="boton" data-ics="todos"><svg><use href="#i-reloj"/></svg>${t("cal.todos")}</button></div>
+    </div>`;
+}
+const fechaIcs = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+const textoIcs = (s) => String(s || "").replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
+function eventoIcs(e) {
+  const fin = new Date(e.fin).getTime();
+  const ini = e.inicio ? new Date(e.inicio).getTime() : new Date((e.fecha || "") + "T11:00:00Z").getTime() || fin - 3600000;
+  return ["BEGIN:VEVENT", `UID:spapewt-${e.id}@davidgori.github.io`, `DTSTAMP:${fechaIcs(Date.now())}`, `DTSTART:${fechaIcs(ini)}`, `DTEND:${fechaIcs(fin)}`,
+    `SUMMARY:${textoIcs("War Thunder: " + titEvento(e))}`, `URL:${e.url || ""}`, `DESCRIPTION:${textoIcs((e.url || "") + "\n" + t("cal.desc"))}`,
+    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${textoIcs(t("cal.aviso", { e: titEvento(e) }))}`, "TRIGGER:-PT24H", "END:VALARM", "END:VEVENT"].join("\r\n");
+}
+function descargarIcs(evs, nombre) {
+  const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SpapeWT//War Thunder//ES", "CALSCALE:GREGORIAN", ...evs.map(eventoIcs), "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([txt], { type: "text/calendar;charset=utf-8" }));
+  a.download = nombre; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  aviso(t("cal.listo"), { icono: "i-reloj", ms: 3000 });
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ics]");
+  if (!b) return;
+  const ahora = Date.now();
+  const evs = (Nov.eventos?.eventos || []).filter((x) => new Date(x.fin).getTime() > ahora);
+  if (b.dataset.ics === "todos") descargarIcs(evs, "spapewt-eventos.ics");
+  else { const ev = evs.find((x) => String(x.id) === b.dataset.ics); if (ev) descargarIcs([ev], `spapewt-${ev.id}.ics`); }
+});
+async function ultimasOfertas() {
+  const O = await cargarOfertas();
+  const ofs = Object.entries(O.o || {}).filter(([, o]) => o.d || o.e === "Shop").sort((a, b) => b[1].f.localeCompare(a[1].f)).slice(0, 24);
+  if (!ofs.length) return "";
+  return `<h3 class="seccion-titulo">${t("of.ultimas")}</h3><ul class="ofertas">${ofs.map(([nid, o], i) => filaOferta(o, nid, i, true)).join("")}</ul>`;
+}
+
+/* ====================================================================== */
+/* COMPARAR MUNICIÓN (gráfica de penetración por distancia)               */
+/* ====================================================================== */
+const MCmp = { ks: leer("cmp-mun", []).slice(0, 4) };
+MCmp.guardar = function () { guardar("cmp-mun", this.ks); this.pintarBarra(); };
+MCmp.alternar = function (k) {
+  const i = this.ks.indexOf(k);
+  if (i >= 0) this.ks.splice(i, 1);
+  else { if (this.ks.length >= 4) { aviso(t("cmun.max"), { icono: "i-comparar", ms: 2500 }); return false; } this.ks.push(k); }
+  this.guardar();
+  return this.ks.includes(k);
+};
+MCmp.item = (k) => Arm.idx && (Arm.idx.tierra.get(k) || Arm.idx.naval.get(k) || Arm.idx.aire.get(k));
+MCmp.pintarBarra = function () {
+  const b = $("#arm-cmp");
+  if (!b) return;
+  const its = this.ks.map((k) => [k, this.item(k)]).filter(([, x]) => x);
+  b.hidden = !its.length;
+  b.innerHTML = its.length ? `<span class="arm-cmp-t">${t("cmun.titulo")}</span>${its.map(([k, x]) => `<span class="chip activo">${esc(Arm.nombre(x))}<button data-cmunquitar="${esc(k)}" aria-label="×">×</button></span>`).join("")}<button class="boton primario" data-cmunabrir ${its.length < 2 ? "disabled" : ""}><svg><use href="#i-comparar"/></svg>${t("cmun.ver")} (${its.length})</button>` : "";
+};
+const COLORES_CMP = ["var(--acento)", "var(--info)", "var(--ok)", "var(--evento)"];
+function abrirCmpMun() {
+  const its = MCmp.ks.map((k) => MCmp.item(k)).filter((x) => x?.pen);
+  if (its.length < 2) return;
+  const nom = Arm.idx.nom;
+  const W = 640, H = 260, pl = 44, pr = 14, pt = 12, pb = 28;
+  const maxP = Math.max(...its.flatMap((x) => x.pen.filter((p) => p != null)), 1);
+  const X = (d) => pl + 14 + (DIST.indexOf(d) / (DIST.length - 1)) * (W - pl - pr - 28); // distancias a la misma separación
+  const Y = (p) => pt + (1 - p / (maxP * 1.08)) * (H - pt - pb);
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round((maxP * f) / 10) * 10);
+  const linea = (x) => DIST.map((d, i) => (x.pen[i] == null ? "" : `${i ? "L" : "M"}${X(d).toFixed(1)},${Y(x.pen[i]).toFixed(1)}`)).join("");
+  abrirModal(`<div class="cmun"><h2>${t("cmun.titulo")}</h2>
+    <svg viewBox="0 0 ${W} ${H}" class="hist-svg cmun-svg" role="img">
+      ${ticks.map((p) => `<line x1="${pl}" x2="${W - pr}" y1="${Y(p)}" y2="${Y(p)}" class="hist-rejilla"/><text x="${pl - 6}" y="${Y(p) + 4}" class="hist-eje" text-anchor="end">${p}</text>`).join("")}
+      ${DIST.map((d) => `<text x="${X(d)}" y="${H - 8}" class="hist-eje" text-anchor="middle">${d >= 1000 ? num(d / 1000) + " km" : d}</text>`).join("")}
+      ${its.map((x, i) => `<path d="${linea(x)}" class="cmun-linea" style="stroke:${COLORES_CMP[i]}" pathLength="1"/>${DIST.map((d, k) => (x.pen[k] == null ? "" : `<circle cx="${X(d)}" cy="${Y(x.pen[k])}" r="4" style="fill:${COLORES_CMP[i]}"><title>${esc(Arm.nombre(x))} · ${d} m: ${x.pen[k]} mm</title></circle>`)).join("")}`).join("")}
+    </svg>
+    <div class="cmun-tabla" style="--n:${DIST.length}">
+      <span class="cmun-cab">${t("mun.proyectil")}</span>${DIST.map((d) => `<span class="cmun-cab">${d >= 1000 ? num(d / 1000) + " km" : d + " m"}</span>`).join("")}
+      ${its.map((x, i) => `<span class="cmun-n" style="--c:${COLORES_CMP[i]}"><i></i><b>${esc(Arm.nombre(x))}</b><small>${esc(nom(x.t))}${x.cal ? ` · ${num(x.cal)} mm` : ""}${x.vel ? ` · ${num(x.vel)} m/s` : ""}</small></span>${DIST.map((d, k) => {
+        const mejor = Math.max(...its.map((y) => y.pen[k] ?? -1));
+        return `<span class="cmun-v ${x.pen[k] === mejor ? "mejor" : ""}">${x.pen[k] ?? "—"}</span>`;
+      }).join("")}`).join("")}
+    </div>
+    <p class="pen-nota">${t("cmun.nota")}</p></div>`);
+}
+document.addEventListener("click", (e) => {
+  const q = e.target.closest("[data-cmunquitar]"); if (q) { MCmp.alternar(q.dataset.cmunquitar); return; }
+  if (e.target.closest("[data-cmunabrir]")) { abrirCmpMun(); return; }
+  const c = e.target.closest("[data-cmun]");
+  if (c) {
+    const dentro = MCmp.alternar(c.dataset.cmun);
+    c.classList.toggle("on", dentro);
+    const sp = $("span", c); if (sp) sp.textContent = dentro ? t("cmun.quitar") : t("cmun.anadir");
+  }
+});
+
+/* ====================================================================== */
+/* BUSCADOR GLOBAL: secciones, munición, lineups y eventos                */
+/* ====================================================================== */
+const SECCIONES_PALETA = () => [
+  ["#noticias", t("nav.noticias"), "i-noticias"], ["#vehiculos", t("nav.vehiculos"), "i-tanque"], ["#armamento", t("nav.armamento"), "i-misil"],
+  ["#proximos", t("nov.proximos"), "i-radar"], ["#proximos/parches", t("nov.parches"), "i-radar"], ["#proximos/eventos", t("nov.eventos"), "i-campana"],
+  ["#proximos/previstos", t("nov.previstos"), "i-reloj"], ["#lineups", t("nav.lineups"), "i-capas"], ["#simulador", t("nav.simulador"), "i-sim"], ["#estado", t("est.titulo"), "i-check"],
+];
+function resultadosExtra(q, i0) {
+  let i = i0;
+  const grupo = (tit, items) => (items.length ? `<div class="paleta-grupo">${tit}</div>${items.join("")}` : "");
+  const secs = SECCIONES_PALETA().filter(([, n]) => norm(n).includes(q)).slice(0, 4)
+    .map(([h, n, ico]) => `<button class="paleta-item" style="--i:${i}" data-i="${i++}" data-irhash="${h}"><span class="paleta-ico"><svg><use href="#${ico}"/></svg></span><span class="t"><b>${esc(n)}</b><small>${t("paleta.seccion")}</small></span><svg><use href="#i-flecha"/></svg></button>`);
+  let mun = [];
+  if (Arm.idx) {
+    const vistos = new Set();
+    for (const g of ["tierra", "naval", "aire"]) for (const it of Arm.idx[g].values()) {
+      if (mun.length >= 6) break;
+      const n = Arm.nombre(it);
+      if (!n || vistos.has(n) || !norm(n).includes(q)) continue;
+      vistos.add(n);
+      mun.push(`<button class="paleta-item" style="--i:${i}" data-i="${i++}" data-armk="${esc(it.k)}" data-armg="${g}"><span class="paleta-ico"><svg><use href="#i-misil"/></svg></span><span class="t"><b>${esc(n)}</b><small>${esc(it.clase === "proy" ? Arm.idx.nom(it.t) : t(`armc.cl.${it.clase}`))} · ${t("armc.usadapor", { n: num(it.usos.size) })}</small></span><svg><use href="#i-flecha"/></svg></button>`);
+    }
+  }
+  if (!mun.length && q.length >= 2) mun = [`<button class="paleta-item" style="--i:${i}" data-i="${i++}" data-armq="${esc(q)}"><span class="paleta-ico"><svg><use href="#i-misil"/></svg></span><span class="t"><b>${t("paleta.buscarmun", { q: esc(q) })}</b><small>${t("nav.armamento")}</small></span><svg><use href="#i-flecha"/></svg></button>`];
+  const lus = (D.lineups?.lineups || []).filter((l) => norm(luTexto(l, "titulo")).includes(q) || l._q?.includes(q)).slice(0, 4)
+    .map((l) => `<button class="paleta-item" style="--i:${i}" data-i="${i++}" data-lineup="${esc(l.id)}"><span class="paleta-ico">${bandera(l.nacion)}</span><span class="t"><b>${esc(luTexto(l, "titulo"))}</b><small>${esc(modoNombre(l.modo))}</small></span><svg><use href="#i-flecha"/></svg></button>`);
+  const evs = (Nov.eventos?.eventos || []).filter((e) => norm(titEvento(e) + " " + e.titulo).includes(q)).slice(0, 4)
+    .map((e) => `<button class="paleta-item" style="--i:${i}" data-i="${i++}" data-noticia="${esc(e.id)}"><img src="${esc(e.imagen)}" alt="" loading="lazy" style="object-fit:cover"><span class="t"><b>${esc(titEvento(e))}</b><small>${t("ev.hasta")} ${esc(hora(new Date(e.fin).getTime()))}</small></span><svg><use href="#i-campana"/></svg></button>`);
+  return { html: grupo(t("paleta.secciones"), secs) + grupo(t("paleta.municion"), mun) + grupo(t("paleta.lineups"), lus) + grupo(t("paleta.eventos"), evs), n: i - i0 };
+}
+document.addEventListener("click", async (e) => {
+  const h = e.target.closest("[data-irhash]");
+  if (h) { location.hash = h.dataset.irhash; return; }
+  const q = e.target.closest("[data-armq]");
+  if (q) {
+    location.hash = "#armamento";
+    Arm.q = norm(q.dataset.armq);
+    setTimeout(() => { const inp = $("#arm-buscar"); if (inp) inp.value = q.dataset.armq; Arm.aplicar(); }, 400);
+    return;
+  }
+  const k = e.target.closest("[data-armk]");
+  if (k) {
+    if (Arm.modo !== k.dataset.armg) { Arm.modo = k.dataset.armg; guardar("arm-modo", Arm.modo); }
+    location.hash = "#armamento";
+    await Arm.construir();
+    setTimeout(() => { Arm.aplicar(); abrirArma(k.dataset.armk); }, 350);
+  }
+});
 
 /* ====================================================================== */
 /* NOVEDADES: BR previstos, eventos y ofertas                             */
@@ -2224,15 +2548,18 @@ Nov.pintarEventos = function () {
         ${fin < ahora ? `<p class="evento-cuenta fin">${t("ev.acabado")}</p>` : futuro ? `<p class="evento-cuenta">${t("ev.empieza")} <b data-hasta="${ini}">${cuentaAtras(ini)}</b></p>` : `<p class="evento-cuenta">${t("ev.quedan")} <b data-hasta="${fin}">${cuentaAtras(fin)}</b></p>`}
         ${pct != null && !futuro ? `<div class="evento-barra"><i style="--p:${pct.toFixed(1)}%"></i></div>` : ""}
         ${vs.length ? `<div class="chips compactos">${vs.map((v, k) => `<button class="chip" style="--i:${k}" data-veh="${esc(v.id)}">${bandera(v.p)}${esc(v.n)}</button>`).join("")}</div>` : ""}
+        ${fin > ahora ? `<div class="evento-acc"><button class="boton" data-ics="${esc(e.id)}"><svg><use href="#i-reloj"/></svg>${t("cal.anadir")}</button></div>` : ""}
       </div></article>`;
   };
   cont.innerHTML = `${seVan.length ? `<h3 class="seccion-titulo">${t("ev.sevan")}</h3><p class="nov-nota">${t("ev.sevan.sub")}</p>
     <div class="sevan">${seVan.map(({ v, e }, i) => `<button class="sevan-v revela" style="--i:${i % 8}" data-veh="${esc(v.id)}" data-o="${v.o}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span class="sevan-n">${bandera(v.p)}<b>${esc(v.n)}</b></span><small>${t(`obt.${v.o}`)} · BR ${brTxt(v.br[1])}</small><span class="sevan-t"><svg><use href="#i-reloj"/></svg><b data-hasta="${new Date(e.fin).getTime()}">${cuentaAtras(new Date(e.fin).getTime())}</b></span></button>`).join("")}</div>` : ""}
+    ${calendarioEventos(evs)}
     <h3 class="seccion-titulo">${t("ev.activos", { n: activos.length })}</h3>
     ${activos.length ? `<div class="eventos">${activos.map((e, i) => tarjeta(e, i, false)).join("")}</div>` : `<div class="vacio"><svg><use href="#i-campana"/></svg><p>${t("ev.vacio")}</p></div>`}
     ${futuros.length ? `<h3 class="seccion-titulo">${t("ev.futuros")}</h3><div class="eventos">${futuros.map((e, i) => tarjeta(e, i, true)).join("")}</div>` : ""}
-    <p class="nov-nota">${t("ev.nota")}</p>`;
+    <p class="nov-nota">${t("ev.nota")}</p><div id="nov-ofertas"></div>`;
   revelar(cont);
+  ultimasOfertas().then((h) => { const c = $("#nov-ofertas"); if (c) { c.innerHTML = h; revelar(c); } });
 };
 Nov.pintarPrevistos = function () {
   const cont = $("#nov-previstos");
@@ -2367,7 +2694,7 @@ function dibujarImagen(ctx, img, x, y, w, h) {
   ctx.drawImage(img, x + (w - img.width * k) / 2, y + (h - img.height * k) / 2, img.width * k, img.height * k);
 }
 async function datosImagen(v) {
-  const A = await cargarArmamento();
+  const A = await cargarArmamentoDe([v.id]);
   const ps = proyectilesDe(A, v.id);
   const filas = [[t("d.rango"), ROMANOS[v.r] || "?"], [t("d.tipo"), v.st.map(tipo).slice(0, 2).join(" · ")]];
   if (ps.length) filas.push([t("armc.penmax"), `${num(ps[0].pens[0])} mm`]);
@@ -2402,7 +2729,7 @@ async function imagenComparacion(vs) {
   const W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
   const ctx = c.getContext("2d");
   fondoImagen(ctx, W, H);
-  const A = await cargarArmamento();
+  const A = await cargarArmamentoDe(vs.map((v) => v.id));
   const imgs = await Promise.all(vs.map((v) => cargarImagen(imgDatamine(v.id))));
   const col = (W - 96) / vs.length;
   ctx.fillStyle = COLORES_IMG.texto; ctx.font = "800 34px system-ui, sans-serif"; ctx.fillText(t("cmp.titulo"), 48, 70);
@@ -2498,9 +2825,12 @@ function pintarPaleta(texto) {
   const veh = D.vehiculos.filter((v) => !v.oc && v._q.includes(q)).sort((a, b) => (norm(a.n).startsWith(q) ? 0 : 1) - (norm(b.n).startsWith(q) ? 0 : 1) || a.n.length - b.n.length).slice(0, 8);
   const not = D.noticias.filter((n) => norm(`${n.titulo} ${n.titulo_es || ""}`).includes(q)).slice(0, 6);
   let i = 0;
-  cont.innerHTML = (veh.length ? `<div class="paleta-grupo">${t("paleta.vehiculos")}</div>` + veh.map((v) => `<button class="paleta-item" style="--i:${i}" data-i="${i++}" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span class="t"><b>${esc(v.n)}</b><small>${esc(nacion(v.p))} · ${esc(tipo(v.st[0]))} · BR ${brTxt(v.br[1])}</small></span>${bandera(v.p)}</button>`).join("") : "")
+  const html0 = (veh.length ? `<div class="paleta-grupo">${t("paleta.vehiculos")}</div>` + veh.map((v) => `<button class="paleta-item" style="--i:${i}" data-i="${i++}" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span class="t"><b>${esc(v.n)}</b><small>${esc(nacion(v.p))} · ${esc(tipo(v.st[0]))} · BR ${brTxt(v.br[1])}</small></span>${bandera(v.p)}</button>`).join("") : "")
     + (not.length ? `<div class="paleta-grupo">${t("paleta.noticias")}</div>` + not.map((n) => `<button class="paleta-item" style="--i:${i}" data-i="${i++}" data-noticia="${n.id}"><img src="${esc(n.imagen)}" alt="" loading="lazy" style="object-fit:cover"><span class="t"><b>${esc(tituloN(n))}</b><small>${esc(etiqueta(n.etiqueta))} · ${esc(diaRelativo(n.fecha))}</small></span><svg><use href="#i-flecha"/></svg></button>`).join("") : "")
-    || `<div class="paleta-vacia">${t("paleta.nada", { q: esc(texto) })}</div>`;
+    ;
+  i = veh.length + not.length;
+  const extra = resultadosExtra(q, i);
+  cont.innerHTML = html0 + extra.html || `<div class="paleta-vacia">${t("paleta.nada", { q: esc(texto) })}</div>`;
   paletaSel = 0;
   marcarPaleta();
 }

@@ -634,6 +634,15 @@ def recorrer_arbol(shop):
 DIAS_VEHICULOS = 7   # los vehículos y sus BR se regeneran una vez por semana
 
 
+def datos_vuelo(shp):
+    if not shp.get("maxSpeed"):
+        return None
+    r = lambda x, k=0: round(x, k) if isinstance(x, (int, float)) else None
+    pw = shp.get("thrustToWeightRatio") or shp.get("powerToWeightRatio")
+    return [r(shp["maxSpeed"] * 3.6), r(shp.get("maxSpeedAlt")), r(shp.get("turnTime"), 1), r(shp.get("climbSpeed"), 1),
+            r(shp.get("rollRate")), r(shp.get("maxAltitude")), r(pw, 2)]
+
+
 def actualizar_vehiculos(forzar=False):
     log("Vehículos…")
     ruta = os.path.join(DATOS, "vehiculos.json")
@@ -716,6 +725,11 @@ def actualizar_vehiculos(forzar=False):
             "nuevo": bool(fecha_sal and (hoy - dt.date.fromisoformat(fecha_sal)).days <= 120) if fecha_sal else False,
             "car": [v for k, v in CARACTERISTICAS.items() if tg.get(k)],
             "bl": [round(x) for x in blindaje] if isinstance(blindaje, list) else None,
+            # Vuelo: [vel. máx. km/h, altura de la vel. máx. m, giro s, trepada m/s, alabeo °/s, techo m, empuje o potencia/peso]
+            "fv": datos_vuelo(shp) if s["_cat"] in ("aviacion", "helicopteros") else None,
+            # Barcos: [vel. máx. km/h, desplazamiento t]
+            "nv": [round(shp["maxSpeed"] * 3.6), round((shp.get("displacement") or 0) / 1000) or None]
+                  if s["_cat"] in ("flota", "costera") and shp.get("maxSpeed") else None,
             "blt": [round(x) for x in torreta] if isinstance(torreta, list) else None,
             "oc": bool(s.get("showOnlyWhenBought") or s.get("hideFeature")),
             "q": (s.get("reqAir") or None) if isinstance(s.get("reqAir"), str) else None,

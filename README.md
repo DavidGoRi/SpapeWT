@@ -13,8 +13,16 @@ Web personal de War Thunder, en **español o inglés** (botón ES/EN arriba), co
 - **En la ficha de cada vehículo**:
   - **duelo de penetración** contra cualquier tanque a 6 distancias (en los dos sentidos, con valores nominales);
   - **economía por batalla** (SL netos según multiplicador y reparación, ajustable, con los más rentables a su BR);
-  - **puesto a su BR** en tanques (puntuación objetiva con penetración, blindaje frontal y velocidad del proyectil).
+  - **puesto a su BR** en tanques y aviones (puntuación objetiva: penetración, blindaje, velocidad del proyectil, potencia/peso y velocidad en tanques; velocidad, giro, trepada y alabeo en aviones);
+  - **contra quién juegas**: rango de BR del emparejamiento (±1.0), vehículos por BR y por nación, y los rivales que te perforan de frente (o que tú perforas), o los que son más rápidos o giran mejor;
+  - **historial de ofertas**: cuántas veces ha estado en oferta o evento, el mayor descuento y cuándo fue la última;
+  - datos de vuelo (aviones), movilidad (tanques) y velocidad y desplazamiento (barcos), también en el comparador.
+  - El duelo de penetración permite elegir el **ángulo** del blindaje.
   - La lista de vehículos también se puede ordenar por rentabilidad o por puntuación.
+- **Comparar munición**: hasta 4 proyectiles en una gráfica de penetración por distancia (desde el apartado Armamento).
+- **Calendario de eventos** con barras en el tiempo y botón para añadir cada evento (o todos) al calendario del móvil o del PC (archivo .ics, con aviso el día antes).
+- **Buscador global (Ctrl+K)**: vehículos, noticias, apartados, munición y armas, lineups y eventos.
+- **Carga rápida en móvil**: la ficha solo descarga el trozo de armamento de su vehículo (unos 80 KB) y la puntuación usa un resumen de 100 KB.
 - **Compartir**: enlaces directos a una ficha, una comparación, una lineup o una búsqueda con filtros, y botón para descargar una **imagen** de un vehículo o de una comparación para redes.
 - **Estado de los datos** (enlace en el pie): cuándo se actualizó cada fuente, si algo ha fallado y las últimas ejecuciones de GitHub Actions.
 - **App instalable y avisos**: se puede instalar en el móvil o el PC, funciona sin conexión con los últimos datos y puede avisar con notificaciones cuando sale una noticia o se anuncia un vehículo.
@@ -30,9 +38,9 @@ Las noticias se actualizan solas cada 15 minutos y los vehículos y sus BR **una
 |---|---|
 | `actualizar.py` | Descarga noticias, artículos, próximos vehículos y vehículos (solo biblioteca estándar de Python). Escribe en `docs/datos/`. |
 | `traductor.py` | Traduce al español cada noticia nueva (título, resumen y artículo) con el traductor gratuito de Google, sin clave. Protege los nombres de los vehículos y guarda una caché en `traducciones.json`. |
-| `armamento.py` | Saca el armamento de los 3342 vehículos de sus archivos de modelo del datamine (con caché por archivo: solo baja los que cambian) y traduce los nombres con el archivo de idiomas del juego. |
+| `armamento.py` | Saca el armamento de los 3342 vehículos de sus archivos de modelo del datamine (con caché por archivo: solo baja los que cambian) y traduce los nombres con el archivo de idiomas del juego. También saca la movilidad de los tanques y escribe `armamento/<0-63>.json` (trozos para la ficha) y `resumen.json` (datos clave para puntuar). |
 | `wiki.py` | Lee de la wiki oficial la penetración de cada proyectil y las estadísticas e iconos de bombas, cohetes y misiles. Solo baja el mínimo de páginas que cubre todas las armas, despacio y con caché de 30 días. |
-| `novedades.py` | Eventos y ofertas con fecha de fin (de los artículos ya descargados) y BR previstos: busca el último anuncio en el foro oficial y lee la tabla de Google que enlaza, como mucho cada 6 h. |
+| `novedades.py` | Historial de ofertas (`docs/datos/ofertas.json`; `--historial-ofertas N` lo rellena leyendo N páginas antiguas de noticias). Eventos y ofertas con fecha de fin (de los artículos ya descargados) y BR previstos: busca el último anuncio en el foro oficial y lee la tabla de Google que enlaza, como mucho cada 6 h. |
 | `historial.py` | Historial de BR: `--reconstruir` lee versiones antiguas del datamine; cada semana se anotan los cambios nuevos. |
 | `lineups_auto.py` | Genera cientos de lineups por modo con reglas (1.0 de BR, variedad de tipos, antiaéreo y apoyo aéreo en tierra). Se rehacen cuando cambian los vehículos. |
 | `lineups_fuente.py` | Lineups recomendadas escritas con nombres; las convierte a IDs del juego y avisa si alguna deja de existir. |

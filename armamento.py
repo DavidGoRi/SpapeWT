@@ -302,7 +302,35 @@ def extraer_modelo(d):
                 presets.append(p["name"])
             if isinstance(p.get("blk"), str):
                 archivos[p["name"].lower()] = p["blk"].split("/")[-1].rsplit(".", 1)[0].lower()
-    return {"a": agrupar(armas), "p": presets, "pp": archivos, "x": VERSION_EXTRACCION}
+    res = {"a": agrupar(armas), "p": presets, "pp": archivos, "x": VERSION_EXTRACCION}
+    m = movilidad(d)
+    if m:
+        res["m"] = m
+    return res
+
+
+def movilidad(d):
+    """Tanques: [caballos, toneladas, velocidad máx. adelante, velocidad máx. atrás] (km/h) de VehiclePhys."""
+    vp = d.get("VehiclePhys")
+    if not isinstance(vp, dict):
+        return None
+    try:
+        hp = float((vp.get("engine") or {}).get("horsePowers") or 0)
+        rpm = float((vp.get("engine") or {}).get("maxRPM") or 0)
+        masa = float((vp.get("Mass") or {}).get("TakeOff") or (vp.get("Mass") or {}).get("Empty") or 0) / 1000
+        mec = vp.get("mechanics") or {}
+        rel = (mec.get("gearRatios") or {}).get("ratio") or []
+        rel = rel if isinstance(rel, list) else [rel]
+        r = float(mec.get("driveGearRadius") or 0)
+        k = float(mec.get("mainGearRatio") or 1) * float(mec.get("sideGearRatio") or 1)
+        vel = lambda g: round(rpm / (abs(g) * k) * 2 * 3.14159265 * r * 60 / 1000, 1) if g else None
+        adelante = [g for g in rel if isinstance(g, (int, float)) and g > 0]
+        atras = [g for g in rel if isinstance(g, (int, float)) and g < 0]
+        if not hp or not masa:
+            return None
+        return [round(hp), round(masa, 1), vel(min(adelante)) if adelante and r else None, vel(max(atras)) if atras and r else None]
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
 
 
 def cargas_avion(w, presets=None):
@@ -575,7 +603,7 @@ def generar(vehiculos=None, wpcost=None):
             continue
         ruta, sha = info
         c = cache.get(ruta)
-        if not c or c.get("sha") != sha or c.get("datos", {}).get("x") != VERSION_EXTRACCION:
+        if not c or c.get("sha") != sha or c.get("datos", {}).get("x") != VERSION_EXTRACCION or (v["c"] == "tierra" and "m" not in c.get("datos", {}) and not c.get("sin_m")):
             pendientes.append((ruta, sha))
     pendientes = list(dict.fromkeys(pendientes))
     log(f"  armamento: {len(pendientes)} archivos de modelo por descargar (el resto en caché)")
@@ -593,6 +621,8 @@ def generar(vehiculos=None, wpcost=None):
         for ruta, sha, datos in ex.map(bajar, pendientes):
             if datos is not None:
                 cache[ruta] = {"sha": sha, "datos": datos}
+                if "tankmodels" in ruta and "m" not in datos:
+                    cache[ruta]["sin_m"] = True  # no se vuelve a bajar cada vez
             hechos += 1
             if hechos % 400 == 0:
                 log(f"    {hechos}/{len(pendientes)}")
@@ -845,12 +875,91 @@ def generar(vehiculos=None, wpcost=None):
         with open(ruta, encoding="utf-8") as f:
             if f.read() == nuevo:
                 log("  armamento sin cambios")
+                trozos(datos)
+                resumen(datos, vehiculos, arboles, cache)
                 return
     except OSError:
         pass
     with open(ruta, "w", encoding="utf-8") as f:
         f.write(nuevo)
     log(f"  armamento de {len(salida)} vehículos ({len(nombres.tabla)} armas distintas)")
+    try:
+        trozos(datos)
+        resumen(datos, vehiculos, arboles, cache)
+    except Exception as e:  # noqa: BLE001
+        log(f"  ERROR resumen/trozos: {e}")
+
+
+TROZOS = 64
+
+
+def trozo_de(uid):
+    """Trozo (0-63) de un vehículo; la web usa la misma fórmula (suma de códigos de letra)."""
+    return sum(ord(c) for c in uid) % TROZOS
+
+
+def trozos(datos):
+    """armamento.json partido en 64 archivos pequeños: la ficha solo baja el del vehículo."""
+    carpeta = os.path.join(DATOS, "armamento")
+    os.makedirs(carpeta, exist_ok=True)
+    grupos = {}
+    for uid, r in datos["v"].items():
+        grupos.setdefault(trozo_de(uid), {})[uid] = r
+    for k in range(TROZOS):
+        vs = grupos.get(k, {})
+        usados_n, usados_i, usados_o = set(), set(), set()
+        def mirar(x):
+            if isinstance(x, list):
+                for y in x:
+                    mirar(y)
+        for r in vs.values():
+            for a in r.get("a", []):
+                usados_n.add(a[0])
+                for op in (a[3] if len(a) > 3 else []):
+                    if op[0] >= 0:
+                        usados_n.add(op[0])
+                    for b in op[1]:
+                        usados_n.update(x for x in b[:3] if isinstance(x, int) and x >= 0)
+                        if len(b) > 7 and b[7] is not None:
+                            usados_i.add(b[7])
+            for cg in r.get("c", []):
+                for x in cg:
+                    if x[0] >= 0:
+                        usados_n.add(x[0]); usados_o.add(x[0])
+            for i in r.get("s", []):
+                usados_n.add(i); usados_o.add(i)
+            usados_n.update(r.get("p", []))
+        t = {"n": {str(i): datos["n"][i] for i in sorted(usados_n) if 0 <= i < len(datos["n"])},
+             "i": {str(i): datos["i"][i] for i in sorted(usados_i) if 0 <= i < len(datos["i"])},
+             "o": {str(i): datos["o"][str(i)] for i in sorted(usados_o) if str(i) in datos["o"]},
+             "v": vs}
+        with open(os.path.join(carpeta, f"{k}.json"), "w", encoding="utf-8") as f:
+            json.dump(t, f, ensure_ascii=False, separators=(",", ":"))
+    log(f"  armamento partido en {TROZOS} trozos")
+
+
+def resumen(datos, vehiculos, arboles, cache):
+    """Datos clave por vehículo para puntuar y comparar sin bajar todo el armamento:
+    {id: [penetración máx. (mm), velocidad del proyectil (m/s), caballos, toneladas, vel. máx., vel. atrás]}"""
+    res = {}
+    for v in vehiculos:
+        r = datos["v"].get(v["id"]) or {}
+        pen = vel = None
+        for a in r.get("a", []):
+            ops = [op for op in (a[3] if len(a) > 3 else []) if len(op) > 2 and op[2] and op[2][0] is not None]
+            if ops:
+                pen = max(op[2][0] for op in ops)
+                vel = max((b[4] or 0) for op in ops for b in op[1]) or None
+                break
+        m = None
+        if v["c"] == "tierra":
+            info = arboles[CARPETAS["tierra"]].get(v["id"].lower())
+            m = (cache.get(info[0], {}).get("datos", {}) if info else {}).get("m")
+        if pen is not None or m:
+            res[v["id"]] = [pen, vel] + (m or [])
+    with open(os.path.join(DATOS, "resumen.json"), "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=False, separators=(",", ":"))
+    log(f"  resumen de {len(res)} vehículos ({sum(1 for x in res.values() if len(x) > 2)} con movilidad)")
 
 
 if __name__ == "__main__":
