@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T15:07:23Z",
+ "actualizado": "2026-12-02T15:32:34Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
   {
@@ -71,7 +71,7 @@
    "fecha_texto": "30 November 2026",
    "url": "https://warthunder.com/en/news/10351-event-get-the-t-34-85-tpo-50-in-the-dragon-tank-event-en",
    "etiqueta": "Event",
-   "fijada": false,
+   "fijada": true,
    "comentarios": 37,
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Consigue el T-34-85 (TPO-50) en el evento Dragon Tank!",
@@ -236,7 +236,7 @@
    "fecha_texto": "16 November 2026",
    "url": "https://warthunder.com/en/news/10335-event-get-pce-842-in-the-coastal-defender-event-en",
    "etiqueta": "Event",
-   "fijada": false,
+   "fijada": true,
    "comentarios": 25,
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Consigue PCE-842 en el evento Defensor costero!",
