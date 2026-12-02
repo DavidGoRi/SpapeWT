@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261202q";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202q";
+import * as SIM from "./simulador.js?v=20261202s";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202s";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -199,7 +199,7 @@ const D = { noticias: [], vehiculos: [], porId: new Map(), proximos: null, lineu
 /* ====================================================================== */
 /* Navegación                                                             */
 /* ====================================================================== */
-const VISTAS = ["noticias", "vehiculos", "armamento", "proximos", "lineups", "simulador", "herramientas"];
+const VISTAS = ["noticias", "vehiculos", "armamento", "proximos", "lineups", "simulador", "mapas", "herramientas"];
 let vistaActual = null;
 function moverIndicador() {
   const a = $(".nav a.activo");
@@ -209,15 +209,16 @@ function moverIndicador() {
   ind.style.transform = `translateX(${a.offsetLeft}px)`;
 }
 function tituloVista() {
-  const k = { noticias: "nav.noticias", vehiculos: "nav.vehiculos", proximos: "nav.proximos", lineups: "nav.lineups", simulador: "nav.simulador", armamento: "nav.armamento", herramientas: "nav.herramientas" }[vistaActual] || "nav.noticias";
+  const k = { noticias: "nav.noticias", vehiculos: "nav.vehiculos", proximos: "nav.proximos", lineups: "nav.lineups", simulador: "nav.simulador", armamento: "nav.armamento", herramientas: "nav.herramientas", mapas: "nav.mapas" }[vistaActual] || "nav.noticias";
   document.title = `${t(k)} · SpapeWT`;
 }
 function irA() {
   const [vista, param] = decodeURIComponent(location.hash.slice(1)).split("/");
+  if (location.hash === "#herramientas/mapas") { history.replaceState(null, "", "#mapas"); return irA(); } // enlace antiguo
   const ruta = decodeURIComponent(location.hash.slice(1));
   const resto = ruta.slice(vista.length + 1);
   const ENMODAL = ["noticia", "vehiculo", "comparar", "lineup", "estado", "resumen", "mapa"];
-  const v = VISTAS.includes(vista) ? vista : vista === "noticia" ? "noticias" : vista === "vehiculo" || vista === "comparar" ? "vehiculos" : vista === "lineup" ? "lineups" : vista === "estado" || vista === "resumen" ? vistaActual || "noticias" : vista === "mapa" ? vistaActual || "herramientas" : "noticias";
+  const v = VISTAS.includes(vista) ? vista : vista === "noticia" ? "noticias" : vista === "vehiculo" || vista === "comparar" ? "vehiculos" : vista === "lineup" ? "lineups" : vista === "estado" || vista === "resumen" ? vistaActual || "noticias" : vista === "mapa" ? vistaActual || "mapas" : "noticias";
   if (modal.open && !ENMODAL.includes(vista)) { hashAntesModal = null; cerrarModal(); }
   if (v !== vistaActual) {
     vistaActual = v;
@@ -234,6 +235,7 @@ function irA() {
     if (v === "simulador") Sim.iniciar();
     if (v === "armamento") Arm.iniciar();
     if (v === "herramientas") { if (SEG_HER.includes(param)) Her.seg = param; Her.iniciar(); }
+    if (v === "mapas") Veh.esperar().then(() => Mapas.iniciar());
   } else if (v === "herramientas" && SEG_HER.includes(param) && param !== Her.seg) { Her.seg = param; Her.mostrar(); }
   if (vista === "noticia" && param) abrirNoticia(Number(param), false);
   if (vista === "vehiculo" && param) Veh.esperar().then(() => abrirVehiculo(param, false));
@@ -2448,7 +2450,7 @@ const SECCIONES_PALETA = () => [
   ["#noticias", t("nav.noticias"), "i-noticias"], ["#vehiculos", t("nav.vehiculos"), "i-tanque"], ["#armamento", t("nav.armamento"), "i-misil"],
   ["#proximos", t("nov.proximos"), "i-radar"], ["#proximos/parches", t("nov.parches"), "i-radar"], ["#proximos/eventos", t("nov.eventos"), "i-campana"],
   ["#proximos/previstos", t("nov.previstos"), "i-reloj"], ["#lineups", t("nav.lineups"), "i-capas"], ["#simulador", t("nav.simulador"), "i-sim"], ["#estado", t("est.titulo"), "i-check"],
-  ["#resumen", t("res.titulo"), "i-noticias"], ...SEG_HER.map((k) => [`#herramientas/${k}`, t(`her.${k}`), "i-herramienta"]),
+  ["#mapas", t("nav.mapas"), "i-mapa"], ["#resumen", t("res.titulo"), "i-noticias"], ...SEG_HER.map((k) => [`#herramientas/${k}`, t(`her.${k}`), "i-herramienta"]),
 ];
 function resultadosExtra(q, i0) {
   let i = i0;
@@ -2952,7 +2954,7 @@ async function pintarTrayectoria(v) {
 /* y mapas                                                                */
 /* ====================================================================== */
 const Her = { seg: "plan", montado: false, plan: leer("plan", []), farm: { cat: "tierra", nacion: "todas", modo: 1 }, esc: { cat: "todas" }, ge: { eur: leer("ge-eur", 6.6), cat: "todas", q: "" }, pr: { modo: "tierra_rb", nacion: "germany", br: 6.7 }, mapas: { cat: "tierra", q: "" }, datosMapas: null };
-const SEG_HER = ["plan", "farm", "esc", "ge", "pr", "mapas"];
+const SEG_HER = ["plan", "farm", "esc", "ge", "pr"];
 Her.iniciar = function () {
   if (!D.vehiculos.length) return;
   if (!this.montado) {
@@ -2980,14 +2982,28 @@ Her.clic = function (e) {
   else if (grupo === "plan" && clave === "limpiar") { this.plan = []; guardar("plan", this.plan); }
   else if (grupo === "pr" && clave === "otra") { this.pr.semilla = (this.pr.semilla || 0) + 1; }
   else this[grupo][clave] = isNaN(Number(b.dataset.hv)) || clave !== "modo" ? b.dataset.hv : Number(b.dataset.hv);
-  this.mostrar();
+  this.repintar(grupo);
+};
+Her.repintar = function (grupo) {
+  if (grupo === "mapas") { const c = $("#mapas-cont"); Promise.resolve(this.pintarMapas(c)).then(() => revelar(c)); }
+  else this.mostrar();
+};
+/* Apartado Mapas (menú principal) */
+const Mapas = { montado: false };
+Mapas.iniciar = function () {
+  if (!this.montado) {
+    this.montado = true;
+    $("#vista-mapas").addEventListener("click", (e) => Her.clic(e));
+    $("#vista-mapas").addEventListener("input", (e) => { if (e.target.matches("[data-her-q]")) { clearTimeout(Her._tq); Her._tq = setTimeout(() => Her.cambio(e), 150); } });
+  }
+  Her.repintar("mapas");
 };
 Her.cambio = function (e) {
   const el = e.target.closest("[data-hc]");
   const q = e.target.closest("[data-her-q]");
   if (q) {
     const k = q.dataset.herQ, raw = q.value;
-    this[k].q = norm(raw); this[k].raw = raw; this.mostrar();
+    this[k].q = norm(raw); this[k].raw = raw; this.repintar(k);
     setTimeout(() => { const i = $(`[data-her-q="${k}"]`); if (i) { i.value = raw; i.focus(); i.setSelectionRange(raw.length, raw.length); } }, 40);
     return;
   }
@@ -3107,8 +3123,7 @@ Her.pintarMapas = async function (cont) {
   const todos = this.datosMapas.mapas || [];
   const lista = todos.filter((m) => m.c === f.cat && (!f.q || norm(m.es + " " + m.en + " " + m.id).includes(f.q)));
   const nom = (x) => (L === "es" ? x.es : x.en);
-  cont.innerHTML = `<p class="nov-nota">${t("mapas.sub")}</p>
-    <div class="her-fila"><div class="chips">${chipsSel([["tierra", t("cat.tierra")], ["aire", t("sim.aire").split(" ")[0]], ["naval", t("nov.cat.naval")]].map(([k, x]) => [k, `${x} <span class="n">${todos.filter((m) => m.c === k).length}</span>`]), f.cat, 'data-hk="mapas.cat" data-hv')}</div>
+  cont.innerHTML = `<div class="her-fila"><div class="chips">${chipsSel([["tierra", t("cat.tierra")], ["aire", t("sim.aire").split(" ")[0]], ["naval", t("nov.cat.naval")]].map(([k, x]) => [k, `${x} <span class="n">${todos.filter((m) => m.c === k).length}</span>`]), f.cat, 'data-hk="mapas.cat" data-hv')}</div>
       <label class="her-campo ancho"><span>${t("mapas.buscar")}</span><input type="search" value="${esc(f.raw || "")}" data-her-q="mapas" placeholder="${esc(t("mapas.buscar"))}"></label></div>
     <div class="mapas">${lista.map((m, i) => `<article class="mapa revela" style="--i:${i % 12}" data-mapa="${esc(m.c)}|${esc(m.id)}" role="button" tabindex="0">
       <div class="mapa-img ${m.tex || m.img ? "" : "sin"}">${m.tex ? `<img src="${imgMapa(m.tex, true)}" alt="" loading="lazy">` : m.img ? `<img src="${esc(m.img)}" alt="" loading="lazy">` : `<svg><use href="#${m.c === "aire" ? "i-misil" : m.c === "naval" ? "i-barco" : "i-tanque"}"/></svg>`}<b>${esc(nom(m))}</b>${m.va?.length ? `<span class="mapa-nvar">${t("mapa.nvar", { n: m.va.length })}</span>` : ""}</div>
@@ -3237,7 +3252,7 @@ function pintarMapa(conHash) {
     <ul class="mapa-modos ancho">${m.modos.map((x) => `<li><span>${esc(nom(x))}${x.n > 1 ? ` <small>×${x.n}</small>` : ""}</span><span class="mapa-b">${x.b.map((b) => `<i>${b}</i>`).join("")}</span></li>`).join("")}</ul>
     <p class="pen-nota">${t("mapa.nota")}</p>
   </div>`, { hash: conHash ? `#mapa/${m.c}/${m.id}` : undefined });
-  if (!conHash && hashAntesModal == null) hashAntesModal = "#herramientas/mapas";
+  if (!conHash && hashAntesModal == null) hashAntesModal = "#mapas";
   if (bts.length) segmentos($("#mapa-bt"), bts.map((b) => [b, b]), VMapa.bt, (b) => { VMapa.bt = b; pintarMapa(false); });
   if ($("#mapa-ver")) segmentos($("#mapa-ver"), [["zona", t("mapa.verzona")], ["todo", t("mapa.vertodo")]], VMapa.ver, (x) => { VMapa.ver = x; pintarMapa(false); });
   requestAnimationFrame(() => $$(".mapa-modal .segmentos").forEach(moverPastilla));
@@ -3324,6 +3339,7 @@ function repintarTodo() {
   if (D.proximos) pintarProximos();
   if (Nov.listo) Nov.mostrar();
   if (Her.montado) Her.mostrar();
+  if (Mapas.montado) Her.repintar("mapas");
   pintarFechasBR();
   if (Sim.montado) Sim.pintar();
   if (Arm.montado && Arm.idx) Arm.pintar();
@@ -3397,4 +3413,5 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
   if (vistaActual === "simulador") Sim.iniciar();
   if (vistaActual === "armamento") Arm.iniciar();
   if (vistaActual === "herramientas") Her.iniciar();
+  if (vistaActual === "mapas") Mapas.iniciar();
 })();

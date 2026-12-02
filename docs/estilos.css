@@ -497,7 +497,7 @@ input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); opaci
 .solo-movil { display: none !important; }
 
 /* ----------------------------------------------------------- Responsive */
-@media (max-width: 1240px) {
+@media (max-width: 1360px) {
   .nav a span { display: none; }
   .nav a { padding: 8px 14px; }
 }
@@ -1602,9 +1602,9 @@ body:has(#filtros.abierto) #kofi-float, body:has(#filtros.abierto) .cmp-bandeja 
   .tray-tabla > * { padding: 4px 2px; }
   .noticias-acciones { flex-wrap: wrap; }
 }
-@media (max-width: 430px) { .nav a { padding: 7px 6px; } .barra-acciones .boton-icono { padding: 0 5px; } }
-@media (max-width: 350px) { .nav a { padding: 7px 5.5px; } .nav a svg { width: 15px; height: 15px; } }
-@media (min-width: 1241px) and (max-width: 1440px) { .nav a { padding: 8px 11px; gap: 6px; font-size: 13.5px; } }
+@media (max-width: 450px) { .nav a { padding: 7px 4.5px; } .barra-acciones .boton-icono { padding: 0 5px; } }
+@media (max-width: 350px) { .nav a { padding: 7px 3.5px; } .nav a svg { width: 15px; height: 15px; } .nav { padding: 2px; } }
+@media (min-width: 1361px) and (max-width: 1560px) { .nav a { padding: 8px 11px; gap: 6px; font-size: 13.5px; } }
 
 /* ===================== Mapa táctico ===================== */
 .mapa { cursor: pointer; }
@@ -1645,3 +1645,8 @@ circle.eq2 { fill: #ff5d6c; stroke: #fff; stroke-width: 1px; vector-effect: non-
 @media (max-width: 640px) { .mapa-modal-cab { padding-right: 44px; } .mapa-modal-cab .boton span { display: none; } .mapa-vista { max-height: none; } }
 @media (min-width: 641px) { .mapa-vista { width: min(100%, 62vh); } }
 .mapa-obj.eq1 { fill: rgba(43, 125, 233, .38); } .mapa-obj.eq2 { fill: rgba(226, 59, 75, .38); }
+@media (min-width: 641px) and (max-width: 1360px) { .nav a { padding: 8px 10px; } }
+@media (max-width: 760px) { .logo { display: none !important; } }
+@media (min-width: 451px) and (max-width: 760px) { .nav a { padding: 7px 7px; } .logo { display: none !important; } .barra { justify-content: space-between; } .nav { margin-inline: 0; } }
+@media (max-width: 400px) { .nav a { padding: 7px 3.5px; } .nav a svg { width: 16px; height: 16px; } }
+@media (max-width: 350px) { .nav a { padding: 7px 3px; } .nav a svg { width: 15px; height: 15px; } }
