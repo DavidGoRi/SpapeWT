@@ -29,8 +29,10 @@ RAW = f"https://raw.githubusercontent.com/{REPO}/master/"
 UA = "Mozilla/5.0 (SpapeWT; uso personal)"
 MODOS_AIRE = {"arcade": "AB", "historical": "RB", "simulator": "SB"}
 PLANTILLA = {"arcade": "AB", "realistic": "RB", "hardcore": "SB"}
-# Modos que no se muestran: Columna / convoy y Ruptura (el usuario los pidió fuera)
-QUITAR = re.compile(r"^(g?n?cnv|bto)")
+# Solo los modos de las batallas aleatorias normales (el usuario pidió quitar Columna, Ruptura y los de eventos)
+PERMITIDOS = re.compile(r"^n?(dom|conq|bttl)\d*$")
+QUITAR = type("Quitar", (), {"match": staticmethod(lambda cod: not PERMITIDOS.match(cod))})()
+AIRE_QUITAR = {"aconq"}
 CACHE = os.path.join(RAIZ, "cache_mapas.json")
 IMAGENES = os.path.join(DATOS, "mapas")
 VERSION_GEO = 7
@@ -396,6 +398,8 @@ def generar():
             continue
         clave = re.sub(r"_\d+$", "", nombre)
         k, en, es = nombre_modo(modo.replace("_", ""), lang)
+        if k in AIRE_QUITAR:
+            continue
         md = mapa(clave, "aire")["modos"].setdefault(k, {"en": en, "es": es, "b": set(), "n": 0})
         md["b"].add(MODOS_AIRE[partes[0]])
         md["n"] += 1
