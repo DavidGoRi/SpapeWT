@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01T19:01:41Z",
+ "actualizado": "2026-12-02T15:07:24Z",
  "ultima_actualizacion_mayor": "2026-11-11",
  "vehiculos": [
   {
@@ -104,6 +104,39 @@
    ],
    "evento": false,
    "tipo_es": "Tanque ligero"
+  },
+  {
+   "clave": "t3485tpo50",
+   "nombre": "T-34-85 (TPO-50)",
+   "tipo": "Premium Medium Tank",
+   "nacion": "china",
+   "rango": 3,
+   "fecha": "2026-12-02",
+   "noticia": 10354,
+   "url": "https://warthunder.com/en/news/10354-development-dragon-tank-t-34-85-tpo-50-flames-en",
+   "titulo": "Dragon Tank: T-34-85 (TPO-50) — Flames!",
+   "resumen": "The main vehicle reward in the Dragon Tank event is a Chinese T-34-85, featuring flamethrowers mounted on its turret!",
+   "vistazo": [
+    "12 charges of flamethrower mixture",
+    "Good mobility",
+    "Effective armor-piercing shells",
+    "Limited gun depression"
+   ],
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2026/12_December/T_34_85_TPO/940x530_01_t_34_85_tpo_50_00307835447f5005718105356f3d4700.jpg",
+   "miniatura": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_t_34_85_tpo_50_e304f18fb81c5a9c2a8fbe10b64c3e48_519x293_e6808bea3ec24152c1361169e585a1ee.jpg",
+   "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/cn_t_34_85_tpo_50_b698a3d9b01fc160fe52764103b7fab1.mp4",
+   "en_juego": "cn_t_34_85_tpo_50",
+   "estado": "en_juego",
+   "titulo_es": "Dragon Tank: T-34-85 (TPO-50) – ¡Llamas!",
+   "resumen_es": "¡La principal recompensa del vehículo en el evento Dragon Tank es un T-34-85 chino, con lanzallamas montados en su torreta!",
+   "vistazo_es": [
+    "12 cargas de mezcla de lanzallamas.",
+    "Buena movilidad",
+    "Proyectiles perforantes eficaces",
+    "Depresión limitada del arma"
+   ],
+   "evento": true,
+   "tipo_es": "Tanque mediano premium"
   },
   {
    "clave": "pce842",

@@ -1,7 +1,37 @@
 {
- "actualizado": "2026-12-02T09:10:38Z",
+ "actualizado": "2026-12-02T15:07:23Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10354,
+   "titulo": "Dragon Tank: T-34-85 (TPO-50) — Flames!",
+   "resumen": "The main vehicle reward in the Dragon Tank event is a Chinese T-34-85, featuring flamethrowers mounted on its turret!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_t_34_85_tpo_50_e304f18fb81c5a9c2a8fbe10b64c3e48_519x293_e6808bea3ec24152c1361169e585a1ee.jpg",
+   "fecha": "2026-12-02",
+   "fecha_texto": "2 December 2026",
+   "url": "https://warthunder.com/en/news/10354-development-dragon-tank-t-34-85-tpo-50-flames-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-02T15:07Z",
+   "titulo_es": "Dragon Tank: T-34-85 (TPO-50) – ¡Llamas!",
+   "resumen_es": "¡La principal recompensa del vehículo en el evento Dragon Tank es un T-34-85 chino, con lanzallamas montados en su torreta!"
+  },
+  {
+   "id": 10353,
+   "titulo": "The 2026 Season Team Packs Are Here!",
+   "resumen": "The 2026 season is coming to an end! After a season filled with excitement, intense competition, and unforgettable moments, eight teams have proven their skills and secured their place in the Grand Finals!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/1080_bundle_packs_teamgf26_Anons_29bdd72ff813f9f3771850c4da4fe566_519x293_0dd1a2555aed8d1ba98dbf0c022f7b88.jpg",
+   "fecha": "2026-12-02",
+   "fecha_texto": "2 December 2026",
+   "url": "https://warthunder.com/en/news/10353-shop-esports-the-2026-season-team-packs-are-here-en",
+   "etiqueta": "Shop",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-02T15:07Z",
+   "titulo_es": "¡Los paquetes de equipo de la temporada 2026 ya están aquí!",
+   "resumen_es": "¡La temporada 2026 llega a su fin! Después de una temporada llena de emoción, competencia intensa y momentos inolvidables, ¡ocho equipos demostraron sus habilidades y aseguraron su lugar en la Gran Final!"
+  },
   {
    "id": 10352,
    "titulo": "Work-In-Progress: Leopard A3A1",
@@ -206,7 +236,7 @@
    "fecha_texto": "16 November 2026",
    "url": "https://warthunder.com/en/news/10335-event-get-pce-842-in-the-coastal-defender-event-en",
    "etiqueta": "Event",
-   "fijada": true,
+   "fijada": false,
    "comentarios": 25,
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Consigue PCE-842 en el evento Defensor costero!",
@@ -1051,36 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "Reserva: HMS Duke de York",
    "resumen_es": "¡Conoce al asesino Scharnhorst y futuro buque insignia de la Home Fleet, el británico HMS Duke of York, que llegará a War Thunder en la próxima gran actualización!"
-  },
-  {
-   "id": 10266,
-   "titulo": "Official Snail Plushie Collaboration with Makeship!",
-   "resumen": "We’re very pleased to announce that we’ve just launched our first collaboration with Makeship! The Gaijin Snail rarely reveals itself in physical form, so take the opportunity to pick up this limited edition cuddly plush!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/Snail_940N_Anons_d85c8d29bef8eb71e0741a4b9208a56b_519x293_1521bc0ed56c127eaf43a8e91cb963c9.jpg",
-   "fecha": "2026-10-16",
-   "fecha_texto": "16 October 2026",
-   "url": "https://warthunder.com/en/news/10266-shop-official-snail-plushie-collaboration-with-makeship-en",
-   "etiqueta": "Shop",
-   "fijada": false,
-   "comentarios": 72,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡Colaboración oficial de Snail Plushie con Makeship!",
-   "resumen_es": "¡Estamos muy contentos de anunciar que acabamos de lanzar nuestra primera colaboración con Makeship! El caracol Gaijin rara vez se revela en forma física, ¡así que aprovecha la oportunidad para hacerte con este peluche de edición limitada!"
-  },
-  {
-   "id": 10263,
-   "titulo": "SEAD: Asymmetrical Battle Returns!",
-   "resumen": "On October 17th 1965 during Operation Iron Hand in the Vietnam War, a strike against SAM positions occurred, making it the first operation to suppress missile air defenses. The operation lasted until 1973 and consisted of many individual SEAD missions.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378_sead_1_a782fa8af3303ad258a4fdcb46bcbbd8_519x293_8e0e264831e31330a25ce61ee40d20e8.jpg",
-   "fecha": "2026-10-16",
-   "fecha_texto": "16 October 2026",
-   "url": "https://warthunder.com/en/news/10263-event-sead-asymmetrical-battle-returns-en",
-   "etiqueta": "Event",
-   "fijada": false,
-   "comentarios": 11,
-   "primera_vez": "2026-12-01T18:28Z",
-   "titulo_es": "SEAD: ¡Vuelve la batalla asimétrica!",
-   "resumen_es": "El 17 de octubre de 1965, durante la Operación Mano Iron en la Guerra de Vietnam, se produjo un ataque contra posiciones SAM, lo que la convirtió en la primera operación para suprimir las defensas aéreas antimisiles. La operación duró hasta 1973 y consistió en muchas misiones SEAD individuales."
   }
  ]
 }
