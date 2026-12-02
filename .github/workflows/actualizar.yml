@@ -11,7 +11,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["actualizar.py", "lineups_fuente.py", "lineups_auto.py", "traductor.py", "armamento.py", "wiki.py", "historial.py", "novedades.py"]
+    paths: ["actualizar.py", "lineups_fuente.py", "lineups_auto.py", "traductor.py", "armamento.py", "wiki.py", "historial.py", "novedades.py", "mapas.py"]
 
 permissions:
   contents: write

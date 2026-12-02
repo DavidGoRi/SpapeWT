@@ -206,9 +206,23 @@ P_DESCUENTO = re.compile(r"(\d{1,2})\s?%\s*(?:discount|off)\b|discount of (\d{1,
 
 def registro_oferta(n, texto, ini, fin, ids):
     ds = [int(a or b) for a, b in P_DESCUENTO.findall(texto[:4000])]
-    return {"n": n["id"], "t": n["titulo"], "u": n.get("url"), "e": n.get("etiqueta"),
+    return {"n": n["id"], "t": n["titulo"], "te": n.get("titulo_es"), "u": n.get("url"), "e": n.get("etiqueta"),
             "i": ini.strftime("%Y-%m-%d") if ini else (n.get("fecha") or None), "f": fin.strftime("%Y-%m-%d"),
             "d": max(ds) if ds else 0, "v": ids[:12]}
+
+
+def traducir(textos):
+    """Traduce al español (con la caché de traductor.py); si falla, devuelve None para cada texto."""
+    if not textos:
+        return []
+    try:
+        import traductor
+        res = traductor.traducir_textos(list(textos))
+        traductor.guardar_cache()
+        return res
+    except Exception as e:  # noqa: BLE001
+        log(f"  sin traducción: {e}")
+        return [None] * len(textos)
 
 
 def anotar_ofertas(registros):
@@ -217,7 +231,14 @@ def anotar_ofertas(registros):
     h = leer_json(ruta, {}) or {}
     ofs = h.get("o", {})
     for r in registros:
+        viejo = ofs.get(str(r["n"]), {})
         ofs[str(r["n"])] = {k: v for k, v in r.items() if k != "n"}
+        if viejo.get("te") and not ofs[str(r["n"])].get("te"):
+            ofs[str(r["n"])]["te"] = viejo["te"]
+    faltan = [k for k, o in ofs.items() if not o.get("te")]
+    for k, es in zip(faltan, traducir([ofs[k]["t"] for k in faltan])):
+        if es:
+            ofs[k]["te"] = es
     por_v = {}
     for nid, r in sorted(ofs.items(), key=lambda x: x[1]["f"]):
         for uid in r["v"]:
@@ -385,6 +406,14 @@ def previstos(vehiculos, forzar=False):
         elif "ab" in x or "rb" in x:
             sin += 1
     resumen = re.sub(r"\s+", " ", texto_plano(cooked)).strip()
+    textos = [x["nota"] for x in filas if x.get("nota")] + [x["t"] for x in notas]
+    trad = dict(zip(textos, traducir(textos)))
+    for x in filas:
+        if x.get("nota") and trad.get(x["nota"]):
+            x["nota_es"] = trad[x["nota"]]
+    for x in notas:
+        if trad.get(x["t"]):
+            x["te"] = trad[x["t"]]
     datos = {
         "actualizado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "comprobado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"),

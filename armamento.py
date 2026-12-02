@@ -43,7 +43,7 @@ CONTENEDORES = "aces.vromfs.bin_u/gamedata/weapons/containers"
 # Carpetas con los archivos de cada arma (con su munición), por orden de prioridad
 ARMAS_DIRS = ["aces.vromfs.bin_u/gamedata/weapons/groundmodels_weapons", "aces.vromfs.bin_u/gamedata/weapons/navalmodels_weapons",
               "aces.vromfs.bin_u/gamedata/weapons", "aces.vromfs.bin_u/gamedata/weapons/rocketguns"]
-VERSION_MUNICION = 1
+VERSION_MUNICION = 2
 PRESETS = "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets"
 
 
@@ -306,7 +306,27 @@ def extraer_modelo(d):
     m = movilidad(d)
     if m:
         res["m"] = m
+    tor = torreta(d)
+    if tor:
+        res["tor"] = tor
     return res
+
+
+def torreta(d):
+    """Tanques: [giro horizontal °/s, vertical °/s, depresión °, elevación °] del cañón principal."""
+    if not isinstance(d.get("VehiclePhys"), dict):
+        return None
+    for w in _lista((d.get("commonWeapons") or {}).get("Weapon")):
+        if not isinstance(w, dict) or not isinstance(w.get("limits"), dict):
+            continue
+        pitch = w["limits"].get("pitch") or [0, 0]
+        yaw = w["limits"].get("yaw") or [0, 0]
+        if not w.get("speedYaw") and not w.get("speedPitch"):
+            continue
+        r = lambda x: round(x, 1) if isinstance(x, (int, float)) else None
+        sy = w.get("speedYaw") if (yaw[1] - yaw[0]) > 1 else None
+        return [r(sy), r(w.get("speedPitch")), r(pitch[0]), r(pitch[1]), r(yaw[1] - yaw[0])]
+    return None
 
 
 def movilidad(d):
@@ -465,6 +485,7 @@ def _proyectil(x):
         "v": round(x["speed"]) if isinstance(x.get("speed"), (int, float)) else None,
         "w": round(x["mass"], 3) if isinstance(x.get("mass"), (int, float)) else None,
         "e": round(e, 3) if isinstance(e, (int, float)) and e > 0 else None,
+        "cx": round(x["Cx"], 4) if isinstance(x.get("Cx"), (int, float)) else None,
     }
 
 
@@ -482,7 +503,9 @@ def extraer_arma(d):
     for k, v in d.items():
         if isinstance(v, dict) and k not in ("bullet", "rocket") and ("bullet" in v or "rocket" in v):
             anadir(k, v.get("bullet") or v.get("rocket"))
-    return {"o": opciones, "x": VERSION_MUNICION}
+    f, rt = d.get("shotFreq"), d.get("reloadTime")
+    return {"o": opciones, "x": VERSION_MUNICION,
+            "f": f if isinstance(f, (int, float)) else None, "rt": rt if isinstance(rt, (int, float)) else None}
 
 
 def resolver_armas(nombres_armas, cache, mapa):
@@ -569,7 +592,7 @@ def municion(arma, mods, cache, nombres):
             num = lambda x: uno(x) if isinstance(uno(x), (int, float)) else None
             corto, largo = nombres.tipo(uno(b["t"]))
             icono = icono_proyectil(uno(b["t"]), num(b["c"]), len(o["b"]) > 1)
-            opcion.append([nombres.proyectil(uno(b["n"])), corto, largo, num(b["c"]), num(b["v"]), num(b["w"]), num(b["e"]), nombres.icono(icono)])
+            opcion.append([nombres.proyectil(uno(b["n"])), corto, largo, num(b["c"]), num(b["v"]), num(b["w"]), num(b["e"]), nombres.icono(icono), num(b.get("cx"))])
         clave = json.dumps(opcion)
         if clave not in vistos:
             vistos.add(clave)
@@ -603,7 +626,7 @@ def generar(vehiculos=None, wpcost=None):
             continue
         ruta, sha = info
         c = cache.get(ruta)
-        if not c or c.get("sha") != sha or c.get("datos", {}).get("x") != VERSION_EXTRACCION or (v["c"] == "tierra" and "m" not in c.get("datos", {}) and not c.get("sin_m")):
+        if not c or c.get("sha") != sha or c.get("datos", {}).get("x") != VERSION_EXTRACCION or (v["c"] == "tierra" and (("m" not in c.get("datos", {}) and not c.get("sin_m")) or ("tor" not in c.get("datos", {}) and not c.get("sin_tor")))):
             pendientes.append((ruta, sha))
     pendientes = list(dict.fromkeys(pendientes))
     log(f"  armamento: {len(pendientes)} archivos de modelo por descargar (el resto en caché)")
@@ -623,6 +646,8 @@ def generar(vehiculos=None, wpcost=None):
                 cache[ruta] = {"sha": sha, "datos": datos}
                 if "tankmodels" in ruta and "m" not in datos:
                     cache[ruta]["sin_m"] = True  # no se vuelve a bajar cada vez
+                if "tankmodels" in ruta and "tor" not in datos:
+                    cache[ruta]["sin_tor"] = True
             hechos += 1
             if hechos % 400 == 0:
                 log(f"    {hechos}/{len(pendientes)}")
@@ -940,7 +965,9 @@ def trozos(datos):
 
 def resumen(datos, vehiculos, arboles, cache):
     """Datos clave por vehículo para puntuar y comparar sin bajar todo el armamento:
-    {id: [penetración máx. (mm), velocidad del proyectil (m/s), caballos, toneladas, vel. máx., vel. atrás]}"""
+    {id: [penetración máx. (mm), velocidad del proyectil (m/s), caballos, toneladas, vel. máx., vel. atrás,
+          disparos por segundo del arma principal, recarga del cargador (s),
+          giro horizontal °/s, vertical °/s, depresión °, elevación °, arco de giro °]}"""
     res = {}
     for v in vehiculos:
         r = datos["v"].get(v["id"]) or {}
@@ -951,12 +978,22 @@ def resumen(datos, vehiculos, arboles, cache):
                 pen = max(op[2][0] for op in ops)
                 vel = max((b[4] or 0) for op in ops for b in op[1]) or None
                 break
-        m = None
-        if v["c"] == "tierra":
-            info = arboles[CARPETAS["tierra"]].get(v["id"].lower())
-            m = (cache.get(info[0], {}).get("datos", {}) if info else {}).get("m")
-        if pen is not None or m:
-            res[v["id"]] = [pen, vel] + (m or [])
+        info = arboles[CARPETAS[v["c"]]].get(v["id"].lower())
+        modelo = (cache.get(info[0], {}).get("datos", {}) if info else {}) or {}
+        m = modelo.get("m") if v["c"] == "tierra" else None
+        tor = modelo.get("tor") if v["c"] == "tierra" else None
+        # Arma principal: cadencia (disparos/s) y recarga del cargador o la cinta
+        f = rt = None
+        for n, _, _ in modelo.get("a", []):
+            arma = cache.get("arma:" + n.lower(), {}).get("datos") or {}
+            if arma.get("f"):
+                f, rt = arma.get("f"), arma.get("rt")
+                break
+        if pen is not None or m or f:
+            fila = [pen, vel] + (m or [None] * 4) + [round(f, 4) if f else None, rt] + (tor or [None] * 5)
+            while fila and fila[-1] is None:
+                fila.pop()
+            res[v["id"]] = fila
     with open(os.path.join(DATOS, "resumen.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, separators=(",", ":"))
     log(f"  resumen de {len(res)} vehículos ({sum(1 for x in res.values() if len(x) > 2)} con movilidad)")

@@ -772,6 +772,11 @@ def actualizar_vehiculos(forzar=False):
         armamento.generar(lista, wpcost)
     except Exception as e:  # noqa: BLE001
         log(f"  ERROR armamento: {e}")
+    try:
+        import mapas
+        mapas.generar()
+    except Exception as e:  # noqa: BLE001
+        log(f"  ERROR mapas: {e}")
     return lista
 
 
@@ -814,7 +819,7 @@ def main():
     paso("previstos", lambda: novedades.previstos(vehiculos), lambda: None)
     # Fecha de los datos de cada fuente (para la página de estado)
     for clave, archivo in (("noticias", "noticias.json"), ("vehiculos", "vehiculos.json"), ("proximos", "proximos.json"),
-                           ("eventos", "eventos.json"), ("previstos", "previstos.json"),):
+                           ("eventos", "eventos.json"), ("previstos", "previstos.json"), ("mapas", "mapas.json"),):
         d = leer_json(os.path.join(DATOS, archivo), {}) or {}
         if isinstance(d, dict) and d.get("actualizado"):
             fuentes.setdefault(clave, {})["datos"] = d["actualizado"]

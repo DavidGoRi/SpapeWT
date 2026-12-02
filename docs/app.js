@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261202n";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202n";
+import * as SIM from "./simulador.js?v=20261202o";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202o";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -154,7 +154,7 @@ function segmentos(cont, opciones, actual, alCambiar) {
   };
 }
 /* Marca las barras que se desplazan de lado para mostrar un degradado en el borde */
-const BARRAS_DESPL = "#nov-seg, #prev-cats, #prev-estados, #par-cats, #arm-modo, #sim-modo, #arm-clases, #lu-modos, #veh-categorias, #noticias-etiquetas, #lu-naciones, #lu-variantes, #prox-filtros";
+const BARRAS_DESPL = "#her-seg, #nov-seg, #prev-cats, #prev-estados, #par-cats, #arm-modo, #sim-modo, #arm-clases, #lu-modos, #veh-categorias, #noticias-etiquetas, #lu-naciones, #lu-variantes, #prox-filtros";
 function marcarDesborde(el) {
   if (!el) return;
   const hay = el.scrollWidth > el.clientWidth + 2;
@@ -199,7 +199,7 @@ const D = { noticias: [], vehiculos: [], porId: new Map(), proximos: null, lineu
 /* ====================================================================== */
 /* Navegación                                                             */
 /* ====================================================================== */
-const VISTAS = ["noticias", "vehiculos", "armamento", "proximos", "lineups", "simulador"];
+const VISTAS = ["noticias", "vehiculos", "armamento", "proximos", "lineups", "simulador", "herramientas"];
 let vistaActual = null;
 function moverIndicador() {
   const a = $(".nav a.activo");
@@ -209,15 +209,15 @@ function moverIndicador() {
   ind.style.transform = `translateX(${a.offsetLeft}px)`;
 }
 function tituloVista() {
-  const k = { noticias: "nav.noticias", vehiculos: "nav.vehiculos", proximos: "nav.proximos", lineups: "nav.lineups", simulador: "nav.simulador", armamento: "nav.armamento" }[vistaActual] || "nav.noticias";
+  const k = { noticias: "nav.noticias", vehiculos: "nav.vehiculos", proximos: "nav.proximos", lineups: "nav.lineups", simulador: "nav.simulador", armamento: "nav.armamento", herramientas: "nav.herramientas" }[vistaActual] || "nav.noticias";
   document.title = `${t(k)} · SpapeWT`;
 }
 function irA() {
   const [vista, param] = decodeURIComponent(location.hash.slice(1)).split("/");
   const ruta = decodeURIComponent(location.hash.slice(1));
   const resto = ruta.slice(vista.length + 1);
-  const ENMODAL = ["noticia", "vehiculo", "comparar", "lineup", "estado"];
-  const v = VISTAS.includes(vista) ? vista : vista === "noticia" ? "noticias" : vista === "vehiculo" || vista === "comparar" ? "vehiculos" : vista === "lineup" ? "lineups" : vista === "estado" ? vistaActual || "noticias" : "noticias";
+  const ENMODAL = ["noticia", "vehiculo", "comparar", "lineup", "estado", "resumen"];
+  const v = VISTAS.includes(vista) ? vista : vista === "noticia" ? "noticias" : vista === "vehiculo" || vista === "comparar" ? "vehiculos" : vista === "lineup" ? "lineups" : vista === "estado" || vista === "resumen" ? vistaActual || "noticias" : "noticias";
   if (modal.open && !ENMODAL.includes(vista)) { hashAntesModal = null; cerrarModal(); }
   if (v !== vistaActual) {
     vistaActual = v;
@@ -233,7 +233,8 @@ function irA() {
     if (v === "lineups") Lu.iniciar();
     if (v === "simulador") Sim.iniciar();
     if (v === "armamento") Arm.iniciar();
-  }
+    if (v === "herramientas") { if (SEG_HER.includes(param)) Her.seg = param; Her.iniciar(); }
+  } else if (v === "herramientas" && SEG_HER.includes(param) && param !== Her.seg) { Her.seg = param; Her.mostrar(); }
   if (vista === "noticia" && param) abrirNoticia(Number(param), false);
   if (vista === "vehiculo" && param) Veh.esperar().then(() => abrirVehiculo(param, false));
   if (vista === "comparar" && param) Veh.esperar().then(() => {
@@ -242,6 +243,7 @@ function irA() {
   });
   if (vista === "lineup" && resto) Veh.esperar().then(esperarLineups).then(() => abrirLineupCompartida(resto));
   if (vista === "estado") abrirEstado();
+  if (vista === "resumen") Veh.esperar().then(() => abrirResumen());
   if (vista === "vehiculos" && resto) Veh.esperar().then(() => {
     Veh.f = enlaceAFiltros(resto);
     if (Veh.montado) Veh.sincronizar(); else Veh.iniciar();
@@ -882,10 +884,12 @@ function abrirVehiculo(id, conHash = true) {
       </div>
     </div>
     <div class="datos-tabla">${datos.map(([a, x], i) => `<div class="dato" style="--i:${i}"><small>${a}</small><b>${x}</b></div>`).join("")}</div>
+    <div id="ficha-guia" data-id="${esc(v.id)}"></div>
     <div id="ficha-hist" data-id="${esc(v.id)}"></div>
     <div id="ficha-rank" data-id="${esc(v.id)}"></div>
     <div id="ficha-mm" data-id="${esc(v.id)}"></div>
     <div id="ficha-duelo" data-id="${esc(v.id)}"></div>
+    <div id="ficha-tray" data-id="${esc(v.id)}"></div>
     <div id="ficha-eco" data-id="${esc(v.id)}"></div>
     <div id="ficha-ofertas" data-id="${esc(v.id)}"></div>
     <div id="ficha-calc" data-id="${esc(v.id)}"></div>
@@ -898,8 +902,10 @@ function abrirVehiculo(id, conHash = true) {
   pintarArmamento(v);
   pintarHistorial(v);
   pintarCalculadora(v);
+  pintarGuia(v);
   pintarPuesto(v);
   pintarRivales(v);
+  pintarTrayectoria(v);
   pintarDuelo(v);
   pintarEconomia(v);
   pintarOfertas(v);
@@ -1704,6 +1710,10 @@ async function abrirComparador() {
     [t("rank.pw"), dd.map((d, i) => (vs[i].c === "tierra" ? d.pw ?? null : null)), "max", (x) => (x == null ? "—" : `${num(Math.round(x * 10) / 10)} hp/t`)],
     [t("d.velmax"), vs.map((v, i) => dd[i].vmax ?? v.nv?.[0] ?? null), "max", (x) => (x == null ? "—" : `${num(Math.round(x))} km/h`)],
     [t("cmp.vrev"), dd.map((d) => d.vrev ?? null), "max", (x) => (x == null ? "—" : `${num(Math.round(x))} km/h`)],
+    [t("rank.recarga"), dd.map((d) => d.recarga ?? null), "min", (x) => (x == null ? "—" : `${num(Math.round(x * 10) / 10)} s`)],
+    [t("cmp.cad"), dd.map((d) => d.cad ?? null), "max", (x) => (x == null ? "—" : `${num(Math.round(x))}/min`)],
+    [t("rank.torreta"), dd.map((d) => d.torreta ?? null), "max", (x) => (x == null ? "—" : `${num(x)} °/s`)],
+    [t("rank.dep"), dd.map((d) => d.depn ?? null), "max", (x, i) => (x == null ? "—" : `−${num(x)}° / +${num(dd[i].elev ?? 0)}°`)],
     [t("d.giro"), dd.map((d) => d.giro ?? null), "min", (x) => (x == null ? "—" : `${num(x)} s`)],
     [t("d.trepada"), dd.map((d) => d.trepa ?? null), "max", (x) => (x == null ? "—" : `${num(x)} m/s`)],
     [t("d.alabeo"), dd.map((d) => d.alabeo ?? null), "max", (x) => (x == null ? "—" : `${num(x)} °/s`)],
@@ -1800,6 +1810,7 @@ function pintarCalculadora(v) {
         <div><small>${t("inv.batallas")}</small><b>${num(batallas)}</b><label>${t("inv.rpbat")} <input type="number" min="100" step="100" value="${Inv.rpBatalla}" data-rpbat></label></div>
       </div>
       <p class="inv-ayuda">${t("inv.ayuda")}</p>
+      <div class="lector-acciones"><button class="boton ${Her.plan.includes(v.id) ? "on" : ""}" data-plan="${esc(v.id)}"><svg><use href="#i-arbol"/></svg><span>${Her.plan.includes(v.id) ? t("plan.en") : t("plan.anadirlo")}</span></button><a class="boton" href="#herramientas/plan"><svg><use href="#i-herramienta"/></svg>${t("plan.ver")}</a></div>
       <ol class="inv-cadena">${cadena.map((x, i) => `<li style="--i:${i}" class="${Inv.tengo.has(x.id) ? "hecho" : ""} ${x.id === v.id ? "objetivo" : ""}">
         <label><input type="checkbox" data-tengo="${esc(x.id)}" ${Inv.tengo.has(x.id) ? "checked" : ""} ${x.id === v.id ? "" : ""}><span class="inv-check"></span></label>
         <img src="${imgVehiculo(x.id)}" alt="" loading="lazy"><span class="inv-n">${esc(x.n)} <small>${ROMANOS[x.r]} · BR ${brTxt(x.br[1])}</small></span>
@@ -1912,6 +1923,16 @@ async function notificar(titulo, cuerpo, enlace) {
   } catch (e) { /* sin permiso */ }
 }
 document.addEventListener("click", (e) => { if (e.target.closest("#avisos-boton")) alternarAvisos(); });
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-plan]");
+  if (!b) return;
+  const id = b.dataset.plan;
+  if (Her.plan.includes(id)) Her.plan = Her.plan.filter((x) => x !== id); else Her.plan.push(id);
+  guardar("plan", Her.plan);
+  const on = Her.plan.includes(id);
+  b.classList.toggle("on", on); $("span", b).textContent = on ? t("plan.en") : t("plan.anadirlo");
+  if (on) aviso(t("plan.anadido"), { icono: "i-arbol", ms: 2500 });
+});
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
@@ -1942,7 +1963,7 @@ function proyectilesDe(A, id) {
       const b = bs[0];
       const n0 = nom(b[0]);
       const nombre = c >= 0 ? nom(c) : (n0 && n0 !== "?" && n0 !== nom(b[1]) ? n0 : (b[2] >= 0 ? nom(b[2]) : nom(b[1])));
-      lista.push({ nom: nombre, tipo: nom(b[1]), pens, vel: Math.max(...bs.map((x) => x[4] || 0)) || null });
+      lista.push({ nom: nombre, tipo: nom(b[1]), pens, vel: Math.max(...bs.map((x) => x[4] || 0)) || null, cal: b[3], masa: b[5], cx: b[8] ?? null });
     }
     if (lista.length) return lista.sort((x, y) => y.pens[0] - x.pens[0]);
   }
@@ -2093,7 +2114,8 @@ const fmtKmh = (x) => `${num(Math.round(x))} km/h`;
 /* [clave, texto, dirección (1 más es mejor, -1 menos es mejor), formato] */
 const METRICAS = {
   tierra: [["pen", "rank.pen", 1, (x) => `${num(x)} mm`], ["arm", "rank.arm", 1, (x) => `${num(x)} mm`], ["vel", "rank.vel", 1, (x) => `${num(x)} m/s`],
-    ["pw", "rank.pw", 1, (x) => `${num(Math.round(x * 10) / 10)} hp/t`], ["vmax", "rank.vmax", 1, fmtKmh]],
+    ["pw", "rank.pw", 1, (x) => `${num(Math.round(x * 10) / 10)} hp/t`], ["vmax", "rank.vmax", 1, fmtKmh],
+    ["recarga", "rank.recarga", -1, (x) => `${num(Math.round(x * 10) / 10)} s`], ["torreta", "rank.torreta", 1, (x) => `${num(x)} °/s`], ["depn", "rank.dep", 1, (x) => `−${num(x)}°`]],
   aviacion: [["vmax", "rank.vmax", 1, fmtKmh], ["giro", "rank.giro", -1, (x) => `${num(x)} s`], ["trepa", "rank.trepa", 1, (x) => `${num(x)} m/s`], ["alabeo", "rank.alabeo", 1, (x) => `${num(x)} °/s`]],
 };
 METRICAS.helicopteros = METRICAS.aviacion.filter(([k]) => k !== "alabeo");
@@ -2104,9 +2126,11 @@ Rank.datosDe = function (v) {
     pen: r[0] ?? null, vel: r[1] ?? null,
     arm: v.bl ? Math.max(v.bl[0] || 0, v.blt?.[0] || 0) || null : null,
     pw: r[2] && r[3] ? r[2] / r[3] : null, vmax: r[4] ?? null, vrev: r[5] ?? null, hp: r[2] ?? null, t: r[3] ?? null,
+    recarga: r[6] && r[6] <= 1.5 ? 1 / r[6] : null, cad: r[6] > 1.5 ? r[6] * 60 : null, rt: r[7] ?? null,
+    torreta: r[8] ?? null, vert: r[9] ?? null, depn: r[10] != null ? -r[10] : null, elev: r[11] ?? null, arco: r[12] ?? null,
   };
   const f = v.fv || [];
-  return { vmax: f[0] ?? null, alt: f[1] ?? null, giro: f[2] ?? null, trepa: f[3] ?? null, alabeo: f[4] ?? null, techo: f[5] ?? null, pw: f[6] ?? null };
+  return { vmax: f[0] ?? null, alt: f[1] ?? null, giro: f[2] ?? null, trepa: f[3] ?? null, alabeo: f[4] ?? null, techo: f[5] ?? null, pw: f[6] ?? null, cad: r[6] > 1.5 ? r[6] * 60 : null };
 };
 Rank.preparar = async function () {
   if (this.listo) return;
@@ -2164,9 +2188,16 @@ async function pintarPuesto(v) {
   const barra = ([k, et, , fmt]) => {
     let val = yo.d[k] != null ? fmt(yo.d[k]) : "—";
     if (k === "vmax" && v.c === "tierra" && yo.d.vrev) val += ` <small>/ −${num(Math.round(yo.d.vrev))}</small>`;
+    if (k === "recarga" && yo.d.recarga) val += ` <small>/ ${num(Math.round(yo.d.recarga * 13) / 10)}</small>`;
+    if (k === "depn" && yo.d.elev != null) val += ` <small>/ +${num(yo.d.elev)}°</small>`;
     return `<div class="rank-barra"><span>${t(et)}</span><span class="rank-pista"><i style="--p:${Math.round((yo.p[k] ?? 0) * 100)}%"></i></span><b>${val}</b></div>`;
   };
-  const extra = v.c === "tierra" && yo.d.hp ? `<p class="rank-extra">${t("rank.motor", { hp: num(yo.d.hp), t: num(yo.d.t) })}</p>` : "";
+  const extras = [];
+  if (v.c === "tierra" && yo.d.hp) extras.push(t("rank.motor", { hp: num(yo.d.hp), t: num(yo.d.t) }));
+  if (yo.d.recarga) extras.push(t("rank.recarga.nota"));
+  if (yo.d.cad) extras.push(t("rank.cad", { n: num(Math.round(yo.d.cad)) }) + (yo.d.rt ? " " + t("rank.rt", { s: num(yo.d.rt) }) : ""));
+  if (yo.d.arco != null && yo.d.arco < 359) extras.push(t("rank.arco", { a: num(yo.d.arco) }));
+  const extra = extras.length ? `<p class="rank-extra">${extras.map(esc).join(" · ")}</p>` : "";
   cont.innerHTML = `<h3 class="seccion-titulo">${t("rank.titulo")}</h3>
     <div class="rank">
       <div class="rank-cab"><div class="rank-puesto"><b data-contar="${puesto}">${puesto}</b><small>/ ${orden.length}</small></div>
@@ -2389,6 +2420,7 @@ const SECCIONES_PALETA = () => [
   ["#noticias", t("nav.noticias"), "i-noticias"], ["#vehiculos", t("nav.vehiculos"), "i-tanque"], ["#armamento", t("nav.armamento"), "i-misil"],
   ["#proximos", t("nov.proximos"), "i-radar"], ["#proximos/parches", t("nov.parches"), "i-radar"], ["#proximos/eventos", t("nov.eventos"), "i-campana"],
   ["#proximos/previstos", t("nov.previstos"), "i-reloj"], ["#lineups", t("nav.lineups"), "i-capas"], ["#simulador", t("nav.simulador"), "i-sim"], ["#estado", t("est.titulo"), "i-check"],
+  ["#resumen", t("res.titulo"), "i-noticias"], ...SEG_HER.map((k) => [`#herramientas/${k}`, t(`her.${k}`), "i-herramienta"]),
 ];
 function resultadosExtra(q, i0) {
   let i = i0;
@@ -2807,6 +2839,289 @@ async function abrirEstado() {
 }
 
 /* ====================================================================== */
+/* GUÍA RÁPIDA: puntos fuertes y débiles a partir de los datos            */
+/* ====================================================================== */
+async function pintarGuia(v) {
+  const cont = $(`#ficha-guia[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  if (!METRICAS[v.c] || v.br[1] == null) { cont.innerHTML = ""; return; }
+  await Rank.preparar();
+  const yo = Rank.puntuar(Rank.grupo(v, 1)).get(v.id);
+  if (!yo) { cont.innerHTML = ""; return; }
+  const d = yo.d, p = yo.p;
+  const bien = [], mal = [];
+  const mira = (k, alto, bajo) => { if (p[k] == null) return; if (p[k] >= 0.75) bien.push(t(alto)); else if (p[k] <= 0.25) mal.push(t(bajo)); };
+  if (v.c === "tierra") {
+    mira("pen", "guia.pen+", "guia.pen-"); mira("arm", "guia.arm+", "guia.arm-"); mira("pw", "guia.pw+", "guia.pw-");
+    mira("vmax", "guia.vmax+", "guia.vmax-"); mira("recarga", "guia.rec+", "guia.rec-"); mira("torreta", "guia.tor+", "guia.tor-");
+    if (d.vrev != null && d.vrev < 6) mal.push(t("guia.atras-")); else if (d.vrev >= 15) bien.push(t("guia.atras+"));
+    if (d.depn != null && d.depn <= 5) mal.push(t("guia.dep-")); else if (d.depn >= 10) bien.push(t("guia.dep+"));
+    if (d.arco != null && d.arco < 300) mal.push(t("guia.arco", { a: num(d.arco) }));
+  } else {
+    mira("vmax", "guia.avmax+", "guia.avmax-"); mira("giro", "guia.giro+", "guia.giro-"); mira("trepa", "guia.trepa+", "guia.trepa-"); mira("alabeo", "guia.alabeo+", "guia.alabeo-");
+    if (d.cad >= 3000) bien.push(t("guia.cad+", { n: num(Math.round(d.cad)) }));
+  }
+  if (!bien.length && !mal.length) bien.push(t("guia.equilibrado"));
+  const frase = [bien.length ? t("guia.fuerte", { x: bien.slice(0, 3).join(", ") }) : "", mal.length ? t("guia.debil", { x: mal.slice(0, 3).join(", ") }) : ""].filter(Boolean).join(" ");
+  cont.innerHTML = `<div class="guia"><div class="guia-cab"><svg><use href="#i-chispa"/></svg><b>${t("guia.titulo")}</b><span class="pildora">${yo.total ?? "—"}/100</span></div>
+    <p>${esc(frase)}</p>
+    <div class="chips compactos">${bien.map((x, i) => `<span class="chip guia-bien" style="--i:${i}">▲ ${esc(x)}</span>`).join("")}${mal.map((x, i) => `<span class="chip guia-mal" style="--i:${i + bien.length}">▼ ${esc(x)}</span>`).join("")}</div></div>`;
+}
+
+/* ====================================================================== */
+/* TRAYECTORIA: caída del proyectil con la resistencia del aire           */
+/* ====================================================================== */
+const Tray = { proy: 0 };
+function simularTiro(v0, masa, cal, cx) {
+  // Disparo horizontal al nivel del mar; paso de 2 ms. Devuelve puntos cada 100 m: [distancia, tiempo, caída, velocidad]
+  const rho = 1.225, g = 9.81, A = Math.PI * Math.pow((cal || 75) / 2000, 2), k = (0.5 * rho * (cx || 0.3) * A) / (masa || 5);
+  let x = 0, y = 0, vx = v0, vy = 0, tt = 0;
+  const pts = [[0, 0, 0, v0]];
+  let sig = 100;
+  while (x < 3000 && tt < 20) {
+    const vel = Math.hypot(vx, vy);
+    vx -= k * vel * vx * 0.002; vy -= (g + k * vel * vy) * 0.002;
+    x += vx * 0.002; y += vy * 0.002; tt += 0.002;
+    if (x >= sig) { pts.push([sig, tt, -y, Math.hypot(vx, vy)]); sig += 100; }
+  }
+  return pts;
+}
+async function pintarTrayectoria(v) {
+  const cont = $(`#ficha-tray[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  if (v.c !== "tierra" && v.c !== "flota" && v.c !== "costera") { cont.innerHTML = ""; return; }
+  const A = await cargarArmamentoDe([v.id]);
+  const ps = proyectilesDe(A, v.id).filter((p) => p.vel);
+  if (!ps.length) { cont.innerHTML = ""; return; }
+  if (Tray.proy >= ps.length) Tray.proy = 0;
+  const p = ps[Tray.proy];
+  const pts = simularTiro(p.vel, p.masa, p.cal, p.cx).filter((x) => x[0] <= 2000);
+  const W = 640, H = 200, pl = 46, pr = 12, pt = 12, pb = 26;
+  const maxC = Math.max(...pts.map((x) => x[2]), 1);
+  const X = (d) => pl + (d / 2000) * (W - pl - pr), Y = (c) => pt + (c / maxC) * (H - pt - pb);
+  const linea = pts.map((x, i) => `${i ? "L" : "M"}${X(x[0]).toFixed(1)},${Y(x[2]).toFixed(1)}`).join("");
+  const filas = pts.filter((x) => [100, 200, 400, 500, 800, 1000, 1500, 2000].includes(x[0]));
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("tray.titulo")}</h3>
+    <div class="tray">
+      ${ps.length > 1 ? `<label class="tray-sel"><span>${t("duelo.municion")}</span><select data-tray>${ps.map((x, i) => `<option value="${i}" ${i === Tray.proy ? "selected" : ""}>${esc(x.nom)} (${esc(x.tipo)}) · ${num(x.vel)} m/s</option>`).join("")}</select></label>` : `<p class="duelo-proy">${esc(p.nom)} · ${num(p.vel)} m/s</p>`}
+      <svg viewBox="0 0 ${W} ${H}" class="hist-svg" role="img">
+        <line x1="${pl}" x2="${W - pr}" y1="${pt}" y2="${pt}" class="hist-rejilla"/>
+        ${[0.5, 1].map((f) => `<line x1="${pl}" x2="${W - pr}" y1="${Y(maxC * f)}" y2="${Y(maxC * f)}" class="hist-rejilla"/><text x="${pl - 6}" y="${Y(maxC * f) + 4}" class="hist-eje" text-anchor="end">−${num(Math.round(maxC * f * 10) / 10)} m</text>`).join("")}
+        ${[0, 500, 1000, 1500, 2000].map((d) => `<text x="${X(d)}" y="${H - 6}" class="hist-eje" text-anchor="middle">${d >= 1000 ? num(d / 1000) + " km" : d + " m"}</text>`).join("")}
+        <path d="${linea}" class="cmun-linea" style="stroke:var(--acento)" pathLength="1"/>
+      </svg>
+      <div class="tray-tabla"><span>${t("tray.dist")}</span><span>${t("tray.tiempo")}</span><span>${t("tray.caida")}</span><span>${t("tray.mils")}</span><span>${t("tray.vel")}</span>
+        ${filas.map(([d, tt, c, vv]) => `<b>${d >= 1000 ? num(d / 1000) + " km" : d + " m"}</b><span>${num(Math.round(tt * 100) / 100)} s</span><span>${num(Math.round(c * 100) / 100)} m</span><span>${num(Math.round((c / d) * 10000) / 10)}</span><span>${num(Math.round(vv))} m/s</span>`).join("")}
+      </div>
+      <p class="pen-nota">${t(p.cx ? "tray.nota" : "tray.nota.cx")}</p>
+    </div>`;
+  $("[data-tray]", cont)?.addEventListener("change", (e) => { Tray.proy = Number(e.target.value); pintarTrayectoria(v); });
+}
+
+/* ====================================================================== */
+/* HERRAMIENTAS: planificador, farmear RP, escuadrón, GE, partida rápida  */
+/* y mapas                                                                */
+/* ====================================================================== */
+const Her = { seg: "plan", montado: false, plan: leer("plan", []), farm: { cat: "tierra", nacion: "todas", modo: 1 }, esc: { cat: "todas" }, ge: { eur: leer("ge-eur", 6.6), cat: "todas", q: "" }, pr: { modo: "tierra_rb", nacion: "germany", br: 6.7 }, mapas: { cat: "tierra", q: "" }, datosMapas: null };
+const SEG_HER = ["plan", "farm", "esc", "ge", "pr", "mapas"];
+Her.iniciar = function () {
+  if (!D.vehiculos.length) return;
+  if (!this.montado) {
+    this.montado = true;
+    $("#vista-herramientas").addEventListener("click", (e) => this.clic(e));
+    $("#vista-herramientas").addEventListener("change", (e) => this.cambio(e));
+    $("#vista-herramientas").addEventListener("input", (e) => { if (e.target.matches("[data-her-q]")) { clearTimeout(this._tq); this._tq = setTimeout(() => this.cambio(e), 150); } });
+  }
+  this.mostrar();
+};
+Her.mostrar = function () {
+  segmentos($("#her-seg"), SEG_HER.map((k) => [k, t(`her.${k}`)]), this.seg, (s) => { this.seg = s; history.replaceState(null, "", `#herramientas/${s}`); this.mostrar(); });
+  const cont = $("#her-cont");
+  const f = { plan: this.pintarPlan, farm: this.pintarFarm, esc: this.pintarEsc, ge: this.pintarGe, pr: this.pintarPr, mapas: this.pintarMapas }[this.seg];
+  Promise.resolve(f.call(this, cont)).then(() => revelar(cont));
+};
+const chipsSel = (ops, sel, attr) => ops.map(([k, x], i) => `<button class="chip ${String(sel) === String(k) ? "activo" : ""}" style="--i:${i}" ${attr}="${esc(k)}">${x}</button>`).join("");
+const chipsNac = (sel, attr) => chipsSel([["todas", t("lu.todas")], ...PAISES.map((p) => [p, `${bandera(p)}${esc(nacion(p))}`])], sel, attr);
+const CATS_HER = [["tierra", "cat.tierra"], ["aviacion", "cat.aviacion"], ["helicopteros", "cat.helicopteros"], ["costera", "cat.costera"], ["flota", "cat.flota"]];
+Her.clic = function (e) {
+  const b = e.target.closest("[data-hk]");
+  if (!b) return;
+  const [grupo, clave] = b.dataset.hk.split(".");
+  if (grupo === "plan" && clave === "quitar") { this.plan = this.plan.filter((x) => x !== b.dataset.hv); guardar("plan", this.plan); }
+  else if (grupo === "plan" && clave === "limpiar") { this.plan = []; guardar("plan", this.plan); }
+  else if (grupo === "pr" && clave === "otra") { this.pr.semilla = (this.pr.semilla || 0) + 1; }
+  else this[grupo][clave] = isNaN(Number(b.dataset.hv)) || clave !== "modo" ? b.dataset.hv : Number(b.dataset.hv);
+  this.mostrar();
+};
+Her.cambio = function (e) {
+  const el = e.target.closest("[data-hc]");
+  const q = e.target.closest("[data-her-q]");
+  if (q) {
+    const k = q.dataset.herQ, raw = q.value;
+    this[k].q = norm(raw); this[k].raw = raw; this.mostrar();
+    setTimeout(() => { const i = $(`[data-her-q="${k}"]`); if (i) { i.value = raw; i.focus(); i.setSelectionRange(raw.length, raw.length); } }, 40);
+    return;
+  }
+  if (!el) return;
+  const [grupo, clave] = el.dataset.hc.split(".");
+  if (grupo === "plan" && clave === "anadir") {
+    const v = D.vehiculos.find((x) => x.o === "arbol" && `${x.n} · ${nacion(x.p)}` === el.value);
+    if (v && !this.plan.includes(v.id)) { this.plan.push(v.id); guardar("plan", this.plan); }
+    el.value = "";
+  } else if (grupo === "ge" && clave === "eur") { this.ge.eur = Math.max(0.1, Number(el.value) || 6.6); guardar("ge-eur", this.ge.eur); }
+  else if (grupo === "pr") this.pr[clave] = clave === "br" ? Number(el.value) : el.value;
+  else if (grupo === "inv" && clave === "rp") { Inv.rpBatalla = Math.max(100, Number(el.value) || 1500); guardar("rp-batalla", Inv.rpBatalla); }
+  this.mostrar();
+};
+/* Planificador: varios objetivos, une sus caminos por el árbol y suma RP, SL y batallas */
+Her.pintarPlan = function (cont) {
+  const objetivos = this.plan.map((id) => D.porId.get(id)).filter(Boolean);
+  const pasos = new Map();
+  for (const o of objetivos) for (const x of cadenaInvestigacion(o)) if (!Inv.tengo.has(x.id)) pasos.set(x.id, x);
+  const lista = [...pasos.values()].sort((a, b) => a.r - b.r || (a.br[1] ?? 0) - (b.br[1] ?? 0));
+  const rp = lista.reduce((s, x) => s + (x.rp || 0), 0), sl = lista.reduce((s, x) => s + (x.pl || 0), 0);
+  cont.innerHTML = `<p class="nov-nota">${t("plan.sub")}</p>
+    <div class="her-fila"><label class="her-campo ancho"><span>${t("plan.anadir")}</span><input type="search" list="plan-lista" placeholder="${esc(t("duelo.buscar").replace("tanque", "vehículo"))}" data-hc="plan.anadir"></label>
+      <datalist id="plan-lista">${D.vehiculos.filter((x) => x.o === "arbol" && !x.oc).map((x) => `<option value="${esc(`${x.n} · ${nacion(x.p)}`)}">${ROMANOS[x.r]} · BR ${brTxt(x.br[1])}</option>`).join("")}</datalist>
+      <label class="her-campo"><span>${t("inv.rpbat")}</span><input type="number" min="100" step="100" value="${Inv.rpBatalla}" data-hc="inv.rp"></label></div>
+    ${objetivos.length ? `<div class="chips plan-obj">${objetivos.map((v, i) => `<span class="chip activo" style="--i:${i}">${bandera(v.p)}${esc(v.n)}<button data-hk="plan.quitar" data-hv="${esc(v.id)}" aria-label="×">×</button></span>`).join("")}<button class="enlace" data-hk="plan.limpiar">${t("f.limpiar")}</button></div>
+    <div class="inv-totales plan-tot"><div><small>${t("inv.rp")}</small><b>${num(rp)}</b><span>RP</span></div><div><small>${t("inv.sl")}</small><b>${num(sl)}</b><span>SL</span></div><div><small>${t("inv.batallas")}</small><b>${num(Math.ceil(rp / Inv.rpBatalla))}</b><span>${t("plan.vehs", { n: lista.length })}</span></div></div>
+    <h3 class="seccion-titulo">${t("plan.orden")}</h3>
+    <ol class="inv-cadena plan-pasos">${lista.map((x, i) => `<li style="--i:${i % 20}" class="${this.plan.includes(x.id) ? "objetivo" : ""}"><span class="plan-n">${i + 1}</span><img src="${imgVehiculo(x.id)}" alt="" loading="lazy"><span class="inv-n"><button class="enlace" data-veh="${esc(x.id)}">${esc(x.n)}</button> <small>${bandera(x.p)} ${ROMANOS[x.r]} · BR ${brTxt(x.br[1])}</small></span><span class="inv-c">${num(x.rp || 0)} RP<small>${x.pl ? `${num(x.pl)} SL` : ""}</small></span></li>`).join("") || `<li>${t("plan.hecho")}</li>`}</ol>
+    <p class="pen-nota">${t("plan.nota")}</p>` : `<div class="vacio"><svg><use href="#i-arbol"/></svg><p>${t("plan.vacio")}</p></div>`}`;
+};
+/* Farmear RP: multiplicador de RP del vehículo */
+Her.pintarFarm = function (cont) {
+  const f = this.farm, m = f.modo;
+  const vs = D.vehiculos.filter((v) => v.c === f.cat && !v.oc && v.xp && v.br[m] != null && (f.nacion === "todas" || v.p === f.nacion))
+    .sort((a, b) => b.xp - a.xp || (b.mul[m] || 0) - (a.mul[m] || 0)).slice(0, 40);
+  cont.innerHTML = `<p class="nov-nota">${t("farm.sub")}</p>
+    <div class="chips">${chipsSel(CATS_HER.map(([k, x]) => [k, t(x)]), f.cat, 'data-hk="farm.cat" data-hv')}</div>
+    <div class="chips">${chipsNac(f.nacion, 'data-hk="farm.nacion" data-hv')}</div>
+    <div class="chips compactos">${chipsSel(MODOS_BR.map((x, i) => [i, x]), m, 'data-hk="farm.modo" data-hv')}</div>
+    <div class="her-tabla">${vs.map((v, i) => `<button class="her-v" style="--i:${i % 20}" data-veh="${esc(v.id)}" data-o="${v.o}"><span class="her-pos">${i + 1}</span><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span class="her-n"><b>${esc(v.n)}</b><small>${bandera(v.p)}${t(`obt.${v.o}`)} · BR ${brTxt(v.br[m])}</small></span><span class="her-dato"><b>×${v.xp}</b><small>RP</small></span><span class="her-dato"><b>×${v.mul[m] ?? "—"}</b><small>SL</small></span></button>`).join("")}</div>
+    <p class="pen-nota">${t("farm.nota")}</p>`;
+};
+/* Escuadrón */
+Her.pintarEsc = async function (cont) {
+  await Rank.calcularTodos();
+  const f = this.esc;
+  const vs = D.vehiculos.filter((v) => v.o === "escuadron" && !v.oc && (f.cat === "todas" || v.c === f.cat)).sort((a, b) => (a.br[1] ?? 0) - (b.br[1] ?? 0));
+  cont.innerHTML = `<p class="nov-nota">${t("esc.sub")}</p>
+    <div class="chips">${chipsSel([["todas", t("lu.todas")], ...CATS_HER.map(([k, x]) => [k, t(x)])].filter(([k]) => k === "todas" || D.vehiculos.some((v) => v.o === "escuadron" && v.c === k)), f.cat, 'data-hk="esc.cat" data-hv')}</div>
+    <div class="her-tabla">${vs.map((v, i) => `<button class="her-v" style="--i:${i % 20}" data-veh="${esc(v.id)}" data-o="escuadron"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span class="her-n"><b>${esc(v.n)}</b><small>${bandera(v.p)}${esc(tipo(v.st[0]))} · BR ${brTxt(v.br[1])}</small></span><span class="her-dato"><b>${num(v.rp || 0)}</b><small>SRP</small></span><span class="her-dato">${v._pt != null ? `<b class="${v._pt >= 65 ? "gana" : v._pt <= 35 ? "pierde" : ""}">${v._pt}</b><small>${t("rank.pts")}</small>` : "<b>—</b>"}</span>${v._pt >= 65 ? `<span class="pildora escuadron">${t("esc.merece")}</span>` : ""}</button>`).join("")}</div>
+    <p class="pen-nota">${t("esc.nota")}</p>`;
+};
+/* Golden Eagles: precio de cada prémium en GE y en euros, con el descuento si está de oferta */
+Her.pintarGe = async function (cont) {
+  const O = await cargarOfertas();
+  const hoy = new Date().toISOString().slice(0, 10);
+  const desc = new Map();
+  for (const o of Object.values(O.o || {})) if (o.d && o.f >= hoy && (!o.i || o.i <= hoy)) for (const id of o.v) desc.set(id, Math.max(desc.get(id) || 0, o.d));
+  const f = this.ge;
+  const eur = (ge) => (ge * f.eur) / 1000;
+  const vs = D.vehiculos.filter((v) => v.oro && !v.oc && (f.cat === "todas" || v.c === f.cat) && (!f.q || v._q.includes(f.q)))
+    .sort((a, b) => (desc.has(b.id) - desc.has(a.id)) || b.oro - a.oro).slice(0, 120);
+  cont.innerHTML = `<p class="nov-nota">${t("ge.sub")}</p>
+    <div class="her-fila"><label class="her-campo"><span>${t("ge.eur")}</span><input type="number" min="0.1" step="0.1" value="${f.eur}" data-hc="ge.eur"></label>
+      <label class="her-campo ancho"><span>${t("veh.buscar")}</span><input type="search" value="${esc(f.raw || "")}" data-her-q="ge" placeholder="${esc(t("veh.buscar"))}"></label></div>
+    <div class="chips">${chipsSel([["todas", t("lu.todas")], ...CATS_HER.map(([k, x]) => [k, t(x)])], f.cat, 'data-hk="ge.cat" data-hv')}</div>
+    <div class="her-tabla">${vs.map((v, i) => {
+      const d = desc.get(v.id) || 0, ge = Math.round(v.oro * (1 - d / 100));
+      return `<button class="her-v" style="--i:${i % 20}" data-veh="${esc(v.id)}" data-o="${v.o}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span class="her-n"><b>${esc(v.n)}</b><small>${bandera(v.p)}BR ${brTxt(v.br[1])}${v.o === "evento" ? ` · ${t("obt.evento")}` : ""}</small></span>
+        <span class="her-dato"><b>${num(ge)}</b><small>GE${d ? ` <s>${num(v.oro)}</s>` : ""}</small></span><span class="her-dato"><b>${num(Math.round(eur(ge) * 100) / 100)} €</b><small>${d ? `−${d} %` : t("ge.aprox")}</small></span></button>`;
+    }).join("")}</div>
+    <p class="pen-nota">${t("ge.nota")}</p>`;
+};
+/* Partida rápida: lineup con los vehículos de mejor puntuación */
+Her.pintarPr = async function (cont) {
+  await Rank.calcularTodos();
+  const f = this.pr;
+  const modos = Object.keys(D.lineups?.modos || {});
+  if (!modos.includes(f.modo)) f.modo = modos[0];
+  const md = D.lineups.modos[f.modo];
+  const mi = md.i ?? 1;
+  const cats = md.c || ["tierra"];
+  const brDe = (v) => Lu.brEn(v, f.modo, mi);
+  const brs = [...new Set(D.vehiculos.filter((v) => cats.includes(v.c) && v.p === f.nacion && brDe(v) != null).map(brDe))].sort((a, b) => a - b);
+  if (!brs.includes(f.br)) f.br = brs.reduce((a, b) => (Math.abs(b - f.br) < Math.abs(a - f.br) ? b : a), brs[0] ?? 1);
+  const enRango = (v) => !v.oc && !v.id.endsWith("_sm") && v.p === f.nacion && brDe(v) != null && brDe(v) <= f.br + 0.01 && brDe(v) >= f.br - 0.71;
+  const pts = (v) => (v._pt ?? 40) + (brDe(v) - f.br) * 8 + (((f.semilla || 0) * 37 + v.id.length * 13) % 10) * (f.semilla ? 1 : 0);
+  const principal = cats[0];
+  const vistos = new Set();
+  const uno = (v) => !vistos.has(v.n) && vistos.add(v.n);
+  const base = D.vehiculos.filter((v) => v.c === principal && enRango(v)).sort((a, b) => pts(b) - pts(a)).filter(uno);
+  const items = [];
+  if (principal === "tierra") {
+    const aa = (v) => v.st.some((x) => /antia|anti-air|spaa/i.test(x));
+    base.filter((v) => !aa(v)).slice(0, 4).forEach((v) => items.push({ id: v.id, rol: "principal" }));
+    const spaa = base.find(aa); if (spaa) items.push({ id: spaa.id, rol: "antiaereo" });
+    if (cats.includes("aviacion")) { const av = D.vehiculos.filter((v) => v.c === "aviacion" && enRango(v)).sort((a, b) => pts(b) - pts(a))[0]; if (av) items.push({ id: av.id, rol: "aire" }); }
+  } else base.slice(0, 5).forEach((v) => items.push({ id: v.id, rol: "principal" }));
+  cont.innerHTML = `<p class="nov-nota">${t("pr.sub")}</p>
+    <div class="her-fila">
+      <label class="her-campo"><span>${t("pr.modo")}</span><select data-hc="pr.modo">${modos.map((k) => `<option value="${k}" ${k === f.modo ? "selected" : ""}>${esc(modoNombre(k))}</option>`).join("")}</select></label>
+      <label class="her-campo"><span>${t("f.nacion")}</span><select data-hc="pr.nacion">${PAISES.map((p) => `<option value="${p}" ${p === f.nacion ? "selected" : ""}>${esc(nacion(p))}</option>`).join("")}</select></label>
+      <label class="her-campo"><span>BR</span><select data-hc="pr.br">${brs.map((b) => `<option value="${b}" ${b === f.br ? "selected" : ""}>${brTxt(b)}</option>`).join("")}</select></label>
+    </div>
+    ${items.length ? `<article class="lineup pr-lineup">${Lu.cabeceraTres(items, f.modo)}<div class="lineup-vehiculos">${items.map((x, j) => Lu.tarjetaVeh(x, f.modo, null, j)).join("")}</div>
+      <div class="lineup-pie"><button class="boton" data-hk="pr.otra"><svg><use href="#i-dado"/></svg>${t("pr.otra")}</button><button class="boton" data-compartir="lineup" data-valor="${esc(f.modo)}/${esc(items.map((x) => x.id).join(","))}"><svg><use href="#i-compartir"/></svg>${t("comp.boton")}</button></div></article>` : `<div class="vacio"><p>${t("sim.vacio")}</p></div>`}
+    <p class="pen-nota">${t("pr.nota")}</p>`;
+};
+/* Mapas */
+Her.pintarMapas = async function (cont) {
+  if (!this.datosMapas) {
+    cont.innerHTML = `<div class="esqueleto" style="height:260px;border-radius:16px"></div>`;
+    this.datosMapas = await cargarJSON("datos/mapas.json").catch(() => ({ mapas: [] }));
+  }
+  const f = this.mapas;
+  const todos = this.datosMapas.mapas || [];
+  const lista = todos.filter((m) => m.c === f.cat && (!f.q || norm(m.es + " " + m.en + " " + m.id).includes(f.q)));
+  const nom = (x) => (L === "es" ? x.es : x.en);
+  cont.innerHTML = `<p class="nov-nota">${t("mapas.sub")}</p>
+    <div class="her-fila"><div class="chips">${chipsSel([["tierra", t("cat.tierra")], ["aire", t("sim.aire").split(" ")[0]], ["naval", t("nov.cat.naval")]].map(([k, x]) => [k, `${x} <span class="n">${todos.filter((m) => m.c === k).length}</span>`]), f.cat, 'data-hk="mapas.cat" data-hv')}</div>
+      <label class="her-campo ancho"><span>${t("mapas.buscar")}</span><input type="search" value="${esc(f.raw || "")}" data-her-q="mapas" placeholder="${esc(t("mapas.buscar"))}"></label></div>
+    <div class="mapas">${lista.map((m, i) => `<article class="mapa revela" style="--i:${i % 12}">
+      <div class="mapa-img ${m.img ? "" : "sin"}">${m.img ? `<img src="${esc(m.img)}" alt="" loading="lazy">` : `<svg><use href="#${m.c === "aire" ? "i-misil" : m.c === "naval" ? "i-barco" : "i-tanque"}"/></svg>`}<b>${esc(nom(m))}</b></div>
+      <ul class="mapa-modos">${m.modos.map((x) => `<li><span>${esc(nom(x))}${x.n > 1 ? ` <small>×${x.n}</small>` : ""}</span><span class="mapa-b">${x.b.map((b) => `<i>${b}</i>`).join("")}</span></li>`).join("")}</ul>
+    </article>`).join("") || `<div class="vacio"><p>${t("sim.vacio")}</p></div>`}</div>
+    <p class="pen-nota">${t("mapas.nota")}</p>`;
+};
+
+/* ====================================================================== */
+/* RESUMEN DE LA SEMANA                                                   */
+/* ====================================================================== */
+async function abrirResumen() {
+  abrirModal(`<div class="resumen"><h2>${t("res.titulo")}</h2><div class="esqueleto" style="height:300px;border-radius:14px"></div></div>`, { hash: "#resumen" });
+  const [H, O] = await Promise.all([cargarHistorial(), cargarOfertas()]);
+  if (location.hash !== "#resumen") return;
+  const hace = (d) => new Date(Date.now() - d * 86400000).toISOString().slice(0, 10);
+  const desde = hace(7), hoy = hace(0), en7 = new Date(Date.now() + 7 * 86400000).toISOString();
+  const noticias = D.noticias.filter((n) => n.fecha >= desde);
+  const cambios = [], nuevos = [];
+  for (const [id, pts] of Object.entries(H.v || {})) {
+    const v = D.porId.get(id);
+    if (!v || v.oc) continue;
+    pts.forEach((p, i) => { if (p[0] >= desde && p[0] !== H.desde) (i ? cambios : nuevos).push({ v, p, ant: pts[i - 1] }); });
+  }
+  const ofertas = Object.entries(O.o || {}).filter(([, o]) => (o.i || o.f) >= desde && o.f >= hoy);
+  const acaban = (Nov.eventos?.eventos || []).filter((e) => e.fin > new Date().toISOString() && e.fin <= en7);
+  const pend = (Nov.previstos?.filas || []).filter((f) => f.id && Nov.estadoPrevisto(f) === "pendiente").length;
+  const bloque = (tit, n, cuerpo, enlace) => `<section class="res-bloque"><div class="res-cab"><h3>${tit}</h3><b>${n}</b>${enlace ? `<a href="${enlace}" class="enlace">${t("res.ver")}</a>` : ""}</div>${cuerpo}</section>`;
+  const veh = (v, extra) => `<button class="chip" data-veh="${esc(v.id)}">${bandera(v.p)}${esc(v.n)}${extra ? ` <span class="n">${extra}</span>` : ""}</button>`;
+  $("#modal-contenido").innerHTML = `<div class="resumen"><h2>${t("res.titulo")}</h2><p class="meta">${t("res.sub", { a: fechaCorta(desde), b: fechaCorta(hoy) })}</p>
+    <div class="res-rejilla">
+      ${bloque(t("res.noticias"), noticias.length, `<ul class="res-lista">${noticias.slice(0, 6).map((n) => `<li><button class="enlace" data-noticia="${esc(n.id)}">${esc(tituloN(n))}</button></li>`).join("")}</ul>`, "#noticias")}
+      ${bloque(t("res.acaban"), acaban.length, acaban.length ? `<ul class="res-lista">${acaban.map((e) => `<li><button class="enlace" data-noticia="${esc(e.id)}">${esc(titEvento(e))}</button> <small data-hasta="${new Date(e.fin).getTime()}">${cuentaAtras(new Date(e.fin).getTime())}</small></li>`).join("")}</ul>` : `<p class="nov-nota">${t("res.nada")}</p>`, "#proximos/eventos")}
+      ${bloque(t("res.ofertas"), ofertas.length, ofertas.length ? `<div class="chips compactos">${ofertas.flatMap(([, o]) => o.v.map((id) => D.porId.get(id)).filter(Boolean).map((v) => veh(v, o.d ? `−${o.d} %` : ""))).slice(0, 14).join("")}</div>` : `<p class="nov-nota">${t("res.nada")}</p>`, "#proximos/eventos")}
+      ${bloque(t("res.cambios"), cambios.length, cambios.length ? `<div class="chips compactos">${cambios.slice(0, 20).map(({ v, p, ant }) => veh(v, `${brTxt(ant[2])}→${brTxt(p[2])}`)).join("")}</div>` : `<p class="nov-nota">${t("res.nada")}</p>`, "#proximos/parches")}
+      ${bloque(t("res.nuevos"), nuevos.length, nuevos.length ? `<div class="chips compactos">${nuevos.slice(0, 20).map(({ v }) => veh(v, brTxt(v.br[1]))).join("")}</div>` : `<p class="nov-nota">${t("res.nada")}</p>`, "#proximos/parches")}
+      ${bloque(t("res.previstos"), pend, `<p class="nov-nota">${pend ? t("res.previstos.si", { n: pend }) : t("prev.todos_aplicados")}</p>`, "#proximos/previstos")}
+    </div></div>`;
+  revelar(modal);
+}
+
+/* ====================================================================== */
 /* Búsqueda global (Ctrl+K)                                               */
 /* ====================================================================== */
 const paleta = $("#paleta");
@@ -2879,6 +3194,7 @@ function repintarTodo() {
   if (Veh.montado) { Veh.pintarSegmentos(); Veh.pintarFiltros(); Veh.aplicar(true); }
   if (D.proximos) pintarProximos();
   if (Nov.listo) Nov.mostrar();
+  if (Her.montado) Her.mostrar();
   pintarFechasBR();
   if (Sim.montado) Sim.pintar();
   if (Arm.montado && Arm.idx) Arm.pintar();
@@ -2900,6 +3216,7 @@ $("#cambiar-idioma").addEventListener("click", () => {
       else if (Gen.abierto) abrirGenerador();
       else if (h.startsWith("#comparar/")) abrirComparador();
       else if (h.startsWith("#estado")) abrirEstado();
+      else if (h.startsWith("#resumen")) abrirResumen();
       else if (h.startsWith("#lineup/")) abrirLineupCompartida(decodeURIComponent(h.slice(8)));
     }
     repintarTodo();
@@ -2949,4 +3266,5 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
   if (vistaActual === "lineups") Lu.iniciar();
   if (vistaActual === "simulador") Sim.iniciar();
   if (vistaActual === "armamento") Arm.iniciar();
+  if (vistaActual === "herramientas") Her.iniciar();
 })();

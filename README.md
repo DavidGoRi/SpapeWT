@@ -19,6 +19,9 @@ Web personal de War Thunder, en **español o inglés** (botón ES/EN arriba), co
   - datos de vuelo (aviones), movilidad (tanques) y velocidad y desplazamiento (barcos), también en el comparador.
   - El duelo de penetración permite elegir el **ángulo** del blindaje.
   - La lista de vehículos también se puede ordenar por rentabilidad o por puntuación.
+- **En la ficha, además**: **guía rápida** con sus puntos fuertes y débiles (calculada con sus datos), **recarga** (tripulación experta y sin entrenar), cadencia, **giro de torreta** y **depresión del cañón**, y **trayectoria** de cada proyectil (caída, tiempo de vuelo y milésimas a cada distancia, con la resistencia del aire del juego).
+- **Herramientas**: planificador de investigación con varios objetivos, vehículos para **farmear RP**, vehículos de **escuadrón** con su puntuación, precios en **Golden Eagles y euros** (con el descuento de las ofertas), **partida rápida** (lineup con los mejor puntuados para tu nación y BR) y **mapas** del juego con sus modos y en qué tipos de batalla salen.
+- **Resumen de la semana** (botón en Noticias): noticias, eventos que terminan, ofertas, cambios de BR, vehículos nuevos y BR previstos pendientes.
 - **Comparar munición**: hasta 4 proyectiles en una gráfica de penetración por distancia (desde el apartado Armamento).
 - **Calendario de eventos** con barras en el tiempo y botón para añadir cada evento (o todos) al calendario del móvil o del PC (archivo .ics, con aviso el día antes).
 - **Buscador global (Ctrl+K)**: vehículos, noticias, apartados, munición y armas, lineups y eventos.
@@ -41,6 +44,7 @@ Las noticias se actualizan solas cada 15 minutos y los vehículos y sus BR **una
 | `armamento.py` | Saca el armamento de los 3342 vehículos de sus archivos de modelo del datamine (con caché por archivo: solo baja los que cambian) y traduce los nombres con el archivo de idiomas del juego. También saca la movilidad de los tanques y escribe `armamento/<0-63>.json` (trozos para la ficha) y `resumen.json` (datos clave para puntuar). |
 | `wiki.py` | Lee de la wiki oficial la penetración de cada proyectil y las estadísticas e iconos de bombas, cohetes y misiles. Solo baja el mínimo de páginas que cubre todas las armas, despacio y con caché de 30 días. |
 | `novedades.py` | Historial de ofertas (`docs/datos/ofertas.json`; `--historial-ofertas N` lo rellena leyendo N páginas antiguas de noticias). Eventos y ofertas con fecha de fin (de los artículos ya descargados) y BR previstos: busca el último anuncio en el foro oficial y lee la tabla de Google que enlaza, como mucho cada 6 h. |
+| `mapas.py` | Mapas de tierra, aire y naval con sus modos (lista de misiones del datamine y nombres del archivo de idiomas del juego). Se rehace cada semana con los vehículos. |
 | `historial.py` | Historial de BR: `--reconstruir` lee versiones antiguas del datamine; cada semana se anotan los cambios nuevos. |
 | `lineups_auto.py` | Genera cientos de lineups por modo con reglas (1.0 de BR, variedad de tipos, antiaéreo y apoyo aéreo en tierra). Se rehacen cuando cambian los vehículos. |
 | `lineups_fuente.py` | Lineups recomendadas escritas con nombres; las convierte a IDs del juego y avisa si alguna deja de existir. |

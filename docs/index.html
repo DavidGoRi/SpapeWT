@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=20261202n">
+<link rel="stylesheet" href="estilos.css?v=20261202o">
 <script>
   // Tema e idioma antes de pintar para que no parpadee
   (function () {
@@ -38,12 +38,13 @@
   </a>
   <nav class="nav" aria-label="Apartados">
     <span class="nav-indicador" aria-hidden="true"></span>
-    <a href="#noticias" data-vista="noticias"><svg><use href="#i-noticias"/></svg><span data-i18n="nav.noticias">Noticias</span></a>
-    <a href="#vehiculos" data-vista="vehiculos"><svg><use href="#i-tanque"/></svg><span data-i18n="nav.vehiculos">Vehículos</span></a>
-    <a href="#armamento" data-vista="armamento"><svg><use href="#i-misil"/></svg><span data-i18n="nav.armamento">Armamento</span></a>
-    <a href="#proximos" data-vista="proximos"><svg><use href="#i-radar"/></svg><span data-i18n="nav.proximos">Novedades</span></a>
-    <a href="#lineups" data-vista="lineups"><svg><use href="#i-capas"/></svg><span data-i18n="nav.lineups">Lineups</span></a>
-    <a href="#simulador" data-vista="simulador"><svg><use href="#i-sim"/></svg><span data-i18n="nav.simulador">Simulador</span></a>
+    <a href="#noticias" data-vista="noticias" data-i18n-title="nav.noticias" data-i18n-aria="nav.noticias"><svg><use href="#i-noticias"/></svg><span data-i18n="nav.noticias">Noticias</span></a>
+    <a href="#vehiculos" data-vista="vehiculos" data-i18n-title="nav.vehiculos" data-i18n-aria="nav.vehiculos"><svg><use href="#i-tanque"/></svg><span data-i18n="nav.vehiculos">Vehículos</span></a>
+    <a href="#armamento" data-vista="armamento" data-i18n-title="nav.armamento" data-i18n-aria="nav.armamento"><svg><use href="#i-misil"/></svg><span data-i18n="nav.armamento">Armamento</span></a>
+    <a href="#proximos" data-vista="proximos" data-i18n-title="nav.proximos" data-i18n-aria="nav.proximos"><svg><use href="#i-radar"/></svg><span data-i18n="nav.proximos">Novedades</span></a>
+    <a href="#lineups" data-vista="lineups" data-i18n-title="nav.lineups" data-i18n-aria="nav.lineups"><svg><use href="#i-capas"/></svg><span data-i18n="nav.lineups">Lineups</span></a>
+    <a href="#simulador" data-vista="simulador" data-i18n-title="nav.simulador" data-i18n-aria="nav.simulador"><svg><use href="#i-sim"/></svg><span data-i18n="nav.simulador">Simulador</span></a>
+    <a href="#herramientas" data-vista="herramientas" data-i18n-title="nav.herramientas" data-i18n-aria="nav.herramientas"><svg><use href="#i-herramienta"/></svg><span data-i18n="nav.herramientas">Herramientas</span></a>
   </nav>
   <div class="barra-acciones">
     <button class="boton-icono" id="abrir-busqueda" data-i18n-title="buscar.titulo" title="Buscar (Ctrl+K)" aria-label="Buscar"><svg><use href="#i-lupa"/></svg><kbd>Ctrl K</kbd></button>
@@ -63,6 +64,7 @@
         <p class="sub"><span class="punto-vivo"></span> <span data-i18n="not.sub1">Traducidas al español desde</span> <a href="https://warthunder.com/en/news/" target="_blank" rel="noopener">warthunder.com</a> · <span id="noticias-hora">…</span></p>
       </div>
       <div class="noticias-acciones">
+        <a class="boton primario" href="#resumen"><svg><use href="#i-chispa"/></svg><span data-i18n="res.boton">Resumen de la semana</span></a>
         <button class="boton" id="avisos-boton"><svg><use href="#i-campana"/></svg><span data-i18n="av.activar">Avisarme</span></button>
         <button class="boton" id="instalar-boton" hidden><svg><use href="#i-descargar"/></svg><span data-i18n="av.instalar">Instalar app</span></button>
       </div>
@@ -228,6 +230,18 @@
     <div class="centinela" id="arm-centinela"></div>
   </section>
 
+  <!-- HERRAMIENTAS -->
+  <section class="vista" id="vista-herramientas" data-vista="herramientas" hidden>
+    <div class="cabecera">
+      <div>
+        <h1 data-i18n="nav.herramientas">Herramientas</h1>
+        <p class="sub" data-i18n="her.sub">Planificador de investigación, farmeo de RP, escuadrón, precios en Golden Eagles, partida rápida y mapas.</p>
+      </div>
+    </div>
+    <div class="segmentos" id="her-seg" role="tablist"></div>
+    <div id="her-cont"></div>
+  </section>
+
   <!-- SIMULADOR -->
   <section class="vista" id="vista-simulador" data-vista="simulador" hidden>
     <div class="cabecera">
@@ -304,11 +318,12 @@
     <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-compartir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></g></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-herramienta" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.4-.4-2.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-dado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/></g><g fill="currentColor"><circle cx="9" cy="9" r="1.4"/><circle cx="15" cy="15" r="1.4"/><circle cx="15" cy="9" r="1.4"/><circle cx="9" cy="15" r="1.4"/></g></symbol>
   </defs>
 </svg>
 
-<script type="module" src="app.js?v=20261202n"></script>
+<script type="module" src="app.js?v=20261202o"></script>
 <!-- kofi-float: botón flotante de donaciones -->
 <a id="kofi-float" href="https://ko-fi.com/davidgmri" target="_blank" rel="noopener" translate="no" title="Apoya mi trabajo con una donación en Ko-fi" aria-label="Apoya mi trabajo con una donación en Ko-fi"><span aria-hidden="true">☕</span> <span class="kofi-t">Donar en Ko-fi</span></a>
 <script>(function(){var a=document.getElementById("kofi-float");if(!a)return;var t=a.querySelector(".kofi-t"),h=document.documentElement;function f(){var en=/^en/i.test(h.lang||"");t.textContent=en?"Donate on Ko-fi":"Donar en Ko-fi";var d=en?"Support my work with a donation on Ko-fi":"Apoya mi trabajo con una donación en Ko-fi";a.title=d;a.setAttribute("aria-label",d)}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]})})();</script>
