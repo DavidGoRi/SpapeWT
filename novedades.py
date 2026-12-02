@@ -67,12 +67,19 @@ def leer_json(ruta, defecto=None):
         return defecto
 
 
-def guardar(ruta, datos):
+def guardar(ruta, datos, max_horas=None):
     """Escribe solo si cambia algo aparte de 'actualizado'. Devuelve True si escribió."""
     viejo = leer_json(ruta)
     if viejo is not None:
         q = lambda d: {k: v for k, v in d.items() if k not in ("actualizado", "comprobado")}
-        if q(viejo) == q(datos):
+        reciente = True
+        if max_horas:  # reescribe igualmente si la última comprobación guardada es antigua
+            try:
+                t = dt.datetime.strptime(viejo.get("comprobado", ""), "%Y-%m-%dT%H:%M:%SZ")
+                reciente = (dt.datetime.utcnow() - t).total_seconds() < max_horas * 3600
+            except ValueError:
+                reciente = False
+        if q(viejo) == q(datos) and reciente:
             return False
     tmp = ruta + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
@@ -275,7 +282,7 @@ def previstos(vehiculos, forzar=False):
             t = dt.datetime.strptime(viejo.get("actualizado", ""), "%Y-%m-%dT%H:%M:%SZ")
             if (ahora - t).total_seconds() < 24 * 3600:
                 viejo["comprobado"] = ahora.strftime("%Y-%m-%dT%H:%M:%SZ")
-                guardar(ruta, viejo)
+                guardar(ruta, viejo, max_horas=HORAS_PREVISTOS - 0.5)
                 return viejo
         except ValueError:
             pass
@@ -318,7 +325,7 @@ def previstos(vehiculos, forzar=False):
         "hoja": base + "/pubhtml", "resumen": resumen[:600],
         "filas": filas, "notas": notas,
     }
-    guardar(os.path.join(DATOS, "previstos.json"), datos)
+    guardar(os.path.join(DATOS, "previstos.json"), datos, max_horas=HORAS_PREVISTOS - 0.5)
     log(f"  BR previstos: «{datos['titulo']}» · {len(filas)} cambios ({sin} sin emparejar) y {len(notas)} notas")
     return datos
 

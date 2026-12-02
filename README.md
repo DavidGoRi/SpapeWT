@@ -4,8 +4,19 @@ Web personal de War Thunder, en **español o inglés** (botón ES/EN arriba), co
 
 - **Noticias** de [warthunder.com/en/news](https://warthunder.com/en/news/) (salen antes en inglés): en español se muestran **traducidas automáticamente**, con el artículo completo dentro de la web y un botón para ver el original, filtros por categoría, búsqueda y aviso cuando sale una noticia nueva.
 - **Vehículos**: los ~3000 vehículos del juego por apartado (tierra, aviación, helicópteros, flota costera y de altura) con sus **tres BR (AB / RB / SB)** a la vista, el BR distinto en batallas de tierra y navales de los aviones que lo tienen, el **BR según el armamento** (armas que suben el BR si las llevas a la batalla) y aviso de los BR que han cambiado, y filtros por nación, BR, rango, tipo, cómo se consigue (árbol, premium, escuadrón, evento), características (APS, VTOL…), recientes, favoritos y subárboles. Ficha con BR, precios, reparación, multiplicadores, blindaje, **armamento** (armas montadas con todos sus proyectiles y cintas, su imagen y su **penetración** a 6 distancias, bombas, cohetes y misiles con imagen y estadísticas, cargas disponibles y armas que se pueden montar en cada soporte) y vehículos parecidos.
-- **Próximos**: los vehículos anunciados en los dev blogs que todavía no están en el juego (se detectan solos).
+- **Novedades**, en cuatro pestañas:
+  - **Próximos vehículos**: los anunciados en los dev blogs que todavía no están en el juego (se detectan solos).
+  - **Notas de parche**: vehículos nuevos y cambios de BR de cada versión del juego, sacados comparando el datamine.
+  - **Eventos y tienda**: eventos y ofertas activos con cuenta atrás, y los vehículos que **se van pronto**. Las fechas se leen de las noticias oficiales.
+  - **BR previstos**: los cambios de BR que anuncia Gaijin en el foro, marcados como pendientes o ya aplicados. También se avisan en la ficha.
 - **Herramientas de vehículos**: comparador de hasta 3 vehículos lado a lado, árbol tecnológico visual por nación y categoría, calculadora de investigación (RP y SL que faltan por la columna del árbol), historial de BR con gráfica (reconstruido desde mayo de 2025 con el datamine y ampliado cada semana) y filtro por munición o arma que lleva («APFSDS», «Hellfire», «Sidewinder»…).
+- **En la ficha de cada vehículo**:
+  - **duelo de penetración** contra cualquier tanque a 6 distancias (en los dos sentidos, con valores nominales);
+  - **economía por batalla** (SL netos según multiplicador y reparación, ajustable, con los más rentables a su BR);
+  - **puesto a su BR** en tanques (puntuación objetiva con penetración, blindaje frontal y velocidad del proyectil).
+  - La lista de vehículos también se puede ordenar por rentabilidad o por puntuación.
+- **Compartir**: enlaces directos a una ficha, una comparación, una lineup o una búsqueda con filtros, y botón para descargar una **imagen** de un vehículo o de una comparación para redes.
+- **Estado de los datos** (enlace en el pie): cuándo se actualizó cada fuente, si algo ha fallado y las últimas ejecuciones de GitHub Actions.
 - **App instalable y avisos**: se puede instalar en el móvil o el PC, funciona sin conexión con los últimos datos y puede avisar con notificaciones cuando sale una noticia o se anuncia un vehículo.
 - **Armamento**: catálogo de toda la munición y las armas del juego en tres pestañas (tanques, barcos, aviones y helicópteros): proyectiles de cañón con su imagen, tipo, calibre, velocidad, masa, explosivo y penetración a 6 distancias; ametralladoras y cañones automáticos con sus cintas; bombas, cohetes, misiles aire-aire y aire-tierra, torpedos y cañones en góndola con sus estadísticas. Filtros por tipo y nación, búsqueda, orden y la lista de vehículos que usan cada una.
 - **Simulador**: la lineup de tierra SB de BR baja y alta que toca hoy y los próximos 7 días (cambian cada día a las 11:00 UTC), con cuenta atrás y los vehículos de cada equipo; y los brackets de aire SB (EC) de ahora y los siguientes (cambian cada 48 h) con todos los aviones que entran según su BR de simulador. La lista de vehículos de cada lineup de tierra la mantiene la comunidad de [WTLineup](https://solawk.github.io/wtlineup/) y la web la lee de allí.
@@ -21,6 +32,7 @@ Las noticias se actualizan solas cada 15 minutos y los vehículos y sus BR **una
 | `traductor.py` | Traduce al español cada noticia nueva (título, resumen y artículo) con el traductor gratuito de Google, sin clave. Protege los nombres de los vehículos y guarda una caché en `traducciones.json`. |
 | `armamento.py` | Saca el armamento de los 3342 vehículos de sus archivos de modelo del datamine (con caché por archivo: solo baja los que cambian) y traduce los nombres con el archivo de idiomas del juego. |
 | `wiki.py` | Lee de la wiki oficial la penetración de cada proyectil y las estadísticas e iconos de bombas, cohetes y misiles. Solo baja el mínimo de páginas que cubre todas las armas, despacio y con caché de 30 días. |
+| `novedades.py` | Eventos y ofertas con fecha de fin (de los artículos ya descargados) y BR previstos: busca el último anuncio en el foro oficial y lee la tabla de Google que enlaza, como mucho cada 6 h. |
 | `historial.py` | Historial de BR: `--reconstruir` lee versiones antiguas del datamine; cada semana se anotan los cambios nuevos. |
 | `lineups_auto.py` | Genera cientos de lineups por modo con reglas (1.0 de BR, variedad de tipos, antiaéreo y apoyo aéreo en tierra). Se rehacen cuando cambian los vehículos. |
 | `lineups_fuente.py` | Lineups recomendadas escritas con nombres; las convierte a IDs del juego y avisa si alguna deja de existir. |
