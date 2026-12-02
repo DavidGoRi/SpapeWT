@@ -29,8 +29,8 @@ RAW = f"https://raw.githubusercontent.com/{REPO}/master/"
 UA = "Mozilla/5.0 (SpapeWT; uso personal)"
 MODOS_AIRE = {"arcade": "AB", "historical": "RB", "simulator": "SB"}
 PLANTILLA = {"arcade": "AB", "realistic": "RB", "hardcore": "SB"}
-# Modos que no se muestran (Columna / convoy)
-QUITAR = re.compile(r"^g?n?cnv")
+# Modos que no se muestran: Columna / convoy y Ruptura (el usuario los pidió fuera)
+QUITAR = re.compile(r"^(g?n?cnv|bto)")
 CACHE = os.path.join(RAIZ, "cache_mapas.json")
 IMAGENES = os.path.join(DATOS, "mapas")
 VERSION_GEO = 7
@@ -283,7 +283,7 @@ def generar():
                 if a.startswith("template_") or not a.startswith(carpeta):
                     continue
                 cod = re.sub(r"^\d+_", "", a[len(carpeta):].lstrip("_"))
-                if not cod or not re.fullmatch(r"[a-z]+\d*[ab]?", cod) or re.match(r"g?n?cnv", cod):  # Columna/convoy: no es un modo de las batallas normales
+                if not cod or not re.fullmatch(r"[a-z]+\d*[ab]?", cod) or QUITAR.match(cod):  # Columna/convoy y Ruptura: no se muestran
                     continue
                 k, en, es = nombre_modo(cod, lang)
                 md = m["modos"].setdefault(k, {"en": en, "es": es, "b": set(), "n": 0})
@@ -310,7 +310,7 @@ def generar():
                 if a.startswith("template_") or not a.startswith(carpeta):
                     continue
                 cod = re.sub(r"^\d+_", "", a[len(carpeta):].lstrip("_"))
-                if not cod or not re.fullmatch(r"[a-z]+\d*[ab]?", cod) or re.match(r"g?n?cnv", cod):  # Columna/convoy: no es un modo de las batallas normales
+                if not cod or not re.fullmatch(r"[a-z]+\d*[ab]?", cod) or QUITAR.match(cod):  # Columna/convoy y Ruptura: no se muestran
                     continue
                 plant = []
                 for q in archivos:
