@@ -972,12 +972,14 @@ def resumen(datos, vehiculos, arboles, cache):
     for v in vehiculos:
         r = datos["v"].get(v["id"]) or {}
         pen = vel = None
-        for a in r.get("a", []):
+        for a in r.get("a", []):  # la mayor penetración de todas sus armas (cañón, misiles…)
             ops = [op for op in (a[3] if len(a) > 3 else []) if len(op) > 2 and op[2] and op[2][0] is not None]
             if ops:
-                pen = max(op[2][0] for op in ops)
-                vel = max((b[4] or 0) for op in ops for b in op[1]) or None
-                break
+                p = max(op[2][0] for op in ops)
+                if vel is None:  # velocidad del proyectil del arma principal
+                    vel = max((b[4] or 0) for op in ops for b in op[1]) or None
+                if pen is None or p > pen:
+                    pen = p
         info = arboles[CARPETAS[v["c"]]].get(v["id"].lower())
         modelo = (cache.get(info[0], {}).get("datos", {}) if info else {}) or {}
         m = modelo.get("m") if v["c"] == "tierra" else None

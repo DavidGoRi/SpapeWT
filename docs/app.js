@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261202o";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202o";
+import * as SIM from "./simulador.js?v=20261202p";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202p";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -216,8 +216,8 @@ function irA() {
   const [vista, param] = decodeURIComponent(location.hash.slice(1)).split("/");
   const ruta = decodeURIComponent(location.hash.slice(1));
   const resto = ruta.slice(vista.length + 1);
-  const ENMODAL = ["noticia", "vehiculo", "comparar", "lineup", "estado", "resumen"];
-  const v = VISTAS.includes(vista) ? vista : vista === "noticia" ? "noticias" : vista === "vehiculo" || vista === "comparar" ? "vehiculos" : vista === "lineup" ? "lineups" : vista === "estado" || vista === "resumen" ? vistaActual || "noticias" : "noticias";
+  const ENMODAL = ["noticia", "vehiculo", "comparar", "lineup", "estado", "resumen", "mapa"];
+  const v = VISTAS.includes(vista) ? vista : vista === "noticia" ? "noticias" : vista === "vehiculo" || vista === "comparar" ? "vehiculos" : vista === "lineup" ? "lineups" : vista === "estado" || vista === "resumen" ? vistaActual || "noticias" : vista === "mapa" ? vistaActual || "herramientas" : "noticias";
   if (modal.open && !ENMODAL.includes(vista)) { hashAntesModal = null; cerrarModal(); }
   if (v !== vistaActual) {
     vistaActual = v;
@@ -244,6 +244,7 @@ function irA() {
   if (vista === "lineup" && resto) Veh.esperar().then(esperarLineups).then(() => abrirLineupCompartida(resto));
   if (vista === "estado") abrirEstado();
   if (vista === "resumen") Veh.esperar().then(() => abrirResumen());
+  if (vista === "mapa" && resto) { const [c, id] = resto.split("/"); abrirMapa(c, id, false); }
   if (vista === "vehiculos" && resto) Veh.esperar().then(() => {
     Veh.f = enlaceAFiltros(resto);
     if (Veh.montado) Veh.sincronizar(); else Veh.iniciar();
@@ -2138,12 +2139,38 @@ Rank.preparar = async function () {
   for (const v of D.vehiculos) if (METRICAS[v.c]) this.datos.set(v.id, this.datosDe(v));
   this.listo = true;
 };
+/* Tipo de vehículo para comparar: un tanque ligero solo se compara con tanques ligeros, etc. */
+const TIPO_RANK = (v) => {
+  const s = v.st?.[0] || "";
+  if (v.c === "tierra") return /ligero/i.test(s) ? "ligero" : /cazacarros|lanzamisiles/i.test(s) ? "cazacarros" : /antia/i.test(s) ? "aa" : "mbt";
+  if (v.c === "aviacion") return /caza|interceptor/i.test(s) ? "caza" : "ataque";
+  return v.c;
+};
+/* Peso de cada dato según el tipo: en un ligero cuentan más la movilidad y menos el blindaje */
+const PESOS_RANK = {
+  ligero: { pen: 1, arm: 0.4, vel: 0.6, pw: 1.4, vmax: 1.4, recarga: 0.6, torreta: 0.8, depn: 0.5 },
+  mbt: { pen: 1.2, arm: 1.2, vel: 0.8, pw: 1, vmax: 0.7, recarga: 1, torreta: 0.8, depn: 0.8 },
+  cazacarros: { pen: 1.5, arm: 0.6, vel: 1, pw: 0.8, vmax: 0.7, recarga: 1, torreta: 0.5, depn: 0.8 },
+  aa: { pen: 0.3, arm: 0.3, vel: 1, pw: 1, vmax: 1, recarga: 0.3, torreta: 1.5, depn: 0.3 },
+  caza: { vmax: 1.2, giro: 1.2, trepa: 1.2, alabeo: 0.8 },
+  ataque: { vmax: 1, giro: 0.6, trepa: 0.8, alabeo: 0.6 },
+};
 Rank.grupo = function (v, m) {
-  return D.vehiculos.filter((x) => x.c === v.c && !x.oc && !x.id.endsWith("_sm") && x.br[m] != null && v.br[m] != null && Math.abs(x.br[m] - v.br[m]) <= 0.31);
+  const base = D.vehiculos.filter((x) => x.c === v.c && !x.oc && !x.id.endsWith("_sm") && x.br[m] != null && v.br[m] != null);
+  const tipo = TIPO_RANK(v);
+  const mismo = base.filter((x) => TIPO_RANK(x) === tipo);
+  let g = mismo.filter((x) => Math.abs(x.br[m] - v.br[m]) <= 0.31);
+  if (g.length < 8) g = mismo.filter((x) => Math.abs(x.br[m] - v.br[m]) <= 0.71);
+  if (g.length < 5) { g = base.filter((x) => Math.abs(x.br[m] - v.br[m]) <= 0.31); g.tipo = "mezcla"; } else g.tipo = tipo;
+  return g;
 };
 /* Percentil de cada dato entre los vehículos de BR parecido (±0.3) y media de todos */
-Rank.puntuar = function (grupo) {
-  const mets = METRICAS[grupo[0]?.c] || [];
+Rank.puntuar = function (grupo, ref) {
+  ref = ref || grupo[0];
+  const mets = METRICAS[ref?.c] || [];
+  const pesos = { ...(PESOS_RANK[grupo.tipo === "mezcla" ? "" : TIPO_RANK(ref)] || {}) };
+  // Por encima de 8.0 el blindaje compuesto no sale en el dato nominal: cuenta menos
+  if (ref?.c === "tierra" && (ref.br[1] ?? 0) >= 8 && pesos.arm) pesos.arm = Math.min(pesos.arm, 0.4);
   const fs = {};
   for (const [k, , dir] of mets) {
     const vals = grupo.map((x) => this.datos.get(x.id)?.[k]).filter((x) => x != null).sort((a, b) => a - b);
@@ -2158,8 +2185,9 @@ Rank.puntuar = function (grupo) {
   for (const x of grupo) {
     const d = this.datos.get(x.id) || {};
     const p = Object.fromEntries(mets.map(([k]) => [k, fs[k](d[k])]));
-    const vs = Object.values(p).filter((y) => y != null);
-    res.set(x.id, { p, total: vs.length >= 2 ? Math.round((vs.reduce((a, b) => a + b, 0) / vs.length) * 100) : null, d });
+    const ks = Object.keys(p).filter((k) => p[k] != null);
+    const suma = ks.reduce((a, k) => a + (pesos[k] ?? 1), 0);
+    res.set(x.id, { p, total: ks.length >= 2 && suma ? Math.round((ks.reduce((a, k) => a + p[k] * (pesos[k] ?? 1), 0) / suma) * 100) : null, d });
   }
   return res;
 };
@@ -2168,7 +2196,7 @@ Rank.calcularTodos = async function () { // puntuación de todos (para ordenar l
   if (this.todos) return;
   for (const v of D.vehiculos) {
     if (!METRICAS[v.c] || v.oc || v.br[1] == null) continue;
-    v._pt = this.puntuar(this.grupo(v, 1)).get(v.id)?.total ?? null;
+    v._pt = this.puntuar(this.grupo(v, 1), v).get(v.id)?.total ?? null;
   }
   this.todos = true;
 };
@@ -2179,7 +2207,7 @@ async function pintarPuesto(v) {
   await Rank.preparar();
   const m = 1;
   const grupo = Rank.grupo(v, m);
-  const pts = Rank.puntuar(grupo);
+  const pts = Rank.puntuar(grupo, v);
   const orden = grupo.filter((x) => pts.get(x.id)?.total != null).sort((a, b) => pts.get(b.id).total - pts.get(a.id).total);
   const yo = pts.get(v.id);
   if (!yo || yo.total == null || orden.length < 3) { cont.innerHTML = ""; return; }
@@ -2201,7 +2229,7 @@ async function pintarPuesto(v) {
   cont.innerHTML = `<h3 class="seccion-titulo">${t("rank.titulo")}</h3>
     <div class="rank">
       <div class="rank-cab"><div class="rank-puesto"><b data-contar="${puesto}">${puesto}</b><small>/ ${orden.length}</small></div>
-        <p>${t("rank.texto", { a: brTxt(lo), b: brTxt(hi), n: orden.length, s: yo.total })}</p></div>
+        <p>${t("rank.texto", { a: brTxt(lo), b: brTxt(hi), n: orden.length, s: yo.total, g: t(`rank.g.${grupo.tipo}`) })}</p></div>
       ${METRICAS[v.c].map(barra).join("")}${extra}
       <div class="mini-lista">${orden.slice(0, 5).map((x, i) => `<button class="mini ${x.id === v.id ? "yo" : ""}" style="--i:${i}" data-veh="${esc(x.id)}"><img src="${imgVehiculo(x.id)}" alt="" loading="lazy"><span>${i + 1}. ${esc(x.n)} <small>${pts.get(x.id).total} ${t("rank.pts")}</small></span></button>`).join("")}</div>
       <p class="pen-nota">${t(v.c === "tierra" ? "rank.nota" : "rank.nota.aire")}</p>
@@ -2682,6 +2710,7 @@ document.addEventListener("click", (e) => {
   if (tipoC === "comparar") compartir(`#comparar/${Cmp.ids.join(",")}`, `${t("cmp.titulo")} · SpapeWT`);
   if (tipoC === "busqueda") compartir(`#vehiculos/${filtrosAEnlace(Veh.f)}`, `${t("nav.vehiculos")} · SpapeWT`);
   if (tipoC === "lineup") compartir(`#lineup/${x}`, `Lineup · SpapeWT`);
+  if (tipoC === "mapa") compartir(`#mapa/${x}`, `${VMapa.m ? (L === "es" ? VMapa.m.es : VMapa.m.en) : t("her.mapas")} · SpapeWT`);
 });
 /* Lineup compartida: modo/ids separados por comas */
 function abrirLineupCompartida(param) {
@@ -2846,7 +2875,7 @@ async function pintarGuia(v) {
   if (!cont) return;
   if (!METRICAS[v.c] || v.br[1] == null) { cont.innerHTML = ""; return; }
   await Rank.preparar();
-  const yo = Rank.puntuar(Rank.grupo(v, 1)).get(v.id);
+  const yo = Rank.puntuar(Rank.grupo(v, 1), v).get(v.id);
   if (!yo) { cont.innerHTML = ""; return; }
   const d = yo.d, p = yo.p;
   const bien = [], mal = [];
@@ -3009,7 +3038,7 @@ Her.pintarEsc = async function (cont) {
   const vs = D.vehiculos.filter((v) => v.o === "escuadron" && !v.oc && (f.cat === "todas" || v.c === f.cat)).sort((a, b) => (a.br[1] ?? 0) - (b.br[1] ?? 0));
   cont.innerHTML = `<p class="nov-nota">${t("esc.sub")}</p>
     <div class="chips">${chipsSel([["todas", t("lu.todas")], ...CATS_HER.map(([k, x]) => [k, t(x)])].filter(([k]) => k === "todas" || D.vehiculos.some((v) => v.o === "escuadron" && v.c === k)), f.cat, 'data-hk="esc.cat" data-hv')}</div>
-    <div class="her-tabla">${vs.map((v, i) => `<button class="her-v" style="--i:${i % 20}" data-veh="${esc(v.id)}" data-o="escuadron"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span class="her-n"><b>${esc(v.n)}</b><small>${bandera(v.p)}${esc(tipo(v.st[0]))} · BR ${brTxt(v.br[1])}</small></span><span class="her-dato"><b>${num(v.rp || 0)}</b><small>SRP</small></span><span class="her-dato">${v._pt != null ? `<b class="${v._pt >= 65 ? "gana" : v._pt <= 35 ? "pierde" : ""}">${v._pt}</b><small>${t("rank.pts")}</small>` : "<b>—</b>"}</span>${v._pt >= 65 ? `<span class="pildora escuadron">${t("esc.merece")}</span>` : ""}</button>`).join("")}</div>
+    <div class="her-tabla">${vs.map((v, i) => `<button class="her-v" style="--i:${i % 20}" data-veh="${esc(v.id)}" data-o="escuadron"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span class="her-n"><b>${esc(v.n)}</b><small>${bandera(v.p)}${esc(tipo(v.st[0]))} · BR ${brTxt(v.br[1])}</small></span><span class="her-dato"><b>${num(v.rp || 0)}</b><small>SRP</small></span><span class="her-dato">${v._pt != null ? `<b class="${v._pt >= 60 ? "gana" : v._pt <= 30 ? "pierde" : ""}">${v._pt}</b><small>${t("rank.pts")}</small>` : "<b>—</b>"}</span>${v._pt >= 60 ? `<span class="pildora escuadron">${t("esc.merece")}</span>` : ""}</button>`).join("")}</div>
     <p class="pen-nota">${t("esc.nota")}</p>`;
 };
 /* Golden Eagles: precio de cada prémium en GE y en euros, con el descuento si está de oferta */
@@ -3072,7 +3101,7 @@ Her.pintarPr = async function (cont) {
 Her.pintarMapas = async function (cont) {
   if (!this.datosMapas) {
     cont.innerHTML = `<div class="esqueleto" style="height:260px;border-radius:16px"></div>`;
-    this.datosMapas = await cargarJSON("datos/mapas.json").catch(() => ({ mapas: [] }));
+    await cargarMapas();
   }
   const f = this.mapas;
   const todos = this.datosMapas.mapas || [];
@@ -3081,8 +3110,8 @@ Her.pintarMapas = async function (cont) {
   cont.innerHTML = `<p class="nov-nota">${t("mapas.sub")}</p>
     <div class="her-fila"><div class="chips">${chipsSel([["tierra", t("cat.tierra")], ["aire", t("sim.aire").split(" ")[0]], ["naval", t("nov.cat.naval")]].map(([k, x]) => [k, `${x} <span class="n">${todos.filter((m) => m.c === k).length}</span>`]), f.cat, 'data-hk="mapas.cat" data-hv')}</div>
       <label class="her-campo ancho"><span>${t("mapas.buscar")}</span><input type="search" value="${esc(f.raw || "")}" data-her-q="mapas" placeholder="${esc(t("mapas.buscar"))}"></label></div>
-    <div class="mapas">${lista.map((m, i) => `<article class="mapa revela" style="--i:${i % 12}">
-      <div class="mapa-img ${m.img ? "" : "sin"}">${m.img ? `<img src="${esc(m.img)}" alt="" loading="lazy">` : `<svg><use href="#${m.c === "aire" ? "i-misil" : m.c === "naval" ? "i-barco" : "i-tanque"}"/></svg>`}<b>${esc(nom(m))}</b></div>
+    <div class="mapas">${lista.map((m, i) => `<article class="mapa revela" style="--i:${i % 12}" data-mapa="${esc(m.c)}|${esc(m.id)}" role="button" tabindex="0">
+      <div class="mapa-img ${m.tex || m.img ? "" : "sin"}">${m.tex ? `<img src="${imgMapa(m.tex, true)}" alt="" loading="lazy">` : m.img ? `<img src="${esc(m.img)}" alt="" loading="lazy">` : `<svg><use href="#${m.c === "aire" ? "i-misil" : m.c === "naval" ? "i-barco" : "i-tanque"}"/></svg>`}<b>${esc(nom(m))}</b>${m.va?.length ? `<span class="mapa-nvar">${t("mapa.nvar", { n: m.va.length })}</span>` : ""}</div>
       <ul class="mapa-modos">${m.modos.map((x) => `<li><span>${esc(nom(x))}${x.n > 1 ? ` <small>×${x.n}</small>` : ""}</span><span class="mapa-b">${x.b.map((b) => `<i>${b}</i>`).join("")}</span></li>`).join("")}</ul>
     </article>`).join("") || `<div class="vacio"><p>${t("sim.vacio")}</p></div>`}</div>
     <p class="pen-nota">${t("mapas.nota")}</p>`;
@@ -3120,6 +3149,100 @@ async function abrirResumen() {
     </div></div>`;
   revelar(modal);
 }
+
+/* ====================================================================== */
+/* MAPA: imagen táctica real con las zonas, bases y límites de cada variante */
+/* ====================================================================== */
+const VMapa = { m: null, v: 0, bt: null, ver: "zona" };
+const imgMapa = (tex, mini) => `datos/mapas/${encodeURIComponent(tex)}${mini ? "_thumb" : ""}.webp`;
+const cargarMapas = async () => (Her.datosMapas ||= await cargarJSON("datos/mapas.json").catch(() => ({ mapas: [] })));
+async function abrirMapa(cat, id, conHash = true) {
+  const D2 = await cargarMapas();
+  const m = (D2.mapas || []).find((x) => x.c === cat && x.id === id);
+  if (!m) return;
+  if (VMapa.m !== m) { VMapa.m = m; VMapa.v = 0; VMapa.bt = null; }
+  pintarMapa(conHash);
+}
+function planoSvg(m, g) {
+  const [x0, z0, x1, z1] = m.co;
+  const W = x1 - x0, H = z1 - z0;
+  // El mapa táctico va con el norte (z mayor) arriba
+  const P = (x, z) => [x - x0, z1 - z];
+  let vb = [0, 0, W, H];
+  if (g?.a && VMapa.ver === "zona") {
+    const [cx, cz, w, d] = g.a;
+    const lado = Math.max(w, d) * 1.08;
+    const [px, pz] = P(cx, cz);
+    vb = [px - lado / 2, pz - lado / 2, lado, lado];
+  } else if (g && VMapa.ver === "zona") {
+    const pts = [...g.c.map((c) => c.slice(0, 2)), ...g.s1, ...g.s2].map(([x, z]) => P(x, z));
+    if (pts.length) {
+      const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]);
+      const lado = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs), 600) * 1.3;
+      vb = [(Math.max(...xs) + Math.min(...xs)) / 2 - lado / 2, (Math.max(...zs) + Math.min(...zs)) / 2 - lado / 2, lado, lado];
+    }
+  }
+  const esc1 = vb[2] / 100; // tamaño de los símbolos según el zoom
+  let capa = "";
+  if (g) {
+    if (g.a) {
+      const [cx, cz, w, d, ang] = g.a;
+      const [px, pz] = P(cx, cz);
+      const rect = `<rect x="${px - w / 2}" y="${pz - d / 2}" width="${w}" height="${d}" transform="rotate(${-ang} ${px} ${pz})"`;
+      capa += `<mask id="mapa-mask"><rect x="${vb[0] - W}" y="${vb[1] - H}" width="${W * 3}" height="${H * 3}" fill="#fff"/>${rect} fill="#000"/></mask>
+        <rect x="${vb[0] - W}" y="${vb[1] - H}" width="${W * 3}" height="${H * 3}" class="mapa-fuera" mask="url(#mapa-mask)"/>
+        ${rect} class="mapa-zona" style="stroke-width:${esc1 * 0.35}"/>`;
+    }
+    const base = (pts, cls, txt) => {
+      if (!pts.length) return "";
+      const c = pts.reduce((a, [x, z]) => [a[0] + x / pts.length, a[1] + z / pts.length], [0, 0]);
+      const [bx, bz] = P(...c);
+      return pts.map(([x, z]) => { const [px, pz] = P(x, z); return `<circle cx="${px}" cy="${pz}" r="${esc1 * 0.55}" class="${cls}"/>`; }).join("")
+        + `<g class="mapa-base ${cls}" transform="translate(${bx} ${bz})"><circle r="${esc1 * 2.4}"/><text y="${esc1 * 0.9}" style="font-size:${esc1 * 2.4}px">${txt}</text></g>`;
+    };
+    capa += base(g.s1, "eq1", "1") + base(g.s2, "eq2", "2");
+    const letras = "ABCDEFGHIJKL";
+    const caps = [...g.c].sort((a, b) => a[0] - b[0]);
+    capa += caps.map(([x, z, r], i) => {
+      const [px, pz] = P(x, z);
+      return `<g class="mapa-cap" style="--i:${i}"><circle cx="${px}" cy="${pz}" r="${Math.max(r, esc1 * 1.6)}" style="stroke-width:${esc1 * 0.35}"/><text x="${px}" y="${pz + esc1 * 1}" style="font-size:${esc1 * 3}px">${caps.length > 1 ? letras[i] : "★"}</text></g>`;
+    }).join("");
+  }
+  return `<svg class="mapa-svg" viewBox="${vb.join(" ")}" preserveAspectRatio="xMidYMid meet" role="img">
+    <image href="${imgMapa(m.tex)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>${capa}</svg>`;
+}
+function pintarMapa(conHash) {
+  const m = VMapa.m;
+  const nom = (x) => (L === "es" ? x.es : x.en);
+  const va = m.va || [];
+  const v = va[VMapa.v];
+  const bts = v ? Object.keys(v.g) : [];
+  if (!bts.includes(VMapa.bt)) VMapa.bt = bts.includes("RB") ? "RB" : bts[0] || null;
+  const g = v && VMapa.bt ? v.g[VMapa.bt] : null;
+  const tam = g?.a ? `${num(Math.round(g.a[2] / 100) / 10)} × ${num(Math.round(g.a[3] / 100) / 10)} km` : null;
+  abrirModal(`<div class="mapa-modal">
+    <div class="mapa-modal-cab"><div><div class="meta"><span class="pildora">${t(m.c === "tierra" ? "cat.tierra" : m.c === "naval" ? "nov.cat.naval" : "nov.cat.aire")}</span>${tam ? `<span>${t("mapa.zona", { t: tam })}</span>` : ""}</div><h2>${esc(nom(m))}</h2></div>
+      <button class="boton" data-compartir="mapa" data-valor="${esc(m.c)}/${esc(m.id)}"><svg><use href="#i-compartir"/></svg><span>${t("comp.boton")}</span></button></div>
+    ${va.length ? `<p class="mapa-ayuda">${t("mapa.variantes", { n: va.length })}</p><div class="chips mapa-vars">${va.map((x, i) => `<button class="chip ${i === VMapa.v ? "activo" : ""}" style="--i:${i}" data-mapav="${i}">${esc(nom(x))}</button>`).join("")}</div>` : ""}
+    <div class="mapa-ctrl">${bts.length ? `<div class="segmentos mini" id="mapa-bt"></div>` : ""}${m.co && (g?.a || g) ? `<div class="segmentos mini" id="mapa-ver"></div>` : ""}</div>
+    <div class="mapa-vista">${m.tex && m.co ? planoSvg(m, g) : m.tex ? `<img class="mapa-sola" src="${imgMapa(m.tex)}" alt="">` : `<div class="vacio"><p>${t("mapa.sinimg")}</p></div>`}</div>
+    ${g ? `<div class="mapa-leyenda"><span class="ley-cap">${t("mapa.captura", { n: g.c.length })}</span>${g.s1.length ? `<span class="ley-eq1">${t("mapa.eq1")}</span>` : ""}${g.s2.length ? `<span class="ley-eq2">${t("mapa.eq2")}</span>` : ""}${g.a ? `<span class="ley-zona">${t("mapa.limite")}</span>` : ""}</div>` : ""}
+    <h3 class="seccion-titulo">${t("mapa.modos")}</h3>
+    <ul class="mapa-modos ancho">${m.modos.map((x) => `<li><span>${esc(nom(x))}${x.n > 1 ? ` <small>×${x.n}</small>` : ""}</span><span class="mapa-b">${x.b.map((b) => `<i>${b}</i>`).join("")}</span></li>`).join("")}</ul>
+    <p class="pen-nota">${t("mapa.nota")}</p>
+  </div>`, { hash: conHash ? `#mapa/${m.c}/${m.id}` : undefined });
+  if (!conHash && hashAntesModal == null) hashAntesModal = "#herramientas/mapas";
+  if (bts.length) segmentos($("#mapa-bt"), bts.map((b) => [b, b]), VMapa.bt, (b) => { VMapa.bt = b; pintarMapa(false); });
+  if ($("#mapa-ver")) segmentos($("#mapa-ver"), [["zona", t("mapa.verzona")], ["todo", t("mapa.vertodo")]], VMapa.ver, (x) => { VMapa.ver = x; pintarMapa(false); });
+  requestAnimationFrame(() => $$(".mapa-modal .segmentos").forEach(moverPastilla));
+}
+document.addEventListener("keydown", (e) => { const a = e.key === "Enter" && e.target.closest?.("[data-mapa]"); if (a) a.click(); });
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-mapa]");
+  if (a) { const [c, id] = a.dataset.mapa.split("|"); abrirMapa(c, id); return; }
+  const v = e.target.closest("[data-mapav]");
+  if (v) { VMapa.v = Number(v.dataset.mapav); pintarMapa(false); }
+});
 
 /* ====================================================================== */
 /* Búsqueda global (Ctrl+K)                                               */
@@ -3217,6 +3340,7 @@ $("#cambiar-idioma").addEventListener("click", () => {
       else if (h.startsWith("#comparar/")) abrirComparador();
       else if (h.startsWith("#estado")) abrirEstado();
       else if (h.startsWith("#resumen")) abrirResumen();
+      else if (h.startsWith("#mapa/") && VMapa.m) pintarMapa(false);
       else if (h.startsWith("#lineup/")) abrirLineupCompartida(decodeURIComponent(h.slice(8)));
     }
     repintarTodo();

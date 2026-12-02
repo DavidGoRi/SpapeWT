@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "spapewt-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/datos traducciones.json cache_armamento.json cache_wiki.json
+          git add docs/datos traducciones.json cache_armamento.json cache_wiki.json cache_mapas.json
           # actualizar.py solo reescribe los archivos si hay novedades (y estado.json una vez por hora)
           if git diff --cached --quiet; then
             echo "Sin novedades"

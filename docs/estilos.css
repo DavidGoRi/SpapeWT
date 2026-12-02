@@ -1605,3 +1605,34 @@ body:has(#filtros.abierto) #kofi-float, body:has(#filtros.abierto) .cmp-bandeja 
 @media (max-width: 430px) { .nav a { padding: 7px 6px; } .barra-acciones .boton-icono { padding: 0 5px; } }
 @media (max-width: 350px) { .nav a { padding: 7px 5.5px; } .nav a svg { width: 15px; height: 15px; } }
 @media (min-width: 1241px) and (max-width: 1440px) { .nav a { padding: 8px 11px; gap: 6px; font-size: 13.5px; } }
+
+/* ===================== Mapa táctico ===================== */
+.mapa { cursor: pointer; }
+.mapa:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.mapa-img img { image-rendering: auto; }
+.mapa-nvar { position: absolute; top: 10px; right: 10px; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(0, 0, 0, .6); color: #fff; }
+.mapa-modal-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mapa-modal-cab h2 { margin: 4px 0 0; }
+.mapa-ayuda { color: var(--texto-3); font-size: 13px; margin: 12px 0 6px; }
+.mapa-vars { margin-bottom: 8px; }
+.mapa-ctrl { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; }
+.mapa-vista { position: relative; border-radius: 14px; overflow: hidden; background: #1c2a1c; border: 1px solid var(--borde); aspect-ratio: 1; max-height: 74vh; margin-inline: auto; animation: subir .5s var(--curva) both; }
+.mapa-svg, .mapa-sola { display: block; width: 100%; height: 100%; }
+.mapa-sola { object-fit: contain; }
+.mapa-fuera { fill: rgba(0, 0, 0, .55); }
+.mapa-zona { fill: none; stroke: #ff5d6c; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; stroke-width: 2px !important; }
+.mapa-cap circle { fill: rgba(255, 176, 84, .28); stroke: var(--acento-2); vector-effect: non-scaling-stroke; stroke-width: 2.5px !important; animation: latido-cap 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * .3s); transform-box: fill-box; transform-origin: center; }
+@keyframes latido-cap { 50% { fill: rgba(255, 176, 84, .45); } }
+.mapa-cap text { fill: #fff; font-weight: 800; text-anchor: middle; paint-order: stroke; stroke: rgba(0, 0, 0, .7); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+circle.eq1 { fill: #5aa9ff; stroke: #fff; stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: .85; }
+circle.eq2 { fill: #ff5d6c; stroke: #fff; stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: .85; }
+.mapa-base circle { stroke: #fff; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.mapa-base.eq1 circle { fill: #2b7de9; } .mapa-base.eq2 circle { fill: #e23b4b; }
+.mapa-base text { fill: #fff; font-weight: 800; text-anchor: middle; }
+.mapa-leyenda { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 10px 0 0; font-size: 13px; color: var(--texto-2); }
+.mapa-leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.mapa-leyenda span::before { content: ""; width: 12px; height: 12px; border-radius: 50%; }
+.ley-cap::before { background: rgba(255, 176, 84, .5); border: 2px solid var(--acento-2); }
+.ley-eq1::before { background: #2b7de9; } .ley-eq2::before { background: #e23b4b; }
+.ley-zona::before { border-radius: 2px !important; border: 2px dashed #ff5d6c; }
+.mapa-modos.ancho { padding: 0; }

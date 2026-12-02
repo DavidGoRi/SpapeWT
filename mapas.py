@@ -17,6 +17,8 @@ import io
 import json
 import os
 import re
+import concurrent.futures as cf
+import math
 import time
 import urllib.request
 
@@ -27,6 +29,9 @@ RAW = f"https://raw.githubusercontent.com/{REPO}/master/"
 UA = "Mozilla/5.0 (SpapeWT; uso personal)"
 MODOS_AIRE = {"arcade": "AB", "historical": "RB", "simulator": "SB"}
 PLANTILLA = {"arcade": "AB", "realistic": "RB", "hardcore": "SB"}
+CACHE = os.path.join(RAIZ, "cache_mapas.json")
+IMAGENES = os.path.join(DATOS, "mapas")
+VERSION_GEO = 1
 
 
 def log(*a):
@@ -105,9 +110,137 @@ def agrupar_modos(modos):
     return sorted(({**y, "b": sorted(y["b"], key="AB RB SB".split().index)} for y in g.values()), key=lambda y: y["es"])
 
 
+# ------------------------------------------------------------------ planos (zonas, bases y límites)
+def _pos(tm):
+    return [round(tm[3][0], 1), round(tm[3][2], 1)]
+
+
+def _largo(v):
+    return math.sqrt(sum(c * c for c in v))
+
+
+def tipo_batalla(nombre):
+    n = nombre.lower()
+    for k, b in PLANTILLA.items():
+        if f"_{k}" in n or n.endswith(k):
+            return b
+    return None
+
+
+def extraer_geo(d):
+    """De una misión o plantilla: límites (cajas 'battle'), zonas de captura y bases de cada equipo, por tipo de batalla."""
+    res = []
+    for nombre, a in (d.get("areas") or {}).items():
+        if not isinstance(a, dict) or not isinstance(a.get("tm"), list) or len(a["tm"]) < 4:
+            continue
+        n = nombre.lower()
+        t = (a.get("type") or "").lower()
+        tm = a["tm"]
+        bt = tipo_batalla(n)
+        if "battle" in n and "area" in n.replace("battlearea", "battle_area") and t == "box":
+            ang = round(math.degrees(math.atan2(tm[0][2], tm[0][0])), 1)
+            res.append(["a", bt, *_pos(tm), round(_largo(tm[0])), round(_largo(tm[2])), ang])
+        elif "capture" in n or re.search(r"(^|_)zone_?\d", n):
+            r = _largo(tm[0]) if t in ("cylinder", "sphere", "point") else 40
+            res.append(["c", bt, *_pos(tm), round(min(max(r, 10), 400))])
+        elif "spawn" in n and not re.search(r"air|heli|plane|bomber|fighter|aaa", n):
+            eq = "1" if re.search(r"(^|_)t1(_|$)", n) else "2" if re.search(r"(^|_)t2(_|$)", n) else None
+            if eq:
+                res.append(["s" + eq, bt, *_pos(tm)])
+    return res
+
+
+def combinar(geos, bts):
+    """Agrupa los elementos por tipo de batalla; los que no dicen de cuál valen para todas."""
+    out = {}
+    for bt in bts:
+        el = [g for g in geos if g[1] in (bt, None)]
+        cajas = [g for g in el if g[0] == "a"]
+        propia = [g for g in cajas if g[1] == bt] or cajas
+        caja = max(propia, key=lambda g: g[4] * g[5]) if propia else None
+        vistos, caps = set(), []
+        for g in el:
+            if g[0] == "c":
+                k = (round(g[2] / 25), round(g[3] / 25))
+                if k not in vistos:
+                    vistos.add(k)
+                    caps.append(g[2:5])
+        # Si hay zonas propias de este tipo de batalla, se quedan solo esas
+        propias = [g[2:5] for g in el if g[0] == "c" and g[1] == bt]
+        if propias:
+            vistos, caps = set(), []
+            for c in propias:
+                k = (round(c[0] / 25), round(c[1] / 25))
+                if k not in vistos:
+                    vistos.add(k)
+                    caps.append(c)
+        bases = {}
+        for eq in ("s1", "s2"):
+            pts = [g[2:4] for g in el if g[0] == eq and g[1] == bt] or [g[2:4] for g in el if g[0] == eq]
+            vistos, uni = set(), []
+            for q in pts:
+                k = (round(q[0] / 30), round(q[1] / 30))
+                if k not in vistos:
+                    vistos.add(k)
+                    uni.append(q)
+            bases[eq] = uni[:24]
+        if caja or caps or bases["s1"]:
+            out[bt] = {"a": caja[2:] if caja else None, "c": caps[:12], "s1": bases["s1"], "s2": bases["s2"]}
+    return out
+
+
+def leer_cache():
+    try:
+        with open(CACHE, encoding="utf-8") as f:
+            c = json.load(f)
+            return c if c.get("v") == VERSION_GEO else {"v": VERSION_GEO}
+    except (OSError, ValueError):
+        return {"v": VERSION_GEO}
+
+
+def bajar_varios(rutas_sha, cache, extraer, prefijo=""):
+    pend = [(r, sha) for r, sha in rutas_sha if cache.get(r, {}).get("sha") != sha]
+    def uno(par):
+        r, sha = par
+        try:
+            return r, sha, extraer(json.loads(pedir(RAW + prefijo + r)))
+        except Exception:  # noqa: BLE001
+            return r, sha, None
+    with cf.ThreadPoolExecutor(max_workers=16) as ex:
+        for r, sha, d in ex.map(uno, pend):
+            if d is not None:
+                cache[r] = {"sha": sha, "d": d}
+    return len(pend)
+
+
+def info_mision(d):
+    ms = ((d.get("mission_settings") or {}).get("mission") or {})
+    nivel = (ms.get("level") or "").split("/")[-1].rsplit(".", 1)[0]
+    return {"lv": nivel, "g": extraer_geo(d)}
+
+
+def info_nivel(d):
+    r = lambda x: [round(v) for v in x] if isinstance(x, list) else None
+    return {"t": [*(r(d.get("tankMapCoord0")) or []), *(r(d.get("tankMapCoord1")) or [])] or None,
+            "m": [*(r(d.get("mapCoord0")) or []), *(r(d.get("mapCoord1")) or [])] or None,
+            "cm": (d.get("customLevelMap") or "").rstrip("*") or None}
+
+
+def nombre_variante(cod, lang):
+    par = lang.get("missions/_" + cod.lower())
+    if par and par[0]:
+        f = lambda x: re.sub(r"[^\w\s()#.,'-]", "", x).strip()
+        return f(par[0]), f(par[1])
+    k, en, es = nombre_modo(cod, lang)
+    n = re.search(r"(\d+)$", cod)
+    return (f"{en} #{n.group(1)}", f"{es} #{n.group(1)}") if n else (en, es)
+
+
 def generar():
     lang = idiomas()
-    mis = [x["path"] for x in arbol("mis.vromfs.bin_u")]
+    arbol_mis = arbol("mis.vromfs.bin_u")
+    sha_mis = {x["path"]: x["sha"] for x in arbol_mis}
+    mis = list(sha_mis)
     imgs = {x["path"] for x in arbol("images.vromfs.bin_u")}
     mapas = {}
 
@@ -143,6 +276,77 @@ def generar():
                     k, en, es = nombre_modo(cod, lang)
                     md = m["modos"].setdefault(k, {"en": en, "es": es, "b": set(), "n": 0})
                     md["b"].add(PLANTILLA[mt.group(2)])
+    # ---- planos de cada variante (tierra y naval)
+    cache = leer_cache()
+    misiones = {}  # (cat, carpeta) -> [(cod, ruta, [plantillas (bt, ruta)])]
+    for cat, base in (("tierra", "gamedata/missions/cta/tanks/"), ("naval", "gamedata/missions/cta/ships/")):
+        for (c2, carpeta), m in mapas.items():
+            if c2 != cat:
+                continue
+            archivos = [p for p in mis if p.startswith(f"{base}{carpeta}/") and p.count("/") == base.count("/") + 1]
+            lista_v = []
+            for p in archivos:
+                a = p.rsplit("/", 1)[1][:-5]
+                if a.startswith("template_") or not a.startswith(carpeta):
+                    continue
+                cod = re.sub(r"^\d+_", "", a[len(carpeta):].lstrip("_"))
+                if not cod or not re.fullmatch(r"[a-z]+\d*[ab]?", cod):
+                    continue
+                plant = []
+                for q in archivos:
+                    mt = re.match(rf"template_{re.escape(carpeta)}_{re.escape(cod)}_(arcade|realistic|hardcore)$", q.rsplit("/", 1)[1][:-5])
+                    if mt:
+                        plant.append((PLANTILLA[mt.group(1)], q))
+                lista_v.append((cod, p, plant))
+            misiones[(cat, carpeta)] = lista_v
+    rutas = {(p, sha_mis[p]) for vs in misiones.values() for _, p, pl in vs for p in [p] + [q for _, q in pl]}
+    n = bajar_varios(sorted(rutas), cache, info_mision, "mis.vromfs.bin_u/")
+    log(f"  mapas: {n} misiones descargadas (el resto en caché)")
+    niveles = {cache.get(p, {}).get("d", {}).get("lv") for vs in misiones.values() for _, p, _ in vs} - {None, ""}
+    try:
+        arbol_aces = {x["path"]: x["sha"] for x in arbol("aces.vromfs.bin_u") if x["path"].startswith("levels/")}
+    except Exception as e:  # noqa: BLE001
+        log(f"  sin niveles: {e}")
+        arbol_aces = {}
+    rutas_lv = [(f"aces.vromfs.bin_u/levels/{lv}.blkx", arbol_aces.get(f"levels/{lv}.blkx")) for lv in niveles if f"levels/{lv}.blkx" in arbol_aces]
+    bajar_varios(rutas_lv, cache, info_nivel)
+    with open(CACHE, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, separators=(",", ":"))
+    try:
+        with open(os.path.join(IMAGENES, "indice.json"), encoding="utf-8") as f:
+            texturas = json.load(f)
+    except (OSError, ValueError):
+        texturas = {}
+    for (cat, carpeta), vs in misiones.items():
+        m = mapas[(cat, carpeta)]
+        variantes, lv = [], None
+        for cod, p, plant in sorted(vs):
+            info = cache.get(p, {}).get("d") or {}
+            lv = lv or info.get("lv")
+            geos = list(info.get("g", []))
+            for bt, q in plant:
+                geos += [[g[0], bt, *g[2:]] for g in (cache.get(q, {}).get("d") or {}).get("g", [])]
+            bts = sorted({bt for bt, _ in plant} | {g[1] for g in geos if g[1]} or {"AB", "RB", "SB"}, key="AB RB SB".split().index)
+            plano = combinar(geos, bts)
+            if plano:
+                en, es = nombre_variante(cod, lang)
+                if not re.fullmatch(r"[A-Z0-9 #]+", es):
+                    variantes.append({"k": p.rsplit("/", 1)[1][:-5], "en": en, "es": es, "g": plano})
+        # Variantes con el mismo nombre (mozdok_dom y mozdok_02_dom): se numeran
+        cuenta = {}
+        for v in variantes:
+            cuenta[v["es"]] = cuenta.get(v["es"], 0) + 1
+        vistos = {}
+        for v in variantes:
+            if cuenta[v["es"]] > 1:
+                vistos[v["es"]] = vistos.get(v["es"], 0) + 1
+                v["en"], v["es"] = f'{v["en"]} ({vistos[v["es"]]})', f'{v["es"]} ({vistos[v["es"]]})'
+        m["lv"] = lv
+        nv = cache.get(f"aces.vromfs.bin_u/levels/{lv}.blkx", {}).get("d") or {}
+        tex = next((x for x in (f"{lv}_tankmap", f"{lv}_map", nv.get("cm")) if x and x in texturas), None)
+        m["tex"] = tex
+        m["co"] = (nv.get("t") if tex and tex.endswith("_tankmap") else nv.get("m")) if tex else None
+        m["va"] = variantes
     base = "gamedata/missions/cta/planes/"
     for p in mis:
         if not p.startswith(base):
@@ -160,16 +364,25 @@ def generar():
         md = mapa(clave, "aire")["modos"].setdefault(k, {"en": en, "es": es, "b": set(), "n": 0})
         md["b"].add(MODOS_AIRE[partes[0]])
         md["n"] += 1
+    try:
+        with open(os.path.join(IMAGENES, "indice.json"), encoding="utf-8") as f:
+            texturas = json.load(f)
+    except (OSError, ValueError):
+        texturas = {}
     lista = []
     for (cat, clave), m in mapas.items():
         if not m["modos"]:
             continue
+        if cat == "aire" and not m.get("tex"):
+            base_n = re.sub(r"^(air|avg|arcade)_|_(frontline|generic|ec|bfd|winter|snow)$", "", clave)
+            m["tex"] = next((x for x in (f"{clave}_map", f"air_{base_n}_map", f"arcade_{base_n}_map", f"avg_{base_n}_map", f"{base_n}_map") if x in texturas), None)
         par = lang.get(f"{clave}/name") or lang.get(f"location/{clave}") or lang.get(f"{re.sub(r'^(avg|air)_', '', clave)}/name")
         en, es = par if par and par[0] else (clave.replace("_", " ").title(),) * 2
         img = next((i for i in (f"chapters/{clave}.png", f"images/game_modes_tiles/{clave}_wide.png", f"chapters/{re.sub(r'_(snow|winter|summer|night)$', '', clave)}.png") if i in imgs), None)
         lista.append({
             "id": clave, "c": cat, "en": en, "es": es,
             "img": RAW + "images.vromfs.bin_u/" + img if img else None,
+            "tex": m.get("tex"), "co": m.get("co"), "va": m.get("va") or [],
             "modos": agrupar_modos(m["modos"]),
         })
     lista.sort(key=lambda x: (x["c"], x["es"].lower()))
