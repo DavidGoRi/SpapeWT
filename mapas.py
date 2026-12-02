@@ -29,6 +29,8 @@ RAW = f"https://raw.githubusercontent.com/{REPO}/master/"
 UA = "Mozilla/5.0 (SpapeWT; uso personal)"
 MODOS_AIRE = {"arcade": "AB", "historical": "RB", "simulator": "SB"}
 PLANTILLA = {"arcade": "AB", "realistic": "RB", "hardcore": "SB"}
+# Modos que no se muestran (Columna / convoy)
+QUITAR = re.compile(r"^g?n?cnv")
 CACHE = os.path.join(RAIZ, "cache_mapas.json")
 IMAGENES = os.path.join(DATOS, "mapas")
 VERSION_GEO = 7
@@ -281,7 +283,7 @@ def generar():
                 if a.startswith("template_") or not a.startswith(carpeta):
                     continue
                 cod = re.sub(r"^\d+_", "", a[len(carpeta):].lstrip("_"))
-                if not cod or not re.fullmatch(r"[a-z]+\d*[ab]?", cod):
+                if not cod or not re.fullmatch(r"[a-z]+\d*[ab]?", cod) or re.match(r"g?n?cnv", cod):  # Columna/convoy: no es un modo de las batallas normales
                     continue
                 k, en, es = nombre_modo(cod, lang)
                 md = m["modos"].setdefault(k, {"en": en, "es": es, "b": set(), "n": 0})
@@ -289,7 +291,7 @@ def generar():
             # Plantillas: template_<mapa>_<modo>_<arcade|realistic|hardcore>
             for a in archivos:
                 mt = re.match(rf"template_{re.escape(carpeta)}_(.+?)_(arcade|realistic|hardcore)$", a)
-                if mt:
+                if mt and not QUITAR.match(mt.group(1)):
                     cod = mt.group(1)
                     k, en, es = nombre_modo(cod, lang)
                     md = m["modos"].setdefault(k, {"en": en, "es": es, "b": set(), "n": 0})
@@ -308,7 +310,7 @@ def generar():
                 if a.startswith("template_") or not a.startswith(carpeta):
                     continue
                 cod = re.sub(r"^\d+_", "", a[len(carpeta):].lstrip("_"))
-                if not cod or not re.fullmatch(r"[a-z]+\d*[ab]?", cod):
+                if not cod or not re.fullmatch(r"[a-z]+\d*[ab]?", cod) or re.match(r"g?n?cnv", cod):  # Columna/convoy: no es un modo de las batallas normales
                     continue
                 plant = []
                 for q in archivos:
