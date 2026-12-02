@@ -100,6 +100,7 @@ export const TEXTOS = {
     "mapa.zona": "Zona de combate: {t}", "mapa.variantes": "{n} variantes: cada una es una partida distinta que te puede tocar en este mapa.", "mapa.captura": "Zonas de captura ({n})", "mapa.eq1": "Salida del equipo 1", "mapa.eq2": "Salida del equipo 2", "mapa.limite": "Límite de la zona de combate", "mapa.modos": "Modos de juego", "mapa.verzona": "Zona de combate", "mapa.vertodo": "Mapa completo", "mapa.nvar": "{n} variantes", "mapa.sinimg": "Este mapa no tiene imagen táctica en el juego.", "mapa.nota": "Imagen táctica real del juego; zonas, salidas y límites sacados de las misiones del datamine. El equipo que te toca (1 o 2) se decide al empezar la partida.", "mapas.sub": "Mapas del juego con su imagen táctica real: pulsa uno para ver cada variante (zonas de captura, salidas y límites) en AB, RB y SB.",
     "mapa.objetivos": "Objetivos de cada equipo (bases y aeródromos)", "mapa.eq1": "Equipo 1", "mapa.eq2": "Equipo 2", "mapa.captura": "Zonas de captura ({n})",
     "nav.mapas": "Mapas", "her.sub": "Planificador de investigación, farmeo de RP, escuadrón, precios en Golden Eagles y partida rápida.",
+    "mapa.variantes2": "{n} variantes en las batallas aleatorias normales. Cada una es una partida distinta que te puede tocar.", "mapa.vereventos": "Ver también modos de eventos ({n})", "mapa.ocultar": "Ocultar modos de eventos", "mapa.nota": "Imagen táctica real del juego; zonas, salidas y límites sacados de las misiones del datamine. Qué modos salen en las batallas aleatorias lo decide el servidor: la separación entre habituales y de eventos es orientativa.",
     "ahora": "hace un momento",
   },
   en: {
@@ -202,6 +203,7 @@ export const TEXTOS = {
     "mapa.zona": "Battle area: {t}", "mapa.variantes": "{n} variants: each one is a different match you can get on this map.", "mapa.captura": "Capture zones ({n})", "mapa.eq1": "Team 1 spawn", "mapa.eq2": "Team 2 spawn", "mapa.limite": "Battle area limit", "mapa.modos": "Game modes", "mapa.verzona": "Battle area", "mapa.vertodo": "Full map", "mapa.nvar": "{n} variants", "mapa.sinimg": "This map has no tactical image in the game.", "mapa.nota": "Real in-game tactical image; zones, spawns and limits from the datamine missions. Your team (1 or 2) is decided when the match starts.", "mapas.sub": "Game maps with their real tactical image: tap one to see each variant (capture zones, spawns and limits) in AB, RB and SB.",
     "mapa.objetivos": "Each team's targets (bases and airfields)", "mapa.eq1": "Team 1", "mapa.eq2": "Team 2", "mapa.captura": "Capture zones ({n})",
     "nav.mapas": "Maps", "her.sub": "Research planner, RP farming, squadron, Golden Eagle prices and quick match.",
+    "mapa.variantes2": "{n} variants in normal random battles. Each one is a different match you can get.", "mapa.vereventos": "Also show event modes ({n})", "mapa.ocultar": "Hide event modes", "mapa.nota": "Real in-game tactical image; zones, spawns and limits from the datamine missions. Which modes appear in random battles is decided by the server: the split between regular and event modes is a guide.",
     "ahora": "just now",
   },
 };

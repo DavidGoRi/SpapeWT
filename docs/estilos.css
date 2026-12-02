@@ -1650,3 +1650,9 @@ circle.eq2 { fill: #ff5d6c; stroke: #fff; stroke-width: 1px; vector-effect: non-
 @media (min-width: 451px) and (max-width: 760px) { .nav a { padding: 7px 7px; } .logo { display: none !important; } .barra { justify-content: space-between; } .nav { margin-inline: 0; } }
 @media (max-width: 400px) { .nav a { padding: 7px 3.5px; } .nav a svg { width: 16px; height: 16px; } }
 @media (max-width: 350px) { .nav a { padding: 7px 3px; } .nav a svg { width: 15px; height: 15px; } }
+
+.mapa-vars .chip.evento { opacity: .75; border-style: dashed; }
+.mapa-otros { font-size: 13px; color: var(--acento); align-self: center; padding: 6px 8px; }
+.mapa-desc { margin: 4px 0 10px; padding: 10px 14px; border-radius: 12px; background: var(--superficie-2); border: 1px solid var(--borde); color: var(--texto-2); font-size: 13.5px; animation: subir .35s var(--curva) both; }
+.mapa-desc b { color: var(--texto); }
+.mapa-desc.evento { border-style: dashed; }

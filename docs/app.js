@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261202t";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202t";
+import * as SIM from "./simulador.js?v=20261202u";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202u";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -3175,7 +3175,14 @@ async function abrirMapa(cat, id, conHash = true) {
   const D2 = await cargarMapas();
   const m = (D2.mapas || []).find((x) => x.c === cat && x.id === id);
   if (!m) return;
-  if (VMapa.m !== m) { VMapa.m = m; VMapa.v = 0; VMapa.bt = null; }
+  if (VMapa.m !== m) {
+    VMapa.m = m; VMapa.bt = null; VMapa.todos = false;
+    const va = m.va || [];
+    const pref = ["dom", "ndom", "bfd", "gs", "conq", "bttl"];
+    let i = -1;
+    for (const c of pref) { i = va.findIndex((v) => codigoVariante(m, v) === c); if (i >= 0) break; }
+    VMapa.v = i >= 0 ? i : Math.max(0, va.findIndex((v) => infoVariante(m, v)[0]));
+  }
   pintarMapa(conHash);
 }
 function planoSvg(m, g) {
@@ -3232,6 +3239,48 @@ function planoSvg(m, g) {
   return `<svg class="mapa-svg" viewBox="${vb.join(" ")}" preserveAspectRatio="xMidYMid meet" role="img">
     <image href="${imgMapa(m.tex)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>${capa}</svg>`;
 }
+/* Modos de cada variante: si salen en las batallas aleatorias normales y en qué consisten */
+const MODOS_MAPA = {
+  dom: [1, "Tres puntos (A, B y C): cada punto que tienes resta tickets al enemigo.", "Three points (A, B and C): every point you hold drains enemy tickets."],
+  conq: [1, "Un solo punto en el centro que se disputan los dos equipos.", "A single central point both teams fight over."],
+  bttl: [1, "Hay que capturar el del enemigo.", "Capture the enemy's one."],
+  bto: [1, "Un equipo ataca zonas por fases y el otro las defiende. Sale en algunos mapas.", "One team attacks zones in stages and the other defends. Only on some maps."],
+  cnv: [0, "Un equipo escolta un convoy por una ruta y el otro intenta destruirlo. Es de eventos, no de las batallas aleatorias normales.", "One team escorts a convoy along a route and the other tries to destroy it. Event mode, not in normal random battles."],
+  dbttl: [0, "Un equipo defiende un punto y el otro ataca. Es de eventos u operaciones especiales.", "One team holds a point and the other attacks. Event or special-operation mode."],
+  deepdef: [0, "El atacante va tomando varias líneas de defensa. Modo de eventos.", "The attacker takes several defensive lines. Event mode."],
+  ctf: [0, "Capturar la bandera. Modo de eventos.", "Capture the flag. Event mode."],
+  capt: [0, "Escaramuza con muchos puntos pequeños. Modo de eventos.", "Skirmish with many small points. Event mode."],
+  tdm: [0, "Gana quien destruya más enemigos. Modo de eventos.", "The team that destroys more enemies wins. Event mode."],
+  dbldom: [0, "Dominación doble. Modo de eventos.", "Double domination. Event mode."],
+  ndom: [1, "Cada punto que tienes resta tickets al enemigo.", "Every point you hold drains enemy tickets."],
+  nbttl: [1, "Puntos y objetivos repartidos por el mapa.", "Points and objectives across the map."],
+  nconq: [1, "Un solo punto en disputa.", "A single contested point."],
+  ncnv: [0, "Escoltar o hundir un convoy. Modo de eventos.", "Escort or sink a convoy. Event mode."],
+  ntdm: [0, "Gana quien hunda más. Modo de eventos.", "The team that sinks more wins. Event mode."],
+  gs: [1, "Destruir objetivos terrestres y las bases enemigas.", "Destroy ground targets and enemy bases."],
+  gsn: [1, "Ataque a tierra con objetivos navales.", "Ground strike with naval targets."],
+  ad: [1, "Una zona en el aire que hay que controlar.", "An airborne zone to control."],
+  afd: [1, "Capturar aterrizando en los aeródromos del mapa.", "Capture airfields by landing on them."],
+  afdn: [1, "Dominación de aeródromos con objetivos navales.", "Airfield domination with naval targets."],
+  afdto: [1, "Dominación de aeródromos saliendo desde pista.", "Airfield domination taking off from a runway."],
+  bfd: [1, "Destruir objetivos y aviones enemigos, saliendo desde aeródromo o en el aire.", "Destroy targets and enemy aircraft, starting on an airfield or in the air."],
+  bfdn: [1, "Batalla aérea con objetivos navales.", "Air battle with naval targets."],
+  altbfd: [1, "Batalla aérea en la versión alternativa del mapa.", "Air battle on the alternative version of the map."],
+  bfdfrontline: [1, "Batalla aérea con frente de tierra.", "Air battle with a ground front line."],
+  bfdec: [1, "Confrontación prolongada (simulador): partida larga con objetivos que van cambiando.", "Enduring confrontation (simulator): long match with changing objectives."],
+  airbttl: [1, "Batalla aérea.", "Air battle."],
+  aconq: [0, "Conquista aérea. Modo de eventos.", "Air conquest. Event mode."],
+};
+const codigoVariante = (m, v) => {
+  let c = v.k.startsWith(m.id + "_") ? v.k.slice(m.id.length + 1) : v.k;
+  c = c.replace(/^\d+_/, "").replace(/_norespawn$/, "");
+  if (MODOS_MAPA[c]) return c;
+  c = c.replace(/\d+$/, "");
+  if (MODOS_MAPA[c]) return c;
+  c = c.replace(/[ab]$/, "");
+  return MODOS_MAPA[c] ? c : c.replace(/a$/, "");
+};
+const infoVariante = (m, v) => MODOS_MAPA[codigoVariante(m, v)] || [1, "", ""];
 function pintarMapa(conHash) {
   const m = VMapa.m;
   const nom = (x) => (L === "es" ? x.es : x.en);
@@ -3244,7 +3293,16 @@ function pintarMapa(conHash) {
   abrirModal(`<div class="mapa-modal">
     <div class="mapa-modal-cab"><div><div class="meta"><span class="pildora">${t(m.c === "tierra" ? "cat.tierra" : m.c === "naval" ? "nov.cat.naval" : "nov.cat.aire")}</span>${tam ? `<span>${t("mapa.zona", { t: tam })}</span>` : ""}</div><h2>${esc(nom(m))}</h2></div>
       <button class="boton" data-compartir="mapa" data-valor="${esc(m.c)}/${esc(m.id)}"><svg><use href="#i-compartir"/></svg><span>${t("comp.boton")}</span></button></div>
-    ${va.length ? `<p class="mapa-ayuda">${t("mapa.variantes", { n: va.length })}</p><div class="chips mapa-vars">${va.map((x, i) => `<button class="chip ${i === VMapa.v ? "activo" : ""}" style="--i:${i}" data-mapav="${i}">${esc(nom(x))}</button>`).join("")}</div>` : ""}
+    ${va.length ? (() => {
+      const hab = va.map((x, i) => [x, i]).filter(([x]) => infoVariante(m, x)[0]);
+      const otros = va.map((x, i) => [x, i]).filter(([x]) => !infoVariante(m, x)[0]);
+      const todos = VMapa.todos || !hab.length || otros.some(([, i]) => i === VMapa.v);
+      const chip = ([x, i]) => `<button class="chip ${i === VMapa.v ? "activo" : ""} ${infoVariante(m, x)[0] ? "" : "evento"}" style="--i:${i}" data-mapav="${i}">${esc(nom(x))}</button>`;
+      const inf = v ? infoVariante(m, v) : null;
+      return `<p class="mapa-ayuda">${t("mapa.variantes2", { n: hab.length })}</p>
+        <div class="chips mapa-vars">${hab.map(chip).join("")}${todos ? otros.map(chip).join("") : ""}${otros.length ? `<button class="enlace mapa-otros" data-mapatodos>${todos && hab.length ? t("mapa.ocultar") : t("mapa.vereventos", { n: otros.length })}</button>` : ""}</div>
+        ${inf && inf[1] ? `<p class="mapa-desc ${inf[0] ? "" : "evento"}"><b>${esc(nom(v))}:</b> ${esc(L === "es" ? inf[1] : inf[2])}</p>` : ""}`;
+    })() : ""}
     <div class="mapa-ctrl">${bts.length ? `<div class="segmentos mini" id="mapa-bt"></div>` : ""}${m.co && (g?.a || g) ? `<div class="segmentos mini" id="mapa-ver"></div>` : ""}</div>
     <div class="mapa-vista">${m.tex && m.co ? planoSvg(m, g) : m.tex ? `<img class="mapa-sola" src="${imgMapa(m.tex)}" alt="">` : `<div class="vacio"><p>${t("mapa.sinimg")}</p></div>`}</div>
     ${g ? `<div class="mapa-leyenda"><span class="ley-cap">${t("mapa.captura", { n: g.c.length })}</span>${g.s1.length || g.o1?.length ? `<span class="ley-eq1">${t("mapa.eq1")}</span>` : ""}${g.s2.length || g.o2?.length ? `<span class="ley-eq2">${t("mapa.eq2")}</span>` : ""}${g.a ? `<span class="ley-zona">${t("mapa.limite")}</span>` : ""}${g.o1?.length || g.o2?.length ? `<span class="ley-obj">${t("mapa.objetivos")}</span>` : ""}</div>` : ""}
@@ -3261,6 +3319,12 @@ document.addEventListener("keydown", (e) => { const a = e.key === "Enter" && e.t
 document.addEventListener("click", (e) => {
   const a = e.target.closest("[data-mapa]");
   if (a) { const [c, id] = a.dataset.mapa.split("|"); abrirMapa(c, id); return; }
+  if (e.target.closest("[data-mapatodos]")) {
+    const m = VMapa.m, va = m?.va || [];
+    VMapa.todos = !VMapa.todos;
+    if (!VMapa.todos && va[VMapa.v] && !infoVariante(m, va[VMapa.v])[0]) VMapa.v = Math.max(0, va.findIndex((x) => infoVariante(m, x)[0]));
+    pintarMapa(false); return;
+  }
   const v = e.target.closest("[data-mapav]");
   if (v) { VMapa.v = Number(v.dataset.mapav); pintarMapa(false); }
 });
