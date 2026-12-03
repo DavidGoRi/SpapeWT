@@ -1,7 +1,30 @@
 {
- "actualizado": "2026-12-02T15:07:24Z",
+ "actualizado": "2026-12-03T17:32:11Z",
  "ultima_actualizacion_mayor": "2026-11-11",
  "vehiculos": [
+  {
+   "clave": "mirage20009ead",
+   "nombre": "Mirage 2000-9EAD",
+   "tipo": "Premium (Pre-order) Jet Fighter",
+   "nacion": "france",
+   "rango": 8,
+   "fecha": "2026-12-03",
+   "noticia": 10355,
+   "url": "https://warthunder.com/en/news/10355-development-pre-order-mirage-2000-9ead-en",
+   "titulo": "Pre-Order: Mirage 2000-9EAD",
+   "resumen": "Today, pre-orders for the French Mirage 2000-9EAD have started!",
+   "vistazo": [],
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2026/12_December/Pre-Orders/940x530_mirage_2000_9ead_uae_01_c41e4072ba2e480cf16df33ff0d48721.jpg",
+   "miniatura": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_mirage_2000_9ead_uae_942ca63b706302d5e2ac865161cba725_519x293_6040012657e2b11fbc99b80bf612e69f.jpg",
+   "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/mirage_2000_9ead_uae_logo_fe85eacdf44d4ec55f3dea941e208692.mp4",
+   "en_juego": null,
+   "estado": "anunciado",
+   "titulo_es": "Reserva: Mirage 2000-9EAD",
+   "resumen_es": "¡Hoy han comenzado los pedidos anticipados del Mirage 2000-9EAD francés!",
+   "vistazo_es": [],
+   "evento": true,
+   "tipo_es": "Jet Fighter Premium (reserva)"
+  },
   {
    "clave": "leoparda3a1",
    "nombre": "Leopard A3A1",

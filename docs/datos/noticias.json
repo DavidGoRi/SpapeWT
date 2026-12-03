@@ -1,7 +1,52 @@
 {
- "actualizado": "2026-12-02T15:32:34Z",
+ "actualizado": "2026-12-03T17:32:09Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10357,
+   "titulo": "Improvements to Tank Ammunition Loadouts Before Battle!",
+   "resumen": "Today, we’re covering improvements to the pre-battle ammunition selection process, including tips on the best shells to use, recommended shell counts, and how to distribute them across your vehicle’s ammo racks using the X-ray view!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/ammo_2_Anons_c0cb8aa312cdd254bb4271b634716e10_519x293_70ec90ff42c54ff9dcb4957705d3e2a9.jpg",
+   "fecha": "2026-12-03",
+   "fecha_texto": "3 December 2026",
+   "url": "https://warthunder.com/en/news/10357-development-improvements-to-tank-ammunition-loadouts-before-battle-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 11,
+   "primera_vez": "2026-12-03T17:31Z",
+   "titulo_es": "¡Mejoras en la carga de munición de los tanques antes de la batalla!",
+   "resumen_es": "Hoy, cubrimos mejoras en el proceso de selección de munición antes de la batalla, incluidos consejos sobre los mejores proyectiles para usar, recuentos de proyectiles recomendados y cómo distribuirlos en los estantes de munición de su vehículo usando la vista de rayos X."
+  },
+  {
+   "id": 10356,
+   "titulo": "40 New Camouflages Now Available in the WTCS Trophy VII!",
+   "resumen": "Introducing the WTCS Trophy VII, featuring 40 camouflages by authors from WT.Live! This new trophy contains 40 camouflages for a range of vehicles, both for ground and air vehicles in fictional or semi-historical styles. Within this trophy we have covered some of the latest additions to War Thunder, including premium and popular tech tree vehicles.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_THUMBNAIL_dd34a53d8e472fb1389da06302105fb1_519x293_54137630ea9e1661dc2b5d87995150cb.jpg",
+   "fecha": "2026-12-03",
+   "fecha_texto": "3 December 2026",
+   "url": "https://warthunder.com/en/news/10356-market-40-new-camouflages-now-available-in-the-wtcs-trophy-vii-en",
+   "etiqueta": "Market",
+   "fijada": false,
+   "comentarios": 1,
+   "primera_vez": "2026-12-03T17:31Z",
+   "titulo_es": "¡40 nuevos camuflajes ahora disponibles en el WTCS Trophy VII!",
+   "resumen_es": "¡Presentamos el WTCS Trophy VII, que incluye 40 camuflajes de autores de WT.Live! Este nuevo trofeo contiene 40 camuflajes para una variedad de vehículos, tanto terrestres como aéreos, en estilos ficticios o semihistóricos. Dentro de este trofeo, hemos cubierto algunas de las últimas incorporaciones a War Thunder, incluidos los vehículos del árbol tecnológico premium y popular."
+  },
+  {
+   "id": 10355,
+   "titulo": "Pre-Order: Mirage 2000-9EAD",
+   "resumen": "Today, pre-orders for the French Mirage 2000-9EAD have started!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_mirage_2000_9ead_uae_942ca63b706302d5e2ac865161cba725_519x293_6040012657e2b11fbc99b80bf612e69f.jpg",
+   "fecha": "2026-12-03",
+   "fecha_texto": "3 December 2026",
+   "url": "https://warthunder.com/en/news/10355-development-pre-order-mirage-2000-9ead-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 6,
+   "primera_vez": "2026-12-03T17:31Z",
+   "titulo_es": "Reserva: Mirage 2000-9EAD",
+   "resumen_es": "¡Hoy han comenzado los pedidos anticipados del Mirage 2000-9EAD francés!"
+  },
   {
    "id": 10354,
    "titulo": "Dragon Tank: T-34-85 (TPO-50) — Flames!",
@@ -12,7 +57,7 @@
    "url": "https://warthunder.com/en/news/10354-development-dragon-tank-t-34-85-tpo-50-flames-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 0,
+   "comentarios": 7,
    "primera_vez": "2026-12-02T15:07Z",
    "titulo_es": "Dragon Tank: T-34-85 (TPO-50) – ¡Llamas!",
    "resumen_es": "¡La principal recompensa del vehículo en el evento Dragon Tank es un T-34-85 chino, con lanzallamas montados en su torreta!"
@@ -57,7 +102,7 @@
    "url": "https://warthunder.com/en/news/10349-development-uss-juneau-claa-119-anti-air-avenger-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 33,
+   "comentarios": 35,
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "USS Juneau (CLAA-119): Avenger antiaéreo",
    "resumen_es": "¡Démosle la bienvenida al USS Juneau! Este crucero ligero clásico y versátil llegará a War Thunder en la próxima gran actualización."
@@ -72,7 +117,7 @@
    "url": "https://warthunder.com/en/news/10351-event-get-the-t-34-85-tpo-50-in-the-dragon-tank-event-en",
    "etiqueta": "Event",
    "fijada": true,
-   "comentarios": 37,
+   "comentarios": 43,
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Consigue el T-34-85 (TPO-50) en el evento Dragon Tank!",
    "resumen_es": "En la década de 1950, el legendario T-34-85 seguía siendo una fuerza formidable, sirviendo en los ejércitos de muchas naciones, mientras los diseñadores continuaban buscando formas de ampliar sus capacidades de combate. En China, el cañón de 85 mm, de eficacia probada, se complementó con lanzallamas de alto explosivo montados a los lados de la torreta, transformando el clásico tanque mediano en un verdadero dragón de acero."
@@ -1036,51 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Mejoras en los controles para el bombardeo CCRP!",
    "resumen_es": "Bombardeo CCRP, ¡ahora simple y fácil de entender!"
-  },
-  {
-   "id": 10267,
-   "titulo": "Challenger League Major III Is in the Books: Next Stop, the Grand Finals!",
-   "resumen": "The final Major of the WTCS Challenger League regular season wrapped up last weekend, and the race for the top spots went right down to the wire. With Major III now complete, the Challenger field is officially set and all eyes turn to the Challenger League Grand Finals.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_THUMBNAILV2_4163293c9a84448d0704340ed86c5678_519x293_8b4c3a96bbd711037e3993a70f46dc50.jpg",
-   "fecha": "2026-10-19",
-   "fecha_texto": "19 October 2026",
-   "url": "https://warthunder.com/en/news/10267-esports-challenger-league-major-iii-is-in-the-books-next-stop-the-grand-finals-en",
-   "etiqueta": "Esports",
-   "fijada": false,
-   "comentarios": 0,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Challenger League Major III ya está en los libros: ¡próxima parada, la gran final!",
-   "resumen_es": "El último Major de la temporada regular de la WTCS Challenger League concluyó el fin de semana pasado y la carrera por los primeros puestos llegó hasta el final. Con Major III ahora completo, el campo Challenger está oficialmente establecido y todos los ojos se dirigen a la Gran Final de Challenger League."
-  },
-  {
-   "id": 10265,
-   "titulo": "Battle Pass Season 25: Steel Fury and Its Warbond Shop!",
-   "resumen": "This Battle Pass season is themed around Germany! You can look forward to decorations featuring a German anti-tank gun, a pistol, and an ammunition crate. There’s also inscription decals of German female names to decorate your favorite tanks with! The premium vehicles include the S-706, which will take its place as one of the best torpedo boats in the game, and the Jagdpanther G2, a modified premium version that’s a firm favorite among players!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_germ_panzerjager_panther_g2_926a363ebefe7e18fa38d22eb7780d30_519x293_ae68c9ea8bb2f24306e737a83f54074f.jpg",
-   "fecha": "2026-10-19",
-   "fecha_texto": "19 October 2026",
-   "url": "https://warthunder.com/en/news/10265-warbonds-event-battle-pass-season-25-steel-fury-and-its-warbond-shop-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 32,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Pase de batalla temporada 25: ¡Steel Fury y su tienda Warbond!",
-   "resumen_es": "¡Esta temporada del Pase de batalla tiene como tema Alemania! Encontrarás decoraciones con un cañón antitanque alemán, una pistola y una caja de municiones. ¡También hay calcomanías con inscripciones de nombres femeninos alemanes para decorar tus tanques favoritos! Los vehículos premium incluyen el S-706, que ocupará su lugar como uno de los mejores torpederos del juego, y el Jagdpanther G2, una versión premium modificada que es una de las favoritas entre los jugadores."
-  },
-  {
-   "id": 10260,
-   "titulo": "Pre-order: HMS Duke of York",
-   "resumen": "Meet the Scharnhorst killer and future flagship of the Home Fleet, the British HMS Duke of York, coming to War Thunder in the next major update!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_uk_battleship_duke_of_york_4d267912c1f9b928d54488c9abdd87a2_519x293_63c32017c53de4e7a8681074d235c7f4.jpg",
-   "fecha": "2026-10-19",
-   "fecha_texto": "19 October 2026",
-   "url": "https://warthunder.com/en/news/10260-development-pre-order-hms-duke-of-york-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 12,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Reserva: HMS Duke de York",
-   "resumen_es": "¡Conoce al asesino Scharnhorst y futuro buque insignia de la Home Fleet, el británico HMS Duke of York, que llegará a War Thunder en la próxima gran actualización!"
   }
  ]
 }
