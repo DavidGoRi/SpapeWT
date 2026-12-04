@@ -1,7 +1,37 @@
 {
- "actualizado": "2026-12-03T17:32:09Z",
+ "actualizado": "2026-12-04T09:19:41Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10364,
+   "titulo": "Submarine Testing in Naval Enduring Confrontation!",
+   "resumen": "Commanders! At your request, submarines are being dispatched to engage convoys in Naval Enduring Confrontation!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/sub_2_Anons_573eeb1ae2a230bf9646f5c82bbe7559_519x293_f878dd6b0fd9059af75825303fb8c879.jpg",
+   "fecha": "2026-12-04",
+   "fecha_texto": "4 December 2026",
+   "url": "https://warthunder.com/en/news/10364-event-submarine-testing-in-naval-enduring-confrontation-en",
+   "etiqueta": "Event",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-04T09:19Z",
+   "titulo_es": "¡Pruebas submarinas en un enfrentamiento naval duradero!",
+   "resumen_es": "¡Comandantes! ¡A petición suya, se están enviando submarinos para enfrentarse a convoyes en una confrontación naval duradera!"
+  },
+  {
+   "id": 10363,
+   "titulo": "\"Spectre 35\" Update Trailer!",
+   "resumen": "Introducing the next major update trailer for War Thunder: Specter 35!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/!2026/12/video/_thumbs/519x177/2_63_spinner_5c531007d9fce9e34932981c64fa9ad0_519x177_1e1f803d7aede007d01d516c61c0e6b7.jpg",
+   "fecha": "2026-12-03",
+   "fecha_texto": "3 December 2026",
+   "url": "https://warthunder.com/en/news/10363-video-spectre-35-update-trailer-en",
+   "etiqueta": "Video",
+   "fijada": false,
+   "comentarios": 81,
+   "primera_vez": "2026-12-04T09:19Z",
+   "titulo_es": "¡Tráiler de actualización de \"Spectre 35\"!",
+   "resumen_es": "¡Presentamos el próximo tráiler de actualización importante de War Thunder: Spectre 35!"
+  },
   {
    "id": 10357,
    "titulo": "Improvements to Tank Ammunition Loadouts Before Battle!",
@@ -12,7 +42,7 @@
    "url": "https://warthunder.com/en/news/10357-development-improvements-to-tank-ammunition-loadouts-before-battle-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 11,
+   "comentarios": 12,
    "primera_vez": "2026-12-03T17:31Z",
    "titulo_es": "¡Mejoras en la carga de munición de los tanques antes de la batalla!",
    "resumen_es": "Hoy, cubrimos mejoras en el proceso de selección de munición antes de la batalla, incluidos consejos sobre los mejores proyectiles para usar, recuentos de proyectiles recomendados y cómo distribuirlos en los estantes de munición de su vehículo usando la vista de rayos X."
@@ -27,7 +57,7 @@
    "url": "https://warthunder.com/en/news/10356-market-40-new-camouflages-now-available-in-the-wtcs-trophy-vii-en",
    "etiqueta": "Market",
    "fijada": false,
-   "comentarios": 1,
+   "comentarios": 6,
    "primera_vez": "2026-12-03T17:31Z",
    "titulo_es": "¡40 nuevos camuflajes ahora disponibles en el WTCS Trophy VII!",
    "resumen_es": "¡Presentamos el WTCS Trophy VII, que incluye 40 camuflajes de autores de WT.Live! Este nuevo trofeo contiene 40 camuflajes para una variedad de vehículos, tanto terrestres como aéreos, en estilos ficticios o semihistóricos. Dentro de este trofeo, hemos cubierto algunas de las últimas incorporaciones a War Thunder, incluidos los vehículos del árbol tecnológico premium y popular."
@@ -281,7 +311,7 @@
    "fecha_texto": "16 November 2026",
    "url": "https://warthunder.com/en/news/10335-event-get-pce-842-in-the-coastal-defender-event-en",
    "etiqueta": "Event",
-   "fijada": true,
+   "fijada": false,
    "comentarios": 25,
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Consigue PCE-842 en el evento Defensor costero!",
@@ -1008,21 +1038,6 @@
    "resumen_es": "El 20 de octubre de 1956, el UH-1C, uno de los helicópteros más emblemáticos de la historia, realizó su vuelo inaugural. El Huey ganó fama durante la Guerra de Vietnam, donde brindó apoyo de fuego, ayudó en misiones de reabastecimiento, transportó tropas y evacuó a los heridos. Este helicóptero versátil también encontró un uso extensivo en tiempos de paz; En total, se construyeron y operaron más de 16.000 unidades UH-1 en decenas de países de todo el mundo."
   },
   {
-   "id": 10271,
-   "titulo": "It’s fixed! №119",
-   "resumen": "Today, we’ve rounded up and will be covering some of the fixes and improvements that we’ve made to the game today and over the past weeks. If you’d like to catch up on every fixed bug, then be sure to check out the changelog section on our website.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/Japanese_Aircraft__Anons_79fa2ef952700224384c3f6e2d80accb_519x293_8ffccfcd27f7f0a7f7db9bf01628c24c.jpg",
-   "fecha": "2026-10-21",
-   "fecha_texto": "21 October 2026",
-   "url": "https://warthunder.com/en/news/10271-fixed-its-fixed-no119-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 2,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡Está arreglado! №119",
-   "resumen_es": "Hoy hemos resumido y cubriremos algunas de las correcciones y mejoras que hemos realizado en el juego hoy y durante las últimas semanas. Si desea ponerse al día con todos los errores corregidos, asegúrese de consultar la sección de registro de cambios en nuestro sitio web."
-  },
-  {
    "id": 10270,
    "titulo": "Honoring the Canadian Navy with a Discount on HMCS Haida on Niobe Day!",
    "resumen": "On October 21st 1910, on the anniversary of the Battle of Trafalgar, the cruiser HMCS Niobe arrived in Halifax, becoming the first ship of the newly established Canadian Navy. Since then, Canadian sailors have celebrated this day as their professional holiday. The Canadian Navy escorted convoys during the Second World War and patrolled the North Atlantic during the Cold War. Canada was one of the few countries to possess aircraft carriers: from 1948 to 1957, it was the HMCS Magnificent, which was then replaced by the HMCS Bonaventure, which remained in service until 1970.",
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Nuevas rondas y calcomanías!",
    "resumen_es": "¡Hola a todos! ¡Hoy pensamos en armar un pequeño blog sobre algunas de las nuevas calcomanías en las que hemos estado trabajando! En las últimas actualizaciones y también en el futuro cercano, agregaremos nuevas calcomanías para naciones y sucursales que actualmente no tienen ninguna. Esto también incluye la era moderna de algunas naciones que predominantemente solo tienen disponibles calcomanías de la era de la Segunda Guerra Mundial. Pero primero, ¡comencemos con algunas nuevas insignias nacionales que llegarán al juego en la próxima actualización!"
-  },
-  {
-   "id": 10268,
-   "titulo": "Improvements to the Controls for CCRP Bombing!",
-   "resumen": "CCRP Bombing, now simple and easy to understand!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/AMXA1A_Anons_a18681e4972e06b7b0773ffe746d0ae9_519x293_89a65c5a023be108872f8d7df70df067.jpg",
-   "fecha": "2026-10-20",
-   "fecha_texto": "20 October 2026",
-   "url": "https://warthunder.com/en/news/10268-development-improvements-to-the-controls-for-ccrp-bombing-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 20,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡Mejoras en los controles para el bombardeo CCRP!",
-   "resumen_es": "Bombardeo CCRP, ¡ahora simple y fácil de entender!"
   }
  ]
 }
