@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-04T09:19:41Z",
+ "actualizado": "2026-12-04T18:17:09Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
   {
@@ -12,10 +12,40 @@
    "url": "https://warthunder.com/en/news/10364-event-submarine-testing-in-naval-enduring-confrontation-en",
    "etiqueta": "Event",
    "fijada": false,
-   "comentarios": 0,
+   "comentarios": 2,
    "primera_vez": "2026-12-04T09:19Z",
    "titulo_es": "¡Pruebas submarinas en un enfrentamiento naval duradero!",
    "resumen_es": "¡Comandantes! ¡A petición suya, se están enviando submarinos para enfrentarse a convoyes en una confrontación naval duradera!"
+  },
+  {
+   "id": 10361,
+   "titulo": "85 Years Since the Soviet Counteroffensive in the Battle of Moscow!",
+   "resumen": "December 5th 1941 marked a turning point in the history of the Second World War: the advance of German forces near Moscow was halted, and the USSR launched a counteroffensive. The Red Army inflicted the first strategic defeat upon the Wehrmacht causing Operation Barbarossa to fail.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378_t_34_1941_1ba6f07f4f1d1873eeeaa25aab29f5b5_519x293_c21c3c069ed444ef726c04f7d3781176.jpg",
+   "fecha": "2026-12-04",
+   "fecha_texto": "4 December 2026",
+   "url": "https://warthunder.com/en/news/10361-special-85-years-since-the-soviet-counteroffensive-in-the-battle-of-moscow-en",
+   "etiqueta": "Special",
+   "fijada": false,
+   "comentarios": 3,
+   "primera_vez": "2026-12-04T18:16Z",
+   "titulo_es": "¡A 85 años de la contraofensiva soviética en la batalla de Moscú!",
+   "resumen_es": "El 5 de diciembre de 1941 marcó un punto de inflexión en la historia de la Segunda Guerra Mundial: se detuvo el avance de las fuerzas alemanas cerca de Moscú y la URSS lanzó una contraofensiva. El Ejército Rojo infligió la primera derrota estratégica a la Wehrmacht y provocó el fracaso de la Operación Barbarroja."
+  },
+  {
+   "id": 10360,
+   "titulo": "F-35A: Fifth Generation",
+   "resumen": "Meet the first fifth-generation fighter in War Thunder, the F-35A Lightning II, one of the best combat aircraft in the world!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/F_35A_7_Anons_0897409c5fc2fa31ebc6c641f5556cf5_519x293_70327518193b63a33d2b3947fc9f4c17.jpg",
+   "fecha": "2026-12-04",
+   "fecha_texto": "4 December 2026",
+   "url": "https://warthunder.com/en/news/10360-development-f-35a-fifth-generation-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 43,
+   "primera_vez": "2026-12-04T18:17Z",
+   "titulo_es": "F-35A: Quinta Generación",
+   "resumen_es": "Conoce el primer caza de quinta generación de War Thunder, el F-35A Lightning II, ¡uno de los mejores aviones de combate del mundo!"
   },
   {
    "id": 10363,
@@ -27,7 +57,7 @@
    "url": "https://warthunder.com/en/news/10363-video-spectre-35-update-trailer-en",
    "etiqueta": "Video",
    "fijada": false,
-   "comentarios": 81,
+   "comentarios": 83,
    "primera_vez": "2026-12-04T09:19Z",
    "titulo_es": "¡Tráiler de actualización de \"Spectre 35\"!",
    "resumen_es": "¡Presentamos el próximo tráiler de actualización importante de War Thunder: Spectre 35!"
@@ -57,7 +87,7 @@
    "url": "https://warthunder.com/en/news/10356-market-40-new-camouflages-now-available-in-the-wtcs-trophy-vii-en",
    "etiqueta": "Market",
    "fijada": false,
-   "comentarios": 6,
+   "comentarios": 7,
    "primera_vez": "2026-12-03T17:31Z",
    "titulo_es": "¡40 nuevos camuflajes ahora disponibles en el WTCS Trophy VII!",
    "resumen_es": "¡Presentamos el WTCS Trophy VII, que incluye 40 camuflajes de autores de WT.Live! Este nuevo trofeo contiene 40 camuflajes para una variedad de vehículos, tanto terrestres como aéreos, en estilos ficticios o semihistóricos. Dentro de este trofeo, hemos cubierto algunas de las últimas incorporaciones a War Thunder, incluidos los vehículos del árbol tecnológico premium y popular."
@@ -72,7 +102,7 @@
    "url": "https://warthunder.com/en/news/10355-development-pre-order-mirage-2000-9ead-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 6,
+   "comentarios": 22,
    "primera_vez": "2026-12-03T17:31Z",
    "titulo_es": "Reserva: Mirage 2000-9EAD",
    "resumen_es": "¡Hoy han comenzado los pedidos anticipados del Mirage 2000-9EAD francés!"
@@ -1036,36 +1066,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Descuento en el UH-1C XM-30 en el aniversario del primer vuelo!",
    "resumen_es": "El 20 de octubre de 1956, el UH-1C, uno de los helicópteros más emblemáticos de la historia, realizó su vuelo inaugural. El Huey ganó fama durante la Guerra de Vietnam, donde brindó apoyo de fuego, ayudó en misiones de reabastecimiento, transportó tropas y evacuó a los heridos. Este helicóptero versátil también encontró un uso extensivo en tiempos de paz; En total, se construyeron y operaron más de 16.000 unidades UH-1 en decenas de países de todo el mundo."
-  },
-  {
-   "id": 10270,
-   "titulo": "Honoring the Canadian Navy with a Discount on HMCS Haida on Niobe Day!",
-   "resumen": "On October 21st 1910, on the anniversary of the Battle of Trafalgar, the cruiser HMCS Niobe arrived in Halifax, becoming the first ship of the newly established Canadian Navy. Since then, Canadian sailors have celebrated this day as their professional holiday. The Canadian Navy escorted convoys during the Second World War and patrolled the North Atlantic during the Cold War. Canada was one of the few countries to possess aircraft carriers: from 1948 to 1957, it was the HMCS Magnificent, which was then replaced by the HMCS Bonaventure, which remained in service until 1970.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x291/haida940_Anons_0d171f88591f77d7295ba02689191ea0_519x291_8e074ee29112836dbe4d65ff4ede4e27.jpg",
-   "fecha": "2026-10-21",
-   "fecha_texto": "21 October 2026",
-   "url": "https://warthunder.com/en/news/10270-shop-honoring-the-canadian-navy-with-a-discount-on-hmcs-haida-on-niobe-day-en",
-   "etiqueta": "Shop",
-   "fijada": false,
-   "comentarios": 3,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡Honrando a la Armada canadiense con un descuento en el HMCS Haida el Día de Niobe!",
-   "resumen_es": "El 21 de octubre de 1910, en el aniversario de la Batalla de Trafalgar, el crucero HMCS Niobe llegó a Halifax, convirtiéndose en el primer barco de la recién creada Armada canadiense. Desde entonces, los navegantes canadienses celebran este día como su fiesta profesional. La Armada canadiense escoltó convoyes durante la Segunda Guerra Mundial y patrulló el Atlántico Norte durante la Guerra Fría. Canadá fue uno de los pocos países que poseía portaaviones: de 1948 a 1957, el HMCS Magnificent, que luego fue sustituido por el HMCS Bonaventure, que permaneció en servicio hasta 1970."
-  },
-  {
-   "id": 10269,
-   "titulo": "A Decal and Discount on British Ships for the Battle of Trafalgar Anniversary!",
-   "resumen": "On October 21st 1805, off Cape Trafalgar, the British fleet under Admiral Nelson decisively defeated the combined French and Spanish fleet commanded by Admiral Villeneuve. Britain did not lose a single ship of the line, while the majority of the enemy vessels were sunk or captured. The battle thwarted Napoleon’s planned invasion of Britain and ensured that Great Britain remained the master of the seas throughout the 19th century.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/Royal_Navy_Anons_866f4dec6c1d4595d4c86da37231b7f6_519x293_70b4742a6e7ed1c64da61099e0368d11.jpg",
-   "fecha": "2026-10-21",
-   "fecha_texto": "21 October 2026",
-   "url": "https://warthunder.com/en/news/10269-shop-special-a-decal-and-discount-on-british-ships-for-the-battle-of-trafalgar-anniversary-en",
-   "etiqueta": "Shop",
-   "fijada": false,
-   "comentarios": 0,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡Una calcomanía y un descuento en barcos británicos por el aniversario de la Batalla de Trafalgar!",
-   "resumen_es": "El 21 de octubre de 1805, frente al cabo Trafalgar, la flota británica al mando del almirante Nelson derrotó decisivamente a la flota combinada francesa y española comandada por el almirante Villeneuve. Gran Bretaña no perdió ni un solo barco de línea, mientras que la mayoría de los barcos enemigos fueron hundidos o capturados. La batalla frustró la invasión planeada de Gran Bretaña por Napoleón y aseguró que Gran Bretaña siguiera siendo la dueña de los mares durante todo el siglo XIX."
   },
   {
    "id": 10259,
