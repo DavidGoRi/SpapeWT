@@ -1,0 +1,35 @@
+name: Revisar la web
+
+# Abre la web en un navegador de verdad (móvil y escritorio) cada vez que cambia el código
+# y avisa si hay errores de JavaScript o algo se sale, se corta o se solapa.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/*.js", "docs/*.css", "docs/index.html", "revisar_web.py", "auditoria.js", ".github/workflows/revisar-web.yml"]
+  pull_request:
+    paths: ["docs/*.js", "docs/*.css", "docs/index.html", "revisar_web.py", "auditoria.js"]
+  schedule:
+    - cron: "30 6 * * 1"   # y una vez por semana, por si los datos nuevos rompen algo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Playwright y Chromium
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Revisar en móvil y escritorio
+        run: python revisar_web.py

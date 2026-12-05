@@ -16,6 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://davidgori.github.io/SpapeWT/portada.png">
 <link rel="canonical" href="https://davidgori.github.io/SpapeWT/">
+<link rel="alternate" type="application/rss+xml" title="SpapeWT · Noticias" href="rss.xml">
+<link rel="alternate" type="application/rss+xml" title="SpapeWT · News (EN)" href="rss-en.xml">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="preload" href="datos/vehiculos.json" as="fetch" crossorigin="anonymous">
   <link rel="manifest" href="manifest.webmanifest">
@@ -26,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="estilos.css?v=20261205b">
+<link rel="stylesheet" href="estilos.css?v=20261205c">
 <script>
   // Tema e idioma antes de pintar para que no parpadee
   (function () {
@@ -79,6 +81,7 @@
       <div class="noticias-acciones">
         <a class="boton primario" href="#resumen"><svg><use href="#i-chispa"/></svg><span data-i18n="res.boton">Resumen de la semana</span></a>
         <button class="boton" id="avisos-boton"><svg><use href="#i-campana"/></svg><span data-i18n="av.activar">Avisarme</span></button>
+        <a class="boton" id="rss-boton" href="rss.xml" target="_blank" rel="noopener" title="RSS"><svg><use href="#i-rss"/></svg><span>RSS</span></a>
         <button class="boton" id="instalar-boton" hidden><svg><use href="#i-descargar"/></svg><span data-i18n="av.instalar">Instalar app</span></button>
       </div>
       <div class="buscador-mini"><svg><use href="#i-lupa"/></svg><input id="noticias-buscar" type="search" data-i18n-ph="not.buscar" placeholder="Buscar noticias…" autocomplete="off"></div>
@@ -340,6 +343,7 @@
     <symbol id="i-sim" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="2.5"/></g></symbol>
     <symbol id="i-comparar" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16M3 8l5-4 5 4M11 16l5 4 5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-arbol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="17" width="6" height="4" rx="1"/><rect x="15" y="17" width="6" height="4" rx="1"/><path d="M12 7v5M6 17v-3h12v3"/></g></symbol>
+    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="6" cy="18" r="1.7" fill="currentColor"/></symbol>
     <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2Zm4 4a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-compartir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></g></symbol>
@@ -350,7 +354,7 @@
   </defs>
 </svg>
 
-<script type="module" src="app.js?v=20261205b"></script>
+<script type="module" src="app.js?v=20261205c"></script>
 <!-- kofi-float: botón flotante de donaciones -->
 <a id="kofi-float" href="https://ko-fi.com/davidgmri" target="_blank" rel="noopener" translate="no" title="Apoya mi trabajo con una donación en Ko-fi" aria-label="Apoya mi trabajo con una donación en Ko-fi"><span aria-hidden="true">☕</span> <span class="kofi-t">Donar en Ko-fi</span></a>
 <script>(function(){var a=document.getElementById("kofi-float");if(!a)return;var t=a.querySelector(".kofi-t"),h=document.documentElement;function f(){var en=/^en/i.test(h.lang||"");t.textContent=en?"Donate on Ko-fi":"Donar en Ko-fi";var d=en?"Support my work with a donation on Ko-fi":"Apoya mi trabajo con una donación en Ko-fi";a.title=d;a.setAttribute("aria-label",d)}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]})})();</script>

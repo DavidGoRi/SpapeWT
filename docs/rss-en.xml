@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>SpapeWT · War Thunder news</title>
+  <link>https://davidgori.github.io/SpapeWT/</link>
+  <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
+  <description>Official War Thunder news</description>
+  <language>en</language>
+  <lastBuildDate>Fri, 04 Dec 2026 18:17:00 +0000</lastBuildDate>
+  <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>F-35A: Fifth Generation</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10360</link>
+    <guid isPermaLink="false">spapewt-10360</guid>
+    <pubDate>Fri, 04 Dec 2026 18:17:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Meet the first fifth-generation fighter in War Thunder, the F-35A Lightning II, one of the best combat aircraft in the world!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/F_35A_7_Anons_0897409c5fc2fa31ebc6c641f5556cf5_519x293_70327518193b63a33d2b3947fc9f4c17.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10360-development-f-35a-fifth-generation-en">War Thunder</source>
+  </item>
+  <item>
+    <title>85 Years Since the Soviet Counteroffensive in the Battle of Moscow!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10361</link>
+    <guid isPermaLink="false">spapewt-10361</guid>
+    <pubDate>Fri, 04 Dec 2026 18:16:00 +0000</pubDate>
+    <category>Special</category>
+    <description>December 5th 1941 marked a turning point in the history of the Second World War: the advance of German forces near Moscow was halted, and the USSR launched a counteroffensive. The Red Army inflicted the first strategic defeat upon the Wehrmacht causing Operation Barbarossa to fail.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378_t_34_1941_1ba6f07f4f1d1873eeeaa25aab29f5b5_519x293_c21c3c069ed444ef726c04f7d3781176.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10361-special-85-years-since-the-soviet-counteroffensive-in-the-battle-of-moscow-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Submarine Testing in Naval Enduring Confrontation!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10364</link>
+    <guid isPermaLink="false">spapewt-10364</guid>
+    <pubDate>Fri, 04 Dec 2026 09:19:00 +0000</pubDate>
+    <category>Event</category>
+    <description>Commanders! At your request, submarines are being dispatched to engage convoys in Naval Enduring Confrontation!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/sub_2_Anons_573eeb1ae2a230bf9646f5c82bbe7559_519x293_f878dd6b0fd9059af75825303fb8c879.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10364-event-submarine-testing-in-naval-enduring-confrontation-en">War Thunder</source>
+  </item>
+  <item>
+    <title>"Spectre 35" Update Trailer!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10363</link>
+    <guid isPermaLink="false">spapewt-10363</guid>
+    <pubDate>Fri, 04 Dec 2026 09:19:00 +0000</pubDate>
+    <category>Video</category>
+    <description>Introducing the next major update trailer for War Thunder: Specter 35!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/!2026/12/video/_thumbs/519x177/2_63_spinner_5c531007d9fce9e34932981c64fa9ad0_519x177_1e1f803d7aede007d01d516c61c0e6b7.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10363-video-spectre-35-update-trailer-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Improvements to Tank Ammunition Loadouts Before Battle!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10357</link>
+    <guid isPermaLink="false">spapewt-10357</guid>
+    <pubDate>Thu, 03 Dec 2026 17:31:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Today, we’re covering improvements to the pre-battle ammunition selection process, including tips on the best shells to use, recommended shell counts, and how to distribute them across your vehicle’s ammo racks using the X-ray view!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/ammo_2_Anons_c0cb8aa312cdd254bb4271b634716e10_519x293_70ec90ff42c54ff9dcb4957705d3e2a9.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10357-development-improvements-to-tank-ammunition-loadouts-before-battle-en">War Thunder</source>
+  </item>
+  <item>
+    <title>40 New Camouflages Now Available in the WTCS Trophy VII!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10356</link>
+    <guid isPermaLink="false">spapewt-10356</guid>
+    <pubDate>Thu, 03 Dec 2026 17:31:00 +0000</pubDate>
+    <category>Market</category>
+    <description>Introducing the WTCS Trophy VII, featuring 40 camouflages by authors from WT.Live! This new trophy contains 40 camouflages for a range of vehicles, both for ground and air vehicles in fictional or semi-historical styles. Within this trophy we have covered some of the latest additions to War Thunder, including premium and popular tech tree vehicles.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_THUMBNAIL_dd34a53d8e472fb1389da06302105fb1_519x293_54137630ea9e1661dc2b5d87995150cb.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10356-market-40-new-camouflages-now-available-in-the-wtcs-trophy-vii-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Pre-Order: Mirage 2000-9EAD</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10355</link>
+    <guid isPermaLink="false">spapewt-10355</guid>
+    <pubDate>Thu, 03 Dec 2026 17:31:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Today, pre-orders for the French Mirage 2000-9EAD have started!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_mirage_2000_9ead_uae_942ca63b706302d5e2ac865161cba725_519x293_6040012657e2b11fbc99b80bf612e69f.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10355-development-pre-order-mirage-2000-9ead-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Dragon Tank: T-34-85 (TPO-50) — Flames!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10354</link>
+    <guid isPermaLink="false">spapewt-10354</guid>
+    <pubDate>Wed, 02 Dec 2026 15:07:00 +0000</pubDate>
+    <category>Development</category>
+    <description>The main vehicle reward in the Dragon Tank event is a Chinese T-34-85, featuring flamethrowers mounted on its turret!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_t_34_85_tpo_50_e304f18fb81c5a9c2a8fbe10b64c3e48_519x293_e6808bea3ec24152c1361169e585a1ee.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10354-development-dragon-tank-t-34-85-tpo-50-flames-en">War Thunder</source>
+  </item>
+  <item>
+    <title>The 2026 Season Team Packs Are Here!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10353</link>
+    <guid isPermaLink="false">spapewt-10353</guid>
+    <pubDate>Wed, 02 Dec 2026 15:07:00 +0000</pubDate>
+    <category>Shop</category>
+    <description>The 2026 season is coming to an end! After a season filled with excitement, intense competition, and unforgettable moments, eight teams have proven their skills and secured their place in the Grand Finals!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/1080_bundle_packs_teamgf26_Anons_29bdd72ff813f9f3771850c4da4fe566_519x293_0dd1a2555aed8d1ba98dbf0c022f7b88.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10353-shop-esports-the-2026-season-team-packs-are-here-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Work-In-Progress: Leopard A3A1</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10352</link>
+    <guid isPermaLink="false">spapewt-10352</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Say hallo to a new early Leopard! It’s about time a new MBT joined the lineup in Rank V, and you can look forward to playing it in the next major update!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/Anonce_turret_wire_a44d503ebee2b587f298da0f8ef47c87_519x293_26566687fdacd4598d309e50edeaa288.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10352-development-work-in-progress-leopard-a3a1-en">War Thunder</source>
+  </item>
+  <item>
+    <title>USS Juneau (CLAA-119): Anti-Air Avenger</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10349</link>
+    <guid isPermaLink="false">spapewt-10349</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Please welcome USS Juneau! This classic and versatile light cruiser will be making her way to War Thunder in the next major update</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_cruiser_juneau_class_cf18c8a778020317751bbfd91443ba3d_519x293_86d6150832d9ea6ee1baa7254dc0c137.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10349-development-uss-juneau-claa-119-anti-air-avenger-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Get the T-34-85 (TPO-50) in the Dragon Tank Event!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10351</link>
+    <guid isPermaLink="false">spapewt-10351</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Event</category>
+    <description>In the 1950s, the legendary T-34-85 remained a formidable force, serving in the militaries of many nations, while designers continued to seek ways to expand its combat capabilities. In China, the time-tested 85 mm gun was supplemented by high-explosive flamethrowers mounted on the sides of the turret, transforming the classic medium tank into a true steel dragon.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_t_34_85_tpo_50_087e1cf8d20a19c9edcc01e72d403b62_519x293_6119df16a949091abdf4ae017499c676.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10351-event-get-the-t-34-85-tpo-50-in-the-dragon-tank-event-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Three Decals for St. Andrew’s Day!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10350</link>
+    <guid isPermaLink="false">spapewt-10350</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Event</category>
+    <description>How's it gaun, ye weans? Today Scotland celebrates St. Andrews’ Day! We’re bringing back the Scottish Saltire decal and two brand new historical Scottish decals for you to obtain to celebrate.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/Stuart_Anons_236ea1756ae9f3b7a630eae7fb746353_519x293_7574edca944058fe7c075e9b3bda766d.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10350-event-three-decals-for-st-andrews-day-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Community Update No.14: Plans and Looking into 2027</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10347</link>
+    <guid isPermaLink="false">spapewt-10347</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Hi everyone! Today we’re back with another Community Update, the last one of 2026.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_crowd_378_de5a1378491d12fa4525b150a6258095_519x293_eae7569fb4c223656a67b96cac2168c2.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10347-development-community-update-no14-plans-and-looking-into-2027-en">War Thunder</source>
+  </item>
+  <item>
+    <title>VN20: A Big Plus!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10346</link>
+    <guid isPermaLink="false">spapewt-10346</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Meet the Chinese VN20, arguably the largest and heaviest infantry fighting vehicle in the game!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_vn_20_newa8c1d83ba8b9b548e80cb9ac8dbf238f_519x293_2dafd0a1ffed114f71b7b32e5b5397ac.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10346-development-vn20-a-big-plus-en">War Thunder</source>
+  </item>
+  <item>
+    <title>It’s Time for Black Friday in War Thunder!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10345</link>
+    <guid isPermaLink="false">spapewt-10345</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Shop</category>
+    <description>Enjoy a special Black Friday bundle and separate packs with discounts!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/black_friday_2024_378x213_588dc2cc61232d30d50b74d3527aa685_519x293_a1e0ebf8d1324f15db49e736b2025afc.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10345-shop-its-time-for-black-friday-in-war-thunder-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Testing Submarines in War Thunder!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10344</link>
+    <guid isPermaLink="false">spapewt-10344</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Event</category>
+    <description>Commanders! Submarines from the Kriegsmarine and the U.S. Navy have been placed under your command. Take part in testing this long-awaited new class of vessels in War Thunder and enjoy a unique experience. All hands, man your battle stations!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378_sub_1_8e24a201e51a6b81106ee4bff3dfba87_519x293_4f9a4674f633f33a345df0a314d70545.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10344-event-testing-submarines-in-war-thunder-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Pages of History (December): Operation Little Saturn</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10343</link>
+    <guid isPermaLink="false">spapewt-10343</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Event</category>
+    <description>In Pages of History this month, you will find yourself at the center of events that took place in various theaters of war. From Papua New Guinea and North Africa to Changsha and Stalingrad: participate in battles while using vehicles linked to these historic events and get some prizes!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/t_26e_Anons_e33b78a5feea060655229c14b6804c43_519x293_43a4118a14f4a3ed904fde800f870dbd.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10343-event-pages-of-history-december-operation-little-saturn-en">War Thunder</source>
+  </item>
+  <item>
+    <title>The Steam Awards: Nominate War Thunder in the “Labor of Love” Category</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10342</link>
+    <guid isPermaLink="false">spapewt-10342</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Today Steam is organizing the Steam Awards, where you can vote for your favorite games in several categories. We ask that you consider nominating us for the "Labor of Love" category.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/english_WT1_98992607d804359b5c30ac4c9ce3e4a1_519x293_dc9e298e984f88ca5f81730d08ce8c6b.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10342-steam-awards-labor-of-love-nomination-en">War Thunder</source>
+  </item>
+  <item>
+    <title>The NF-5A Returns for the Anniversary of the F-5A-21’s Victory in the IFA Competition!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10341</link>
+    <guid isPermaLink="false">spapewt-10341</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Shop</category>
+    <description>Northrop licensed the production of F-5A fighter jets to Canada, where they were designated CF-5A. The Canadians also produced a batch of these aircraft for the Netherlands, designated NF-5. When developing the next generation of the F-5, Northrop drew upon features incorporated into the Dutch version; specifically the prototype, designated F-5A-21. This variant featured additional auxiliary air intakes (louvers), maneuvering flaps, and an extendable nose landing gear strut. On November 20th 1970, the F-5A-21 won the International Fighter Aircraft (IFA) competition and was subsequently adopted into service under the designation F-5E.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/anons_378_nf_5a_netherlands_18ce0f6d19b2d8f00cf57640ad9d0dfb_519x293_709fd89f8d92eaebad451e23458cf474.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10341-shop-the-nf-5a-returns-for-the-anniversary-of-the-f-5a-21s-victory-in-the-ifa-competition-en">War Thunder</source>
+  </item>
+  <item>
+    <title>PCE-842: Coastal Defender</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10338</link>
+    <guid isPermaLink="false">spapewt-10338</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Development</category>
+    <description>The main prize of the “Coastal Defender” special event is the PCE-842 frigate, with three types of depth charge launchers on board!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_pce_842_class_bfd67a5be31f444a2839c92cb93ed0db_519x293_8a4e42345e60f652770d6f6731131c1e.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10338-development-pce-842-coastal-defender-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Eagle’s Shadow: New Rendering! Part 3</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10336</link>
+    <guid isPermaLink="false">spapewt-10336</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Welcome to part 3! Today we’ll be talking about improvements to the game engine’s performance and new graphics features.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_f949fa7e4d4f606be68fe6afd6351b18_519x293_6673ee60c7044f43b5d6d06c77a05752.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10336-development-eagles-shadow-new-rendering-part-3-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Get PCE-842 in the Coastal Defender Event!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10335</link>
+    <guid isPermaLink="false">spapewt-10335</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Event</category>
+    <description>The PCE-842 class was a type of patrol escort vessel built for the United States Navy during the Second World War. It is the only class that the U.S. Navy officially designated as “patrol craft escort”. These ships were intended to carry out coastal patrol duties, anti-submarine warfare, and even the escorting of convoys in coastal waters. A total of 68 vessels of this class were constructed, and they went on to serve in the navies of several countries around the world. Take part in the new naval event to earn the PCE-842, a U.S. Coast Guard flag, and themed decals!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_us_pce_842_class_dcf75ff8dbcf01f0d072423acf57562f_519x293_05be9f3fedb3a50e1dfc0f066a5af6a6.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10335-event-get-pce-842-in-the-coastal-defender-event-en">War Thunder</source>
+  </item>
+  <item>
+    <title>40 New User-Created Camouflages in the Eagle’s Shadow Trophy!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10334</link>
+    <guid isPermaLink="false">spapewt-10334</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Market</category>
+    <description>The Eagle’s Shadow major update has brought a wealth of new vehicles to War Thunder, and we know you’re eager to deck them out in unique camouflages. The Eagle’s Shadow trophy is here to help, containing a variety of camouflages for these newly added vehicles, as well as the best entries from the autumn camouflage contest on WT Live! In addition to camouflages, the trophy may also contain coupons for rare vehicles and a unique decal.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_eagles_shadow_box_6ca59110ea350886f6fce57334584b02_519x293_0c438d15b8d53b2bc916da22339c8c7c.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10334-market-40-new-user-created-camouflages-in-the-eagles-shadow-trophy-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Fair Play: November 2026</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10333</link>
+    <guid isPermaLink="false">spapewt-10333</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Fair Play</category>
+    <description>Your reports and our anti-cheat systems continue to help us in the fight against cheaters. As is tradition, we’re sharing information about the bans issued since last Fair Play. If you want to help rid War Thunder of cheaters and unsportsmanlike players, you can learn how to submit a report and how our anti-cheat system works on our wiki.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/atomic_tank_Anons_04f482e10e9adf57e1b64f3bc911d2c4_519x293_c63bd358741b902ce3c035647e710217.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10333-fair-play-fair-play-november-2026-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Nuclear Escalation: New Models For AI Vehicles</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10332</link>
+    <guid isPermaLink="false">spapewt-10332</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Development</category>
+    <description>In the Eagle’s Shadow major update, we updated the models for AI ground vehicles in the Nuclear Escalation mode.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_babc72a7fc1e4955afd24faa8df77ce6_519x293_5aa33c465be243fbb2c88603a5a9842c.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10332-development-nuclear-escalation-new-models-for-ai-vehicles-en">War Thunder</source>
+  </item>
+  <item>
+    <title>AVReS Crowned 2026 WTCS Champions: The Grand Finals Are Over!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10331</link>
+    <guid isPermaLink="false">spapewt-10331</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Esports</category>
+    <description>After nine days of intense battles across Air, Ground and Mixed, the WTCS Pro League 2026 Grand Finals have come to an end. Eight teams entered the final showdown with €15,000 in prize money on the line, and only one could claim the title of Grand Master Champion 2026.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_THUMBNAIL_a653a7174cfa2f25fd743824fb43ed57_519x293_3d49da9b55e25ba4ab8a9504361ce6ab.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10331-esports-avres-crowned-2026-wtcs-champions-the-grand-finals-are-over-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Monthly Decals for November!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10330</link>
+    <guid isPermaLink="false">spapewt-10330</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Decals</category>
+    <description>Hey all, we’re back with a new set of historical decals! It’ll be hard to match the ominous energy of the October set, but we hope you like the selection prepared for November all the same. We’re quite big fans of the StuG emblem here, and the badge of Émile Bertin as well. We opted to use the version of the badge that did not have the ships name present, so it would also be suitable to use as a general marking on other French vehicles.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/Halifax_4k_Anons_f6f8a77cd8862f41fbe693528b74e200_519x293_1599b1e4344146dd29076f6bfdacd4dc.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10330-decals-monthly-decals-for-november-en">War Thunder</source>
+  </item>
+  <item>
+    <title>A Decal Trophy and Discounts for Bundeswehr Foundation Day!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10329</link>
+    <guid isPermaLink="false">spapewt-10329</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Shop</category>
+    <description>In 1945, the Wehrmacht was disbanded, and the Ministry of Defence of the Federal Republic of Germany was established only ten years later, in mid-1955. On November 12th the first recruits took their oath to the new armed forces, which were designated the “Bundeswehr” on January 2nd 1956. Conscription was instituted in 1957, and a year later, the Bundeswehr had 200,000 personnel in its ranks. The first combat vehicles to enter service with the Bundeswehr were the American-made M47 Patton II and M41 Walker Bulldog tanks.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_bundeswehr_day_22_1f178f576c552adcc6334cba6e785c71_519x293_cce34a424dbf680cdef9e8742d1018fe.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10329-shop-special-a-decal-trophy-and-discounts-for-bundeswehr-foundation-day-en">War Thunder</source>
+  </item>
+  <item>
+    <title>A Decal Trophy for Chinese Air Force Day!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10328</link>
+    <guid isPermaLink="false">spapewt-10328</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Special</category>
+    <description>The People’s Liberation Army Air Force of China celebrates its anniversary on November 11th, the date on which it was officially established in 1949. Today, the Chinese Air Force has a personnel strength of approximately 400,000, with over 2,500 combat-ready aircraft and more than 860 surface-to-air missile launchers.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/dance_of_dragons_anons_4915b88585243650a51a1dea9892f51f_519x293_f32d10967d02e4d1a3dbae2b79e3714b.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10328-special-a-decal-trophy-for-chinese-air-force-day-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Eagle’s Shadow: New Rendering! Part 2</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10327</link>
+    <guid isPermaLink="false">spapewt-10327</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Today we’re having a deeper look at War Thunder’s new renderer, covering light, shadows, and metal reflections.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Infantry/_thumbs/519x293/anons_378_cfc83977765c73e77ee6f01eb1eb6afd_519x293_f005caaa720f8d54ce05f73bdbbbf30f.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10327-development-eagles-shadow-new-rendering-part-2-en">War Thunder</source>
+  </item>
+  <item>
+    <title>A Decal Trophy and Lanovski’s P-47M-1-RE Thunderbolt for Poland’s National Independence Day!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10325</link>
+    <guid isPermaLink="false">spapewt-10325</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Special</category>
+    <description>On November 11th 1918, the First World War came to an end, and German forces withdrew from Polish territory. For the first time since the partitions of Poland in 1795, the country proclaimed its independence. This date is widely celebrated as the nation’s primary public holiday.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_polish_armed_forces_day_8320e73f05e6b44ac0428fbc69b2f869_519x293_239a49de928b6169a08feafd7e086f70.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10325-special-a-decal-trophy-and-lanovskis-p-47m-1-re-thunderbolt-for-polands-national-independence-day-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Meet the “Eagle's Shadow” Major Update!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10323</link>
+    <guid isPermaLink="false">spapewt-10323</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Eagle’s Shadow introduces a comprehensive selection of vehicles. The namesake of the update is inspired by the new F-15EX, which features excellent armament options and powerful engines. There’s also the modern Leopard 2A8 equipped with Trophy APS and the Second World War Fulmar Mk.II with 8,000 rounds of ammunition, along with the Su-15TM equipped with the newly added R-98 missiles.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_eagles_shadow_logo_eng_8d72f6d58d32a5fd0451de98bd541fc0_519x293_cfa676c20a4af2261b12c89e16e65f9a.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en">War Thunder</source>
+  </item>
+  <item>
+    <title>A Decal Marking the Anniversary of the Founding of the Royal Norwegian Air Force!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10322</link>
+    <guid isPermaLink="false">spapewt-10322</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Special</category>
+    <description>Although aircraft first appeared in Norway as early as 1912, the country’s separate air force was not established until November 10th 1944. This was at a time when the King of Norway was in exile in Great Britain and Norwegian pilots were flying as part of the British Royal Air Force. Subsequently, Norway became one of the founding members of NATO, and its air force patrolled the border with the Soviet Union, utilizing American-made fighter jets.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/F_16AM_anons_7ef7cccc17aed0ae55b07c4074f44ced_519x293_988d1fbd92c47d3a1cc0a5da7532a871.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10322-special-a-decal-marking-the-anniversary-of-the-founding-of-the-royal-norwegian-air-force-en">War Thunder</source>
+  </item>
+  <item>
+    <title>H-39: The Ephemeral Giant</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10320</link>
+    <guid isPermaLink="false">spapewt-10320</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Hi everyone! Today we’re covering Germany’s huge battleship project. H-39 will be the new top rank ship in the German Bluewater fleet in the upcoming Eagle’s Shadow major update!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_battleship_pr_h39_241bcb044724d0914b663361d59e47b7_519x293_daba84665b519f2ccb3b78a5da9d0dd6.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10320-development-h-39-the-ephemeral-giant-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Enhancements to Munition Guidance</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10319</link>
+    <guid isPermaLink="false">spapewt-10319</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Hey everyone! In addition to refinements in the modeling of directional infrared countermeasures (DIRCM), improvements to the CCRP interface, and the introduction of cluster bombs, the Eagle’s Shadow update will bring several further enhancements to aircraft. Let’s take a look!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/hornets_sting_Anons_d015680e75fd8d4c4d01980f2c85a75b_519x293_d504cb47ee0386a04e2253adb2436b83.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10319-development-enhancements-to-munition-guidance-en">War Thunder</source>
+  </item>
+  <item>
+    <title>The Great War Returns With New Obtainable Aircraft to Mark November 11th!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10318</link>
+    <guid isPermaLink="false">spapewt-10318</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Event</category>
+    <description>“The situation is getting worse by the day. In the morning we were under heavy bombardment, and in the evening we got bitten by large rats in the trenches. We were ordered to go over top into no man’s land, where many of my friends were gunned down. I couldn’t believe my eyes. I have heard we lost 50 men in a mere few minutes. We are sacrificing so many for just a few feet of land, if that. The war has been raging for 4 years now, and today I saw the latest armored behemoth modifications roll forward and planes fly over and thought to myself: surely the end is in sight — I feel I am close to coming home to you now.” – letter from an Unknown Soldier, KIA, 1918.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_the_great_war_logo_5b8115a9bb19d9b61e118f5b5b97f537_519x293_5e69b8ab51888da834d513d417e75735.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10318-event-the-great-war-returns-with-new-obtainable-aircraft-to-mark-november-11th-en">War Thunder</source>
+  </item>
+  <item>
+    <title>Eagle’s Shadow: New Rendering! Part 1</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10317</link>
+    <guid isPermaLink="false">spapewt-10317</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Development</category>
+    <description>We’re updating rendering! This will bring interesting new effects to the game, some of which we’ll discuss today.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_wop_2_60_0_X_71c735dcf5c5898f280eb9968aabab92_519x293_4879ebfc6501535847e4b1850c551251.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10317-development-eagles-shadow-new-rendering-part-1-en">War Thunder</source>
+  </item>
+  <item>
+    <title>The He 219 A-7 Returns with a Discount for the Anniversary of its First Flight!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10316</link>
+    <guid isPermaLink="false">spapewt-10316</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Shop</category>
+    <description>Robert Lusser, who had worked alongside Willy Messerschmitt on the legendary Bf 109, later moved to the Heinkel design bureau, where he contributed to the development of the early jet-powered He 280 and the He 219 night fighter. The latter made its maiden flight on November 6th 1942. This was the final aircraft Lusser worked on. The He 219 failed to gain favor with the Reich Aviation Ministry and was produced in only limited numbers, with a total of just 268 units built.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/He_219_anons_449976cdf78a5e6127bae7afa45d74aa_519x293_8d53424b11233fc96ce82011ce2662cf.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10316-shop-the-he-219-a-7-returns-with-a-discount-for-the-anniversary-of-its-first-flight-en">War Thunder</source>
+  </item>
+  <item>
+    <title>F-15EX and F-15IA Ra’am: The Eagle’s Shadow!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10315</link>
+    <guid isPermaLink="false">spapewt-10315</guid>
+    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Up to 12 active radar-homing missiles, up to 22 precision-guided bombs, new engines, an increased supply of countermeasures, and the most advanced air-to-surface weaponry — this is the F-15EX, the most sophisticated aircraft in its series!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_f_15ex_105705ccd83af0b0b9da2cc89563031d_519x293_501e22fbd056bf7d4c721e57f93e26c2.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10315-development-f-15ex-and-f-15ia-raam-the-eagles-shadow-en">War Thunder</source>
+  </item>
+</channel>
+</rss>

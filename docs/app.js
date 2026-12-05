@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261205b";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261205b";
+import * as SIM from "./simulador.js?v=20261205c";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261205c";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -2797,9 +2797,9 @@ function fondoImagen(ctx, W, H) {
   ctx.font = "500 20px system-ui, sans-serif"; ctx.fillStyle = COLORES_IMG.suave; ctx.textAlign = "right";
   ctx.fillText(location.host + location.pathname.replace(/index\.html$/, ""), W - 48, H - 42); ctx.textAlign = "left";
 }
-function textoAjustado(ctx, txt, x, y, maxW, tam, peso = 800) {
+function textoAjustado(ctx, txt, x, y, maxW, tam, peso = 800, min = 18) {
   let s = tam;
-  do { ctx.font = `${peso} ${s}px system-ui, sans-serif`; s -= 2; } while (ctx.measureText(txt).width > maxW && s > 18);
+  do { ctx.font = `${peso} ${s}px system-ui, sans-serif`; s -= 2; } while (ctx.measureText(txt).width > maxW && s > min);
   ctx.fillText(txt, x, y);
 }
 function dibujarImagen(ctx, img, x, y, w, h) {
@@ -2882,7 +2882,8 @@ document.addEventListener("click", async (e) => {
   if (!b || b.disabled) return;
   b.disabled = true; b.classList.add("cargando");
   try {
-    if (b.dataset.imagen === "vehiculo") { const v = D.porId.get(b.dataset.valor); if (v) await descargarCanvas(await imagenVehiculo(v), `spapewt-${v.id}.png`); }
+    if (b.dataset.imagen === "stats") { if (Est.img) await descargarCanvas(await imagenStats(Est.img), "spapewt-estadisticas.png"); }
+    else if (b.dataset.imagen === "vehiculo") { const v = D.porId.get(b.dataset.valor); if (v) await descargarCanvas(await imagenVehiculo(v), `spapewt-${v.id}.png`); }
     else { const vs = Cmp.ids.map((id) => D.porId.get(id)).filter(Boolean); if (vs.length > 1) await descargarCanvas(await imagenComparacion(vs), `spapewt-comparacion.png`); }
   } catch (err) { aviso(t("img.error"), { icono: "i-x", ms: 3000 }); }
   b.disabled = false; b.classList.remove("cargando");
@@ -3922,7 +3923,8 @@ function resumenRepeticion(a) {
     const st = stats.get(uid) || {};
     const g = (n) => Number(st[n]?.[0]) || 0;
     const vehs = Object.values(p.crafts?.[0] || {}).map((z) => z[0]).filter((z) => typeof z === "string");
-    jug.push({ uid, nombre: p.name?.[0] || st.name?.[0] || "?", clan: p.clanTag?.[0] || st.clanTag?.[0] || "", vehs, kills: g("kills") + g("groundKills") + g("navalKills"), muertes: g("deaths"), puntos: g("score"), asis: g("assists"), dano: g("awardDamage"), cap: g("captureZone") });
+    jug.push({ uid, nombre: p.name?.[0] || st.name?.[0] || "?", clan: p.clanTag?.[0] || st.clanTag?.[0] || "", vehs, kills: g("kills") + g("groundKills") + g("navalKills"), muertes: g("deaths"), puntos: g("score"), asis: g("assists"), dano: g("awardDamage"), cap: g("captureZone"),
+      eq: Number(p.team?.[0]) || 0, mr: Number(p.mrank?.[0] ?? NaN), sq: p.auto_squad?.[0] === false ? Number(p.squad?.[0]) || 0 : 0 });
   }
   return { autor: String(a.authorUserId?.[0] || ""), dur: Number(a.timePlayed?.[0]) || 0, jug };
 }
@@ -3947,7 +3949,13 @@ async function importarRepeticiones(files) {
       ok++;
       if (r.autor) autores.set(r.autor, (autores.get(r.autor) || 0) + 1);
       const yo = r.jug.find((p) => p.uid === r.autor);
-      if (yo && cab && cab.clase !== "test") partidas.push({ k: `${r.autor}-${cab.inicio}`, t: cab.inicio || Math.round(f.lastModified / 1000), m: cab.variante, a: r.autor, an: yo.nombre, v: yo.vehs, ki: yo.kills, d: yo.muertes, s: yo.puntos, as: yo.asis, dn: yo.dano, cp: yo.cap, dur: Math.round(r.dur || 0) });
+      if (yo && cab && cab.clase !== "test") {
+        // Rango de emparejamiento de cada jugador (BR = 1 + rango / 3): el más alto marca el BR de la partida
+        const mrs = r.jug.map((x) => x.mr).filter(Number.isFinite);
+        const j = r.jug.filter((x) => x.uid !== r.autor).map((x) => [x.uid, x.nombre, x.clan, x.eq === yo.eq ? 1 : 0, yo.sq && x.sq === yo.sq ? 1 : 0]);
+        partidas.push({ k: `${r.autor}-${cab.inicio}`, t: cab.inicio || Math.round(f.lastModified / 1000), m: cab.variante, a: r.autor, an: yo.nombre, v: yo.vehs, ki: yo.kills, d: yo.muertes, s: yo.puntos, as: yo.asis, dn: yo.dano, cp: yo.cap, dur: Math.round(r.dur || 0),
+          ...(Number.isFinite(yo.mr) && mrs.length ? { mr: yo.mr, mx: Math.max(...mrs), mn: Math.min(...mrs) } : {}), j });
+      }
       for (const p of r.jug) {
         const j = jug.get(p.uid) || { uid: p.uid, nombre: p.nombre, clan: p.clan, n: 0, kills: 0, muertes: 0, puntos: 0, vehs: {} };
         j.n++; j.kills += p.kills; j.muertes += p.muertes; j.puntos += p.puntos; j.nombre = p.nombre; j.clan = p.clan;
@@ -4204,6 +4212,17 @@ Her.pintarStats = async function (cont) {
   const fecha = (p) => new Date(p.t * 1000).toLocaleDateString(locale(), { day: "numeric", month: "short", year: "numeric" });
   const horas = T.dur / 3600;
   const cats = [["todas", t("lu.todas")], ["tierra", t("cat.tierra")], ["aire", t("mst.aire")], ["naval", t("gar.naval")]].filter(([k]) => k === "todas" || G.partidas.some((p) => p.v.some((id) => { const v = D.porId.get(id); return v && catVeh(v) === k; })));
+  const mv = [...porV.values()].filter((x) => x.n >= 3).sort((a, b) => kd(b.ki, b.d) - kd(a.ki, a.d))[0];
+  const conT = ps.filter((p) => Number.isFinite(p.mr) && Number.isFinite(p.mx));
+  E.img = {
+    titulo: t("mst.img.titulo"),
+    sub: `${[...new Set(ps.map((p) => p.a))].map(nombreCuenta).join(" · ")} · ${ps.length ? `${fecha(ps[0])} – ${fecha(ps[ps.length - 1])}` : ""}`,
+    cajas: [[t("mst.partidas"), num(T.n)], ["K/D", fmtKd(T.ki, T.d)], [t("mst.derribos"), num(T.ki)], [t("mst.pmedia"), num(Math.round(T.s / (T.n || 1)))]],
+    filas: [[t("mst.horasjug"), t("mst.horas", { n: horas.toFixed(1) })], [t("mst.asistencias"), num(T.as)],
+      ...(mejorMapa ? [[t("mst.mejormapa"), nomMapa(mejorMapa)]] : []),
+      ...(conT.length ? [[t("mst.tier.abajo"), `${Math.round((conT.filter((p) => p.mx - p.mr >= 3).length / conT.length) * 100)} %`]] : [])],
+    veh: mv ? D.porId.get(mv.id) : null, vehTxt: mv ? `K/D ${fmtKd(mv.ki, mv.d)} · ${t("mst.npart", { n: mv.n })}` : "",
+  };
   const fila = (x, i, cab) => `<div class="mst-fila" style="--i:${i % 20}">${cab}<span>${num(x.n)}</span><span>${num(Math.round(x.ki))}</span><span>${num(Math.round(x.d))}</span><span><b>${fmtKd(x.ki, x.d)}</b></span><span>${num(Math.round(x.s / x.n))}</span></div>`;
   const cabT = (a) => `<div class="mst-fila mst-cab"><span>${a}</span><span>${t("mst.partidas")}</span><span>${t("mst.derribos")}</span><span>${t("mst.muertes")}</span><span>K/D</span><span>${t("mst.pmedia")}</span></div>`;
   cont.innerHTML = `<p class="nov-nota">${t("mst.sub")}</p>
@@ -4216,20 +4235,148 @@ Her.pintarStats = async function (cont) {
       <div><small>${t("mst.pmedia")}</small><b>${num(Math.round(T.s / (T.n || 1)))}</b><span>${t("mst.asis", { n: num(T.as) })}</span></div>
     </div>
     ${ps.length ? `${mejorMapa ? `<div class="mst-destacados"><div class="mst-dest" data-mapa="${mejorMapa.m ? `${mejorMapa.m.c}|${mejorMapa.m.id}` : ""}"><small>${t("mst.mejormapa")}</small><b>${esc(nomMapa(mejorMapa))}</b><span>${t("mst.pmediacorto", { n: num(Math.round(mejorMapa.s / mejorMapa.n)) })} · ${t("mst.npart", { n: mejorMapa.n })}</span></div>${peorMapa && peorMapa !== mejorMapa ? `<div class="mst-dest peor" data-mapa="${peorMapa.m ? `${peorMapa.m.c}|${peorMapa.m.id}` : ""}"><small>${t("mst.peormapa")}</small><b>${esc(nomMapa(peorMapa))}</b><span>${t("mst.pmediacorto", { n: num(Math.round(peorMapa.s / peorMapa.n)) })} · ${t("mst.npart", { n: peorMapa.n })}</span></div>` : ""}${vehs[0] ? (() => { const mv = [...porV.values()].filter((x) => x.n >= 3).sort((a, b) => kd(b.ki, b.d) - kd(a.ki, a.d))[0]; const v = mv && D.porId.get(mv.id); return v ? `<div class="mst-dest" data-veh="${esc(v.id)}"><small>${t("mst.mejorveh")}</small><b>${esc(v.n)}</b><span>K/D ${fmtKd(mv.ki, mv.d)} · ${t("mst.npart", { n: mv.n })}</span></div>` : ""; })() : ""}</div>` : ""}
+    <div class="lector-acciones"><button class="boton" data-imagen="stats"><svg><use href="#i-descargar"/></svg><span>${t("mst.img.boton")}</span></button></div>
     <h3 class="seccion-titulo">${t("mst.evolucion")}</h3>${graficoEvolucion(ps)}
+    <h3 class="seccion-titulo">${t("mst.tier.titulo")}</h3>${htmlTier(ps, fila, cabT)}
     <h3 class="seccion-titulo">${t("mst.porveh")}</h3>
     <div class="chips compactos">${chipsSel([["n", t("mst.ordn")], ["kd", "K/D"], ["s", t("mst.pmedia")]], E.orden, 'data-ek="orden" data-ev')}</div>
     <div class="mst-tabla">${cabT(t("mst.vehiculo"))}${vehs.slice(0, 60).map((x, i) => { const v = D.porId.get(x.id); return fila(x, i, `<span class="mst-nom"><button class="gar-img" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"></button><button class="enlace" data-veh="${esc(v.id)}">${esc(v.n)}</button></span>`); }).join("")}</div>
     <h3 class="seccion-titulo">${t("mst.pormapa")}</h3>
     <div class="mst-tabla">${cabT(t("mst.mapa"))}${mapas.map((x, i) => fila(x, i, `<span class="mst-nom">${x.m ? `<button class="enlace" data-mapa="${esc(x.m.c)}|${esc(x.m.id)}">${esc(nomMapa(x))}</button>` : esc(nomMapa(x))}</span>`)).join("")}</div>
     ${porN.size > 1 ? `<h3 class="seccion-titulo">${t("mst.pornac")}</h3><div class="mst-tabla">${cabT(t("f.nacion"))}${[...porN.entries()].sort((a, b) => b[1].n - a[1].n).map(([p, x], i) => fila(x, i, `<span class="mst-nom">${bandera(p)}${esc(nacion(p))}</span>`)).join("")}</div>` : ""}
+    <h3 class="seccion-titulo">${t("mst.cuando")}</h3>${htmlActividad(ps, fila, cabT)}
+    <h3 class="seccion-titulo">${t("mst.jug.titulo")}</h3>${htmlJugadores(ps, new Set(cuentas))}
+    <h3 class="seccion-titulo">${t("mst.rec.titulo")}</h3><div class="mst-recs">${await htmlRecomendar(ps)}</div>
     <h3 class="seccion-titulo">${t("mst.mejores")}</h3>
-    <ul class="ofertas">${mejores.map((p, i) => { const m = idx.get(p.m); const v = D.porId.get(p.v[0]); return `<li class="oferta" style="--i:${i}">${v ? `<img class="datos-mini" src="${imgVehiculo(v.id)}" alt="">` : ""}<span class="oferta-t"><b>${num(p.s)} ${t("mst.puntos")} · ${p.ki}/${p.d}</b><small>${esc(fecha(p))} · ${esc(m ? (L === "es" ? m.es : m.en) : bonitoVariante(p.m))} · ${p.v.map((id) => esc(D.porId.get(id)?.n || id)).join(", ")}</small></span></li>`; }).join("")}</ul>` : `<p class="mods-sub">${t("mst.nada")}</p>`}
+    <ul class="ofertas">${mejores.map((p, i) => { const m = idx.get(p.m); const v = D.porId.get(p.v[0]); return `<li class="oferta" style="--i:${i}">${v ? `<img class="datos-mini" src="${imgVehiculo(v.id)}" alt="">` : ""}<span class="oferta-t"><b>${num(p.s)} ${t("mst.puntos")} · ${p.ki}/${p.d}${etiquetaTier(p)}</b><small>${esc(fecha(p))} · ${esc(m ? (L === "es" ? m.es : m.en) : bonitoVariante(p.m))} · ${p.v.map((id) => esc(D.porId.get(id)?.n || id)).join(", ")}</small></span></li>`; }).join("")}</ul>` : `<p class="mods-sub">${t("mst.nada")}</p>`}
     <h3 class="seccion-titulo">${t("mst.anadir")}</h3>
     <div class="lector-acciones">${botonImp}<button class="enlace" data-ek="borrar">${t("mst.borrar")}</button></div>
     <p class="gar-progreso">${G.cargando ? t("gar.leyendo", { n: 0, t: "…" }) : ""}</p>
     <p class="pen-nota">${t("mst.nota")}</p>`;
 };
+
+/* ---- Uptier y downtier (A) ---- */
+const brDeRango = (mr) => 1 + mr / 3;
+function htmlTier(ps, fila, cabT) {
+  const con = ps.filter((p) => Number.isFinite(p.mr) && Number.isFinite(p.mx));
+  if (!con.length) return `<p class="mods-sub">${t("mst.reimportar")}</p>`;
+  const G = [["arriba", (d) => d <= 0], ["medio", (d) => d > 0 && d < 3], ["abajo", (d) => d >= 3]].map(([k, f]) => {
+    const xs = con.filter((p) => f(p.mx - p.mr));
+    return { k, xs, ...sumarPartidas(xs) };
+  });
+  const barras = G.map((g, i) => `<div class="mst-tier-b mst-tier-${g.k}" style="--w:${(g.n / con.length) * 100}%;--i:${i}" title="${esc(t(`mst.tier.${g.k}`))}">${g.n / con.length >= 0.11 ? `<b>${Math.round((g.n / con.length) * 100)} %</b>` : ""}</div>`).join("");
+  const brMedio = con.reduce((a, p) => a + brDeRango(p.mr), 0) / con.length;
+  return `<div class="mst-tier">${barras}</div>
+    <div class="mst-tabla">${cabT(t("mst.tier.pos"))}${G.filter((g) => g.n).map((g, i) => fila(g, i, `<span class="mst-nom"><i class="mst-tier-pto mst-tier-${g.k}"></i>${t(`mst.tier.${g.k}`)}</span>`)).join("")}</div>
+    <p class="pen-nota">${t("mst.tier.nota", { n: con.length, br: brMedio.toFixed(1) })}</p>`;
+}
+const etiquetaTier = (p) => {
+  if (!Number.isFinite(p.mr) || !Number.isFinite(p.mx)) return "";
+  const d = p.mx - p.mr;
+  return ` · BR ${brTxt(brDeRango(p.mr))}${d > 0 ? ` <span class="mst-up">+${(d / 3).toFixed(1)}</span>` : ` <span class="mst-top">${t("mst.tier.top")}</span>`}`;
+};
+
+/* ---- Jugadores y clanes con los que más coincides (B) ---- */
+function htmlJugadores(ps, propias) {
+  const con = ps.filter((p) => p.j);
+  if (!con.length) return `<p class="mods-sub">${t("mst.reimportar")}</p>`;
+  const al = new Map(), ri = new Map(), cl = new Map();
+  for (const p of con) for (const [uid, n, c, mismo, pel] of p.j) {
+    if (propias.has(uid)) continue;
+    const M = mismo ? al : ri;
+    const x = M.get(uid) || { n, c, k: 0, pel: 0, s: 0 };
+    x.k++; x.n = n; x.c = c; x.pel += pel; x.s += p.s;
+    M.set(uid, x);
+    if (c && !mismo) { const y = cl.get(c) || { c, b: new Set(), j: new Set() }; y.b.add(p.k); y.j.add(uid); cl.set(c, y); }
+  }
+  const top = (M) => [...M.values()].filter((x) => x.k >= 2).sort((a, b) => b.k - a.k || a.n.localeCompare(b.n)).slice(0, 6);
+  const lista = (xs, extra) => (xs.length ? `<ol class="mst-jl">${xs.map((x, i) => `<li style="--i:${i}"><span>${x.c ? `<small>${esc(x.c)}</small> ` : ""}${esc(x.n)}${x.pel ? ` <span class="pildora">${t("mst.peloton")}</span>` : ""}</span><b>${t("mst.veces", { n: x.k })}</b>${extra ? `<em>${extra(x)}</em>` : ""}</li>`).join("")}</ol>` : `<p class="mods-sub">${t("mst.jug.nadie")}</p>`);
+  const clanes = [...cl.values()].filter((x) => x.b.size >= 2).sort((a, b) => b.b.size - a.b.size || b.j.size - a.j.size).slice(0, 6);
+  return `<div class="mst-jug">
+    <div><h4>${t("mst.jug.aliados")}</h4>${lista(top(al), (x) => t("mst.jug.conel", { n: num(Math.round(x.s / x.k)) }))}</div>
+    <div><h4>${t("mst.jug.rivales")}</h4>${lista(top(ri))}</div>
+    <div><h4>${t("mst.jug.clanes")}</h4>${clanes.length ? `<ol class="mst-jl">${clanes.map((x, i) => `<li style="--i:${i}"><span>${esc(x.c)}</span><b>${t("mst.veces", { n: x.b.size })}</b><em>${t(x.j.size === 1 ? "mst.jug.miembro" : "mst.jug.miembros", { n: x.j.size })}</em></li>`).join("")}</ol>` : `<p class="mods-sub">${t("mst.jug.nadie")}</p>`}</div>
+  </div><p class="pen-nota">${t("mst.jug.nota", { n: con.length })}</p>`;
+}
+
+/* ---- Cuándo juegas: días y horas (H) ---- */
+function htmlActividad(ps, fila, cabT) {
+  const c = Array.from({ length: 7 }, () => Array.from({ length: 24 }, () => ({ n: 0, s: 0 })));
+  const franjas = [["madrugada", 0, 6], ["manana", 6, 14], ["tarde", 14, 20], ["noche", 20, 24]].map(([k, a, b]) => ({ k, a, b, xs: [] }));
+  for (const p of ps) {
+    const f = new Date(p.t * 1000), d = (f.getDay() + 6) % 7, h = f.getHours();
+    c[d][h].n++; c[d][h].s += p.s;
+    franjas.find((x) => h >= x.a && h < x.b).xs.push(p);
+  }
+  const max = Math.max(1, ...c.flat().map((x) => x.n));
+  const dia = (i) => new Date(2024, 0, 1 + i).toLocaleDateString(locale(), { weekday: "short" });
+  const F = franjas.map((x) => ({ ...x, ...sumarPartidas(x.xs) })).filter((x) => x.n);
+  const conMin = F.filter((x) => x.n >= 3);
+  const mejor = conMin.length > 1 ? conMin.reduce((a, b) => (b.s / b.n > a.s / a.n ? b : a)) : null;
+  return `<div class="mst-calor" role="img" aria-label="${esc(t("mst.cuando"))}">
+      <span></span>${Array.from({ length: 24 }, (_, h) => `<span class="mst-h">${h % 3 ? "" : h}</span>`).join("")}
+      ${c.map((fila_, d) => `<span class="mst-d">${esc(dia(d))}</span>${fila_.map((x, h) => `<i style="--a:${x.n ? 0.18 + (x.n / max) * 0.82 : 0};--i:${(d + h) % 30}" title="${esc(dia(d))} ${h}:00 · ${t("mst.npart", { n: x.n })}${x.n ? ` · ${t("mst.pmediacorto", { n: num(Math.round(x.s / x.n)) })}` : ""}"></i>`).join("")}`).join("")}
+    </div>
+    ${mejor ? `<p class="mods-sub">${t("mst.mejorhora", { f: t(`mst.f.${mejor.k}`).toLowerCase(), n: num(Math.round(mejor.s / mejor.n)) })}</p>` : ""}
+    <div class="mst-tabla">${cabT(t("mst.franja"))}${F.map((x, i) => fila(x, i, `<span class="mst-nom">${t(`mst.f.${x.k}`)} <small>${x.a}–${x.b} h</small></span>`)).join("")}</div>`;
+}
+
+/* ---- ¿Qué investigo ahora? (G) ---- */
+const mayus = (x) => (x ? x[0].toUpperCase() + x.slice(1) : x);
+async function htmlRecomendar(ps) {
+  await Rank.calcularTodos();
+  const porT = new Map();
+  for (const p of ps) {
+    const vs = p.v.map((id) => D.porId.get(id)).filter(Boolean), n = vs.length || 1;
+    for (const v of vs) {
+      const k = `${v.c}|${TIPO_RANK(v)}`;
+      const x = porT.get(k) || { k, c: v.c, tipo: TIPO_RANK(v), n: 0, ki: 0, d: 0, s: 0, nac: new Map(), br: 0 };
+      x.n += 1 / n; x.ki += p.ki / n; x.d += p.d / n; x.s += p.s / n;
+      x.nac.set(v.p, (x.nac.get(v.p) || 0) + 1); x.br = Math.max(x.br, v.br[1] ?? 0);
+      porT.set(k, x);
+    }
+  }
+  const tipos = [...porT.values()].filter((x) => x.n >= 3).sort((a, b) => kd(b.ki, b.d) - kd(a.ki, a.d)).slice(0, 2);
+  if (!tipos.length) return `<p class="mods-sub">${t("mst.rec.pocas")}</p>`;
+  const bloques = tipos.map((x, i) => {
+    const naciones = [...x.nac.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([p]) => p);
+    const cands = D.vehiculos.filter((v) => !v.oc && v.o === "arbol" && v.c === x.c && TIPO_RANK(v) === x.tipo && naciones.includes(v.p) && !investigado(v.id)
+      && v.br[1] != null && v.br[1] >= x.br - 0.35 && v.br[1] <= x.br + 1.35 && (v._pt != null || !METRICAS[v.c]))
+      .sort((a, b) => (b._pt ?? -1) - (a._pt ?? -1) || a.br[1] - b.br[1]).slice(0, 4);
+    return `<div class="mst-rec" style="--i:${i}"><h4>${mayus(t(`rank.g.${x.tipo}`))} <span>${t("mst.rec.tuyo", { kd: fmtKd(x.ki, x.d), n: Math.round(x.n) })}</span></h4>
+      ${cands.length ? `<div class="gar-lista">${cands.map((v, j) => `<div class="gar-v" style="--i:${j}"><button class="gar-img" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"></button><span class="gar-n"><button class="enlace" data-veh="${esc(v.id)}">${esc(v.n)}</button><small>${bandera(v.p)}RB ${brTxt(v.br[1])}${v._pt != null ? ` · ${t("mst.rec.nota", { n: v._pt })}` : ""}${v.rp ? ` · ${num(v.rp)} RP` : ""}</small></span></div>`).join("")}</div>` : `<p class="mods-sub">${t("mst.rec.nada")}</p>`}</div>`;
+  }).join("");
+  return `${bloques}<p class="pen-nota">${t("mst.rec.explica")}</p>`;
+}
+
+/* ---- Imagen para compartir tus estadísticas (C) ---- */
+async function imagenStats(x) {
+  const W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  fondoImagen(ctx, W, H);
+  const img = x.veh ? await cargarImagen(imgDatamine(x.veh.id)) : null;
+  ctx.fillStyle = COLORES_IMG.suave; ctx.font = "600 24px system-ui, sans-serif";
+  textoAjustado(ctx, x.sub, 48, 82, 560, 24, 600);
+  ctx.fillStyle = COLORES_IMG.texto; textoAjustado(ctx, x.titulo, 48, 145, 580, 54);
+  x.cajas.forEach(([et, val], i) => {
+    const bx = 48 + i * 144, by = 185;
+    ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.beginPath(); ctx.roundRect(bx, by, 134, 104, 18); ctx.fill();
+    ctx.fillStyle = COLORES_IMG.suave; textoAjustado(ctx, et, bx + 16, by + 32, 106, 17, 700, 11);
+    ctx.fillStyle = i === 1 ? COLORES_IMG.acento : COLORES_IMG.texto; textoAjustado(ctx, val, bx + 16, by + 84, 106, 40);
+  });
+  x.filas.slice(0, 4).forEach(([a, b], i) => {
+    const fx = 48 + (i % 2) * 290, fy = 350 + Math.floor(i / 2) * 70;
+    ctx.fillStyle = COLORES_IMG.suave; ctx.font = "600 18px system-ui, sans-serif"; ctx.fillText(a, fx, fy);
+    ctx.fillStyle = COLORES_IMG.texto; textoAjustado(ctx, String(b), fx, fy + 32, 270, 26, 700);
+  });
+  if (x.veh) {
+    dibujarImagen(ctx, img, 640, 70, 520, 300);
+    ctx.fillStyle = COLORES_IMG.acento; ctx.font = "700 18px system-ui, sans-serif"; ctx.fillText(t("mst.mejorveh").toUpperCase(), 660, 410);
+    ctx.fillStyle = COLORES_IMG.texto; textoAjustado(ctx, x.veh.n, 660, 452, 500, 36);
+    ctx.fillStyle = COLORES_IMG.suave; ctx.font = "600 22px system-ui, sans-serif"; ctx.fillText(x.vehTxt, 660, 488);
+  }
+  return c;
+}
 /* «norway_islands_ndom» → «Norway Islands» (mapas que no están en los datos) */
 const bonitoVariante = (k) => k.replace(/_(ndom|dom|conq\d*|bttl|bfd|gs|nbttl|newbie|boats|arcade)(?=_|$)/g, "").split("_").filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 function nombreCuenta(uid) {
@@ -4544,6 +4691,7 @@ document.addEventListener("keydown", (e) => {
 function textosFijos() {
   document.documentElement.lang = L;
   $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  const rss = $("#rss-boton"); if (rss) rss.href = L === "es" ? "rss.xml" : "rss-en.xml";
   $$("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
   $$("[data-i18n-ph]").forEach((el) => (el.placeholder = t(el.dataset.i18nPh)));
   $$("[data-i18n-title]").forEach((el) => (el.title = t(el.dataset.i18nTitle)));

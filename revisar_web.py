@@ -1,0 +1,120 @@
+"""
+Revisión automática de la web en un navegador de verdad (Chromium con Playwright).
+
+Abre docs/ con un servidor local en tamaño móvil y de escritorio y comprueba:
+  - que no haya errores de JavaScript en ninguna vista ni en las pestañas de Herramientas;
+  - que nada se salga de la pantalla, se corte o se solape (auditoria.js);
+  - que las estadísticas funcionen con partidas de prueba (datos inventados que solo
+    existen dentro del navegador de la prueba, nunca se publican).
+
+Uso:  pip install playwright && python -m playwright install chromium
+      python revisar_web.py            (sale con código 1 si encuentra problemas)
+"""
+import functools
+import http.server
+import json
+import os
+import random
+import sys
+import threading
+
+from playwright.sync_api import sync_playwright
+
+RAIZ = os.path.dirname(os.path.abspath(__file__))
+DOCS = os.path.join(RAIZ, "docs")
+PUERTO = 8765
+TAMANOS = {"móvil": {"width": 375, "height": 812, "mobile": True}, "escritorio": {"width": 1366, "height": 850, "mobile": False}}
+PESTANAS = ["plan", "garaje", "stats", "nac", "farm", "esc", "ge", "pr", "med", "quiz", "datos"]
+# Avisos de la consola que no son fallos de la web (imágenes externas que no cargan, etc.)
+IGNORAR = ("Failed to load resource", "net::ERR_", "favicon", "the server responded with a status")
+
+
+class Silencioso(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+def servidor():
+    h = functools.partial(Silencioso, directory=DOCS)
+    s = http.server.ThreadingHTTPServer(("127.0.0.1", PUERTO), h)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    return s
+
+
+def partidas_prueba():
+    """30 partidas inventadas con vehículos reales del árbol para que la pestaña de estadísticas tenga datos."""
+    with open(os.path.join(DOCS, "datos", "vehiculos.json"), encoding="utf-8") as f:
+        vehs = [v for v in json.load(f)["vehiculos"] if v.get("o") == "arbol" and v["c"] in ("tierra", "aviacion") and v["p"] in ("germany", "usa")]
+    rnd = random.Random(7)
+    elegidos = rnd.sample(vehs, 12)
+    rivales = [[str(900000 + i), f"Prueba{i}", rnd.choice(["", "=TEST=", "-QA-"]), rnd.randint(0, 1), 0] for i in range(40)]
+    ps = []
+    for i in range(30):
+        mr = rnd.randint(5, 20)
+        ps.append({"k": f"1-{1700000000 + i * 5000}", "t": 1700000000 + i * 5000, "m": rnd.choice(["avg_berlin_dom", "avg_normandy_ndom", "norway_islands_ndom"]),
+                   "a": "1", "an": "Prueba", "v": [v["id"] for v in rnd.sample(elegidos, rnd.randint(1, 3))], "ki": rnd.randint(0, 6), "d": rnd.randint(0, 3),
+                   "s": rnd.randint(100, 2500), "as": rnd.randint(0, 3), "dn": 0, "cp": 0, "dur": rnd.randint(300, 1500),
+                   "mr": mr, "mx": mr + rnd.randint(0, 3), "mn": mr - rnd.randint(0, 3), "j": rnd.sample(rivales, 15)})
+    return ps
+
+
+def revisar(pw, nombre, tam, auditoria, partidas):
+    problemas = []
+    nav = pw.chromium.launch()
+    ctx = nav.new_context(viewport={"width": tam["width"], "height": tam["height"]}, is_mobile=tam["mobile"], has_touch=tam["mobile"],
+                          service_workers="block", locale="es-ES")
+    ctx.add_init_script(f"if (!localStorage.getItem('wtr-partidas')) localStorage.setItem('wtr-partidas', {json.dumps(json.dumps(partidas))});")
+    pag = ctx.new_page()
+    errores = []
+    pag.on("pageerror", lambda e: errores.append(f"error JS: {e}"))
+    pag.on("console", lambda m: m.type == "error" and not any(x in m.text for x in IGNORAR) and errores.append(f"consola: {m.text[:200]}"))
+    pag.goto(f"http://127.0.0.1:{PUERTO}/", wait_until="load")
+    pag.wait_for_timeout(2500)
+    for seg in PESTANAS:
+        pag.evaluate(f"location.hash = '#herramientas/{seg}'")
+        pag.wait_for_timeout(1800 if seg == "stats" else 900)
+        if seg == "stats":
+            n = pag.evaluate("document.querySelectorAll('.mst-tier, .mst-calor, .mst-jug, .mst-rec').length")
+            if n < 4:
+                problemas.append(f"[{nombre}] estadísticas: faltan secciones (solo {n} de 4)")
+        ancho = pag.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
+        if ancho[0] > ancho[1] + 1:
+            problemas.append(f"[{nombre}] herramientas/{seg}: la página se sale de lado ({ancho[0]} > {ancho[1]} px)")
+    res = pag.evaluate(auditoria)
+    for vista, r in res.items():
+        if not isinstance(r, dict):
+            continue
+        for tipo in ("fuera", "cortado", "solapes"):
+            for x in r.get(tipo, []):
+                problemas.append(f"[{nombre}] {vista}: {tipo}: {x}")
+    if res.get("scrollW", 0) > res.get("ancho", 0) + 1:
+        problemas.append(f"[{nombre}] la página se sale de lado ({res['scrollW']} > {res['ancho']} px)")
+    problemas += [f"[{nombre}] {e}" for e in dict.fromkeys(errores)]
+    nav.close()
+    return problemas
+
+
+def main():
+    with open(os.path.join(RAIZ, "auditoria.js"), encoding="utf-8") as f:
+        auditoria = f.read().strip().rstrip(";")
+    srv = servidor()
+    partidas = partidas_prueba()
+    problemas = []
+    with sync_playwright() as pw:
+        for nombre, tam in TAMANOS.items():
+            print(f"Revisando en {nombre} ({tam['width']}×{tam['height']})…", flush=True)
+            problemas += revisar(pw, nombre, tam, auditoria, partidas)
+    srv.shutdown()
+    resumen = "## Revisión de la web\n\n" + ("Sin problemas en móvil ni en escritorio. ✅\n" if not problemas else
+                                             f"{len(problemas)} problemas:\n\n" + "\n".join(f"- {p}" for p in problemas) + "\n")
+    print(resumen)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(resumen)
+    for p in problemas:
+        print(f"::error::{p}")
+    return 1 if problemas else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

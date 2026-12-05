@@ -8,6 +8,8 @@ lleva a la ficha dentro de la web. También se rehace sitemap.xml.
 
 Solo reescribe los archivos que cambian, así que se puede llamar en cada ejecución.
 """
+import datetime as dt
+import email.utils
 import html
 import json
 import os
@@ -62,6 +64,60 @@ def _pagina(titulo, descripcion, imagen, destino, url):
 """
 
 
+def _fecha_rss(n):
+    """Fecha RFC 822 de la noticia: la hora en que la vio el bot o, si no, la fecha del artículo."""
+    for clave, formato in (("primera_vez", "%Y-%m-%dT%H:%MZ"), ("fecha", "%Y-%m-%d")):
+        try:
+            d = dt.datetime.strptime(str(n.get(clave) or ""), formato).replace(tzinfo=dt.timezone.utc)
+            return d, email.utils.format_datetime(d)
+        except ValueError:
+            continue
+    return None, None
+
+
+def _rss(noticias, idioma):
+    """Feed RSS 2.0 con las 40 noticias más recientes (rss.xml en español, rss-en.xml en inglés)."""
+    e = lambda x: html.escape(str(x or ""), quote=False)
+    items = []
+    for n in noticias:
+        nid = str(n.get("id", ""))
+        d, texto = _fecha_rss(n)
+        if not nid.isdigit() or not d:
+            continue
+        es = idioma == "es"
+        titulo = (n.get("titulo_es") if es else None) or n.get("titulo") or ""
+        resumen = (n.get("resumen_es") if es else None) or n.get("resumen") or ""
+        img = n.get("imagen") or ""
+        enlace = f"{BASE}n/{nid}.html" if es else f"{BASE}#noticia/{nid}"
+        items.append((d, f"""  <item>
+    <title>{e(titulo)}</title>
+    <link>{e(enlace)}</link>
+    <guid isPermaLink="false">spapewt-{nid}</guid>
+    <pubDate>{texto}</pubDate>
+    <category>{e(n.get("etiqueta"))}</category>
+    <description>{e(resumen)}</description>
+{f'    <enclosure url="{html.escape(img, quote=True)}" type="image/jpeg" length="0"/>' + chr(10) if img.startswith("http") else ""}    <source url="{e(n.get("url"))}">War Thunder</source>
+  </item>
+"""))
+    items.sort(key=lambda x: x[0], reverse=True)
+    nombre = "rss.xml" if idioma == "es" else "rss-en.xml"
+    ultima = email.utils.format_datetime(items[0][0]) if items else ""
+    texto = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>{"SpapeWT · Noticias de War Thunder" if idioma == "es" else "SpapeWT · War Thunder news"}</title>
+  <link>{BASE}</link>
+  <atom:link href="{BASE}{nombre}" rel="self" type="application/rss+xml"/>
+  <description>{"Noticias oficiales de War Thunder traducidas al español" if idioma == "es" else "Official War Thunder news"}</description>
+  <language>{"es-es" if idioma == "es" else "en"}</language>
+  <lastBuildDate>{ultima}</lastBuildDate>
+  <image><url>{BASE}icono-192.png</url><title>SpapeWT</title><link>{BASE}</link></image>
+{"".join(x[1] for x in items[:40])}</channel>
+</rss>
+"""
+    return int(_escribir_si_cambia(os.path.join(DOCS, nombre), texto))
+
+
 def _br(x):
     return "—" if x is None else f"{x:.1f}"
 
@@ -110,6 +166,7 @@ def generar():
         "".join(f"<url><loc>{html.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n"
     cambios += _escribir_si_cambia(os.path.join(DOCS, "sitemap.xml"), mapa)
     _escribir_si_cambia(os.path.join(DOCS, "robots.txt"), f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
+    cambios += _rss(noticias, "es") + _rss(noticias, "en")
     print(f"Páginas para compartir: {len(urls) - 1} vehículos, {len(validos_n)} noticias, {cambios} archivos cambiados")
     return cambios
 
