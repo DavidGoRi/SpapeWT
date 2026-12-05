@@ -133,20 +133,52 @@ export function instalar(G) {
   }
 
   /* ---------------------------------------------------------- Mercado */
+  const gjn = (x, sin) => (x == null ? "—" : `${new Intl.NumberFormat(G.L === "es" ? "es-ES" : "en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x)}${sin ? "" : " GJN"}`);
+  /* «dd.mm» del gráfico → fecha (si el mes es posterior al actual, es del año pasado) */
+  const fechaDM = (dm) => {
+    const m = /^(\d\d)\.(\d\d)$/.exec(dm || ""); if (!m) return null;
+    const h = new Date(); let y = h.getFullYear(); if (+m[2] > h.getMonth() + 1) y--;
+    return `${y}-${m[2]}-${m[1]}`;
+  };
+  function filaMercado(x, i) {
+    const v = x.id && D.porId.get(x.id), ult = x.h[x.h.length - 1], precio = ult[1], med = x.m?.med;
+    const dif = precio && med ? Math.round((precio / med - 1) * 100) : null;
+    const tend = x.m?.med7 && med ? (x.m.med7 < med * 0.95 ? "↓" : x.m.med7 > med * 1.05 ? "↑" : "") : "";
+    const cls = x.vd === "bueno" ? "gana" : x.vd === "caro" ? "pierde" : "";
+    const datos = [[gjn(precio), t("tnd.desdeventa", { n: num(ult[2]) })],
+      [dif == null ? "—" : `${dif > 0 ? "+" : ""}${dif} %`, med ? t("tnd.vsmedia", { m: gjn(med, true), t: tend }) : t("tnd.pocos"), cls]];
+    if (!v) return `<a class="her-v" style="--i:${i % 20}" href="${esc(x.u)}" target="_blank" rel="noopener"><span></span><span class="her-n"><b>${esc(x.n)}</b><small>${t("tnd.mercado")}</small></span>${datos.map(([b, sm, c]) => `<span class="her-dato"><b class="${c || ""}">${b}</b><small>${sm}</small></span>`).join("")}</a>`;
+    return fila(v, i, datos, ` · ${esc(G.tipo(v.st[0]))}`);
+  }
   async function pintarMercado(cont) {
     await Rank.calcularTodos();
-    const { ofertas: O, mercado: M } = await cargar();
-    const h = hoy();
-    const eventos = Object.values(O.o || {}).filter((o) => o.e === "Event" && !o.d && o.i && o.f >= h && o.i <= h && (new Date(o.f) - new Date(o.i)) / 864e5 <= 45 && o.v.some((id) => D.porId.get(id)?.mk));
+    const { mercado: M } = await cargar();
+    if (!S.precios) S.precios = await cargarJSON("datos/mercado_precios.json").catch(() => null);
+    const P = S.precios;
+    const ultimo = P?.escaneos?.[P.escaneos.length - 1], primero = P?.escaneos?.[0];
+    const hace14 = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+    const todos = Object.entries(P?.v || {}).map(([hn, x]) => ({ ...x, hn, u: `https://trade.gaijin.net/market/1067/${encodeURIComponent(hn)}` }))
+      .filter((x) => !x.x && (!x.id || !D.porId.get(x.id) || filtroCat(D.porId.get(x.id))));
+    const ratio = (x) => (x.m?.med ? x.h[x.h.length - 1][1] / x.m.med : 1);
+    const buenos = todos.filter((x) => x.vd === "bueno").sort((a, b) => ratio(a) - ratio(b));
+    const caros = todos.filter((x) => x.vd === "caro").sort((a, b) => ratio(b) - ratio(a));
+    const esNuevo = (x) => (x.a && x.a > primero) || (fechaDM(x.m?.ini) || "0") >= hace14;
+    const nuevos = todos.filter(esNuevo).sort((a, b) => (fechaDM(b.m?.ini) || "").localeCompare(fechaDM(a.m?.ini) || ""));
+    const resto = [...todos].sort((a, b) => a.h[a.h.length - 1][1] - b.h[b.h.length - 1][1]);
     const fecha = (v) => M[v.id] || v.fs || "";
-    const recientes = D.vehiculos.filter((v) => v.mk && filtroCat(v)).sort((a, b) => (fecha(b) > fecha(a) ? 1 : fecha(b) < fecha(a) ? -1 : 0)).slice(0, 30);
+    const conPrecio = new Set(todos.map((x) => x.id));
+    const llegados = D.vehiculos.filter((v) => v.mk && filtroCat(v) && !conPrecio.has(v.id) && (fecha(v) || "") >= hace14);
     cont.innerHTML = `<p class="nov-nota">${t("tnd.mercado.sub")}</p>
-      <div class="tnd-aviso"><svg><use href="#i-chispa"/></svg><span>${t("tnd.mercado.login")}</span><a class="boton" href="https://trade.gaijin.net/" target="_blank" rel="noopener"><svg><use href="#i-externo"/></svg>trade.gaijin.net</a></div>
+      ${P ? `<div class="tnd-resumen">${[["bueno", buenos.length, "gana"], ["caro", caros.length, "pierde"], ["nuevo", nuevos.length, ""]].map(([k, n, c], i) => `<div style="--i:${i}"><b class="${c}">${n}</b><small>${t("tnd.r." + k)}</small></div>`).join("")}
+        <div style="--i:3"><b>${fechaCorta(ultimo)}</b><small>${t("tnd.escaneo", { n: P.escaneos.length })}</small></div></div>` : `<div class="tnd-aviso"><svg><use href="#i-chispa"/></svg><span>${t("tnd.sinescaneo")}</span></div>`}
       ${chipsCat()}
-      ${eventos.length ? `${titulo("tnd.eventos")}<div class="her-tabla">${eventos.flatMap((o) => o.v.map((id) => [D.porId.get(id), o])).filter(([v]) => v?.mk && filtroCat(v)).map(([v, o], i) => fila(v, i, [[fechaCorta(o.f), t("tnd.acaba")]], ` · ${esc(G.tipo(v.st[0]))}`)).join("")}</div>` : ""}
-      ${titulo("tnd.recientes")}
-      <div class="her-tabla">${recientes.map((v, i) => fila(v, i, [[fecha(v) ? fechaCorta(fecha(v)) : "—", t("tnd.llego")], v._pt != null ? [`${v._pt}`, t("rank.pts"), v._pt >= 60 ? "gana" : ""] : ["—", t("rank.pts")]], ` · ${esc(G.tipo(v.st[0]))}`)).join("")}</div>
-      ${nota("tnd.mercado.nota", { n: D.vehiculos.filter((v) => v.mk).length })}`;
+      ${P ? `${titulo("tnd.buenprecio", { n: buenos.length })}<div class="her-tabla">${buenos.map(filaMercado).join("") || `<div class="vacio"><p>${t("tnd.ninguno")}</p></div>`}</div>
+      ${titulo("tnd.nuevosm", { n: nuevos.length })}<div class="her-tabla">${nuevos.map(filaMercado).join("") || `<div class="vacio"><p>${t("tnd.ninguno")}</p></div>`}</div>
+      ${titulo("tnd.caros", { n: caros.length })}<div class="her-tabla">${caros.map(filaMercado).join("") || `<div class="vacio"><p>${t("tnd.ninguno")}</p></div>`}</div>
+      ${titulo("tnd.todos", { n: resto.length })}<div class="her-tabla">${resto.map(filaMercado).join("")}</div>` : ""}
+      ${llegados.length ? `${titulo("tnd.recientes")}<div class="her-tabla">${llegados.map((v, i) => fila(v, i, [[fechaCorta(fecha(v)), t("tnd.llego")]])).join("")}</div>` : ""}
+      ${nota("tnd.mercado.nota2", { b: "−10 %", c: "+15 %" })}`;
+    G.plegarSecciones(cont, "mercado", [t("tnd.buenprecio", { n: buenos.length }), t("tnd.nuevosm", { n: nuevos.length }), t("tnd.recientes")]);
   }
 
   return { ofertas: pintarOfertas, baratos: pintarBaratos, esperar: pintarEsperar, mercado: pintarMercado, cargar };

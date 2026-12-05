@@ -52,7 +52,7 @@ export const GUIA = {
       ["Ofertas", "Los packs rebajados ahora en la tienda oficial (store.gaijin.net, se mira cada hora) y los prémium rebajados en Golden Eagles según las noticias, con la fecha en que acaba. Debajo, lo que está en preventa y los packs que acaban de llegar a la tienda."],
       ["Buenos y baratos", "Los 5 prémium más baratos de cada rango que además son buenos a su BR (60 puntos o más en el puesto a su BR). Los barcos no tienen puntuación, así que no salen."],
       ["Suelen rebajarse", "Vehículos que ya han estado rebajados (cuántas veces y cuánto como mucho) y ahora están a precio normal, y los meses con más rebajas. Sirve para decidir si esperar; nadie puede saber cuándo será la próxima."],
-      ["Mercado", "Los vehículos que se venden entre jugadores en trade.gaijin.net, del más reciente al más antiguo. Los precios no salen porque el mercado solo los enseña con la sesión iniciada."],
+      ["Mercado", "Precios de los vehículos de trade.gaijin.net: los que están a buen precio (el más barato de ahora, al menos un 10 % por debajo de lo vendido el último mes), los caros (un 15 % o más por encima), los nuevos y todos del más barato al más caro, con la tendencia de la última semana. Como el mercado solo enseña los precios con la sesión iniciada, se leen cuando lo pides a Claude («escanea el mercado») y salen con la fecha del escaneo."],
       ["Golden Eagles", "Precio de cada prémium en GE y en euros, con el descuento si está en oferta. El precio por 1000 GE se puede cambiar (no hay una fuente oficial fiable)."],
     ] },
     { id: "lineups", icono: "i-capas", titulo: "Lineups", ir: "#lineups", intro: "Dentro de Lineups y mapas: más de 5000 lineups para cada modo, nación y BR.", items: [
@@ -160,7 +160,7 @@ export const GUIA = {
       ["Deals", "Packs on sale now in the official store (store.gaijin.net, checked every hour) and premiums on sale for Golden Eagles according to the news, with the end date. Below, what is on pre-order and the packs that just arrived in the store."],
       ["Good & cheap", "The 5 cheapest premiums of each rank that are also good at their BR (60 points or more in their BR ranking). Ships have no score, so they do not show up."],
       ["Usually on sale", "Vehicles that have been on sale before (how many times and the biggest discount) and are at full price now, plus the months with the most sales. It helps you decide whether to wait; nobody can know when the next one will be."],
-      ["Market", "Vehicles that players sell to each other on trade.gaijin.net, newest first. Prices are not shown because the market only shows them when you are logged in."],
+      ["Market", "Prices of the vehicles on trade.gaijin.net: the well priced ones (today's cheapest at least 10 % below last month's sales), the expensive ones (15 % or more above), the new ones and all of them cheapest first, with last week's trend. As the market only shows prices when logged in, they are read when you ask Claude (\"scan the market\") and show the scan date."],
       ["Golden Eagles", "The price of every premium in GE and euros, with the discount when on sale. The price per 1000 GE can be changed (there is no reliable official source)."],
     ] },
     { id: "lineups", icono: "i-capas", titulo: "Lineups", ir: "#lineups", intro: "Inside Lineups & maps: more than 5000 lineups for every mode, nation and BR.", items: [
