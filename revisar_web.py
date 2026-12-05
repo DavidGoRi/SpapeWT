@@ -24,7 +24,7 @@ RAIZ = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(RAIZ, "docs")
 PUERTO = 8765
 TAMANOS = {"móvil": {"width": 375, "height": 812, "mobile": True}, "escritorio": {"width": 1366, "height": 850, "mobile": False}}
-PESTANAS = ["plan", "garaje", "stats", "nac", "farm", "esc", "ge", "pr", "med", "quiz", "datos"]
+PESTANAS = ["herramientas/" + x for x in ("plan", "nac", "farm", "esc", "ge", "pr", "datos")] + ["mio/" + x for x in ("garaje", "stats", "med", "quiz")] + ["guia", "proximos", "armamento", "simulador", "mapas"]
 # Avisos de la consola que no son fallos de la web (imágenes externas que no cargan, etc.)
 IGNORAR = ("Failed to load resource", "net::ERR_", "favicon", "the server responded with a status")
 
@@ -71,15 +71,23 @@ def revisar(pw, nombre, tam, auditoria, partidas):
     pag.goto(f"http://127.0.0.1:{PUERTO}/", wait_until="load")
     pag.wait_for_timeout(2500)
     for seg in PESTANAS:
-        pag.evaluate(f"location.hash = '#herramientas/{seg}'")
-        pag.wait_for_timeout(1800 if seg == "stats" else 900)
-        if seg == "stats":
+        pag.evaluate(f"location.hash = '#{seg}'")
+        pag.wait_for_timeout(1800 if seg == "mio/stats" else 900)
+        if seg == "mio/stats":
             n = pag.evaluate("document.querySelectorAll('.mst-tier, .mst-calor, .mst-jug, .mst-rec').length")
             if n < 4:
                 problemas.append(f"[{nombre}] estadísticas: faltan secciones (solo {n} de 4)")
         ancho = pag.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
         if ancho[0] > ancho[1] + 1:
-            problemas.append(f"[{nombre}] herramientas/{seg}: la página se sale de lado ({ancho[0]} > {ancho[1]} px)")
+            problemas.append(f"[{nombre}] {seg}: la página se sale de lado ({ancho[0]} > {ancho[1]} px)")
+    # Abrir un apartado directamente con su enlace (sin pasar antes por otro) también tiene que pintar algo
+    for ruta, sel in (("mio/garaje", "#mio-cont"), ("herramientas/plan", "#her-cont"), ("guia", "#guia-cont"), ("mapas", "#mapas-cont")):
+        pag.goto(f"http://127.0.0.1:{PUERTO}/#{ruta}", wait_until="load")
+        pag.wait_for_timeout(3000)
+        if not pag.evaluate(f"(document.querySelector('{sel}')?.textContent || '').trim().length"):
+            problemas.append(f"[{nombre}] #{ruta} abierto directamente sale vacío")
+    pag.goto(f"http://127.0.0.1:{PUERTO}/", wait_until="load")
+    pag.wait_for_timeout(2500)
     res = pag.evaluate(auditoria)
     for vista, r in res.items():
         if not isinstance(r, dict):

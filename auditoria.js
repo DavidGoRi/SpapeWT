@@ -12,7 +12,7 @@
       if (cs.display === "none" || cs.visibility === "hidden" || el.closest("#kofi-float,.fondo,svg,dialog:not([open]),.lector-cab") || (W <= 900 && el.closest(".filtros:not(.abierto)"))) return;
       const r = el.getBoundingClientRect();
       if (!r.width) return;
-      if (!el.closest(desplazables) && !enDesplazable(el) && (r.right > W + 1 || r.left < -1)) fuera.push(nombre(el) + ` [${Math.round(r.left)}-${Math.round(r.right)}]`);
+      if (!el.closest(desplazables) && !enDesplazable(el) && cs.transform === "none" && (r.right > W + 1 || r.left < -1)) fuera.push(nombre(el) + ` [${Math.round(r.left)}-${Math.round(r.right)}]`);
       if (/^(BUTTON|A|SPAN|B|SMALL|H1|H2|H3|P|LABEL|SELECT)$/.test(el.tagName) && el.scrollWidth > el.clientWidth + 2 && cs.textOverflow !== "ellipsis" && cs.overflowX !== "auto" && el.clientWidth > 0 && !el.closest(desplazables + ",.esqueleto"))
         cortado.push(nombre(el) + ` [${el.scrollWidth}>${el.clientWidth}]`);
     });

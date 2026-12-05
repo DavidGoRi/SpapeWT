@@ -2,6 +2,9 @@
 
 Web personal de War Thunder, en **español o inglés** (botón ES/EN arriba), con:
 
+> **Organización.** El menú tiene 5 apartados: **Noticias** (con Novedades), **Vehículos** (con Armamento y Simulador), **Lineups y mapas**, **Lo mío** (garaje, estadísticas, medallas y Adivina) y **Herramientas** (calculadoras). Debajo del menú, una barra cambia entre las partes de cada apartado. Las páginas largas enseñan primero el resumen y el detalle va plegado. La guía **Cómo usar** (botón «?» arriba y enlace en el pie, `#guia`) explica todo, con buscador.
+
+
 - **Noticias** de [warthunder.com/en/news](https://warthunder.com/en/news/) (salen antes en inglés): en español se muestran **traducidas automáticamente**, con el artículo completo dentro de la web y un botón para ver el original, filtros por categoría, búsqueda y aviso cuando sale una noticia nueva.
 - **Vehículos**: los ~3000 vehículos del juego por apartado (tierra, aviación, helicópteros, flota costera y de altura) con sus **tres BR (AB / RB / SB)** a la vista, el BR distinto en batallas de tierra y navales de los aviones que lo tienen, el **BR según el armamento** (armas que suben el BR si las llevas a la batalla) y aviso de los BR que han cambiado, y filtros por nación, BR, rango, tipo, cómo se consigue (árbol, premium, escuadrón, evento), características (APS, VTOL…), recientes, favoritos y subárboles. Ficha con BR, precios, reparación, multiplicadores, blindaje, **armamento** (armas montadas con todos sus proyectiles y cintas, su imagen y su **penetración** a 6 distancias, bombas, cohetes y misiles con imagen y estadísticas, cargas disponibles y armas que se pueden montar en cada soporte) y vehículos parecidos.
 - **Novedades**, en cuatro pestañas:
@@ -112,3 +115,12 @@ Más proyectos en [github.com/DavidGoRi](https://github.com/DavidGoRi).
 ## Aviso
 
 Proyecto personal sin ánimo de lucro y no oficial. War Thunder, sus noticias e imágenes son de Gaijin Entertainment; la web solo enlaza a ellas y siempre muestra el enlace a la noticia original.
+
+## Normas para que la web no se complique
+
+- El menú no pasa de **5 apartados**: lo nuevo entra en un apartado que ya existe (`GRUPOS` en `app.js`) o como pestaña.
+- Cada vez que se añade algo se revisa si hay que quitar o juntar otra cosa.
+- Resumen arriba y detalle en secciones plegables (`plegarSecciones`).
+- Todo lo nuevo se explica en la guía (`docs/guia.js`, en español e inglés).
+- Lo que no hace falta al arrancar va en un módulo aparte que se carga al usarlo: `docs/mio.js` (repeticiones, garaje, estadísticas, medallas y Adivina) y `docs/guia.js`.
+- `revisar_web.py` (y el workflow `revisar-web.yml`) tiene que pasar sin problemas antes de dar algo por terminado.
