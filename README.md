@@ -2,7 +2,7 @@
 
 Web personal de War Thunder, en **español o inglés** (botón ES/EN arriba), con:
 
-> **Organización.** El menú tiene 5 apartados: **Noticias** (con Novedades), **Vehículos** (con Armamento y Simulador), **Lineups y mapas**, **Lo mío** (garaje, estadísticas, medallas y Adivina) y **Herramientas** (calculadoras). Debajo del menú, una barra cambia entre las partes de cada apartado. Las páginas largas enseñan primero el resumen y el detalle va plegado. La guía **Cómo usar** (botón «?» arriba y enlace en el pie, `#guia`) explica todo, con buscador.
+> **Organización.** El menú tiene 5 apartados: **Noticias** (con Novedades), **Vehículos** (con Armamento), **Lineups y mapas** (con Simulador), **Lo mío** (garaje, estadísticas, medallas y Adivina) y **Herramientas** (calculadoras). Debajo del menú, una barra cambia entre las partes de cada apartado. Las páginas largas enseñan primero el resumen y el detalle va plegado. La guía **Cómo usar** (botón «?» arriba y enlace en el pie, `#guia`) explica todo, con buscador.
 
 
 - **Noticias** de [warthunder.com/en/news](https://warthunder.com/en/news/) (salen antes en inglés): en español se muestran **traducidas automáticamente**, con el artículo completo dentro de la web y un botón para ver el original, filtros por categoría, búsqueda y aviso cuando sale una noticia nueva.

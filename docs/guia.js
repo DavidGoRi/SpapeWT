@@ -3,7 +3,7 @@
 export const GUIA = {
   es: [
     { id: "empezar", icono: "i-chispa", titulo: "Primeros pasos", intro: "Lo básico para moverte por la web.", items: [
-      ["El menú", "Arriba hay 5 apartados: Noticias, Vehículos, Lineups y mapas, Lo mío y Herramientas. Cuando un apartado tiene varias partes, debajo del menú sale una barra para cambiar entre ellas (por ejemplo, Vehículos · Armamento · Simulador)."],
+      ["El menú", "Arriba hay 5 apartados: Noticias, Vehículos, Lineups y mapas, Lo mío y Herramientas. Cuando un apartado tiene varias partes, debajo del menú sale una barra para cambiar entre ellas (por ejemplo, Lineups · Simulador · Mapas)."],
       ["Secciones plegadas", "Las páginas largas enseñan primero el resumen y el detalle va plegado: toca el título de una sección para abrirla o cerrarla. La web recuerda lo que dejaste abierto."],
       ["Buscador", "La lupa de arriba (o Ctrl + K en el ordenador) busca vehículos, noticias, munición y armas, lineups, eventos y apartados de la web."],
       ["Idioma y tema", "El botón ES/EN cambia el idioma y el del sol/luna cambia entre tema oscuro y claro. Por defecto sigue el tema de tu dispositivo."],
@@ -48,15 +48,15 @@ export const GUIA = {
       ["Catálogo", "Proyectiles de cañón con penetración a 6 distancias, ametralladoras y cañones automáticos con sus cintas, bombas, cohetes, misiles y torpedos, con filtros por tipo y nación y la lista de vehículos que usan cada una."],
       ["Comparar munición", "Elige hasta 4 proyectiles para verlos en una gráfica de penetración por distancia."],
     ] },
-    { id: "simulador", icono: "i-sim", titulo: "Simulador", ir: "#simulador", intro: "Dentro de Vehículos: qué toca jugar en batallas de simulador.", items: [
-      ["Tierra", "La lineup de BR bajo y alto de hoy y de los próximos 7 días (cambian a las 11:00 UTC) con los vehículos de cada equipo. La lista la mantiene la comunidad de WTLineup."],
-      ["Aire", "Los brackets de ahora y los siguientes (cambian cada 48 h) con los aviones que entran."],
-      ["Tus favoritos", "Marca vehículos favoritos para ver cuándo entran en las próximas rotaciones, con aviso diario y archivo de calendario."],
-    ] },
     { id: "lineups", icono: "i-capas", titulo: "Lineups", ir: "#lineups", intro: "Dentro de Lineups y mapas: más de 5000 lineups para cada modo, nación y BR.", items: [
       ["Buscar", "Elige el modo (tierra, aire, naval, helicópteros en AB/RB/SB), la nación, el BR y el tipo (solo árbol, con prémium, blindaje, movilidad…). Las marcadas con ★ están revisadas a mano."],
       ["Generador", "Crea una lineup con tus condiciones, o «Generar una parecida» a partir de otra."],
       ["Comparar y compartir", "Compara dos lineups lado a lado (BR, puntuación, penetración, blindaje, reparación…) o comparte una con un enlace."],
+    ] },
+    { id: "simulador", icono: "i-sim", titulo: "Simulador", ir: "#simulador", intro: "Dentro de Lineups y mapas: qué toca jugar en batallas de simulador.", items: [
+      ["Tierra", "La lineup de BR bajo y alto de hoy y de los próximos 7 días (cambian a las 11:00 UTC) con los vehículos de cada equipo. La lista la mantiene la comunidad de WTLineup."],
+      ["Aire", "Los brackets de ahora y los siguientes (cambian cada 48 h) con los aviones que entran."],
+      ["Tus favoritos", "Marca vehículos favoritos para ver cuándo entran en las próximas rotaciones, con aviso diario y archivo de calendario."],
     ] },
     { id: "mapas", icono: "i-mapa", titulo: "Mapas", ir: "#mapas", intro: "Dentro de Lineups y mapas: los mapas con su imagen táctica real.", items: [
       ["Modos", "Solo los modos de las batallas aleatorias normales (Dominación, Conquista y Batalla); los de eventos van aparte, detrás de un botón."],
@@ -105,7 +105,7 @@ export const GUIA = {
   ],
   en: [
     { id: "empezar", icono: "i-chispa", titulo: "Getting started", intro: "The basics to find your way around.", items: [
-      ["The menu", "There are 5 sections at the top: News, Vehicles, Lineups & maps, My stuff and Tools. When a section has several parts, a bar under the menu switches between them (for example Vehicles · Weapons · Simulator)."],
+      ["The menu", "There are 5 sections at the top: News, Vehicles, Lineups & maps, My stuff and Tools. When a section has several parts, a bar under the menu switches between them (for example Lineups · Simulator · Maps)."],
       ["Folded sections", "Long pages show the summary first and fold the details: tap a section title to open or close it. The site remembers what you left open."],
       ["Search", "The magnifier at the top (or Ctrl + K on a computer) finds vehicles, news, ammo and weapons, lineups, events and parts of the site."],
       ["Language and theme", "The ES/EN button changes the language and the sun/moon button switches between dark and light. By default it follows your device."],
@@ -150,15 +150,15 @@ export const GUIA = {
       ["Catalogue", "Cannon shells with penetration at 6 distances, machine guns and autocannons with their belts, bombs, rockets, missiles and torpedoes, with filters by type and nation and the vehicles that use each one."],
       ["Compare ammo", "Pick up to 4 shells to see them on a penetration-by-distance chart."],
     ] },
-    { id: "simulador", icono: "i-sim", titulo: "Simulator", ir: "#simulador", intro: "Inside Vehicles: what you can play in simulator battles.", items: [
-      ["Ground", "Today's low and high BR lineups and the next 7 days (they change at 11:00 UTC) with each team's vehicles. The list is kept by the WTLineup community."],
-      ["Air", "The current and upcoming brackets (they change every 48 h) with the aircraft that get in."],
-      ["Your favourites", "Mark favourites to see when they appear in the next rotations, with a daily alert and a calendar file."],
-    ] },
     { id: "lineups", icono: "i-capas", titulo: "Lineups", ir: "#lineups", intro: "Inside Lineups & maps: more than 5000 lineups for every mode, nation and BR.", items: [
       ["Find one", "Pick the mode (ground, air, naval, helicopters in AB/RB/SB), the nation, the BR and the type (tree only, with premiums, armour, mobility…). The ones marked ★ are hand-checked."],
       ["Generator", "Build a lineup with your own conditions, or «Generate a similar one» from another."],
       ["Compare and share", "Compare two lineups side by side (BR, score, penetration, armour, repair…) or share one with a link."],
+    ] },
+    { id: "simulador", icono: "i-sim", titulo: "Simulator", ir: "#simulador", intro: "Inside Lineups & maps: what you can play in simulator battles.", items: [
+      ["Ground", "Today's low and high BR lineups and the next 7 days (they change at 11:00 UTC) with each team's vehicles. The list is kept by the WTLineup community."],
+      ["Air", "The current and upcoming brackets (they change every 48 h) with the aircraft that get in."],
+      ["Your favourites", "Mark favourites to see when they appear in the next rotations, with a daily alert and a calendar file."],
     ] },
     { id: "mapas", icono: "i-mapa", titulo: "Maps", ir: "#mapas", intro: "Inside Lineups & maps: the maps with their real tactical image.", items: [
       ["Modes", "Only the modes of normal random battles (Domination, Conquest and Battle); event modes are behind a button."],
