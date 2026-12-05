@@ -1,5 +1,5 @@
 /* SpapeWT · service worker: app instalable, funciona sin conexión con los últimos datos y avisa de noticias */
-const VERSION = "spapewt-20261205a";
+const VERSION = "spapewt-20261205b";
 const BASE = ["./", "index.html", "estilos.css", "app.js", "i18n.js", "simulador.js", "icono.svg", "icono-192.png", "icono-512.png", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
@@ -30,6 +30,18 @@ self.addEventListener("fetch", (e) => {
   // Datos: primero la red (para tenerlos al día) y, sin conexión, la última copia
   if (url.pathname.includes("/datos/")) {
     const clave = url.origin + url.pathname;
+    // Datos grandes que cambian poco (vehículos, armamento, mapas…; se piden sin "?t="): si la copia
+    // guardada tiene menos de 6 horas se usa al momento y se actualiza por detrás para la próxima visita
+    if (!url.searchParams.has("t")) {
+      e.respondWith(caches.open(VERSION).then(async (c) => {
+        const hit = await c.match(clave);
+        const red = fetch(req).then((r) => { if (r.ok) c.put(clave, r.clone()); return r; });
+        const edad = hit ? Date.now() - (Number(hit.headers.get("x-guardado")) || Date.parse(hit.headers.get("date") || 0) || 0) : Infinity;
+        if (hit && edad < 6 * 3600 * 1000) { e.waitUntil(red.catch(() => {})); return hit; }
+        return red.catch(() => hit || Response.error());
+      }));
+      return;
+    }
     e.respondWith(fetch(req).then((r) => {
       if (r.ok) { const copia = r.clone(); caches.open(VERSION).then((c) => c.put(clave, copia)); }
       return r;

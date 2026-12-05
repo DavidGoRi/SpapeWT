@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://davidgori.github.io/SpapeWT/sitemap.xml

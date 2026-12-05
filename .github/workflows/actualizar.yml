@@ -11,7 +11,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["actualizar.py", "lineups_fuente.py", "lineups_auto.py", "traductor.py", "armamento.py", "wiki.py", "historial.py", "novedades.py", "mapas.py", "vehiculos_util.py", "extras.py"]
+    paths: ["actualizar.py", "lineups_fuente.py", "lineups_auto.py", "traductor.py", "armamento.py", "wiki.py", "historial.py", "novedades.py", "mapas.py", "vehiculos_util.py", "extras.py", "paginas.py", "validar.py"]
 
 permissions:
   contents: write
@@ -51,11 +51,17 @@ jobs:
       - name: Generar las lineups automáticas (cientos por modo)
         run: python lineups_auto.py
 
+      - name: Comprobar los datos (si algo sale roto, se recupera la versión anterior)
+        run: python validar.py
+
+      - name: Páginas para compartir con vista previa y sitemap
+        run: python paginas.py
+
       - name: Guardar cambios
         run: |
           git config user.name "spapewt-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/datos traducciones.json cache_armamento.json cache_wiki.json cache_mapas.json
+          git add docs/datos docs/v docs/n docs/sitemap.xml docs/robots.txt traducciones.json cache_armamento.json cache_wiki.json cache_mapas.json
           # actualizar.py solo reescribe los archivos si hay novedades (y estado.json una vez por hora)
           if git diff --cached --quiet; then
             echo "Sin novedades"

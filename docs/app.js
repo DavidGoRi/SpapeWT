@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261205a";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261205a";
+import * as SIM from "./simulador.js?v=20261205b";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261205b";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -390,7 +390,7 @@ function pintarLector(nuevo, conHash) {
     <div class="lector-acciones">
       <a class="boton primario" href="${esc(n.url)}" target="_blank" rel="noopener"><svg><use href="#i-externo"/></svg>${t("not.abrir")}</a>
       ${L === "es" ? `<button class="boton" id="lector-idioma"><svg><use href="#i-traducir"/></svg><span>${es ? t("not.original") : t("not.traducida")}</span></button>` : ""}
-      <button class="boton" data-copiar="${esc(location.origin + location.pathname + "#noticia/" + n.id)}"><svg><use href="#i-copiar"/></svg>${t("not.copiar")}</button>
+      <button class="boton" data-copiar="${esc(location.origin + location.pathname.replace(/index\.html$/, "") + "n/" + n.id + ".html")}"><svg><use href="#i-copiar"/></svg>${t("not.copiar")}</button>
     </div>
     <div class="traduccion-aviso" id="lector-aviso"></div>
     <div class="articulo" id="articulo">${[90, 70, 95, 60, 85].map((w) => `<div class="esqueleto" style="height:14px;width:${w}%;margin:14px 0"></div>`).join("")}<div class="esqueleto" style="aspect-ratio:16/9;margin-top:20px"></div></div>
@@ -910,6 +910,7 @@ function abrirVehiculo(id, conHash = true) {
   </div>`, { hash: conHash ? `#vehiculo/${v.id}` : undefined });
   if (!conHash && hashAntesModal == null) hashAntesModal = "#vehiculos";
   pintarArmamento(v);
+  pintarMovilidad(v);
   pintarHistorial(v);
   pintarCalculadora(v);
   pintarGuia(v);
@@ -1804,6 +1805,8 @@ document.addEventListener("click", (e) => {
 /* CALCULADORA DE INVESTIGACIÓN                                           */
 /* ====================================================================== */
 const Inv = { tengo: new Set(leer("investigados", [])), rpBatalla: leer("rp-batalla", 1500) };
+/* Un vehículo del árbol cuenta como investigado si lo marcaste o si está en tu garaje */
+const investigado = (id) => Inv.tengo.has(id) || Garaje.ids.has(id);
 function cadenaInvestigacion(v) {
   return D.vehiculos.filter((x) => x.p === v.p && x.c === v.c && x.col === v.col && x.o === "arbol" && !x.oc && x.ord <= v.ord && x.r <= v.r)
     .sort((a, b) => a.ord - b.ord);
@@ -1813,9 +1816,24 @@ function pintarCalculadora(v) {
   if (!cont) return;
   if (v.o !== "arbol") { cont.innerHTML = ""; return; }
   const cadena = cadenaInvestigacion(v);
-  const falta = cadena.filter((x) => !Inv.tengo.has(x.id));
-  const rp = falta.reduce((s, x) => s + (x.rp || 0), 0);
-  const sl = falta.reduce((s, x) => s + (x.pl || 0), 0);
+  const falta = cadena.filter((x) => !investigado(x.id));
+  // Requisito de rango: para abrir el rango r hacen falta N vehículos del rango r-1 investigados.
+  // Si no llegas con los que tienes y los de la línea, se suman los más baratos de ese rango.
+  if (!Inv.rangos) { cargarRangos().then((RG) => { Inv.rangos = RG; if ($(`#ficha-calc[data-id="${CSS.escape(v.id)}"]`)) pintarCalculadora(v); }); }
+  const req = Inv.rangos?.[v.p]?.[v.c] || [];
+  const extra = [], cuentan = new Set(falta.map((x) => x.id));
+  for (let r = 2; r <= v.r; r++) {
+    const need = req[r - 2];
+    if (!need) continue;
+    const delRango = D.vehiculos.filter((x) => x.p === v.p && x.c === v.c && x.r === r - 1 && x.o === "arbol" && !x.oc);
+    const hay = delRango.filter((x) => investigado(x.id) || cuentan.has(x.id)).length;
+    if (hay >= need) continue;
+    const libres = delRango.filter((x) => !investigado(x.id) && !cuentan.has(x.id)).sort((a, b) => (a.rp || 0) - (b.rp || 0));
+    for (const x of libres.slice(0, need - hay)) { extra.push({ ...x, _rango: r }); cuentan.add(x.id); }
+  }
+  const todo = [...falta, ...extra];
+  const rp = todo.reduce((s, x) => s + (x.rp || 0), 0);
+  const sl = todo.reduce((s, x) => s + (x.pl || 0), 0);
   const batallas = Inv.rpBatalla > 0 ? Math.ceil(rp / Inv.rpBatalla) : 0;
   cont.innerHTML = `<h3 class="seccion-titulo">${t("inv.titulo")}</h3>
     <div class="inv">
@@ -1824,10 +1842,11 @@ function pintarCalculadora(v) {
         <div><small>${t("inv.sl")}</small><b>${num(sl)}</b><span>SL</span></div>
         <div><small>${t("inv.batallas")}</small><b>${num(batallas)}</b><label>${t("inv.rpbat")} <input type="number" min="100" step="100" value="${Inv.rpBatalla}" data-rpbat></label></div>
       </div>
-      <p class="inv-ayuda">${t("inv.ayuda")}</p>
+      <p class="inv-ayuda">${t("inv.ayuda")}${Garaje.ids.size ? ` ${t("inv.garaje")}` : ""}</p>
+      ${extra.length ? `<details class="inv-extra"><summary>${t("inv.extra", { n: extra.length, rp: num(extra.reduce((s, x) => s + (x.rp || 0), 0)) })}</summary><ol class="inv-cadena">${extra.map((x, i) => `<li style="--i:${i}"><label><input type="checkbox" data-tengo="${esc(x.id)}"><span class="inv-check"></span></label><img src="${imgVehiculo(x.id)}" alt="" loading="lazy"><span class="inv-n"><button class="enlace" data-veh="${esc(x.id)}">${esc(x.n)}</button> <small>${t("inv.pararango", { r: ROMANOS[x._rango] })} · BR ${brTxt(x.br[1])}</small></span><span class="inv-c">${x.rp ? `${num(x.rp)} RP` : "—"}<small>${x.pl ? `${num(x.pl)} SL` : ""}</small></span></li>`).join("")}</ol><p class="pen-nota">${t("inv.extranota")}</p></details>` : ""}
       <div class="lector-acciones"><button class="boton ${Her.plan.includes(v.id) ? "on" : ""}" data-plan="${esc(v.id)}"><svg><use href="#i-arbol"/></svg><span>${Her.plan.includes(v.id) ? t("plan.en") : t("plan.anadirlo")}</span></button><a class="boton" href="#herramientas/plan"><svg><use href="#i-herramienta"/></svg>${t("plan.ver")}</a></div>
-      <ol class="inv-cadena">${cadena.map((x, i) => `<li style="--i:${i}" class="${Inv.tengo.has(x.id) ? "hecho" : ""} ${x.id === v.id ? "objetivo" : ""}">
-        <label><input type="checkbox" data-tengo="${esc(x.id)}" ${Inv.tengo.has(x.id) ? "checked" : ""} ${x.id === v.id ? "" : ""}><span class="inv-check"></span></label>
+      <ol class="inv-cadena">${cadena.map((x, i) => `<li style="--i:${i}" class="${investigado(x.id) ? "hecho" : ""} ${x.id === v.id ? "objetivo" : ""}">
+        <label><input type="checkbox" data-tengo="${esc(x.id)}" ${investigado(x.id) ? "checked" : ""} ${x.id === v.id ? "" : ""}><span class="inv-check"></span></label>
         <img src="${imgVehiculo(x.id)}" alt="" loading="lazy"><span class="inv-n">${esc(x.n)} <small>${ROMANOS[x.r]} · BR ${brTxt(x.br[1])}</small></span>
         <span class="inv-c">${x.rp ? `${num(x.rp)} RP` : "—"}<small>${x.pl ? `${num(x.pl)} SL` : ""}</small></span></li>`).join("")}</ol>
     </div>`;
@@ -2214,6 +2233,23 @@ Rank.calcularTodos = async function () { // puntuación de todos (para ordenar l
   }
   this.todos = true;
 };
+/* Movilidad de los vehículos de tierra en la tabla de datos de la ficha (del resumen del datamine) */
+async function pintarMovilidad(v) {
+  if (v.c !== "tierra") return;
+  const R = await cargarResumen();
+  const tabla = $(`#ficha-rank[data-id="${CSS.escape(v.id)}"]`)?.closest(".ficha")?.querySelector(".datos-tabla");
+  if (!tabla || $(".dato.mov", tabla)) return;
+  const d = Rank.datosDe.call({ R }, v);
+  const filas = [];
+  if (d.vmax) filas.push([t("d.velmax"), `${num(Math.round(d.vmax))} km/h${d.vrev ? ` <small>${t("mov.atras", { n: num(Math.round(d.vrev)) })}</small>` : ""}`]);
+  if (d.hp) filas.push([t("mov.motor"), `${num(Math.round(d.hp))} ${L === "es" ? "CV" : "hp"}${d.t ? ` <small>· ${num(Math.round(d.t * 10) / 10)} t</small>` : ""}`]);
+  if (d.pw) filas.push([t("mov.pw"), `${num(Math.round(d.pw * 10) / 10)} ${L === "es" ? "CV" : "hp"}/t`]);
+  if (d.torreta) filas.push([t("mov.torreta"), `${num(Math.round(d.torreta * 10) / 10)} °/s${d.vert ? ` <small>· ${t("mov.vert", { n: num(Math.round(d.vert * 10) / 10) })}</small>` : ""}`]);
+  if (d.depn != null || d.elev != null) filas.push([t("mov.angulos"), `${d.depn != null ? `−${num(d.depn)}°` : "—"} / +${d.elev != null ? num(d.elev) : "—"}°${d.arco != null && d.arco < 359 ? ` <small>· ${t("mov.arco", { n: num(d.arco) })}</small>` : ""}`]);
+  if (!filas.length) return;
+  const n0 = tabla.children.length;
+  tabla.insertAdjacentHTML("beforeend", filas.map(([a, x], i) => `<div class="dato mov" style="--i:${n0 + i}"><small>${a}</small><b>${x}</b></div>`).join(""));
+}
 async function pintarPuesto(v) {
   const cont = $(`#ficha-rank[data-id="${CSS.escape(v.id)}"]`);
   if (!cont) return;
@@ -2673,8 +2709,10 @@ document.addEventListener("click", (e) => {
 /* COMPARTIR: enlaces a una ficha, una comparación, una lineup o búsqueda */
 /* ====================================================================== */
 const urlBase = () => location.origin + location.pathname;
-async function compartir(hash, titulo) {
-  const url = urlBase() + hash;
+/* Enlace con vista previa (página estática de docs/v o docs/n) o con # */
+const compartirUrl = (ruta, titulo) => compartir(ruta, titulo, urlBase().replace(/index\.html$/, "") + ruta);
+async function compartir(hash, titulo, urlFija) {
+  const url = urlFija || urlBase() + hash;
   if (navigator.share && matchMedia("(pointer: coarse)").matches) {
     try { await navigator.share({ title: titulo, url }); return; } catch (e) { if (e.name === "AbortError") return; }
   }
@@ -2721,7 +2759,7 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-compartir]");
   if (!b) return;
   const [tipoC, x] = [b.dataset.compartir, b.dataset.valor];
-  if (tipoC === "vehiculo") { const v = D.porId.get(x); compartir(`#vehiculo/${x}`, v ? `${v.n} · SpapeWT` : "SpapeWT"); }
+  if (tipoC === "vehiculo") { const v = D.porId.get(x); compartirUrl(v && !v.oc && /^[\w.-]+$/.test(x) ? `v/${x}.html` : `#vehiculo/${x}`, v ? `${v.n} · SpapeWT` : "SpapeWT"); }
   if (tipoC === "comparar") compartir(`#comparar/${Cmp.ids.join(",")}`, `${t("cmp.titulo")} · SpapeWT`);
   if (tipoC === "busqueda") compartir(`#vehiculos/${filtrosAEnlace(Veh.f)}`, `${t("nav.vehiculos")} · SpapeWT`);
   if (tipoC === "lineup") compartir(`#lineup/${x}`, `Lineup · SpapeWT`);
@@ -2853,7 +2891,7 @@ document.addEventListener("click", async (e) => {
 /* ====================================================================== */
 /* ESTADO DE LOS DATOS                                                    */
 /* ====================================================================== */
-const FUENTES = ["noticias", "vehiculos", "proximos", "eventos", "previstos"];
+const FUENTES = ["noticias", "vehiculos", "proximos", "eventos", "previstos", "validacion"];
 async function abrirEstado() {
   abrirModal(`<div class="estado-pag"><h2>${t("est.titulo")}</h2><p class="meta">${t("est.sub")}</p><div class="esqueleto" style="height:260px;border-radius:14px"></div></div>`, { estrecha: true, hash: "#estado" });
   const [E, runs] = await Promise.all([
@@ -2967,7 +3005,7 @@ async function pintarTrayectoria(v) {
 /* y mapas                                                                */
 /* ====================================================================== */
 const Her = { seg: "plan", montado: false, plan: leer("plan", []), farm: { cat: "tierra", nacion: "todas", modo: 1 }, esc: { cat: "todas" }, ge: { eur: leer("ge-eur", 6.6), cat: "todas", q: "" }, pr: { modo: "tierra_rb", nacion: "germany", br: 6.7 }, mapas: { cat: "tierra", q: "" }, datosMapas: null };
-const SEG_HER = ["plan", "garaje", "nac", "farm", "esc", "ge", "pr", "med", "quiz", "datos"];
+const SEG_HER = ["plan", "garaje", "stats", "nac", "farm", "esc", "ge", "pr", "med", "quiz", "datos"];
 Her.iniciar = function () {
   if (!D.vehiculos.length) return;
   if (!this.montado) {
@@ -2981,7 +3019,7 @@ Her.iniciar = function () {
 Her.mostrar = function () {
   segmentos($("#her-seg"), SEG_HER.map((k) => [k, t(`her.${k}`)]), this.seg, (s) => { this.seg = s; history.replaceState(null, "", `#herramientas/${s}`); this.mostrar(); });
   const cont = $("#her-cont");
-  const f = { plan: this.pintarPlan, nac: this.pintarNaciones, farm: this.pintarFarm, esc: this.pintarEsc, ge: this.pintarGe, pr: this.pintarPr, datos: this.pintarDatos, mapas: this.pintarMapas, garaje: this.pintarGaraje, med: this.pintarMedallas, quiz: this.pintarQuiz }[this.seg];
+  const f = { plan: this.pintarPlan, nac: this.pintarNaciones, farm: this.pintarFarm, esc: this.pintarEsc, ge: this.pintarGe, pr: this.pintarPr, datos: this.pintarDatos, mapas: this.pintarMapas, garaje: this.pintarGaraje, stats: this.pintarStats, med: this.pintarMedallas, quiz: this.pintarQuiz }[this.seg];
   Promise.resolve(f.call(this, cont)).then(() => revelar(cont));
 };
 const chipsSel = (ops, sel, attr) => ops.map(([k, x], i) => `<button class="chip ${String(sel) === String(k) ? "activo" : ""}" style="--i:${i}" ${attr}="${esc(k)}">${x}</button>`).join("");
@@ -3035,7 +3073,7 @@ Her.cambio = function (e) {
 Her.pintarPlan = function (cont) {
   const objetivos = this.plan.map((id) => D.porId.get(id)).filter(Boolean);
   const pasos = new Map();
-  for (const o of objetivos) for (const x of cadenaInvestigacion(o)) if (!Inv.tengo.has(x.id)) pasos.set(x.id, x);
+  for (const o of objetivos) for (const x of cadenaInvestigacion(o)) if (!investigado(x.id)) pasos.set(x.id, x);
   const lista = [...pasos.values()].sort((a, b) => a.r - b.r || (a.br[1] ?? 0) - (b.br[1] ?? 0));
   const rp = lista.reduce((s, x) => s + (x.rp || 0), 0), sl = lista.reduce((s, x) => s + (x.pl || 0), 0);
   cont.innerHTML = `<p class="nov-nota">${t("plan.sub")}</p>
@@ -3547,7 +3585,7 @@ Her.pintarNaciones = async function (cont) {
   const req = RG[f.p]?.[f.cat] || [];
   const vs = D.vehiculos.filter((v) => v.p === f.p && v.c === f.cat && !v.oc);
   const arbol = vs.filter((v) => v.o === "arbol");
-  const tengo = arbol.filter((v) => Inv.tengo.has(v.id));
+  const tengo = arbol.filter((v) => investigado(v.id));
   const rangos = [...new Set(vs.map((v) => v.r))].sort((a, b) => a - b);
   const m = 1;
   const mejor = (lista) => lista.filter((v) => v._pt != null).sort((a, b) => b._pt - a._pt)[0];
@@ -3562,7 +3600,7 @@ Her.pintarNaciones = async function (cont) {
     </div>
     <h3 class="seccion-titulo">${t("nac.porrango")}</h3>
     <div class="nac-rangos">${rangos.map((r, i) => {
-      const enR = arbol.filter((v) => v.r === r), mio = enR.filter((v) => Inv.tengo.has(v.id)).length;
+      const enR = arbol.filter((v) => v.r === r), mio = enR.filter((v) => investigado(v.id)).length;
       const need = req[r - 1];
       const mj = mejor(vs.filter((v) => v.r === r));
       return `<div class="nac-rango revela" style="--i:${i}">
@@ -3826,8 +3864,8 @@ async function pintarVersiones(v) {
 /* ====================================================================== */
 /* MI GARAJE: vehículos que tienes, importados de tus repeticiones        */
 /* ====================================================================== */
-const Garaje = { ids: new Set(leer("garaje", [])), uso: leer("garaje-uso", {}), imp: null, ver: null, modo: 1, br: leer("garaje-br", 7.0), cargando: false };
-const guardarGaraje = () => { guardar("garaje", [...Garaje.ids]); guardar("garaje-uso", Garaje.uso); };
+const Garaje = { ids: new Set(leer("garaje", [])), uso: leer("garaje-uso", {}), partidas: leer("partidas", []), imp: null, ver: null, modo: 1, br: leer("garaje-br", 7.0), cargando: false };
+const guardarGaraje = () => { guardar("garaje", [...Garaje.ids]); guardar("garaje-uso", Garaje.uso); if (typeof revisarGaraje === "function" && D.vehiculos.length) revisarGaraje(false).catch(() => {}); };
 /* Lector del bloque de resultados (BLK binario del motor del juego) que va al final de cada .wrpl */
 function parsearBlk(b, dv, td, i) {
   const uleb = () => { let r = 0, s = 0, x; do { x = b[i++]; r += (x & 0x7f) * 2 ** s; s += 7; } while (x & 0x80 && s < 35); return r; };
@@ -3884,20 +3922,32 @@ function resumenRepeticion(a) {
     const st = stats.get(uid) || {};
     const g = (n) => Number(st[n]?.[0]) || 0;
     const vehs = Object.values(p.crafts?.[0] || {}).map((z) => z[0]).filter((z) => typeof z === "string");
-    jug.push({ uid, nombre: p.name?.[0] || st.name?.[0] || "?", clan: p.clanTag?.[0] || st.clanTag?.[0] || "", vehs, kills: g("kills") + g("groundKills") + g("navalKills"), muertes: g("deaths"), puntos: g("score") });
+    jug.push({ uid, nombre: p.name?.[0] || st.name?.[0] || "?", clan: p.clanTag?.[0] || st.clanTag?.[0] || "", vehs, kills: g("kills") + g("groundKills") + g("navalKills"), muertes: g("deaths"), puntos: g("score"), asis: g("assists"), dano: g("awardDamage"), cap: g("captureZone") });
   }
-  return { autor: String(a.authorUserId?.[0] || ""), jug };
+  return { autor: String(a.authorUserId?.[0] || ""), dur: Number(a.timePlayed?.[0]) || 0, jug };
+}
+/* Cabecera fija de las .wrpl: mapa (variante), fecha de inicio y posición del bloque de resultados */
+function cabeceraRepeticion(buf) {
+  const b = new Uint8Array(buf), dv = new DataView(buf);
+  if (b.length < 0x448 || dv.getUint32(0, true) !== 0x1000ace5) return null;
+  const txt = (o, n) => { let e = o; while (e < o + n && b[e]) e++; return new TextDecoder().decode(b.subarray(o, e)); };
+  return { variante: txt(0x18c, 128).toLowerCase(), clase: txt(0x3c8, 128), inicio: dv.getUint32(0x38c, true), rez: dv.getUint32(0x2ac, true) };
 }
 async function importarRepeticiones(files) {
-  const jug = new Map(), autores = new Map();
+  const jug = new Map(), autores = new Map(), partidas = [];
   let ok = 0, mal = 0;
   for (const f of files) {
     try {
-      let r = resumenRepeticion(leerRepeticion(await f.slice(Math.max(0, f.size - 1.5e6)).arrayBuffer()));
+      const cab = cabeceraRepeticion(await f.slice(0, 0x448).arrayBuffer());
+      let r = null;
+      if (cab && cab.rez > 0x448 && cab.rez < f.size) r = resumenRepeticion(leerRepeticion(await f.slice(cab.rez).arrayBuffer()));
+      if (!r) r = resumenRepeticion(leerRepeticion(await f.slice(Math.max(0, f.size - 1.5e6)).arrayBuffer()));
       if (!r && f.size > 1.5e6) r = resumenRepeticion(leerRepeticion(await f.arrayBuffer()));
       if (!r || !r.jug.length) { mal++; continue; }
       ok++;
       if (r.autor) autores.set(r.autor, (autores.get(r.autor) || 0) + 1);
+      const yo = r.jug.find((p) => p.uid === r.autor);
+      if (yo && cab && cab.clase !== "test") partidas.push({ k: `${r.autor}-${cab.inicio}`, t: cab.inicio || Math.round(f.lastModified / 1000), m: cab.variante, a: r.autor, an: yo.nombre, v: yo.vehs, ki: yo.kills, d: yo.muertes, s: yo.puntos, as: yo.asis, dn: yo.dano, cp: yo.cap, dur: Math.round(r.dur || 0) });
       for (const p of r.jug) {
         const j = jug.get(p.uid) || { uid: p.uid, nombre: p.nombre, clan: p.clan, n: 0, kills: 0, muertes: 0, puntos: 0, vehs: {} };
         j.n++; j.kills += p.kills; j.muertes += p.muertes; j.puntos += p.puntos; j.nombre = p.nombre; j.clan = p.clan;
@@ -3909,7 +3959,13 @@ async function importarRepeticiones(files) {
   }
   const yo = [...autores.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
   const mias = new Set(autores.keys()); // cuentas que grabaron las repeticiones (puede haber varias)
-  return { ok, mal, yo, mias: [...mias], jug: [...jug.values()].sort((a, b) => mias.has(b.uid) - mias.has(a.uid) || b.n - a.n) };
+  // Las partidas propias se guardan en el navegador (sin repetir) para las estadísticas
+  const prev = new Map(Garaje.partidas.map((x) => [x.k, x]));
+  let nuevas = 0;
+  for (const x of partidas) { if (!prev.has(x.k)) nuevas++; prev.set(x.k, x); }
+  Garaje.partidas = [...prev.values()].sort((a, b) => a.t - b.t);
+  guardar("partidas", Garaje.partidas);
+  return { ok, mal, yo, nuevas, mias: [...mias], jug: [...jug.values()].sort((a, b) => mias.has(b.uid) - mias.has(a.uid) || b.n - a.n) };
 }
 function tarjetaGaraje(v, i, quitar = true) {
   const uso = Garaje.uso[v.id];
@@ -3928,7 +3984,7 @@ Her.pintarGaraje = function (cont) {
   const vistaJug = imp && G.ver ? imp.jug.find((j) => j.uid === G.ver) : null;
   const nac = {};
   for (const v of mios) (nac[v.p] ||= []).push(v);
-  cont.innerHTML = `<p class="nov-nota">${t("gar.sub")}</p>
+  cont.innerHTML = `<p class="nov-nota">${t("gar.sub")}</p>${htmlAlertasGaraje()}
     <div class="inv-totales gar-tot"><div><small>${t("gar.total")}</small><b>${num(mios.length)}</b><span>${t("gar.vehs")}</span></div>${porCat.slice(0, 2).map(([, et, n]) => `<div><small>${et}</small><b>${num(n)}</b></div>`).join("")}</div>
     <h3 class="seccion-titulo">${t("gar.importar")}</h3>
     <div class="gar-imp">
@@ -3983,6 +4039,7 @@ document.addEventListener("change", async (e) => {
     G.cargando = true; G.ver = null; Her.mostrar();
     try { G.imp = await importarRepeticiones([...e.target.files]); } finally { G.cargando = false; }
     if (G.imp.yo) G.ver = G.imp.yo;
+    aviso(t("mst.nuevas", { n: G.imp.nuevas }), { icono: "i-check", ms: 2500 });
     Her.mostrar();
   }
 });
@@ -3995,6 +4052,198 @@ document.addEventListener("click", (e) => {
   const on = Garaje.ids.has(id);
   b.classList.toggle("on", on);
   $("span", b).textContent = on ? t("gar.en") : t("gar.anadir");
+});
+
+
+
+/* ====================================================================== */
+/* NOVEDADES DE TU GARAJE: cambios de BR, ofertas y BR previstos          */
+/* ====================================================================== */
+const AlG = { lista: [], nuevas: 0 };
+const vigilados = () => new Set([...Garaje.ids, ...Veh.favoritos]);
+async function revisarGaraje(conAviso = true) {
+  const ids = [...vigilados()].filter((id) => D.porId.has(id));
+  let foto = leer("garaje-foto", null);
+  const vistas = new Set(leer("garaje-vistas", []));
+  if (!foto) { foto = {}; for (const id of ids) foto[id] = D.porId.get(id).br; guardar("garaje-foto", foto); }
+  const O = await cargarOfertas();
+  const hoy = new Date().toISOString().slice(0, 10);
+  const lista = [];
+  for (const id of ids) {
+    const v = D.porId.get(id), antes = foto[id];
+    if (!antes) { foto[id] = v.br; continue; } // recién añadido: se vigila a partir de ahora
+    if (v.br.some((b, i) => b != null && antes[i] != null && Math.abs(b - antes[i]) > 0.05)) lista.push({ tipo: "br", id, clave: `br-${id}-${v.br.join("/")}`, antes });
+    const f = Nov.porVeh.get(id);
+    if (f && Nov.estadoPrevisto(f) === "pendiente") lista.push({ tipo: "previsto", id, clave: `prev-${id}-${Nov.previstos?.fecha}`, f });
+    const ev = Nov.ofertas.get(id);
+    if (ev) lista.push({ tipo: "evento", id, clave: `ev-${id}-${ev.id}`, ev });
+    for (const [nid, o] of Object.entries(O.o || {})) if (o.f >= hoy && (o.v || []).includes(id) && !ev) lista.push({ tipo: "oferta", id, clave: `of-${id}-${nid}`, o, nid });
+  }
+  guardar("garaje-foto", foto);
+  const cambio = lista.map((x) => x.clave).join() !== AlG.lista.map((x) => x.clave).join();
+  AlG.lista = lista;
+  const nuevas = lista.filter((x) => !vistas.has(x.clave));
+  AlG.nuevas = nuevas.length;
+  pintarBurbujaHer();
+  if (cambio && vistaActual === "herramientas" && Her.seg === "garaje") Her.mostrar();
+  if (conAviso && nuevas.length) {
+    aviso(t("ag.aviso", { n: nuevas.length }), { icono: "i-campana", accion: { texto: t("ag.ver"), fn: () => { location.hash = "#herramientas/garaje"; } }, ms: 9000 });
+    const ya = new Set(leer("garaje-notif", []));
+    const sin = nuevas.filter((x) => !ya.has(x.clave));
+    if (sin.length) {
+      notificar(t("ag.titulo"), sin.slice(0, 4).map((x) => `${D.porId.get(x.id).n}: ${textoAlerta(x, true)}`).join(" · ").slice(0, 180), "#herramientas/garaje");
+      guardar("garaje-notif", [...ya, ...sin.map((x) => x.clave)].slice(-400));
+    }
+  }
+}
+function textoAlerta(x, plano = false) {
+  const v = D.porId.get(x.id), b = (h) => (plano ? h.replace(/<[^>]+>/g, "") : h);
+  if (x.tipo === "br") return b(MODOS_BR.map((m, i) => (x.antes[i] != null && v.br[i] != null && Math.abs(x.antes[i] - v.br[i]) > 0.05 ? `${m} ${brTxt(x.antes[i])} → <b>${brTxt(v.br[i])}</b>` : "")).filter(Boolean).join(" · "));
+  if (x.tipo === "previsto") return b(`${t("ag.previsto")}: ${[["AB", x.f.ab], ["RB", x.f.rb], ["SB", x.f.sb]].filter(([, y]) => y).map(([m, y]) => `${m} ${brTxt(y[0])} → <b>${brTxt(y[1])}</b>`).join(" · ")}`);
+  if (x.tipo === "evento") return b(`${esc(titEvento(x.ev))} · ${t("ag.hasta", { f: new Date(x.ev.fin).toLocaleDateString(locale(), { day: "numeric", month: "short" }) })}`);
+  return b(`${esc((L === "es" && x.o.te) || x.o.t)}${x.o.d ? ` · <b>−${x.o.d} %</b>` : ""} · ${t("ag.hasta", { f: new Date(x.o.f + "T00:00:00").toLocaleDateString(locale(), { day: "numeric", month: "short" }) })}`);
+}
+function htmlAlertasGaraje() {
+  if (!AlG.lista.length) return "";
+  const vistas = new Set(leer("garaje-vistas", []));
+  const ico = { br: "i-flecha", previsto: "i-reloj", evento: "i-campana", oferta: "i-campana" };
+  const orden = { br: 0, previsto: 1, evento: 2, oferta: 3 };
+  return `<h3 class="seccion-titulo">${t("ag.titulo")} ${AlG.nuevas ? `<span class="burbuja">${AlG.nuevas}</span>` : ""}</h3>
+    <ul class="ag-lista">${[...AlG.lista].sort((a, b) => vistas.has(a.clave) - vistas.has(b.clave) || orden[a.tipo] - orden[b.tipo]).map((x, i) => { const v = D.porId.get(x.id); return `<li class="ag ag-${x.tipo} ${vistas.has(x.clave) ? "" : "nueva"}" style="--i:${i % 20}"><button class="gar-img" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"></button><span class="ag-t"><b><svg><use href="#${ico[x.tipo]}"/></svg>${esc(v.n)} <small>${t(`ag.t.${x.tipo}`)}</small></b><small>${textoAlerta(x)}</small></span>${x.tipo === "oferta" ? `<button class="boton" data-noticia="${esc(x.nid)}">${t("ag.leer")}</button>` : x.tipo === "evento" ? `<button class="boton" data-noticia="${esc(x.ev.id)}">${t("ag.leer")}</button>` : ""}</li>`; }).join("")}</ul>
+    ${AlG.nuevas ? `<div class="lector-acciones"><button class="boton" data-ag="vistas"><svg><use href="#i-check"/></svg>${t("ag.marcar")}</button></div>` : ""}
+    <p class="pen-nota">${t("ag.nota")}</p>`;
+}
+function pintarBurbujaHer() {
+  const a = $('.nav a[data-vista="herramientas"]');
+  if (!a) return;
+  let b = $(".nav-burbuja", a);
+  if (!AlG.nuevas) { b?.remove(); return; }
+  if (!b) { b = document.createElement("i"); b.className = "nav-burbuja"; a.appendChild(b); }
+  b.textContent = AlG.nuevas;
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest('[data-ag="vistas"]')) return;
+  const vistas = new Set(leer("garaje-vistas", []));
+  const foto = leer("garaje-foto", {});
+  for (const x of AlG.lista) { vistas.add(x.clave); if (x.tipo === "br") foto[x.id] = D.porId.get(x.id).br; }
+  guardar("garaje-vistas", [...vistas].slice(-600)); guardar("garaje-foto", foto);
+  revisarGaraje(false).then(() => Her.mostrar());
+});
+
+/* ====================================================================== */
+/* MIS ESTADÍSTICAS (a partir de las repeticiones importadas)             */
+/* ====================================================================== */
+const Est = { cuenta: "todas", cat: "todas", orden: "n" };
+const catVeh = (v) => (v.c === "aviacion" || v.c === "helicopteros" ? "aire" : v.c === "costera" || v.c === "flota" ? "naval" : "tierra");
+const kd = (k, d) => (d ? k / d : k);
+const fmtKd = (k, d) => (d || k ? kd(k, d).toFixed(2) : "—");
+function sumarPartidas(ps) {
+  const r = { n: ps.length, ki: 0, d: 0, s: 0, as: 0, dn: 0, dur: 0, cp: 0 };
+  for (const p of ps) for (const c of ["ki", "d", "s", "as", "dn", "dur", "cp"]) r[c] += p[c] || 0;
+  return r;
+}
+async function mapaDeVariante() {
+  const M = await cargarMapas(), idx = new Map();
+  for (const m of M.mapas || []) for (const va of m.va || []) if (va.k) idx.set(va.k.toLowerCase(), m);
+  // Variantes que no están tal cual (p. ej. «fuego_islands_newbie_ndom»): el mapa cuyo id empieza igual
+  const porId = [...(M.mapas || [])].sort((a, b) => b.id.length - a.id.length);
+  return { get: (k) => idx.get(k) || porId.find((m) => k.startsWith(m.id + "_") && (m.va || []).some((va) => va.k && k.endsWith(va.k.split("_").pop()))) };
+}
+function graficoEvolucion(ps) {
+  // Puntos de cada partida y media de las últimas 10
+  if (ps.length < 2) return "";
+  const W = 640, H = 180, pl = 40, pr = 10, pt = 10, pb = 22;
+  const max = Math.max(...ps.map((p) => p.s), 1);
+  const X = (i) => pl + (i / (ps.length - 1)) * (W - pl - pr), Y = (v) => pt + (1 - v / max) * (H - pt - pb);
+  const media = ps.map((_, i) => { const tr = ps.slice(Math.max(0, i - 9), i + 1); return tr.reduce((a, p) => a + p.s, 0) / tr.length; });
+  const ticks = [0, Math.round(max / 2), Math.round(max)];
+  const f = (p) => new Date(p.t * 1000).toLocaleDateString(locale(), { day: "numeric", month: "short" });
+  return `<svg viewBox="0 0 ${W} ${H}" class="hist-svg mst-svg" role="img" aria-label="${esc(t("mst.evolucion"))}">
+    ${ticks.map((v) => `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" class="hist-rejilla"/><text x="${pl - 6}" y="${Y(v) + 4}" class="hist-eje" text-anchor="end">${num(v)}</text>`).join("")}
+    <text x="${pl}" y="${H - 5}" class="hist-eje">${esc(f(ps[0]))}</text><text x="${W - pr}" y="${H - 5}" class="hist-eje" text-anchor="end">${esc(f(ps[ps.length - 1]))}</text>
+    ${ps.map((p, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(p.s).toFixed(1)}" r="3" class="mst-punto"><title>${esc(f(p))}: ${num(p.s)} ${esc(t("mst.puntos"))} · ${p.ki}/${p.d}</title></circle>`).join("")}
+    <path d="${media.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("")}" class="hist-linea rb" pathLength="1"/>
+  </svg><div class="hist-leyenda"><span class="mst-l-p">${t("mst.cadapartida")}</span><span class="rb">${t("mst.media10")}</span></div>`;
+}
+Her.pintarStats = async function (cont) {
+  const G = Garaje, E = Est;
+  const cuentas = [...new Set(G.partidas.map((p) => p.a))];
+  if (!cuentas.includes(E.cuenta)) E.cuenta = "todas";
+  const filtrar = (p) => (E.cuenta === "todas" || p.a === E.cuenta) && (E.cat === "todas" || p.v.some((id) => { const v = D.porId.get(id); return v && catVeh(v) === E.cat; }));
+  const ps = G.partidas.filter(filtrar);
+  const botonImp = `<label class="boton primario"><svg><use href="#i-descargar"/></svg>${t("gar.elegir")}<input type="file" accept=".wrpl" multiple hidden data-garfiles></label>`;
+  if (!G.partidas.length) {
+    cont.innerHTML = `<p class="nov-nota">${t("mst.sub")}</p><div class="gar-imp"><p>${t("gar.como")}</p><div class="lector-acciones">${botonImp}</div><p class="gar-progreso">${G.cargando ? t("gar.leyendo", { n: 0, t: "…" }) : ""}</p></div><p class="pen-nota">${t("mst.nota")}</p>`;
+    return;
+  }
+  const idx = await mapaDeVariante();
+  const T = sumarPartidas(ps);
+  // Por vehículo: si sacaste varios en una partida, sus cifras se reparten a partes iguales
+  const porV = new Map(), porM = new Map(), porN = new Map();
+  for (const p of ps) {
+    const vs = p.v.filter((id) => D.porId.has(id)), n = vs.length || 1;
+    for (const id of vs) {
+      const x = porV.get(id) || { id, n: 0, ki: 0, d: 0, s: 0, dn: 0 };
+      x.n++; x.ki += p.ki / n; x.d += p.d / n; x.s += p.s / n; x.dn += (p.dn || 0) / n;
+      porV.set(id, x);
+    }
+    const nac = vs.length ? D.porId.get(vs[0]).p : null;
+    if (nac) { const x = porN.get(nac) || { n: 0, ki: 0, d: 0, s: 0 }; x.n++; x.ki += p.ki; x.d += p.d; x.s += p.s; porN.set(nac, x); }
+    const m = idx.get(p.m), km = m ? `${m.c}|${m.id}` : p.m;
+    const x = porM.get(km) || { m, var: p.m, n: 0, ki: 0, d: 0, s: 0 };
+    x.n++; x.ki += p.ki; x.d += p.d; x.s += p.s; porM.set(km, x);
+  }
+  const ord = { n: (a, b) => b.n - a.n, kd: (a, b) => kd(b.ki, b.d) - kd(a.ki, a.d) || b.n - a.n, s: (a, b) => b.s / b.n - a.s / a.n };
+  const vehs = [...porV.values()].sort(ord[E.orden]);
+  const mapas = [...porM.values()].sort((a, b) => b.n - a.n);
+  const conMin = mapas.filter((x) => x.n >= 3);
+  const mejorMapa = conMin.length ? conMin.reduce((a, b) => (b.s / b.n > a.s / a.n ? b : a)) : null;
+  const peorMapa = conMin.length > 1 ? conMin.reduce((a, b) => (b.s / b.n < a.s / a.n ? b : a)) : null;
+  const nomMapa = (x) => (x.m ? (L === "es" ? x.m.es : x.m.en) : bonitoVariante(x.var));
+  const mejores = [...ps].sort((a, b) => b.s - a.s).slice(0, 5);
+  const fecha = (p) => new Date(p.t * 1000).toLocaleDateString(locale(), { day: "numeric", month: "short", year: "numeric" });
+  const horas = T.dur / 3600;
+  const cats = [["todas", t("lu.todas")], ["tierra", t("cat.tierra")], ["aire", t("mst.aire")], ["naval", t("gar.naval")]].filter(([k]) => k === "todas" || G.partidas.some((p) => p.v.some((id) => { const v = D.porId.get(id); return v && catVeh(v) === k; })));
+  const fila = (x, i, cab) => `<div class="mst-fila" style="--i:${i % 20}">${cab}<span>${num(x.n)}</span><span>${num(Math.round(x.ki))}</span><span>${num(Math.round(x.d))}</span><span><b>${fmtKd(x.ki, x.d)}</b></span><span>${num(Math.round(x.s / x.n))}</span></div>`;
+  const cabT = (a) => `<div class="mst-fila mst-cab"><span>${a}</span><span>${t("mst.partidas")}</span><span>${t("mst.derribos")}</span><span>${t("mst.muertes")}</span><span>K/D</span><span>${t("mst.pmedia")}</span></div>`;
+  cont.innerHTML = `<p class="nov-nota">${t("mst.sub")}</p>
+    <div class="her-fila">${cuentas.length > 1 ? `<div class="chips compactos">${chipsSel([["todas", t("mst.todas")], ...cuentas.map((c) => [c, esc(nombreCuenta(c))])], E.cuenta, 'data-ek="cuenta" data-ev')}</div>` : ""}
+      <div class="chips compactos">${chipsSel(cats, E.cat, 'data-ek="cat" data-ev')}</div></div>
+    <div class="inv-totales mst-tot">
+      <div><small>${t("mst.partidas")}</small><b>${num(T.n)}</b><span>${t("mst.horas", { n: horas.toFixed(1) })}</span></div>
+      <div><small>${t("mst.derribos")}</small><b>${num(T.ki)}</b><span>${t("mst.porpartida", { n: (T.ki / (T.n || 1)).toFixed(2) })}</span></div>
+      <div><small>${t("mst.muertes")}</small><b>${num(T.d)}</b><span>K/D ${fmtKd(T.ki, T.d)}</span></div>
+      <div><small>${t("mst.pmedia")}</small><b>${num(Math.round(T.s / (T.n || 1)))}</b><span>${t("mst.asis", { n: num(T.as) })}</span></div>
+    </div>
+    ${ps.length ? `${mejorMapa ? `<div class="mst-destacados"><div class="mst-dest" data-mapa="${mejorMapa.m ? `${mejorMapa.m.c}|${mejorMapa.m.id}` : ""}"><small>${t("mst.mejormapa")}</small><b>${esc(nomMapa(mejorMapa))}</b><span>${t("mst.pmediacorto", { n: num(Math.round(mejorMapa.s / mejorMapa.n)) })} · ${t("mst.npart", { n: mejorMapa.n })}</span></div>${peorMapa && peorMapa !== mejorMapa ? `<div class="mst-dest peor" data-mapa="${peorMapa.m ? `${peorMapa.m.c}|${peorMapa.m.id}` : ""}"><small>${t("mst.peormapa")}</small><b>${esc(nomMapa(peorMapa))}</b><span>${t("mst.pmediacorto", { n: num(Math.round(peorMapa.s / peorMapa.n)) })} · ${t("mst.npart", { n: peorMapa.n })}</span></div>` : ""}${vehs[0] ? (() => { const mv = [...porV.values()].filter((x) => x.n >= 3).sort((a, b) => kd(b.ki, b.d) - kd(a.ki, a.d))[0]; const v = mv && D.porId.get(mv.id); return v ? `<div class="mst-dest" data-veh="${esc(v.id)}"><small>${t("mst.mejorveh")}</small><b>${esc(v.n)}</b><span>K/D ${fmtKd(mv.ki, mv.d)} · ${t("mst.npart", { n: mv.n })}</span></div>` : ""; })() : ""}</div>` : ""}
+    <h3 class="seccion-titulo">${t("mst.evolucion")}</h3>${graficoEvolucion(ps)}
+    <h3 class="seccion-titulo">${t("mst.porveh")}</h3>
+    <div class="chips compactos">${chipsSel([["n", t("mst.ordn")], ["kd", "K/D"], ["s", t("mst.pmedia")]], E.orden, 'data-ek="orden" data-ev')}</div>
+    <div class="mst-tabla">${cabT(t("mst.vehiculo"))}${vehs.slice(0, 60).map((x, i) => { const v = D.porId.get(x.id); return fila(x, i, `<span class="mst-nom"><button class="gar-img" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"></button><button class="enlace" data-veh="${esc(v.id)}">${esc(v.n)}</button></span>`); }).join("")}</div>
+    <h3 class="seccion-titulo">${t("mst.pormapa")}</h3>
+    <div class="mst-tabla">${cabT(t("mst.mapa"))}${mapas.map((x, i) => fila(x, i, `<span class="mst-nom">${x.m ? `<button class="enlace" data-mapa="${esc(x.m.c)}|${esc(x.m.id)}">${esc(nomMapa(x))}</button>` : esc(nomMapa(x))}</span>`)).join("")}</div>
+    ${porN.size > 1 ? `<h3 class="seccion-titulo">${t("mst.pornac")}</h3><div class="mst-tabla">${cabT(t("f.nacion"))}${[...porN.entries()].sort((a, b) => b[1].n - a[1].n).map(([p, x], i) => fila(x, i, `<span class="mst-nom">${bandera(p)}${esc(nacion(p))}</span>`)).join("")}</div>` : ""}
+    <h3 class="seccion-titulo">${t("mst.mejores")}</h3>
+    <ul class="ofertas">${mejores.map((p, i) => { const m = idx.get(p.m); const v = D.porId.get(p.v[0]); return `<li class="oferta" style="--i:${i}">${v ? `<img class="datos-mini" src="${imgVehiculo(v.id)}" alt="">` : ""}<span class="oferta-t"><b>${num(p.s)} ${t("mst.puntos")} · ${p.ki}/${p.d}</b><small>${esc(fecha(p))} · ${esc(m ? (L === "es" ? m.es : m.en) : bonitoVariante(p.m))} · ${p.v.map((id) => esc(D.porId.get(id)?.n || id)).join(", ")}</small></span></li>`; }).join("")}</ul>` : `<p class="mods-sub">${t("mst.nada")}</p>`}
+    <h3 class="seccion-titulo">${t("mst.anadir")}</h3>
+    <div class="lector-acciones">${botonImp}<button class="enlace" data-ek="borrar">${t("mst.borrar")}</button></div>
+    <p class="gar-progreso">${G.cargando ? t("gar.leyendo", { n: 0, t: "…" }) : ""}</p>
+    <p class="pen-nota">${t("mst.nota")}</p>`;
+};
+/* «norway_islands_ndom» → «Norway Islands» (mapas que no están en los datos) */
+const bonitoVariante = (k) => k.replace(/_(ndom|dom|conq\d*|bttl|bfd|gs|nbttl|newbie|boats|arcade)(?=_|$)/g, "").split("_").filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+function nombreCuenta(uid) {
+  // El nombre de la cuenta sale de las repeticiones importadas en esta sesión; si no, el número
+  const j = Garaje.imp?.jug.find((x) => x.uid === uid);
+  return j?.nombre || [...Garaje.partidas].reverse().find((p) => p.a === uid && p.an)?.an || `#${uid}`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ek]");
+  if (!b) return;
+  const k = b.dataset.ek;
+  if (k === "borrar") { if (!confirm(t("mst.borrarq"))) return; Garaje.partidas = []; guardar("partidas", []); }
+  else Est[k] = b.dataset.ev;
+  if (Her.seg === "stats") Her.mostrar();
 });
 
 /* ====================================================================== */
@@ -4052,7 +4301,7 @@ document.addEventListener("input", (e) => {
 /* ====================================================================== */
 /* ADIVINA EL VEHÍCULO                                                    */
 /* ====================================================================== */
-const Quiz = { cat: "tierra", dif: "normal", racha: 0, record: leer("quiz-record", 0), aciertos: 0, total: 0, preg: null, resp: null, fallos: 0 };
+const Quiz = { modo: "diario", cat: "tierra", dif: "normal", racha: 0, record: leer("quiz-record", 0), aciertos: 0, total: 0, preg: null, resp: null, fallos: 0 };
 function nuevaPregunta() {
   const Q = Quiz;
   const base = D.vehiculos.filter((v) => !v.oc && v.br[1] != null && (Q.cat === "todas" || v.c === Q.cat || (Q.cat === "aviacion" && v.c === "helicopteros")));
@@ -4066,13 +4315,80 @@ function nuevaPregunta() {
   Q.preg = { id: v.id, ops: ops.map((x) => x.id).sort(() => Math.random() - 0.5) };
   Q.resp = null;
 }
+
+/* Reto diario: 5 vehículos iguales para todo el mundo (semilla = fecha UTC) */
+const DIARIO_N = 5, DIARIO_INICIO = Date.UTC(2026, 11, 5);
+const hoyUTC = () => new Date().toISOString().slice(0, 10);
+function azar(semilla) {
+  let a = 0; for (const c of semilla) a = (Math.imul(a ^ c.charCodeAt(0), 2654435761) >>> 0);
+  return () => { a = (a + 0x6d2b79f5) >>> 0; let x = a; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+}
+function preguntasDiario(fecha) {
+  const r = azar(`spapewt-${fecha}`);
+  const base = D.vehiculos.filter((v) => !v.oc && v.br[1] != null && v.o === "arbol" && ["tierra", "aviacion", "helicopteros", "flota", "costera"].includes(v.c)).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const elegidos = [], preg = [];
+  // Reparto: 3 de tierra, 1 de aire y 1 al azar
+  const cats = ["tierra", "aviacion", "tierra", "todas", "tierra"];
+  for (const c of cats) {
+    const pool0 = base.filter((v) => (c === "todas" || v.c === c) && !elegidos.includes(v.id));
+    const v = pool0[Math.floor(r() * pool0.length)];
+    elegidos.push(v.id);
+    let pool = base.filter((x) => x.c === v.c && x.n !== v.n && Math.abs(x.br[1] - v.br[1]) <= 1.01);
+    const ops = [v];
+    while (ops.length < 4 && pool.length) { const x = pool.splice(Math.floor(r() * pool.length), 1)[0]; if (!ops.some((o) => o.n === x.n)) ops.push(x); }
+    const ids = ops.map((x) => x.id);
+    for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+    preg.push({ id: v.id, ops: ids });
+  }
+  return preg;
+}
+function estadoDiario() {
+  let e = leer("diario", null);
+  if (!e || e.fecha !== hoyUTC()) e = { fecha: hoyUTC(), resp: [] };
+  return e;
+}
+const numeroDiario = () => Math.floor((Date.parse(hoyUTC()) - DIARIO_INICIO) / 86400000) + 1;
+function textoDiario(e, preg) {
+  const cuadros = e.resp.map((r, i) => (r === preg[i].id ? "🟩" : "🟥")).join("");
+  const n = e.resp.filter((r, i) => r === preg[i].id).length;
+  return `SpapeWT · ${t("quiz.diario")} #${numeroDiario()}\n${cuadros} ${n}/${DIARIO_N}\n${location.origin}${location.pathname}#herramientas/quiz`;
+}
+function pintarDiario(cont, cabecera) {
+  const e = estadoDiario(), preg = preguntasDiario(e.fecha);
+  const R = leer("diario-racha", { ultimo: null, racha: 0, max: 0 });
+  const i = Quiz.dIdx ?? Math.min(e.resp.length, DIARIO_N - 1);
+  const terminado = e.resp.length >= DIARIO_N && Quiz.dIdx == null;
+  const puntos = e.resp.map((r, k) => `<span class="dia-punto ${r == null ? "" : r === preg[k].id ? "bien" : "mal"} ${k === i && !terminado ? "actual" : ""}"></span>`).join("") + Array(DIARIO_N - e.resp.length).fill(0).map((_, k) => `<span class="dia-punto ${e.resp.length + k === i && !terminado ? "actual" : ""}"></span>`).join("");
+  const manana = Date.parse(hoyUTC()) + 86400000;
+  if (terminado) {
+    const n = e.resp.filter((r, k) => r === preg[k].id).length;
+    cont.innerHTML = `${cabecera}<div class="quiz dia-fin"><h3>${t("quiz.diario")} #${numeroDiario()}</h3><div class="dia-puntos grande">${puntos}</div>
+      <p class="dia-nota">${t("quiz.dianota", { n, t: DIARIO_N })}</p>
+      <div class="inv-totales quiz-tot"><div><small>${t("quiz.diaracha")}</small><b class="${R.racha >= 3 ? "fuego" : ""}">${R.racha}</b></div><div><small>${t("quiz.diamax")}</small><b>${R.max}</b></div><div><small>${t("quiz.diaprox")}</small><b data-hasta="${manana}">${cuentaAtras(manana)}</b></div></div>
+      <div class="dia-repaso">${preg.map((p, k) => { const v = D.porId.get(p.id); return `<button class="dia-v ${e.resp[k] === p.id ? "bien" : "mal"}" data-veh="${esc(v.id)}" style="--i:${k}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span>${esc(v.n)}</span></button>`; }).join("")}</div>
+      <div class="lector-acciones"><button class="boton primario" data-quiz="compartir"><svg><use href="#i-compartir"/></svg>${t("quiz.compartir")}</button><button class="boton" data-quiz="modo" data-qv="libre">${t("quiz.seguir")}</button></div></div>
+      <p class="pen-nota">${t("quiz.dianota2")}</p>`;
+    return;
+  }
+  const p = preg[i], v = D.porId.get(p.id), resp = e.resp[i], respondida = resp != null;
+  cont.innerHTML = `${cabecera}<div class="dia-puntos">${puntos}</div>
+    <div class="quiz ${respondida ? (resp === v.id ? "bien" : "mal") : ""}">
+      <div class="quiz-img">${silueta(v.c)}<img src="${imgVehiculo(v.id)}" alt=""></div>
+      ${respondida ? `<p class="quiz-pista">${bandera(v.p)}${esc(nacion(v.p))} · ${ROMANOS[v.r]} · BR ${brTxt(v.br[1])}</p>` : `<p class="quiz-pista">${t("quiz.diapreg", { n: i + 1, t: DIARIO_N })}</p>`}
+      <div class="quiz-ops">${p.ops.map((id, k) => { const x = D.porId.get(id); const cl = !respondida ? "" : id === v.id ? "correcta" : id === resp ? "fallo" : "apagada"; return `<button class="quiz-op ${cl}" style="--i:${k}" data-quiz="dresp" data-qv="${esc(id)}" ${respondida ? "disabled" : ""}>${esc(x.n)}</button>`; }).join("")}</div>
+      ${respondida ? `<div class="lector-acciones quiz-sig"><button class="boton primario" data-quiz="dsig"><svg><use href="#i-flecha"/></svg>${i + 1 < DIARIO_N ? t("quiz.siguiente") : t("quiz.diaver")}</button></div>` : ""}
+    </div>
+    <p class="pen-nota">${t("quiz.dianota2")}</p>`;
+}
 Her.pintarQuiz = function (cont) {
   const Q = Quiz;
+  const cabecera = `<p class="nov-nota">${t("quiz.sub")}</p><div class="chips quiz-modo">${[["diario", t("quiz.diario")], ["libre", t("quiz.libre")]].map(([k, x], i) => `<button class="chip ${Q.modo === k ? "activo" : ""}" style="--i:${i}" data-quiz="modo" data-qv="${k}">${k === "diario" && estadoDiario().resp.length < DIARIO_N ? `<i class="dia-nuevo"></i>` : ""}${x}</button>`).join("")}</div>`;
+  if (Q.modo === "diario") { pintarDiario(cont, cabecera); return; }
   if (!Q.preg) nuevaPregunta();
   const v = D.porId.get(Q.preg?.id);
   if (!v) { cont.innerHTML = ""; return; }
   const respondida = Q.resp != null;
-  cont.innerHTML = `<p class="nov-nota">${t("quiz.sub")}</p>
+  cont.innerHTML = `${cabecera}
     <div class="chips">${chipsSel([["tierra", t("cat.tierra")], ["aviacion", t("cat.aviacion")], ["flota", t("cat.flota")], ["costera", t("cat.costera")], ["todas", t("lu.todas")]], Q.cat, 'data-quiz="cat" data-qv')}</div>
     <div class="chips compactos">${chipsSel([["facil", t("quiz.facil")], ["normal", t("quiz.normal")], ["silueta", t("quiz.silueta")]], Q.dif, 'data-quiz="dif" data-qv')}</div>
     <div class="inv-totales quiz-tot"><div><small>${t("quiz.racha")}</small><b class="${Q.racha >= 5 ? "fuego" : ""}">${Q.racha}</b></div><div><small>${t("quiz.record")}</small><b>${Q.record}</b></div><div><small>${t("quiz.aciertos")}</small><b>${Q.aciertos}/${Q.total}</b></div></div>
@@ -4090,7 +4406,24 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-quiz]");
   if (!b) return;
   const Q = Quiz, k = b.dataset.quiz;
-  if (k === "cat" || k === "dif") { Q[k] = b.dataset.qv; Q.racha = 0; nuevaPregunta(); }
+  if (k === "modo") { Q.modo = b.dataset.qv; Q.dIdx = null; }
+  else if (k === "dresp") {
+    const e = estadoDiario(), i = e.resp.length;
+    if (i >= DIARIO_N) return;
+    e.resp.push(b.dataset.qv); guardar("diario", e); Q.dIdx = i;
+    if (e.resp.length === DIARIO_N) {
+      const R = leer("diario-racha", { ultimo: null, racha: 0, max: 0 });
+      const ayer = new Date(Date.parse(e.fecha) - 86400000).toISOString().slice(0, 10);
+      if (R.ultimo !== e.fecha) { R.racha = R.ultimo === ayer ? R.racha + 1 : 1; R.max = Math.max(R.max, R.racha); R.ultimo = e.fecha; guardar("diario-racha", R); }
+    }
+  } else if (k === "dsig") Q.dIdx = estadoDiario().resp.length >= DIARIO_N ? null : estadoDiario().resp.length;
+  else if (k === "compartir") {
+    const e = estadoDiario(), txt = textoDiario(e, preguntasDiario(e.fecha));
+    if (navigator.share) navigator.share({ text: txt }).catch(() => {});
+    else navigator.clipboard.writeText(txt).then(() => aviso(t("quiz.copiado"), { icono: "i-copiar", ms: 2200 }), () => prompt(t("comp.copia"), txt));
+    return;
+  }
+  else if (k === "cat" || k === "dif") { Q[k] = b.dataset.qv; Q.racha = 0; nuevaPregunta(); }
   else if (k === "resp" && Q.resp == null) {
     Q.resp = b.dataset.qv; Q.total++; Q.fallos = 0;
     if (Q.resp === Q.preg.id) { Q.aciertos++; Q.racha++; if (Q.racha > Q.record) { Q.record = Q.racha; guardar("quiz-record", Q.record); if (Q.racha >= 3) aviso(t("quiz.nuevorecord", { n: Q.racha }), { icono: "i-estrella", ms: 2200 }); } }
@@ -4156,7 +4489,7 @@ async function htmlRangosPlan(lista) {
     for (let r = 2; r <= rmax; r++) {
       const need = req[r - 2];
       if (!need) continue;
-      const tengo = D.vehiculos.filter((v) => v.p === p && v.c === c && v.r === r - 1 && Inv.tengo.has(v.id)).length;
+      const tengo = D.vehiculos.filter((v) => v.p === p && v.c === c && v.r === r - 1 && investigado(v.id)).length;
       filas.push(`<li class="${tengo >= need ? "hecho" : ""}">${bandera(p)} ${esc(t(`cat.${c}`))} · ${t("nac.abre", { n: need, r: ROMANOS[r] })}: <b>${Math.min(tengo, need)}/${need}</b>${tengo >= need ? " ✓" : ""}</li>`);
     }
   }
@@ -4314,4 +4647,5 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
   if (vistaActual === "herramientas") Her.iniciar();
   if (vistaActual === "mapas") Mapas.iniciar();
   setTimeout(() => Sim.avisoDiario(), 4000);
+  setTimeout(() => revisarGaraje().catch(() => {}), 2500);
 })();
