@@ -766,6 +766,9 @@ def actualizar_vehiculos(forzar=False):
         h, c = historial.anotar(hoy.isoformat(), {v["id"]: v["br"] for v in lista}, version=version)
         historial.guardar(h)
         log(f"  historial de BR: {c} cambios anotados")
+        hv, c = historial.anotar_v(hoy.isoformat(), wpcost, [v["id"] for v in lista])
+        historial.guardar_v(hv)
+        log(f"  historial de datos: {c} cambios anotados")
     except Exception as e:  # noqa: BLE001
         log(f"  ERROR historial: {e}")
     try:
@@ -781,6 +784,11 @@ def actualizar_vehiculos(forzar=False):
         guardar_json(os.path.join(DATOS, "rangos.json"), rangos, compacto=True)
     except Exception as e:  # noqa: BLE001
         log(f"  ERROR rangos: {e}")
+    try:  # modificaciones, camuflajes y medallas
+        import extras
+        extras.generar(wpcost, [v["id"] for v in lista])
+    except Exception as e:  # noqa: BLE001
+        log(f"  ERROR extras: {e}")
     try:
         import mapas
         mapas.generar()

@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261202v";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261202v";
+import * as SIM from "./simulador.js?v=20261205a";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261205a";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -880,6 +880,7 @@ function abrirVehiculo(id, conHash = true) {
         <div class="lector-acciones">
           <a class="boton primario" href="https://wiki.warthunder.com/unit/${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><svg><use href="#i-externo"/></svg>${t("d.wiki")}</a>
           <button class="boton" id="ficha-fav"><svg style="fill:${fav ? "currentColor" : "none"}"><use href="#i-estrella"/></svg><span>${fav ? t("d.enfav") : t("d.addfav")}</span></button>
+          <button class="boton ${Garaje.ids.has(v.id) ? "on" : ""}" data-garaje="${esc(v.id)}"><svg><use href="#i-check"/></svg><span>${Garaje.ids.has(v.id) ? t("gar.en") : t("gar.anadir")}</span></button>
           <button class="boton ${Cmp.ids.includes(v.id) ? "on" : ""}" data-cmp="${esc(v.id)}"><svg><use href="#i-comparar"/></svg><span>${Cmp.ids.includes(v.id) ? t("cmp.quitar") : t("cmp.anadir")}</span></button>
           <button class="boton" data-compartir="vehiculo" data-valor="${esc(v.id)}"><svg><use href="#i-compartir"/></svg><span>${t("comp.boton")}</span></button>
           <button class="boton" data-imagen="vehiculo" data-valor="${esc(v.id)}"><svg><use href="#i-descargar"/></svg><span>${t("img.boton")}</span></button>
@@ -898,6 +899,10 @@ function abrirVehiculo(id, conHash = true) {
     <div id="ficha-eco" data-id="${esc(v.id)}"></div>
     <div id="ficha-ofertas" data-id="${esc(v.id)}"></div>
     <div id="ficha-calc" data-id="${esc(v.id)}"></div>
+    <div id="ficha-mods" data-id="${esc(v.id)}"></div>
+    <div id="ficha-tripu" data-id="${esc(v.id)}"></div>
+    <div id="ficha-camos" data-id="${esc(v.id)}"></div>
+    <div id="ficha-versiones" data-id="${esc(v.id)}"></div>
     <div id="ficha-armamento" data-id="${esc(v.id)}"><h3 class="seccion-titulo">${t("arm.titulo")}</h3><div class="esqueleto" style="height:90px;border-radius:12px"></div></div>
     ${enLineups.length ? `<h3 class="seccion-titulo">${t("d.enlineups")}</h3><div class="chips">${enLineups.map((l, i) => `<button class="chip" style="--i:${i}" data-lineup="${esc(l.id)}">${bandera(l.nacion)}${esc(luTexto(l, "titulo"))}</button>`).join("")}</div>` : ""}
     <div class="lector-acciones"><button class="boton" data-lineups-veh="${esc(v.id)}"><svg><use href="#i-capas"/></svg>${t("d.verlineups")}</button></div>
@@ -916,6 +921,7 @@ function abrirVehiculo(id, conHash = true) {
   pintarDuelo(v);
   pintarEconomia(v);
   pintarOfertas(v);
+  pintarExtrasFicha(v);
   $("#ficha-fav").onclick = (e) => {
     if (Veh.favoritos.has(v.id)) Veh.favoritos.delete(v.id); else Veh.favoritos.add(v.id);
     guardar("favoritos", [...Veh.favoritos]);
@@ -2961,7 +2967,7 @@ async function pintarTrayectoria(v) {
 /* y mapas                                                                */
 /* ====================================================================== */
 const Her = { seg: "plan", montado: false, plan: leer("plan", []), farm: { cat: "tierra", nacion: "todas", modo: 1 }, esc: { cat: "todas" }, ge: { eur: leer("ge-eur", 6.6), cat: "todas", q: "" }, pr: { modo: "tierra_rb", nacion: "germany", br: 6.7 }, mapas: { cat: "tierra", q: "" }, datosMapas: null };
-const SEG_HER = ["plan", "nac", "farm", "esc", "ge", "pr", "datos"];
+const SEG_HER = ["plan", "garaje", "nac", "farm", "esc", "ge", "pr", "med", "quiz", "datos"];
 Her.iniciar = function () {
   if (!D.vehiculos.length) return;
   if (!this.montado) {
@@ -2975,7 +2981,7 @@ Her.iniciar = function () {
 Her.mostrar = function () {
   segmentos($("#her-seg"), SEG_HER.map((k) => [k, t(`her.${k}`)]), this.seg, (s) => { this.seg = s; history.replaceState(null, "", `#herramientas/${s}`); this.mostrar(); });
   const cont = $("#her-cont");
-  const f = { plan: this.pintarPlan, nac: this.pintarNaciones, farm: this.pintarFarm, esc: this.pintarEsc, ge: this.pintarGe, pr: this.pintarPr, datos: this.pintarDatos, mapas: this.pintarMapas }[this.seg];
+  const f = { plan: this.pintarPlan, nac: this.pintarNaciones, farm: this.pintarFarm, esc: this.pintarEsc, ge: this.pintarGe, pr: this.pintarPr, datos: this.pintarDatos, mapas: this.pintarMapas, garaje: this.pintarGaraje, med: this.pintarMedallas, quiz: this.pintarQuiz }[this.seg];
   Promise.resolve(f.call(this, cont)).then(() => revelar(cont));
 };
 const chipsSel = (ops, sel, attr) => ops.map(([k, x], i) => `<button class="chip ${String(sel) === String(k) ? "activo" : ""}" style="--i:${i}" ${attr}="${esc(k)}">${x}</button>`).join("");
@@ -3610,6 +3616,7 @@ Her.pintarDatos = function (cont) {
       <div><small>${t("datos.inv")}</small><b>${n("investigados", [])}</b></div>
       <div><small>${t("datos.plan")}</small><b>${n("plan", [])}</b></div>
       <div><small>${t("datos.notas")}</small><b>${n("notas", {})}</b></div>
+      <div><small>${t("datos.garaje")}</small><b>${n("garaje", [])}</b></div>
     </div>
     <h3 class="seccion-titulo">${t("datos.exportar")}</h3>
     <div class="lector-acciones"><button class="boton primario" data-datos="archivo"><svg><use href="#i-descargar"/></svg>${t("datos.archivo")}</button><button class="boton" data-datos="copiar"><svg><use href="#i-copiar"/></svg>${t("datos.copiar")}</button></div>
@@ -3650,6 +3657,447 @@ document.addEventListener("change", async (e) => {
   const inp = e.target.closest("[data-datosarchivo]");
   if (!inp || !inp.files[0]) return;
   try { await importarDatos(await leerCodigo(await inp.files[0].text())); } catch (err) { aviso(t("datos.error"), { icono: "i-x", ms: 3500 }); }
+});
+
+/* ====================================================================== */
+/* DATOS EXTRA DE LA FICHA: modificaciones, tripulación, camuflajes y     */
+/* comparación de versiones                                               */
+/* ====================================================================== */
+const trozosExtra = new Map();
+function cargarExtra(id) {
+  const k = trozoDe(id);
+  if (!trozosExtra.has(k)) trozosExtra.set(k, cargarJSON(`datos/extra/${k}.json`, false).catch(() => { trozosExtra.delete(k); return { v: {}, n: {}, s: {} }; }));
+  return trozosExtra.get(k);
+}
+const nomL = (x, def = "") => (x ? (L === "es" ? x[0] || x[1] : x[1] || x[0]) : def);
+const CLASES_MOD = ["p", "a", "f", "v", "o"];
+/* Orden sugerido: primero reparar/extinguir, luego munición y puntería, luego movilidad (tierra);
+   en aviones, motor y fuselaje primero; en barcos, supervivencia y después armas. */
+function prioridadMod(m, v) {
+  const [nom, , , , cl] = m;
+  if (/tool_kit|extinguisher|repair_kit/.test(nom)) return 0;
+  if (v.c === "tierra") return cl === "a" ? 1 : /horizontal|vertical|new_gun|rangefinder|laser|thermal|night_vision/.test(nom) ? 2 : cl === "v" ? 3 : cl === "f" ? 4 : 5;
+  if (v.c === "aviacion" || v.c === "helicopteros") return cl === "v" ? 1 : cl === "a" ? 2 : cl === "f" ? 3 : 4;
+  return cl === "p" ? 1 : cl === "a" || cl === "f" ? 2 : 3;
+}
+const ModsHechas = { d: leer("mods-hechas", {}) };
+async function pintarExtrasFicha(v) {
+  const E = await cargarExtra(v.id);
+  const x = E.v[v.id] || {};
+  pintarMods(v, x, E);
+  pintarTripu(v, x);
+  pintarCamos(v, x, E);
+  pintarVersiones(v);
+}
+function pintarMods(v, x, E) {
+  const cont = $(`#ficha-mods[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  const ms = x.m || [];
+  if (!ms.length) { cont.innerHTML = ""; return; }
+  const hechas = new Set(ModsHechas.d[v.id] || []);
+  const falta = ms.filter((m) => !hechas.has(m[0]));
+  const rp = falta.reduce((s, m) => s + m[2], 0), sl = falta.reduce((s, m) => s + m[3], 0), ge = falta.reduce((s, m) => s + (m[5] || 0), 0);
+  const orden = falta.slice().sort((a, b) => a[1] - b[1] || prioridadMod(a, v) - prioridadMod(b, v) || a[2] - b[2]);
+  const top = orden.filter((m) => prioridadMod(m, v) <= 2).slice(0, 6);
+  const nombre = (m) => esc(nomL(E.n[m[0]], m[0]));
+  const tiers = [...new Set(ms.map((m) => m[1]))].sort((a, b) => a - b);
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("mod.titulo")}</h3>
+    <div class="mods">
+      <div class="inv-totales"><div><small>${t("mod.faltan")}</small><b>${num(rp)}</b><span>RP · ${t("mod.de", { a: falta.length, b: ms.length })}</span></div><div><small>${t("mod.sl")}</small><b>${num(sl)}</b><span>SL</span></div><div><small>${t("mod.ge")}</small><b>${num(ge)}</b><span>GE</span></div></div>
+      ${top.length ? `<p class="mods-sub">${t("mod.primero")}</p><ol class="mods-top">${top.map((m, i) => `<li style="--i:${i}"><span class="mod-cl" data-cl="${m[4]}">${t(`mod.${m[4]}`)}</span><b>${nombre(m)}</b><small>${ROMANOS[m[1]] || m[1]} · ${num(m[2])} RP</small></li>`).join("")}</ol>` : ""}
+      <div class="mods-tiers">${tiers.map((tr, k) => `<div class="mods-tier" style="--i:${k}"><h4>${t("mod.nivel", { n: ROMANOS[tr] || tr })}</h4>
+        ${ms.filter((m) => m[1] === tr).sort((a, b) => CLASES_MOD.indexOf(a[4]) - CLASES_MOD.indexOf(b[4])).map((m) => `<label class="mod ${hechas.has(m[0]) ? "hecha" : ""}"><input type="checkbox" data-mod="${esc(m[0])}" ${hechas.has(m[0]) ? "checked" : ""}><span class="inv-check"></span><span class="mod-cl" data-cl="${m[4]}" title="${esc(t(`mod.${m[4]}`))}"></span><span class="mod-n">${nombre(m)}</span><span class="mod-c">${num(m[2])} RP<small>${num(m[3])} SL</small></span></label>`).join("")}</div>`).join("")}</div>
+      <p class="pen-nota">${t("mod.nota")}</p>
+    </div>`;
+  cont.querySelectorAll("[data-mod]").forEach((c) => c.addEventListener("change", () => {
+    const s = new Set(ModsHechas.d[v.id] || []);
+    if (c.checked) s.add(c.dataset.mod); else s.delete(c.dataset.mod);
+    if (s.size) ModsHechas.d[v.id] = [...s]; else delete ModsHechas.d[v.id];
+    guardar("mods-hechas", ModsHechas.d); pintarMods(v, x, E);
+  }));
+}
+/* Tripulación: el cargador reduce la recarga hasta un 23 % (wiki oficial, «Crew Skills»).
+   Eficiencia: nivel de la habilidad 40 %, experto 20 %, as 20 %, liderazgo del comandante 20 % (aprox.). */
+const Tripu = Object.assign({ l: 0, ex: false, as: false, lid: 0 }, leer("tripu", {}));
+function eficienciaTripu() {
+  return Math.min(1, 0.4 * Tripu.l / 50 + (Tripu.ex || Tripu.as ? 0.2 : 0) + (Tripu.as ? 0.2 : 0) + 0.2 * Tripu.lid / 50);
+}
+function pintarTripu(v, x) {
+  const cont = $(`#ficha-tripu[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  if (v.c !== "tierra" || !x.r) { cont.innerHTML = ""; return; }
+  const base = x.r, f = eficienciaTripu();
+  const rec = base * (1 - 0.23 * f), min = base * 0.77;
+  const fila = (k, et, max, val) => `<label class="tripu-r"><span>${et}</span><input type="range" min="0" max="${max}" value="${val}" data-tripu="${k}"><b>${val}</b></label>`;
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("tri.titulo")}</h3>
+    <div class="tripu">
+      <div class="tripu-ctrl">
+        ${fila("l", t("tri.nivel"), 50, Tripu.l)}
+        ${fila("lid", t("tri.lid"), 50, Tripu.lid)}
+        <div class="chips compactos"><button class="chip ${!Tripu.ex && !Tripu.as ? "activo" : ""}" data-tripuq="0">${t("tri.normal")}</button><button class="chip ${Tripu.ex && !Tripu.as ? "activo" : ""}" data-tripuq="1">${t("tri.experto")}</button><button class="chip ${Tripu.as ? "activo" : ""}" data-tripuq="2">${t("tri.as")}</button></div>
+      </div>
+      <div class="tripu-res">
+        <div class="tripu-grande"><small>${t("tri.recarga")}</small><b>${rec.toFixed(2)} s</b><span>${t("tri.rango", { a: base.toFixed(1), b: min.toFixed(1) })}</span>
+          <div class="tripu-barra"><i style="width:${(f * 100).toFixed(0)}%"></i></div><span>${t("tri.efic", { n: Math.round(f * 100) })}</span></div>
+        <div class="datos-tabla tripu-otros">
+          <div class="dato"><small>${t("tri.dpm")}</small><b>${(60 / rec).toFixed(1)}</b></div>
+          <div class="dato"><small>${t("tri.reparar")}</small><b>+${Math.round(50 * f)} %</b></div>
+          <div class="dato"><small>${t("tri.marcha")}</small><b>${(1 - 0.36 * f).toFixed(2)} s</b></div>
+        </div>
+      </div>
+      <p class="pen-nota">${t("tri.nota")}</p>
+    </div>`;
+  cont.querySelectorAll("[data-tripu]").forEach((r) => r.addEventListener("input", () => {
+    // Solo se actualizan los números: redibujar cortaría el arrastre del deslizador
+    Tripu[r.dataset.tripu] = Number(r.value); guardar("tripu", Tripu);
+    r.nextElementSibling.textContent = r.value;
+    const f2 = eficienciaTripu(), rec2 = base * (1 - 0.23 * f2);
+    $(".tripu-grande b", cont).textContent = `${rec2.toFixed(2)} s`;
+    $(".tripu-barra i", cont).style.width = `${(f2 * 100).toFixed(0)}%`;
+    $(".tripu-grande > span:last-child", cont).textContent = t("tri.efic", { n: Math.round(f2 * 100) });
+    const ds = cont.querySelectorAll(".tripu-otros .dato b");
+    ds[0].textContent = (60 / rec2).toFixed(1); ds[1].textContent = `+${Math.round(50 * f2)} %`; ds[2].textContent = `${(1 - 0.36 * f2).toFixed(2)} s`;
+  }));
+  cont.querySelectorAll("[data-tripuq]").forEach((b) => b.addEventListener("click", () => {
+    const q = Number(b.dataset.tripuq); Tripu.ex = q >= 1; Tripu.as = q === 2; guardar("tripu", Tripu); pintarTripu(v, x);
+  }));
+}
+/* Camuflajes y cómo conseguirlos */
+function textoCamo(c) {
+  const [, cod, n, a, r, s, ge] = c;
+  const por = (m) => Math.ceil(n / (m || 1));
+  const cifras = () => { const xs = [por(a), por(r), por(s)]; return xs[0] === xs[1] && xs[1] === xs[2] ? num(xs[0]) : `${num(xs[0])} AB · ${num(xs[1])} RB · ${num(xs[2])} SB`; };
+  let txt = { k: () => t("camo.k", { n: cifras() }), d: () => t("camo.d", { n: cifras() }), z: () => t("camo.z", { n: cifras() }), g: () => t("camo.g", { n: num(ge) }), e: () => t("camo.e"), u: () => t("camo.u"), m: () => t("camo.m"), o: () => t("camo.o") }[cod]?.() || t("camo.o");
+  if (ge && "kdz".includes(cod)) txt += ` ${t("camo.ogeo", { n: num(ge) })}`;
+  return txt;
+}
+const ICONO_CAMO = { k: "i-misil", d: "i-chispa", z: "i-mapa", g: "i-estrella", e: "i-check", u: "i-campana", m: "i-compartir", o: "i-chispa" };
+function pintarCamos(v, x, E) {
+  const cont = $(`#ficha-camos[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  const cs = (x.c || []).slice().sort((a, b) => "kdzgeumo".indexOf(a[1]) - "kdzgeumo".indexOf(b[1]) || a[2] - b[2]);
+  if (!cs.length) { cont.innerHTML = ""; return; }
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("camo.titulo", { n: cs.length })}</h3>
+    <ul class="camos">${cs.map((c, i) => `<li class="camo" data-cod="${c[1]}" style="--i:${i}"><svg><use href="#${ICONO_CAMO[c[1]] || "i-chispa"}"/></svg><span><b>${esc(nomL(E.s[`${v.id}/${c[0]}`], c[0]))}</b><small>${textoCamo(c)}</small></span></li>`).join("")}</ul>
+    <p class="pen-nota">${t("camo.nota")}</p>`;
+}
+/* Comparar versiones de un vehículo (historial del datamine) */
+let promHistV = null;
+const cargarHistV = () => (promHistV ||= cargarJSON("datos/historial_v.json", false).catch(() => ({ campos: [], v: {} })));
+const CAMPOS_VER = [
+  ["br0", "AB", (s) => s.br[0], brTxt, 0], ["br1", "RB", (s) => s.br[1], brTxt, 0], ["br2", "SB", (s) => s.br[2], brTxt, 0],
+  ["rep", "ver.rep", (s) => s.rep, (x) => `${num(x)} SL`, -1], ["repmax", "ver.repmax", (s) => s.repmax, (x) => `${num(x)} SL`, -1],
+  ["msl", "ver.msl", (s) => s.msl, (x) => `×${x}`, 1], ["mrp", "ver.mrp", (s) => s.mrp, (x) => `×${x}`, 1],
+  ["sl", "ver.sl", (s) => s.sl, (x) => `${num(x)} SL`, -1], ["rp", "ver.rp", (s) => s.rp, (x) => `${num(x)} RP`, -1], ["ge", "ver.ge", (s) => s.ge, (x) => `${num(x)} GE`, -1],
+  ["rec", "ver.rec", (s) => s.rec, (x) => `${x} s`, -1], ["tri", "ver.tri", (s) => s.tri, num, 0], ["arm", "ver.arm", (s) => s.arm, num, 1], ["mods", "ver.mods", (s) => s.mods, num, 1],
+];
+const VerSel = {};
+async function pintarVersiones(v) {
+  const [H, HV] = await Promise.all([cargarHistorial(), cargarHistV()]);
+  const cont = $(`#ficha-versiones[data-id="${CSS.escape(v.id)}"]`);
+  if (!cont) return;
+  const b = H.v[v.id] || [], xs = HV.v?.[v.id] || [];
+  const fechas = [...new Set([...b.map((p) => p[0]), ...xs.map((p) => p[0])])].sort();
+  if (!fechas.length) { cont.innerHTML = ""; return; }
+  const en = (arr, f) => { let r = arr[0] || null; for (const p of arr) if (p[0] <= f) r = p; return r; }; // antes del primer registro: el primero
+  const foto = (f) => { const pb = en(b, f), px = en(xs, f); return { br: pb ? pb.slice(1) : [null, null, null], ...Object.fromEntries((HV.campos || []).map((c, i) => [c, px ? px[i + 1] : null])) }; };
+  const sel = VerSel[v.id] ||= { a: fechas[0], z: fechas[fechas.length - 1] };
+  const A = foto(sel.a), Z = foto(sel.z);
+  const ver = (f) => H.versiones?.[f] || "";
+  const op = (f, s) => `<option value="${f}" ${f === s ? "selected" : ""}>${esc(fechaLarga(f))}${ver(f) ? ` · ${esc(ver(f))}` : ""}</option>`;
+  const filas = CAMPOS_VER.map(([k, et, get, fmt, dir]) => {
+    const x = get(A), y = get(Z);
+    if (x == null && y == null) return "";
+    const cambia = x !== y && x != null && y != null;
+    const clase = !cambia || !dir ? "" : (y - x) * dir > 0 ? "mejor" : "peor";
+    const etq = et.startsWith("ver.") ? t(et) : `BR ${et}`;
+    return `<div class="ver-fila ${cambia ? "cambia" : ""}"><span>${etq}</span><span>${x == null ? "—" : fmt(x)}</span><b class="${clase}">${y == null ? "—" : fmt(y)}${cambia && k.startsWith("br") ? difBR(x, y) : ""}</b></div>`;
+  }).join("");
+  const desde = HV.desde || H.desde;
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("ver.titulo")}</h3>
+    <div class="vers">
+      ${fechas.length < 2 ? `<p class="mods-sub">${t("ver.sin", { d: esc(fechaLarga(desde || fechas[0])) })}</p>` : `<div class="her-fila"><label class="her-campo"><span>${t("ver.antes")}</span><select data-ver="a">${fechas.map((f) => op(f, sel.a)).join("")}</select></label><label class="her-campo"><span>${t("ver.despues")}</span><select data-ver="z">${fechas.map((f) => op(f, sel.z)).join("")}</select></label></div>`}
+      <div class="ver-tabla"><div class="ver-fila cab"><span></span><span>${fechas.length < 2 ? "" : esc(fechaLarga(sel.a))}</span><span>${fechas.length < 2 ? t("ver.ahora") : esc(fechaLarga(sel.z))}</span></div>${filas}</div>
+      <p class="pen-nota">${t("ver.nota", { d: esc(fechaLarga(desde || fechas[0])) })}</p>
+    </div>`;
+  cont.querySelectorAll("[data-ver]").forEach((s) => s.addEventListener("change", () => { sel[s.dataset.ver] = s.value; pintarVersiones(v); }));
+}
+
+/* ====================================================================== */
+/* MI GARAJE: vehículos que tienes, importados de tus repeticiones        */
+/* ====================================================================== */
+const Garaje = { ids: new Set(leer("garaje", [])), uso: leer("garaje-uso", {}), imp: null, ver: null, modo: 1, br: leer("garaje-br", 7.0), cargando: false };
+const guardarGaraje = () => { guardar("garaje", [...Garaje.ids]); guardar("garaje-uso", Garaje.uso); };
+/* Lector del bloque de resultados (BLK binario del motor del juego) que va al final de cada .wrpl */
+function parsearBlk(b, dv, td, i) {
+  const uleb = () => { let r = 0, s = 0, x; do { x = b[i++]; r += (x & 0x7f) * 2 ** s; s += 7; } while (x & 0x80 && s < 35); return r; };
+  const nn = uleb(), tn = uleb();
+  if (!nn || tn > 1e6) return null;
+  const nombres = td.decode(b.subarray(i, i + tn)).split("\0").slice(0, nn); i += tn;
+  if (nombres[0] !== "timePlayed") return null;
+  const nbl = uleb(), npar = uleb(), tdat = uleb();
+  const d0 = i; i += tdat;
+  if (i + npar * 8 > b.length) return null;
+  const params = [];
+  for (let k = 0; k < npar; k++) { const a = dv.getUint32(i, true), x = dv.getUint32(i + 4, true); i += 8; params.push([a & 0xffffff, a >>> 24, x]); }
+  const bloques = [];
+  for (let k = 0; k < nbl; k++) { const nid = uleb(), np = uleb(), nb = uleb(); bloques.push([nid, np, nb, nb ? uleb() : 0]); }
+  const ini = []; let acc = 0;
+  for (const bl of bloques) { ini.push(acc); acc += bl[1]; }
+  const cad = (off) => { let e = d0 + off; while (e < b.length && b[e]) e++; return td.decode(b.subarray(d0 + off, e)); };
+  const f32 = new DataView(new ArrayBuffer(4));
+  const val = (tp, x) => {
+    if (tp === 1) return cad(x & 0x7fffffff);
+    if (tp === 2) return x | 0;
+    if (tp === 3) { f32.setUint32(0, x, true); return f32.getFloat32(0, true); }
+    if (tp === 9) return !!x;
+    if (tp === 12) return Number(dv.getBigInt64(d0 + x, true));
+    return x;
+  };
+  const construir = (k, prof) => {
+    const o = {};
+    if (prof > 30 || !bloques[k]) return o;
+    const [, np, nb, pr] = bloques[k];
+    for (const [pn, tp, x] of params.slice(ini[k], ini[k] + np)) (o[nombres[pn]] ||= []).push(val(tp, x));
+    for (let h = pr; h < pr + nb; h++) if (h !== k) (o[nombres[bloques[h]?.[0] - 1] ?? "?"] ||= []).push(construir(h, prof + 1));
+    return o;
+  };
+  return construir(0, 0);
+}
+function leerRepeticion(buf) {
+  const b = new Uint8Array(buf), dv = new DataView(buf), td = new TextDecoder();
+  const pat = [116, 105, 109, 101, 80, 108, 97, 121, 101, 100]; // "timePlayed"
+  for (let k = b.length - pat.length; k >= 0; k--) {
+    if (b[k] !== 116 || !pat.every((c, j) => b[k + j] === c)) continue;
+    for (let at = 2; at <= 5; at++) { try { const r = parsearBlk(b, dv, td, k - at); if (r) return r; } catch (e) { /* otro desplazamiento */ } }
+  }
+  return null;
+}
+function resumenRepeticion(a) {
+  if (!a) return null;
+  const pi = a.uiScriptsData?.[0]?.playersInfo?.[0] || {};
+  const stats = new Map((a.player || []).map((p) => [String(p.userId?.[0]), p]));
+  const jug = [];
+  for (const [k, x] of Object.entries(pi)) {
+    if (!k.startsWith("__int_")) continue;
+    const p = x[0] || {}, uid = String(p.id?.[0] ?? k.slice(6));
+    const st = stats.get(uid) || {};
+    const g = (n) => Number(st[n]?.[0]) || 0;
+    const vehs = Object.values(p.crafts?.[0] || {}).map((z) => z[0]).filter((z) => typeof z === "string");
+    jug.push({ uid, nombre: p.name?.[0] || st.name?.[0] || "?", clan: p.clanTag?.[0] || st.clanTag?.[0] || "", vehs, kills: g("kills") + g("groundKills") + g("navalKills"), muertes: g("deaths"), puntos: g("score") });
+  }
+  return { autor: String(a.authorUserId?.[0] || ""), jug };
+}
+async function importarRepeticiones(files) {
+  const jug = new Map(), autores = new Map();
+  let ok = 0, mal = 0;
+  for (const f of files) {
+    try {
+      let r = resumenRepeticion(leerRepeticion(await f.slice(Math.max(0, f.size - 1.5e6)).arrayBuffer()));
+      if (!r && f.size > 1.5e6) r = resumenRepeticion(leerRepeticion(await f.arrayBuffer()));
+      if (!r || !r.jug.length) { mal++; continue; }
+      ok++;
+      if (r.autor) autores.set(r.autor, (autores.get(r.autor) || 0) + 1);
+      for (const p of r.jug) {
+        const j = jug.get(p.uid) || { uid: p.uid, nombre: p.nombre, clan: p.clan, n: 0, kills: 0, muertes: 0, puntos: 0, vehs: {} };
+        j.n++; j.kills += p.kills; j.muertes += p.muertes; j.puntos += p.puntos; j.nombre = p.nombre; j.clan = p.clan;
+        for (const id of p.vehs) j.vehs[id] = (j.vehs[id] || 0) + 1;
+        jug.set(p.uid, j);
+      }
+    } catch (e) { mal++; }
+    if ((ok + mal) % 10 === 0) { const el = $(".gar-progreso"); if (el) el.textContent = t("gar.leyendo", { n: ok + mal, t: files.length }); await new Promise((r) => setTimeout(r)); }
+  }
+  const yo = [...autores.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+  const mias = new Set(autores.keys()); // cuentas que grabaron las repeticiones (puede haber varias)
+  return { ok, mal, yo, mias: [...mias], jug: [...jug.values()].sort((a, b) => mias.has(b.uid) - mias.has(a.uid) || b.n - a.n) };
+}
+function tarjetaGaraje(v, i, quitar = true) {
+  const uso = Garaje.uso[v.id];
+  return `<div class="gar-v" style="--i:${i % 24}"><button class="gar-img" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"></button><span class="gar-n"><button class="enlace" data-veh="${esc(v.id)}">${esc(v.n)}</button><small>${bandera(v.p)}${MODOS_BR[Garaje.modo]} ${brTxt(v.br[Garaje.modo])}${uso ? ` · ${t("gar.partidas", { n: uso })}` : ""}</small></span>${quitar ? `<button class="gar-x" data-gk="quitar" data-gv="${esc(v.id)}" aria-label="×">×</button>` : ""}</div>`;
+}
+Her.pintarGaraje = function (cont) {
+  const G = Garaje, m = G.modo;
+  const mios = [...G.ids].map((id) => D.porId.get(id)).filter(Boolean);
+  const porCat = CATS_HER.map(([k, x]) => [k, t(x), mios.filter((v) => v.c === k).length]).filter((x) => x[2]);
+  // Qué puedo jugar a BR X: vehículos con BR entre X-1.0 y X (los que suben contigo en esa partida)
+  const jugables = mios.filter((v) => v.br[m] != null && v.br[m] <= G.br + 0.01 && v.br[m] >= G.br - 1.01).sort((a, b) => b.br[m] - a.br[m]);
+  const grupos = {};
+  for (const v of jugables) (grupos[`${v.p}|${v.c === "aviacion" || v.c === "helicopteros" ? "aire" : v.c === "costera" || v.c === "flota" ? "naval" : v.c}`] ||= []).push(v);
+  const brs = []; for (let b = 1; b <= 14.01; b += 1 / 3) brs.push(Math.round(b * 10) / 10);
+  const imp = G.imp;
+  const vistaJug = imp && G.ver ? imp.jug.find((j) => j.uid === G.ver) : null;
+  const nac = {};
+  for (const v of mios) (nac[v.p] ||= []).push(v);
+  cont.innerHTML = `<p class="nov-nota">${t("gar.sub")}</p>
+    <div class="inv-totales gar-tot"><div><small>${t("gar.total")}</small><b>${num(mios.length)}</b><span>${t("gar.vehs")}</span></div>${porCat.slice(0, 2).map(([, et, n]) => `<div><small>${et}</small><b>${num(n)}</b></div>`).join("")}</div>
+    <h3 class="seccion-titulo">${t("gar.importar")}</h3>
+    <div class="gar-imp">
+      <p>${t("gar.como")}</p>
+      <div class="lector-acciones"><label class="boton primario"><svg><use href="#i-descargar"/></svg>${t("gar.elegir")}<input type="file" accept=".wrpl" multiple hidden data-garfiles></label></div>
+      <p class="gar-progreso">${G.cargando ? t("gar.leyendo", { n: 0, t: "…" }) : imp ? t("gar.leidas", { n: imp.ok, m: imp.mal }) : ""}</p>
+      ${imp && imp.jug.length ? `<div class="gar-jug">${imp.jug.slice(0, 40).map((j, i) => `<div class="gar-j ${imp.mias.includes(j.uid) ? "yo" : ""} ${G.ver === j.uid ? "abierto" : ""}" style="--i:${i % 20}">
+          <span class="gar-jn"><b>${esc(j.clan ? `${j.clan} ` : "")}${esc(j.nombre)}</b>${imp.mias.includes(j.uid) ? `<span class="pildora">${t("gar.tu")}</span>` : ""}<small>${t("gar.resumenj", { n: j.n, v: Object.keys(j.vehs).length, k: j.kills, d: j.muertes })}</small></span>
+          <span class="gar-ja"><button class="boton" data-gk="ver" data-gv="${esc(j.uid)}">${G.ver === j.uid ? t("gar.ocultar") : t("gar.vervehs")}</button>${imp.mias.includes(j.uid) ? `<button class="boton primario" data-gk="anadirjug" data-gv="${esc(j.uid)}"><svg><use href="#i-check"/></svg>${t("gar.anadirtodos")}</button>` : ""}</span></div>
+          ${G.ver === j.uid ? `<div class="gar-lista">${Object.entries(j.vehs).sort((a, b) => b[1] - a[1]).map(([id, n], k) => { const v = D.porId.get(id); return v ? `<div class="gar-v" style="--i:${k % 24}"><button class="gar-img" data-veh="${esc(id)}"><img src="${imgVehiculo(id)}" alt="" loading="lazy"></button><span class="gar-n"><button class="enlace" data-veh="${esc(id)}">${esc(v.n)}</button><small>${bandera(v.p)}${t("gar.partidas", { n })}</small></span>${G.ids.has(id) ? `<svg class="gar-ok"><use href="#i-check"/></svg>` : `<button class="gar-x mas" data-gk="anadir" data-gv="${esc(id)}" aria-label="+">+</button>`}</div>` : ""; }).join("")}</div>` : ""}`).join("")}</div>` : ""}
+      <p class="pen-nota">${t("gar.nota")}</p>
+    </div>
+    <h3 class="seccion-titulo">${t("gar.anadirmano")}</h3>
+    <div class="her-fila"><label class="her-campo ancho"><span>${t("gar.buscar")}</span><input type="search" list="gar-lista-dl" placeholder="Leopard 2A6, F-16A…" data-garadd></label>
+      <datalist id="gar-lista-dl">${D.vehiculos.filter((x) => !x.oc && !G.ids.has(x.id)).map((x) => `<option value="${esc(`${x.n} · ${nacion(x.p)}`)}">${ROMANOS[x.r]} · BR ${brTxt(x.br[1])}</option>`).join("")}</datalist></div>
+    ${mios.length ? `<h3 class="seccion-titulo">${t("gar.jugar")}</h3>
+    <div class="her-fila"><div class="chips compactos">${chipsSel(MODOS_BR.map((x, i) => [i, x]), m, 'data-gk="modo" data-gv')}</div>
+      <label class="her-campo"><span>BR</span><select data-garbr>${brs.map((b) => `<option ${Math.abs(b - G.br) < 0.05 ? "selected" : ""}>${b.toFixed(1)}</option>`).join("")}</select></label></div>
+    <p class="mods-sub">${t("gar.jugarsub", { a: brTxt(Math.max(1, G.br - 1)), b: brTxt(G.br) })}</p>
+    ${Object.keys(grupos).length ? `<div class="gar-grupos">${Object.entries(grupos).sort((a, b) => b[1].length - a[1].length).map(([k, vs], i) => { const [p, c] = k.split("|"); return `<div class="gar-grupo" style="--i:${i}"><h4>${bandera(p)}${esc(nacion(p))} · ${c === "aire" ? t("cat.aviacion") : c === "naval" ? t("gar.naval") : t(`cat.${c}`)} <span>${vs.length}</span></h4><div class="gar-lista">${vs.map((v, j) => tarjetaGaraje(v, j, false)).join("")}</div></div>`; }).join("")}</div>` : `<p class="mods-sub">${t("gar.nada")}</p>`}
+    <h3 class="seccion-titulo">${t("gar.tus")}</h3>
+    ${Object.entries(nac).sort((a, b) => b[1].length - a[1].length).map(([p, vs]) => `<details class="gar-nac" open><summary>${bandera(p)}${esc(nacion(p))} <span>${vs.length}</span></summary><div class="gar-lista">${vs.sort((a, b) => (a.c > b.c ? 1 : a.c < b.c ? -1 : 0) || (a.br[m] ?? 0) - (b.br[m] ?? 0)).map((v, i) => tarjetaGaraje(v, i)).join("")}</div></details>`).join("")}
+    <div class="lector-acciones"><button class="enlace" data-gk="limpiar">${t("gar.vaciar")}</button></div>` : `<div class="vacio"><svg><use href="#i-tanque"/></svg><p>${t("gar.vacio")}</p></div>`}`;
+};
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-gk]");
+  if (!b) return;
+  const G = Garaje, k = b.dataset.gk, val = b.dataset.gv;
+  if (k === "quitar") { G.ids.delete(val); guardarGaraje(); }
+  else if (k === "anadir") { G.ids.add(val); const j = G.ver && G.imp?.jug.find((x) => x.uid === G.ver); if (j && G.imp.mias.includes(j.uid)) G.uso[val] = (G.uso[val] || 0) + j.vehs[val]; guardarGaraje(); aviso(t("gar.anadido"), { icono: "i-check", ms: 1800 }); }
+  else if (k === "anadirjug") {
+    const j = G.imp?.jug.find((x) => x.uid === val);
+    if (!j) return;
+    let n = 0;
+    for (const [id, c] of Object.entries(j.vehs)) if (D.porId.has(id)) { if (!G.ids.has(id)) n++; G.ids.add(id); G.uso[id] = c; }
+    guardarGaraje(); aviso(t("gar.anadidos", { n }), { icono: "i-check", ms: 2500 });
+  } else if (k === "ver") G.ver = G.ver === val ? null : val;
+  else if (k === "modo") G.modo = Number(val);
+  else if (k === "limpiar") { if (!confirm(t("gar.vaciarq"))) return; G.ids.clear(); G.uso = {}; guardarGaraje(); }
+  else return;
+  if (Her.seg === "garaje") Her.mostrar();
+});
+document.addEventListener("change", async (e) => {
+  const G = Garaje;
+  if (e.target.matches("[data-garbr]")) { G.br = Number(e.target.value); guardar("garaje-br", G.br); Her.mostrar(); return; }
+  if (e.target.matches("[data-garadd]")) {
+    const v = D.vehiculos.find((x) => `${x.n} · ${nacion(x.p)}` === e.target.value);
+    if (v) { G.ids.add(v.id); guardarGaraje(); aviso(t("gar.anadido"), { icono: "i-check", ms: 1800 }); Her.mostrar(); }
+    return;
+  }
+  if (e.target.matches("[data-garfiles]") && e.target.files.length) {
+    G.cargando = true; G.ver = null; Her.mostrar();
+    try { G.imp = await importarRepeticiones([...e.target.files]); } finally { G.cargando = false; }
+    if (G.imp.yo) G.ver = G.imp.yo;
+    Her.mostrar();
+  }
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-garaje]");
+  if (!b) return;
+  const id = b.dataset.garaje;
+  if (Garaje.ids.has(id)) Garaje.ids.delete(id); else Garaje.ids.add(id);
+  guardarGaraje();
+  const on = Garaje.ids.has(id);
+  b.classList.toggle("on", on);
+  $("span", b).textContent = on ? t("gar.en") : t("gar.anadir");
+});
+
+/* ====================================================================== */
+/* MEDALLAS Y CONDECORACIONES                                             */
+/* ====================================================================== */
+const Med = { p: "todas", q: "", raw: "", tengo: new Set(leer("medallas", [])), datos: null };
+const IMG_MEDALLA = (id) => `https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/master/atlases.vromfs.bin_u/medals/${encodeURIComponent(id)}.png`;
+function textoMedalla(m) {
+  const [tipo, n, a, r, s, u] = m.c;
+  const por = (k) => Math.ceil(n / (k || 1));
+  const xs = [por(a), por(r), por(s)];
+  const cifras = xs[0] === xs[1] && xs[1] === xs[2] ? num(xs[0]) : `${num(xs[0])} AB · ${num(xs[1])} RB · ${num(xs[2])} SB`;
+  const que = { aircraft: t("med.aviones"), tank: t("med.tanques"), ship: t("med.barcos") }[u] || t("med.enemigos");
+  const f = { killedPlayersScore: () => t("med.kills", { n: cifras, q: que }), killedGroundScore: () => t("med.kills", { n: cifras, q: t("med.objterrestres") }), missionsWonScore: () => t("med.ganar", { n: cifras }), missionsPlayedScore: () => t("med.jugar", { n: cifras }), awardDamage: () => t("med.dano", { n: cifras }), captures: () => t("med.capturas", { n: cifras }), amountDamagesZone: () => t("med.zonas", { n: cifras }) }[tipo];
+  return f ? f() : t("med.especial");
+}
+Her.pintarMedallas = async function (cont) {
+  Med.datos ||= await cargarJSON("datos/medallas.json", false).catch(() => []);
+  const todas = Med.datos;
+  const lista = todas.filter((m) => (Med.p === "todas" || m.p === Med.p) && (!Med.q || norm(nomL(m.n)).includes(Med.q) || norm(m.n[1]).includes(Med.q)));
+  const tengo = todas.filter((m) => Med.tengo.has(m.id)).length;
+  cont.innerHTML = `<p class="nov-nota">${t("med.sub")}</p>
+    <div class="inv-totales nac-tot"><div><small>${t("med.total")}</small><b>${num(todas.length)}</b></div><div><small>${t("med.tengo")}</small><b>${num(tengo)}</b><span>${todas.length ? Math.round(tengo / todas.length * 100) : 0} %</span></div><div><small>${t("med.viendo")}</small><b>${num(lista.length)}</b></div></div>
+    <div class="chips">${chipsNac(Med.p, 'data-medp')}</div>
+    <div class="her-fila"><label class="her-campo ancho"><span>${t("med.buscar")}</span><input type="search" data-medq value="${esc(Med.raw)}"></label></div>
+    <div class="med-grid">${lista.map((m, i) => `<label class="med ${Med.tengo.has(m.id) ? "tengo" : ""}" style="--i:${i % 30}">
+      <span class="med-img">${m.img ? `<img src="${IMG_MEDALLA(m.id)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>
+      <span class="med-t"><b>${esc(nomL(m.n))}</b><small>${bandera(m.p)}${esc(nacion(m.p))}</small><span>${textoMedalla(m)}</span>${m.d ? `<em>${esc(nomL(m.d))}</em>` : ""}</span>
+      <input type="checkbox" data-medalla="${esc(m.id)}" ${Med.tengo.has(m.id) ? "checked" : ""}><span class="inv-check"></span></label>`).join("") || `<p class="mods-sub">${t("med.nada")}</p>`}</div>
+    <p class="pen-nota">${t("med.nota")}</p>`;
+};
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-medp]");
+  if (!b) return;
+  Med.p = b.dataset.medp; Her.mostrar();
+});
+document.addEventListener("change", (e) => {
+  const c = e.target.closest("[data-medalla]");
+  if (!c) return;
+  if (c.checked) Med.tengo.add(c.dataset.medalla); else Med.tengo.delete(c.dataset.medalla);
+  guardar("medallas", [...Med.tengo]);
+  c.closest(".med")?.classList.toggle("tengo", c.checked);
+  const b = $$(".nac-tot b")[1]; if (b) b.textContent = num(Med.tengo.size);
+});
+document.addEventListener("input", (e) => {
+  const q = e.target.closest("[data-medq]");
+  if (!q) return;
+  clearTimeout(Med._t);
+  Med._t = setTimeout(() => {
+    Med.raw = q.value; Med.q = norm(q.value); Her.mostrar();
+    setTimeout(() => { const i = $("[data-medq]"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 40);
+  }, 200);
+});
+
+/* ====================================================================== */
+/* ADIVINA EL VEHÍCULO                                                    */
+/* ====================================================================== */
+const Quiz = { cat: "tierra", dif: "normal", racha: 0, record: leer("quiz-record", 0), aciertos: 0, total: 0, preg: null, resp: null, fallos: 0 };
+function nuevaPregunta() {
+  const Q = Quiz;
+  const base = D.vehiculos.filter((v) => !v.oc && v.br[1] != null && (Q.cat === "todas" || v.c === Q.cat || (Q.cat === "aviacion" && v.c === "helicopteros")));
+  if (base.length < 4) return;
+  const v = base[Math.floor(Math.random() * base.length)];
+  let pool = base.filter((x) => x.id !== v.id && x.n !== v.n && x.c === v.c);
+  if (Q.dif !== "facil") { const cerca = pool.filter((x) => Math.abs(x.br[1] - v.br[1]) <= 1.01); if (cerca.length >= 3) pool = cerca; }
+  if (Q.dif === "silueta") { const misma = pool.filter((x) => x.p === v.p); if (misma.length >= 3) pool = misma; }
+  const ops = [v];
+  while (ops.length < 4 && pool.length) { const x = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; if (!ops.some((o) => o.n === x.n)) ops.push(x); }
+  Q.preg = { id: v.id, ops: ops.map((x) => x.id).sort(() => Math.random() - 0.5) };
+  Q.resp = null;
+}
+Her.pintarQuiz = function (cont) {
+  const Q = Quiz;
+  if (!Q.preg) nuevaPregunta();
+  const v = D.porId.get(Q.preg?.id);
+  if (!v) { cont.innerHTML = ""; return; }
+  const respondida = Q.resp != null;
+  cont.innerHTML = `<p class="nov-nota">${t("quiz.sub")}</p>
+    <div class="chips">${chipsSel([["tierra", t("cat.tierra")], ["aviacion", t("cat.aviacion")], ["flota", t("cat.flota")], ["costera", t("cat.costera")], ["todas", t("lu.todas")]], Q.cat, 'data-quiz="cat" data-qv')}</div>
+    <div class="chips compactos">${chipsSel([["facil", t("quiz.facil")], ["normal", t("quiz.normal")], ["silueta", t("quiz.silueta")]], Q.dif, 'data-quiz="dif" data-qv')}</div>
+    <div class="inv-totales quiz-tot"><div><small>${t("quiz.racha")}</small><b class="${Q.racha >= 5 ? "fuego" : ""}">${Q.racha}</b></div><div><small>${t("quiz.record")}</small><b>${Q.record}</b></div><div><small>${t("quiz.aciertos")}</small><b>${Q.aciertos}/${Q.total}</b></div></div>
+    <div class="quiz ${respondida ? (Q.resp === v.id ? "bien" : "mal") : ""}">
+      <div class="quiz-img ${Q.dif === "silueta" && !respondida ? "silueta" : ""}">${silueta(v.c)}<img src="${imgVehiculo(v.id)}" alt="" data-quizimg></div>
+      ${Q.dif === "facil" || respondida ? `<p class="quiz-pista">${bandera(v.p)}${esc(nacion(v.p))} · ${ROMANOS[v.r]} · BR ${brTxt(v.br[1])}</p>` : `<p class="quiz-pista">${t("quiz.pregunta")}</p>`}
+      <div class="quiz-ops">${Q.preg.ops.map((id, i) => { const x = D.porId.get(id); const cl = !respondida ? "" : id === v.id ? "correcta" : id === Q.resp ? "fallo" : "apagada"; return `<button class="quiz-op ${cl}" style="--i:${i}" data-quiz="resp" data-qv="${esc(id)}" ${respondida ? "disabled" : ""}>${Q.dif === "facil" ? bandera(x.p) : ""}${esc(x.n)}</button>`; }).join("")}</div>
+      ${respondida ? `<div class="lector-acciones quiz-sig"><button class="boton primario" data-quiz="sig"><svg><use href="#i-flecha"/></svg>${t("quiz.siguiente")}</button><button class="boton" data-veh="${esc(v.id)}">${t("quiz.ficha")}</button></div>` : ""}
+    </div>
+    <p class="pen-nota">${t("quiz.nota")}</p>`;
+  const img = $("[data-quizimg]", cont);
+  if (img) img.addEventListener("error", () => { if (Quiz.resp == null && Quiz.fallos++ < 8) { nuevaPregunta(); Her.mostrar(); } }, { once: true });
+};
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-quiz]");
+  if (!b) return;
+  const Q = Quiz, k = b.dataset.quiz;
+  if (k === "cat" || k === "dif") { Q[k] = b.dataset.qv; Q.racha = 0; nuevaPregunta(); }
+  else if (k === "resp" && Q.resp == null) {
+    Q.resp = b.dataset.qv; Q.total++; Q.fallos = 0;
+    if (Q.resp === Q.preg.id) { Q.aciertos++; Q.racha++; if (Q.racha > Q.record) { Q.record = Q.racha; guardar("quiz-record", Q.record); if (Q.racha >= 3) aviso(t("quiz.nuevorecord", { n: Q.racha }), { icono: "i-estrella", ms: 2200 }); } }
+    else Q.racha = 0;
+  } else if (k === "sig") nuevaPregunta();
+  else return;
+  Her.mostrar();
 });
 
 /* ====================================================================== */
