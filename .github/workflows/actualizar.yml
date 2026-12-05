@@ -11,7 +11,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["actualizar.py", "lineups_fuente.py", "lineups_auto.py", "traductor.py", "armamento.py", "wiki.py", "historial.py", "novedades.py", "mapas.py", "vehiculos_util.py", "extras.py", "paginas.py", "validar.py"]
+    paths: ["actualizar.py", "tienda.py", "lineups_fuente.py", "lineups_auto.py", "traductor.py", "armamento.py", "wiki.py", "historial.py", "novedades.py", "mapas.py", "vehiculos_util.py", "extras.py", "paginas.py", "validar.py"]
 
 permissions:
   contents: write
@@ -44,6 +44,10 @@ jobs:
           else
             python actualizar.py
           fi
+
+      - name: Tienda oficial (cada hora) y vehículos del mercado
+        continue-on-error: true
+        run: python tienda.py
 
       - name: Comprobar las lineups contra los datos nuevos
         run: python lineups_fuente.py || echo "::warning::Alguna lineup tiene un vehículo que ya no existe"

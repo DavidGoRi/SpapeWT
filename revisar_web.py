@@ -24,7 +24,7 @@ RAIZ = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(RAIZ, "docs")
 PUERTO = 8765
 TAMANOS = {"móvil": {"width": 375, "height": 812, "mobile": True}, "escritorio": {"width": 1366, "height": 850, "mobile": False}}
-PESTANAS = ["herramientas/" + x for x in ("plan", "nac", "farm", "esc", "ge", "pr", "datos")] + ["mio/" + x for x in ("garaje", "stats", "med", "quiz")] + ["guia", "proximos", "armamento", "simulador", "mapas"]
+PESTANAS = ["herramientas/" + x for x in ("plan", "nac", "farm", "esc", "pr", "datos")] + ["tienda/" + x for x in ("ofertas", "baratos", "esperar", "mercado", "ge")] + ["mio/" + x for x in ("garaje", "stats", "med", "quiz")] + ["guia", "proximos", "armamento", "simulador", "mapas"]
 # Avisos de la consola que no son fallos de la web (imágenes externas que no cargan, etc.)
 IGNORAR = ("Failed to load resource", "net::ERR_", "favicon", "the server responded with a status")
 

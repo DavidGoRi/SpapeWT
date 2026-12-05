@@ -3,7 +3,7 @@
 export const GUIA = {
   es: [
     { id: "empezar", icono: "i-chispa", titulo: "Primeros pasos", intro: "Lo básico para moverte por la web.", items: [
-      ["El menú", "Arriba hay 5 apartados: Noticias, Vehículos, Lineups y mapas, Lo mío y Herramientas. Cuando un apartado tiene varias partes, debajo del menú sale una barra para cambiar entre ellas (por ejemplo, Lineups · Simulador · Mapas)."],
+      ["El menú", "Arriba hay 5 apartados: Noticias, Vehículos, Lineups y mapas, Lo mío y Herramientas. Cuando un apartado tiene varias partes, debajo del menú sale una barra para cambiar entre ellas (por ejemplo, Vehículos · Armamento · Tienda)."],
       ["Secciones plegadas", "Las páginas largas enseñan primero el resumen y el detalle va plegado: toca el título de una sección para abrirla o cerrarla. La web recuerda lo que dejaste abierto."],
       ["Buscador", "La lupa de arriba (o Ctrl + K en el ordenador) busca vehículos, noticias, munición y armas, lineups, eventos y apartados de la web."],
       ["Idioma y tema", "El botón ES/EN cambia el idioma y el del sol/luna cambia entre tema oscuro y claro. Por defecto sigue el tema de tu dispositivo."],
@@ -47,6 +47,13 @@ export const GUIA = {
     { id: "armamento", icono: "i-misil", titulo: "Armamento", ir: "#armamento", intro: "Dentro de Vehículos: toda la munición y las armas del juego.", items: [
       ["Catálogo", "Proyectiles de cañón con penetración a 6 distancias, ametralladoras y cañones automáticos con sus cintas, bombas, cohetes, misiles y torpedos, con filtros por tipo y nación y la lista de vehículos que usan cada una."],
       ["Comparar munición", "Elige hasta 4 proyectiles para verlos en una gráfica de penetración por distancia."],
+    ] },
+    { id: "tienda", icono: "i-tienda", titulo: "Tienda", ir: "#tienda", intro: "Dentro de Vehículos: qué comprar y cuándo.", items: [
+      ["Ofertas", "Los packs rebajados ahora en la tienda oficial (store.gaijin.net, se mira cada hora) y los prémium rebajados en Golden Eagles según las noticias, con la fecha en que acaba. Debajo, lo que está en preventa y los packs que acaban de llegar a la tienda."],
+      ["Buenos y baratos", "Los 5 prémium más baratos de cada rango que además son buenos a su BR (60 puntos o más en el puesto a su BR). Los barcos no tienen puntuación, así que no salen."],
+      ["Suelen rebajarse", "Vehículos que ya han estado rebajados (cuántas veces y cuánto como mucho) y ahora están a precio normal, y los meses con más rebajas. Sirve para decidir si esperar; nadie puede saber cuándo será la próxima."],
+      ["Mercado", "Los vehículos que se venden entre jugadores en trade.gaijin.net, del más reciente al más antiguo. Los precios no salen porque el mercado solo los enseña con la sesión iniciada."],
+      ["Golden Eagles", "Precio de cada prémium en GE y en euros, con el descuento si está en oferta. El precio por 1000 GE se puede cambiar (no hay una fuente oficial fiable)."],
     ] },
     { id: "lineups", icono: "i-capas", titulo: "Lineups", ir: "#lineups", intro: "Dentro de Lineups y mapas: más de 5000 lineups para cada modo, nación y BR.", items: [
       ["Buscar", "Elige el modo (tierra, aire, naval, helicópteros en AB/RB/SB), la nación, el BR y el tipo (solo árbol, con prémium, blindaje, movilidad…). Las marcadas con ★ están revisadas a mano."],
@@ -92,7 +99,6 @@ export const GUIA = {
       ["Naciones", "Cuánto tienes investigado de cada árbol, qué falta para abrir cada rango y lo mejor de cada uno."],
       ["Farmear RP", "Los vehículos con mejor multiplicador de RP."],
       ["Escuadrón", "Los vehículos de escuadrón con su puntuación."],
-      ["Golden Eagles", "Precio de cada prémium en GE y en euros, con el descuento si está en oferta. El precio por 1000 GE se puede cambiar (no hay una fuente oficial fiable)."],
       ["Partida rápida", "Una lineup con los vehículos mejor puntuados para tu nación y BR."],
       ["Mis datos", "Exporta o importa favoritos, investigados, planificador, notas y ajustes con un archivo o un código, para no perderlos o pasarlos a otro dispositivo."],
     ] },
@@ -105,7 +111,7 @@ export const GUIA = {
   ],
   en: [
     { id: "empezar", icono: "i-chispa", titulo: "Getting started", intro: "The basics to find your way around.", items: [
-      ["The menu", "There are 5 sections at the top: News, Vehicles, Lineups & maps, My stuff and Tools. When a section has several parts, a bar under the menu switches between them (for example Lineups · Simulator · Maps)."],
+      ["The menu", "There are 5 sections at the top: News, Vehicles, Lineups & maps, My stuff and Tools. When a section has several parts, a bar under the menu switches between them (for example Vehicles · Weapons · Store)."],
       ["Folded sections", "Long pages show the summary first and fold the details: tap a section title to open or close it. The site remembers what you left open."],
       ["Search", "The magnifier at the top (or Ctrl + K on a computer) finds vehicles, news, ammo and weapons, lineups, events and parts of the site."],
       ["Language and theme", "The ES/EN button changes the language and the sun/moon button switches between dark and light. By default it follows your device."],
@@ -149,6 +155,13 @@ export const GUIA = {
     { id: "armamento", icono: "i-misil", titulo: "Weapons", ir: "#armamento", intro: "Inside Vehicles: all the ammo and weapons in the game.", items: [
       ["Catalogue", "Cannon shells with penetration at 6 distances, machine guns and autocannons with their belts, bombs, rockets, missiles and torpedoes, with filters by type and nation and the vehicles that use each one."],
       ["Compare ammo", "Pick up to 4 shells to see them on a penetration-by-distance chart."],
+    ] },
+    { id: "tienda", icono: "i-tienda", titulo: "Store", ir: "#tienda", intro: "Inside Vehicles: what to buy and when.", items: [
+      ["Deals", "Packs on sale now in the official store (store.gaijin.net, checked every hour) and premiums on sale for Golden Eagles according to the news, with the end date. Below, what is on pre-order and the packs that just arrived in the store."],
+      ["Good & cheap", "The 5 cheapest premiums of each rank that are also good at their BR (60 points or more in their BR ranking). Ships have no score, so they do not show up."],
+      ["Usually on sale", "Vehicles that have been on sale before (how many times and the biggest discount) and are at full price now, plus the months with the most sales. It helps you decide whether to wait; nobody can know when the next one will be."],
+      ["Market", "Vehicles that players sell to each other on trade.gaijin.net, newest first. Prices are not shown because the market only shows them when you are logged in."],
+      ["Golden Eagles", "The price of every premium in GE and euros, with the discount when on sale. The price per 1000 GE can be changed (there is no reliable official source)."],
     ] },
     { id: "lineups", icono: "i-capas", titulo: "Lineups", ir: "#lineups", intro: "Inside Lineups & maps: more than 5000 lineups for every mode, nation and BR.", items: [
       ["Find one", "Pick the mode (ground, air, naval, helicopters in AB/RB/SB), the nation, the BR and the type (tree only, with premiums, armour, mobility…). The ones marked ★ are hand-checked."],
@@ -194,7 +207,6 @@ export const GUIA = {
       ["Nations", "How much of each tree you have researched, what is needed to open each rank and the best of each one."],
       ["Farm RP", "The vehicles with the best RP multiplier."],
       ["Squadron", "Squadron vehicles with their score."],
-      ["Golden Eagles", "The price of every premium in GE and euros, with the discount when on sale. The price per 1000 GE can be changed (there is no reliable official source)."],
       ["Quick battle", "A lineup with the best scored vehicles for your nation and BR."],
       ["My data", "Export or import favourites, researched vehicles, planner, notes and settings with a file or a code, to keep them safe or move them to another device."],
     ] },

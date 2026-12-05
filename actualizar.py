@@ -716,6 +716,7 @@ def actualizar_vehiculos(forzar=False):
             "brc": brc,
             "o": obt,
             "oro": w.get("costGold"),
+            "mk": s.get("marketplaceItemdefId") or None,  # se vende en trade.gaijin.net
             "pl": w.get("value"),
             "rp": w.get("reqExp"),
             "rep": [w.get("repairCostArcade"), w.get("repairCostHistorical"), w.get("repairCostSimulation")],
