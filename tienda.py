@@ -124,6 +124,10 @@ def leer_pack(pid, tr):
             continue
         nombre = html.unescape(re.sub(r"<[^>]+>", "", li)).replace("*", "").strip()
         vehs.append({"n": nombre, "p": nac, "c": tipo, "r": rango})
+    if mon == "USD":
+        # Desde los servidores de GitHub (EE. UU.) la tienda enseña dólares, pero las cifras son las mismas que en
+        # euros (comprobado pack a pack el 2026-12-05): se guardan como euros para que el historial no se mezcle.
+        mon = "EUR"
     d = round((1 - p / po) * 100) if p and po and po > p else 0
     return {"id": int(pid), "t": html.unescape(re.sub(r"\s+", " ", tit.group(1))).strip() if tit else f"Pack {pid}",
             "u": f"https://store.gaijin.net/story.php?id={pid}", "img": img.group(1) if img else None,

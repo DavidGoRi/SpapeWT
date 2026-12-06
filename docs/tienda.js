@@ -52,7 +52,7 @@ export function instalar(G) {
   const tarjetaPack = (p, i, extra = "") => {
     const vs = p.v.map((id) => D.porId.get(id)).filter(Boolean);
     return `<article class="tnd-pack" style="--i:${i % 20}">
-      <a class="tnd-img" href="${esc(p.u)}" target="_blank" rel="noopener">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : ""}${p.d ? `<span class="tnd-desc">−${p.d} %</span>` : ""}</a>
+      <a class="tnd-img" href="${esc(p.u)}" target="_blank" rel="noopener" aria-label="${esc(p.t)}">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : ""}${p.d ? `<span class="tnd-desc">−${p.d} %</span>` : ""}</a>
       <div class="tnd-cuerpo">
         <b class="tnd-tit">${esc(p.t)}</b>
         <div class="tnd-vehs">${vs.map((v) => `<button class="enlace" data-veh="${esc(v.id)}">${bandera(v.p)}${esc(v.n)} <small>BR ${brTxt(v.br[1])}${v._pt != null ? ` · ${v._pt} ${t("rank.pts")}` : ""}</small></button>`).join("")}${p.vn.map((n) => `<span class="tnd-sin">${esc(n)}</span>`).join("")}</div>

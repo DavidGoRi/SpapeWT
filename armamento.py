@@ -638,7 +638,7 @@ def generar(vehiculos=None, wpcost=None):
         try:
             d = json.loads(pedir(RAW + ruta))
             return ruta, sha, extraer_modelo(d)
-        except Exception as e:  # noqa: BLE001
+        except Exception:  # noqa: BLE001
             return ruta, sha, None
 
     hechos = 0

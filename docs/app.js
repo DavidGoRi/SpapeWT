@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261205g";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261205g";
+import * as SIM from "./simulador.js?v=20261206a";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261206a";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -2644,7 +2644,13 @@ Nov.pintarParches = async function () {
   }
   const fechas = [...porFecha.keys()].sort().reverse();
   const tarjetaCambio = ({ v, p, ant }, i) => `<button class="parche-v" style="--i:${i % 16}" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span><b>${esc(v.n)}</b><small>${bandera(v.p)}${ant ? MODOS_BR.map((md, k) => (ant[k + 1] !== p[k + 1] ? `${md} ${brTxt(ant[k + 1])}→${brTxt(p[k + 1])}` : "")).filter(Boolean).join(" · ") : `BR ${MODOS_BR.map((md, k) => brTxt(p[k + 1])).join(" / ")}`}</small></span></button>`;
-  const bloque = (lista, clave, abierto) => (lista.length ? `<details class="parche-bloque ${clave}" ${abierto ? "open" : ""}><summary><svg><use href="#i-flecha"/></svg>${t(`par.${clave}`, { n: lista.length })}</summary><div class="parche-lista">${lista.map(tarjetaCambio).join("")}</div></details>` : "");
+  // Las listas cerradas no se pintan hasta que se abren: con todos los parches eran ~1.700 botones (22.000 nodos).
+  const pendientes = [];
+  const bloque = (lista, clave, abierto) => {
+    if (!lista.length) return "";
+    const k = pendientes.push(lista) - 1;
+    return `<details class="parche-bloque ${clave}" ${abierto ? "open" : ""} data-pend="${abierto ? "" : k}"><summary><svg><use href="#i-flecha"/></svg>${t(`par.${clave}`, { n: lista.length })}</summary><div class="parche-lista">${abierto ? lista.map(tarjetaCambio).join("") : ""}</div></details>`;
+  };
   cont.innerHTML = `<div class="chips" id="par-cats">${chipsCat(this.parchesCat, "data-parcat")}</div>
     <p class="nov-nota">${t("par.nota", { d: fechaLarga(H.desde || "2025-05-22") })}</p>
     <div class="parches">${fechas.map((f, i) => {
@@ -2656,6 +2662,11 @@ Nov.pintarParches = async function () {
         ${bloque(g.nuevos, "nuevos", i === 0)}${bloque(g.suben, "suben", false)}${bloque(g.bajan, "bajan", false)}
       </article>`;
     }).join("") || `<div class="vacio"><p>${t("sim.vacio")}</p></div>`}</div>`;
+  cont.querySelectorAll("details[data-pend]:not([data-pend=''])").forEach((d) => d.addEventListener("toggle", () => {
+    if (!d.open || d.dataset.pend === "") return;
+    d.querySelector(".parche-lista").innerHTML = pendientes[+d.dataset.pend].map(tarjetaCambio).join("");
+    d.dataset.pend = "";
+  }));
   revelar(cont);
 };
 Nov.pintarEventos = function () {
@@ -3967,8 +3978,8 @@ document.addEventListener("keydown", (e) => { const h = e.target.closest?.(".ple
 let promMio = null;
 /* La Tienda va en tienda.js y se descarga la primera vez que hace falta */
 let promTienda = null;
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261205g").then((m) => m.instalar({ D, ROMANOS, plegarSecciones, Her, Rank, CATS_HER, bandera, brTxt, cargarJSON, cargarOfertas, chipsSel, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261205g").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261206a").then((m) => m.instalar({ D, ROMANOS, plegarSecciones, Her, Rank, CATS_HER, bandera, brTxt, cargarJSON, cargarOfertas, chipsSel, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261206a").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -3976,7 +3987,7 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261205g")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261206a")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }

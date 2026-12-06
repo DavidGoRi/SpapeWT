@@ -110,7 +110,7 @@ def _peticion(trozos, sl, tl, intentos=4):
             if len(res) != len(trozos):
                 raise ValueError("respuesta incompleta")
             return res
-        except Exception as e:  # noqa: BLE001
+        except Exception:  # noqa: BLE001
             if i == intentos - 1:
                 raise
             time.sleep(3 + 5 * i)
