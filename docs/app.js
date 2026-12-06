@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261206a";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261206a";
+import * as SIM from "./simulador.js?v=20261206b";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261206b";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -99,6 +99,7 @@ const SILUETAS = {
   flota: '<path d="M2 14h20l-3 5H5l-3-5Zm3 0V11h4V8h3v3h4v3M12 8V4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
 };
 const silueta = (c) => `<svg class="silueta" viewBox="0 0 24 24">${SILUETAS[c] || SILUETAS.tierra}</svg>`;
+const siluetaImg = (c) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -4 36 32" color="#8a94a6" opacity=".6">${SILUETAS[c] || SILUETAS.tierra}</svg>`)}`;
 const imgVehiculo = (id) => `https://static.encyclopedia.warthunder.com/images/${encodeURIComponent(id.toLowerCase())}.png`;
 
 document.addEventListener("load", (e) => { if (e.target.tagName === "IMG") e.target.classList.add("cargada"); }, true);
@@ -106,6 +107,18 @@ document.addEventListener("error", (e) => {
   const img = e.target;
   if (img.tagName !== "IMG") return;
   if (img.dataset.alt && img.src !== img.dataset.alt) { img.src = img.dataset.alt; return; }
+  const m = img.src.match(/static\.encyclopedia\.warthunder\.com\/images\/([^/?#]+)\.png/);
+  if (m) {
+    // Imagen de vehículo que no existe (variantes de evento como «ah_1f_event»): primero la del vehículo base y,
+    // si tampoco hay, la silueta de su tipo en lugar de un hueco
+    const id = decodeURIComponent(m[1]);
+    const base = id.replace(/_(event|killstreak|race|tutorial|ny|nw|prem(ium)?|[a-z]{2,3}_event)$/, "");
+    if (base !== id && !img.dataset.base) { img.dataset.base = "1"; img.src = imgVehiculo(base); return; }
+    const v = D.porId.get(id) || D.vehiculos?.find((x) => x.id.toLowerCase() === id);
+    img.classList.add("sin-img", "cargada");
+    img.src = siluetaImg(v?.c);
+    return;
+  }
   img.style.visibility = "hidden";
 }, true);
 
@@ -223,6 +236,12 @@ function tituloVista() {
   const k = CLAVE_VISTA[vistaActual] || "nav.noticias";
   document.title = `${t(k)} · SpapeWT`;
 }
+/* Al salir de una vista pesada se vacía lo que se vuelve a pintar al entrar: así la página no acumula decenas de
+   miles de elementos ocultos después de recorrer la web. Los filtros y pestañas elegidos se conservan. */
+const VACIAR_AL_SALIR = { herramientas: ["#her-cont"], mio: ["#mio-cont"], tienda: ["#tienda-cont"], simulador: ["#sim-lista", "#sim-calendario"] };
+function vaciarVista(v) {
+  for (const sel of VACIAR_AL_SALIR[v] || []) { const el = $(sel); if (el) el.replaceChildren(); }
+}
 function irA() {
   const [vista, param] = decodeURIComponent(location.hash.slice(1)).split("/");
   if (location.hash === "#herramientas/mapas") { history.replaceState(null, "", "#mapas"); return irA(); } // enlace antiguo
@@ -234,6 +253,7 @@ function irA() {
   const v = VISTAS.includes(vista) ? vista : vista === "noticia" ? "noticias" : vista === "vehiculo" || vista === "comparar" ? "vehiculos" : vista === "lineup" ? "lineups" : vista === "estado" || vista === "resumen" ? vistaActual || "noticias" : vista === "mapa" ? vistaActual || "mapas" : "noticias";
   if (modal.open && !ENMODAL.includes(vista)) { hashAntesModal = null; cerrarModal(); }
   if (v !== vistaActual) {
+    vaciarVista(vistaActual);
     vistaActual = v;
     $$(".vista").forEach((s) => (s.hidden = s.dataset.vista !== v));
     $$(".nav a").forEach((a) => a.classList.toggle("activo", a.dataset.vista === GRUPO_DE[v]));
@@ -276,7 +296,10 @@ function irA() {
     if (seg !== Nov.seg || !param) { Nov.seg = seg; if (Nov.listo) Nov.mostrar(); }
   }
 }
-const esperarLineups = () => new Promise((r) => { const f = () => (D.lineups ? r() : setTimeout(f, 120)); f(); });
+/* Las lineups (9 KB) se piden al entrar en Lineups, Partida rápida o un enlace de lineup, o con el navegador libre */
+let promLineups = null;
+const cargarLineups = () => (promLineups ||= cargarJSON("datos/lineups.json").then((d) => (D.lineups = d)).catch(() => (D.lineups = { modos: {}, lineups: [] })));
+const esperarLineups = () => cargarLineups();
 window.addEventListener("hashchange", irA);
 
 /* ====================================================================== */
@@ -756,7 +779,17 @@ Veh.pintarMas = function () {
 
 /* Armamento (se carga la primera vez que se abre una ficha) */
 let promArmamento = null;
-const cargarArmamento = () => (promArmamento ||= cargarJSON("datos/armamento.json", false).catch(() => ({ n: [], v: {} })));
+/* Armamento por tipo (tierra 84 KB, naval 48 KB, aire 128 KB comprimidos): el apartado Armamento baja solo el que miras */
+const promGrupoArm = {};
+const cargarGrupoArm = (g) => (promGrupoArm[g] ||= cargarJSON(`datos/armamento/g_${g}.json`, false).catch(() => null));
+const unirArm = (partes) => {
+  const A = { n: {}, i: {}, o: {}, v: {} };
+  for (const x of partes) { Object.assign(A.n, x.n); Object.assign(A.i, x.i); Object.assign(A.o, x.o); Object.assign(A.v, x.v); }
+  return A;
+};
+/* Todo el armamento (buscar vehículos por arma): los tres tipos; si faltara alguno, el archivo completo */
+const cargarArmamento = () => (promArmamento ||= Promise.all(["tierra", "naval", "aire"].map(cargarGrupoArm)).then((ps) => (ps.every(Boolean) ? unirArm(ps)
+  : cargarJSON("datos/armamento.json", false).catch(() => ({ n: [], v: {} })))));
 /* La ficha solo baja el trozo de armamento de sus vehículos (unos 80 KB en vez de todo el archivo) */
 const trozoDe = (id) => [...id].reduce((s, c) => s + c.charCodeAt(0), 0) % 64;
 const trozosArm = new Map();
@@ -768,9 +801,7 @@ async function cargarArmamentoDe(ids) {
       if (!trozosArm.has(k)) trozosArm.set(k, cargarJSON(`datos/armamento/${k}.json`, false).catch((e) => { trozosArm.delete(k); throw e; }));
       return trozosArm.get(k);
     }));
-    const A = { n: {}, i: {}, o: {}, v: {} };
-    for (const x of partes) { Object.assign(A.n, x.n); Object.assign(A.i, x.i); Object.assign(A.o, x.o); Object.assign(A.v, x.v); }
-    return A;
+    return unirArm(partes);
   } catch (e) { return cargarArmamento(); }
 }
 /* Munición de un arma: proyectiles sueltos (cañones) o cintas (ametralladoras y cañones automáticos) */
@@ -1127,7 +1158,8 @@ Lu.pintarSegmentos = function () {
   });
 };
 Lu.iniciar = async function () {
-  if (!D.lineups || !D.vehiculos.length) return;
+  if (!D.vehiculos.length) return;
+  if (!D.lineups) { await cargarLineups(); if (vistaActual !== "lineups") return; }
   if (!this.montado) {
     this.montado = true;
     D.luIndice = await cargarJSON("datos/lineups/indice.json", false).catch(() => ({}));
@@ -1501,15 +1533,25 @@ function claseLanzable(ico, nombre) {
   if (/machine_gun/.test(i)) return "canones";
   return "otros";
 }
-Arm.construir = async function () {
-  if (this.idx) return this.idx;
-  const A = await cargarArmamento();
-  const nom = (i) => (i === -1 ? "" : (A.n[i] || ["?", "?"])[L === "es" ? 1 : 0]);
-  const idx = { tierra: new Map(), naval: new Map(), aire: new Map(), A };
-  for (const [vid, r] of Object.entries(A.v)) {
+/* Índice de munición y armas de un tipo (tierra, naval o aire); los demás tipos se añaden cuando se miran */
+Arm.construir = function (g = this.modo) {
+  const idx = (this.idx ||= { tierra: new Map(), naval: new Map(), aire: new Map(), A: { n: {}, i: {}, o: {}, v: {} }, prom: {} });
+  idx.nom ||= (i) => (i === -1 ? "" : (idx.A.n[i] || ["?", "?"])[L === "es" ? 1 : 0]);
+  return (idx.prom[g] ||= (async () => {
+    const P = (await cargarGrupoArm(g)) || (await cargarArmamento());
+    const A = idx.A;
+    for (const k of ["n", "i", "o", "v"]) Object.assign(A[k], P[k] || {});
+    this.indexar(idx, P, g);
+    return idx;
+  })());
+};
+Arm.indexar = function (idx, P, grupo) {
+  const A = idx.A;
+  for (const [vid, r] of Object.entries(P.v)) {
     const v = D.porId.get(vid);
     if (!v || v.oc) continue;
     const g = GRUPO[v.c];
+    if (g !== grupo) continue;
     const M = idx[g];
     for (const a of r.a || []) {
       const opciones = a.length > 3 ? a[3] : [];
@@ -1545,9 +1587,6 @@ Arm.construir = async function () {
       }
     }
   }
-  idx.nom = nom;
-  this.idx = idx;
-  return idx;
 };
 const ARM_CLASES = {
   tierra: ["proy", "auto"], naval: ["proy", "auto"],
@@ -1576,7 +1615,7 @@ Arm.iniciar = async function () {
 };
 Arm.pintar = async function () {
   segmentos($("#arm-modo"), [["tierra", t("armc.tierra")], ["naval", t("armc.naval")], ["aire", t("armc.aire")]], this.modo, (v) => {
-    this.modo = v; this.clase = "todas"; this.tipo = "todas"; this.nacion = "todas"; guardar("arm-modo", v); this.aplicar();
+    this.modo = v; this.clase = "todas"; this.tipo = "todas"; this.nacion = "todas"; guardar("arm-modo", v); this.pintar();
   });
   $("#arm-lista").innerHTML = Array.from({ length: 9 }, () => `<div class="esqueleto" style="height:150px"></div>`).join("");
   await this.construir();
@@ -2566,14 +2605,18 @@ document.addEventListener("click", async (e) => {
 /* NOVEDADES: BR previstos, eventos y ofertas                             */
 /* ====================================================================== */
 const Nov = { seg: "proximos", previstos: null, eventos: null, porVeh: new Map(), ofertas: new Map(), cat: "todas", prevEstado: "pendiente", parchesCat: "todas" };
+/* Los BR previstos no hacen falta para la primera pantalla: se piden al entrar en su pestaña, al abrir el resumen
+   o los avisos, o cuando el navegador queda libre tras el arranque. */
+let promPrevistos = null;
+const cargarPrevistos = () => (promPrevistos ||= cargarJSON("datos/previstos.json").catch(() => null).then((p) => {
+  Nov.previstos = p;
+  Nov.porVeh = new Map();
+  for (const f of p?.filas || []) if (f.id) Nov.porVeh.set(f.id, f);
+  return p;
+}));
 Nov.cargar = async function () {
-  const [p, e] = await Promise.all([
-    cargarJSON("datos/previstos.json").catch(() => null),
-    cargarJSON("datos/eventos.json").catch(() => null),
-  ]);
-  this.previstos = p; this.eventos = e;
-  this.porVeh = new Map();
-  for (const f of p?.filas || []) if (f.id) this.porVeh.set(f.id, f);
+  const e = await cargarJSON("datos/eventos.json").catch(() => null);
+  this.eventos = e;
   this.ofertas = new Map();
   const ahora = Date.now();
   for (const ev of e?.eventos || []) {
@@ -2617,7 +2660,10 @@ Nov.mostrar = function () {
   $$("[data-nov]").forEach((el) => (el.hidden = el.dataset.nov !== this.seg));
   if (this.seg === "parches") this.pintarParches();
   if (this.seg === "eventos") this.pintarEventos();
-  if (this.seg === "previstos") this.pintarPrevistos();
+  if (this.seg === "previstos") {
+    if (!promPrevistos) $("#nov-previstos").innerHTML = `<div class="esqueleto" style="height:260px;border-radius:16px"></div>`;
+    cargarPrevistos().then(() => { if (this.seg === "previstos") { this.pintarPrevistos(); revelar($("#nov-previstos")); } });
+  }
   if (this.seg === "tendencias") this.pintarTendencias();
   revelar($("#vista-proximos"));
 };
@@ -3186,7 +3232,7 @@ Her.pintarGe = async function (cont) {
 };
 /* Partida rápida: lineup con los vehículos de mejor puntuación */
 Her.pintarPr = async function (cont) {
-  await Rank.calcularTodos();
+  await Promise.all([Rank.calcularTodos(), cargarLineups()]);
   const f = this.pr;
   const modos = Object.keys(D.lineups?.modos || {});
   if (!modos.includes(f.modo)) f.modo = modos[0];
@@ -3243,7 +3289,7 @@ Her.pintarMapas = async function (cont) {
 /* ====================================================================== */
 async function abrirResumen() {
   abrirModal(`<div class="resumen"><h2>${t("res.titulo")}</h2><div class="esqueleto" style="height:300px;border-radius:14px"></div></div>`, { hash: "#resumen" });
-  const [H, O] = await Promise.all([cargarHistorial(), cargarOfertas()]);
+  const [H, O] = await Promise.all([cargarHistorial(), cargarOfertas(), cargarPrevistos()]);
   if (location.hash !== "#resumen") return;
   const hace = (d) => new Date(Date.now() - d * 86400000).toISOString().slice(0, 10);
   const desde = hace(7), hoy = hace(0), en7 = new Date(Date.now() + 7 * 86400000).toISOString();
@@ -3579,7 +3625,7 @@ document.addEventListener("click", (e) => {
   else if (LCmp.sel.length === 1) aviso(t("lcmp.elige"), { icono: "i-capas", ms: 3000 });
 });
 async function abrirCmpLineups() {
-  await Rank.calcularTodos();
+  await Promise.all([Rank.calcularTodos(), cargarLineups()]);
   const cols = LCmp.sel.map((s) => {
     const md = D.lineups.modos[s.modo] || {}, mi = md.i ?? 1;
     const vs = s.ids.map((id) => D.porId.get(id)).filter(Boolean);
@@ -3978,8 +4024,8 @@ document.addEventListener("keydown", (e) => { const h = e.target.closest?.(".ple
 let promMio = null;
 /* La Tienda va en tienda.js y se descarga la primera vez que hace falta */
 let promTienda = null;
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261206a").then((m) => m.instalar({ D, ROMANOS, plegarSecciones, Her, Rank, CATS_HER, bandera, brTxt, cargarJSON, cargarOfertas, chipsSel, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261206a").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261206b").then((m) => m.instalar({ D, ROMANOS, plegarSecciones, Her, Rank, CATS_HER, bandera, brTxt, cargarJSON, cargarOfertas, chipsSel, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261206b").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -3987,7 +4033,7 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261206a")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261206b")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }
@@ -4017,6 +4063,7 @@ document.addEventListener("click", (e) => {
 const AlG = { lista: [], nuevas: 0 };
 const vigilados = () => new Set([...Garaje.ids, ...Veh.favoritos]);
 async function revisarGaraje(conAviso = true) {
+  await cargarPrevistos();
   const ids = [...vigilados()].filter((id) => D.porId.has(id));
   let foto = leer("garaje-foto", null);
   const vistas = new Set(leer("garaje-vistas", []));
@@ -4288,7 +4335,7 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
     Veh.esperas.forEach((r) => r());
     if (vistaActual === "vehiculos") Veh.iniciar();
   }).catch(() => { $("#veh-lista").innerHTML = `<div class="vacio"><p>${t("veh.error")}</p></div>`; });
-  const pLu = cargarJSON("datos/lineups.json").then((d) => (D.lineups = d)).catch(() => (D.lineups = { modos: {}, lineups: [] }));
+  const pLu = vistaActual === "lineups" || /^#lineup\//.test(location.hash) ? cargarLineups() : null;
   await Promise.all([pNoticias, pVeh, pLu]);
   await cargarProximos();
   await Nov.cargar();
@@ -4299,6 +4346,8 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
   if (vistaActual === "armamento") Arm.iniciar();
   if (vistaActual === "herramientas" || vistaActual === "mio" || vistaActual === "tienda") Her.iniciar();
   if (vistaActual === "mapas") Mapas.iniciar();
+  const enReposo = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
+  enReposo(() => { cargarLineups(); cargarPrevistos(); }, { timeout: 4000 });
   setTimeout(() => Sim.avisoDiario(), 4000);
   setTimeout(() => revisarGaraje().catch(() => {}), 2500);
 })();

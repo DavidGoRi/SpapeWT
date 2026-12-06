@@ -902,7 +902,7 @@ def generar(vehiculos=None, wpcost=None):
         with open(ruta, encoding="utf-8") as f:
             if f.read() == nuevo:
                 log("  armamento sin cambios")
-                trozos(datos)
+                trozos(datos, vehiculos)
                 resumen(datos, vehiculos, arboles, cache)
                 return
     except OSError:
@@ -911,7 +911,7 @@ def generar(vehiculos=None, wpcost=None):
         f.write(nuevo)
     log(f"  armamento de {len(salida)} vehículos ({len(nombres.tabla)} armas distintas)")
     try:
-        trozos(datos)
+        trozos(datos, vehiculos)
         resumen(datos, vehiculos, arboles, cache)
     except Exception as e:  # noqa: BLE001
         log(f"  ERROR resumen/trozos: {e}")
@@ -925,44 +925,57 @@ def trozo_de(uid):
     return sum(ord(c) for c in uid) % TROZOS
 
 
-def trozos(datos):
-    """armamento.json partido en 64 archivos pequeños: la ficha solo baja el del vehículo."""
+GRUPO_ARM = {"tierra": "tierra", "flota": "naval", "costera": "naval", "aviacion": "aire", "helicopteros": "aire"}
+
+
+def trozos(datos, vehiculos=()):
+    """armamento.json partido en 64 archivos pequeños (la ficha solo baja el del vehículo) y en tres por tipo
+    (g_tierra, g_naval y g_aire: el apartado Armamento solo baja el del tipo que miras)."""
     carpeta = os.path.join(DATOS, "armamento")
     os.makedirs(carpeta, exist_ok=True)
     grupos = {}
     for uid, r in datos["v"].items():
         grupos.setdefault(trozo_de(uid), {})[uid] = r
     for k in range(TROZOS):
-        vs = grupos.get(k, {})
-        usados_n, usados_i, usados_o = set(), set(), set()
-        def mirar(x):
-            if isinstance(x, list):
-                for y in x:
-                    mirar(y)
-        for r in vs.values():
-            for a in r.get("a", []):
-                usados_n.add(a[0])
-                for op in (a[3] if len(a) > 3 else []):
-                    if op[0] >= 0:
-                        usados_n.add(op[0])
-                    for b in op[1]:
-                        usados_n.update(x for x in b[:3] if isinstance(x, int) and x >= 0)
-                        if len(b) > 7 and b[7] is not None:
-                            usados_i.add(b[7])
-            for cg in r.get("c", []):
-                for x in cg:
-                    if x[0] >= 0:
-                        usados_n.add(x[0]); usados_o.add(x[0])
-            for i in r.get("s", []):
-                usados_n.add(i); usados_o.add(i)
-            usados_n.update(r.get("p", []))
-        t = {"n": {str(i): datos["n"][i] for i in sorted(usados_n) if 0 <= i < len(datos["n"])},
-             "i": {str(i): datos["i"][i] for i in sorted(usados_i) if 0 <= i < len(datos["i"])},
-             "o": {str(i): datos["o"][str(i)] for i in sorted(usados_o) if str(i) in datos["o"]},
-             "v": vs}
         with open(os.path.join(carpeta, f"{k}.json"), "w", encoding="utf-8") as f:
-            json.dump(t, f, ensure_ascii=False, separators=(",", ":"))
-    log(f"  armamento partido en {TROZOS} trozos")
+            json.dump(subconjunto(datos, grupos.get(k, {})), f, ensure_ascii=False, separators=(",", ":"))
+    tipo = {v["id"]: GRUPO_ARM.get(v.get("c")) for v in vehiculos}
+    por_tipo = {"tierra": {}, "naval": {}, "aire": {}}
+    for uid, r in datos["v"].items():
+        if tipo.get(uid) in por_tipo:
+            por_tipo[tipo[uid]][uid] = r
+    if tipo:
+        for g, vs in por_tipo.items():
+            with open(os.path.join(carpeta, f"g_{g}.json"), "w", encoding="utf-8") as f:
+                json.dump(subconjunto(datos, vs), f, ensure_ascii=False, separators=(",", ":"))
+    log(f"  armamento partido en {TROZOS} trozos" + (" y 3 tipos" if tipo else ""))
+
+
+def subconjunto(datos, vs):
+    """Los vehículos vs con solo los nombres, iconos y lanzables que usan."""
+    usados_n, usados_i, usados_o = set(), set(), set()
+    for r in vs.values():
+        for a in r.get("a", []):
+            usados_n.add(a[0])
+            for op in (a[3] if len(a) > 3 else []):
+                if op[0] >= 0:
+                    usados_n.add(op[0])
+                for b in op[1]:
+                    usados_n.update(x for x in b[:3] if isinstance(x, int) and x >= 0)
+                    if len(b) > 7 and b[7] is not None:
+                        usados_i.add(b[7])
+        for cg in r.get("c", []):
+            for x in cg:
+                if x[0] >= 0:
+                    usados_n.add(x[0]); usados_o.add(x[0])
+        for i in r.get("s", []):
+            usados_n.add(i); usados_o.add(i)
+        usados_n.update(r.get("p", []))
+    t = {"n": {str(i): datos["n"][i] for i in sorted(usados_n) if 0 <= i < len(datos["n"])},
+         "i": {str(i): datos["i"][i] for i in sorted(usados_i) if 0 <= i < len(datos["i"])},
+         "o": {str(i): datos["o"][str(i)] for i in sorted(usados_o) if str(i) in datos["o"]},
+         "v": vs}
+    return t
 
 
 def resumen(datos, vehiculos, arboles, cache):

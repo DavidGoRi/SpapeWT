@@ -145,7 +145,11 @@ export function instalar(G) {
     const dif = precio && med ? Math.round((precio / med - 1) * 100) : null;
     const tend = x.m?.med7 && med ? (x.m.med7 < med * 0.95 ? "↓" : x.m.med7 > med * 1.05 ? "↑" : "") : "";
     const cls = x.vd === "bueno" ? "gana" : x.vd === "caro" ? "pierde" : "";
-    const datos = [[gjn(precio), t("tnd.desdeventa", { n: num(ult[2]) })],
+    // Cambio desde el escaneo anterior (cuando hay al menos dos)
+    const ant = x.h.length > 1 ? x.h[x.h.length - 2] : null;
+    const cam = ant?.[1] && precio ? Math.round((precio / ant[1] - 1) * 100) : null;
+    const camTxt = cam ? ` · <span class="${cam < 0 ? "gana" : "pierde"}">${t("tnd.cambio", { s: cam < 0 ? "▼" : "▲", p: Math.abs(cam), f: fechaCorta(ant[0]) })}</span>` : "";
+    const datos = [[gjn(precio), t("tnd.desdeventa", { n: num(ult[2]) }) + camTxt],
       [dif == null ? "—" : `${dif > 0 ? "+" : ""}${dif} %`, med ? t("tnd.vsmedia", { m: gjn(med, true), t: tend }) : t("tnd.pocos"), cls]];
     if (!v) return `<a class="her-v" style="--i:${i % 20}" href="${esc(x.u)}" target="_blank" rel="noopener"><span></span><span class="her-n"><b>${esc(x.n)}</b><small>${t("tnd.mercado")}</small></span>${datos.map(([b, sm, c]) => `<span class="her-dato"><b class="${c || ""}">${b}</b><small>${sm}</small></span>`).join("")}</a>`;
     return fila(v, i, datos, ` · ${esc(G.tipo(v.st[0]))}`);
@@ -164,6 +168,8 @@ export function instalar(G) {
     const caros = todos.filter((x) => x.vd === "caro").sort((a, b) => ratio(b) - ratio(a));
     const esNuevo = (x) => (x.a && x.a > primero) || (fechaDM(x.m?.ini) || "0") >= hace14;
     const nuevos = todos.filter(esNuevo).sort((a, b) => (fechaDM(b.m?.ini) || "").localeCompare(fechaDM(a.m?.ini) || ""));
+    const cambio = (x) => (x.h.length > 1 && x.h[x.h.length - 2][1] ? x.h[x.h.length - 1][1] / x.h[x.h.length - 2][1] - 1 : 0);
+    const bajan = todos.filter((x) => cambio(x) <= -0.05).sort((a, b) => cambio(a) - cambio(b));
     const resto = [...todos].sort((a, b) => a.h[a.h.length - 1][1] - b.h[b.h.length - 1][1]);
     const fecha = (v) => M[v.id] || v.fs || "";
     const conPrecio = new Set(todos.map((x) => x.id));
@@ -173,6 +179,7 @@ export function instalar(G) {
         <div style="--i:3"><b>${fechaCorta(ultimo)}</b><small>${t("tnd.escaneo", { n: P.escaneos.length })}</small></div></div>` : `<div class="tnd-aviso"><svg><use href="#i-chispa"/></svg><span>${t("tnd.sinescaneo")}</span></div>`}
       ${chipsCat()}
       ${P ? `${titulo("tnd.buenprecio", { n: buenos.length })}<div class="her-tabla">${buenos.map(filaMercado).join("") || `<div class="vacio"><p>${t("tnd.ninguno")}</p></div>`}</div>
+      ${bajan.length ? `${titulo("tnd.bajan", { n: bajan.length })}<div class="her-tabla">${bajan.map(filaMercado).join("")}</div>` : ""}
       ${titulo("tnd.nuevosm", { n: nuevos.length })}<div class="her-tabla">${nuevos.map(filaMercado).join("") || `<div class="vacio"><p>${t("tnd.ninguno")}</p></div>`}</div>
       ${titulo("tnd.caros", { n: caros.length })}<div class="her-tabla">${caros.map(filaMercado).join("") || `<div class="vacio"><p>${t("tnd.ninguno")}</p></div>`}</div>
       ${titulo("tnd.todos", { n: resto.length })}<div class="her-tabla">${resto.map(filaMercado).join("")}</div>` : ""}
