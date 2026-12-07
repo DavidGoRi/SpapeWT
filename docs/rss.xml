@@ -6,8 +6,38 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Fri, 04 Dec 2026 18:17:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 16:06:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>Su-35S: el umbral de las generaciones</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10367.html</link>
+    <guid isPermaLink="false">spapewt-10367</guid>
+    <pubDate>Mon, 07 Dec 2026 16:06:00 +0000</pubDate>
+    <category>Development</category>
+    <description>¡Hoy hablamos del miembro más avanzado de la familia Su-27, el caza multiusos Su-35S!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/940x530_01_su_35s_Anons_45fa5a08cc9ab7d98e22907d325535d7_519x293_609aea830a362ff46ed6e31fecf05618.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10367-development-su-35s-the-threshold-of-generations-en">War Thunder</source>
+  </item>
+  <item>
+    <title>El cierre del foro War Thunder</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10366.html</link>
+    <guid isPermaLink="false">spapewt-10366</guid>
+    <pubDate>Mon, 07 Dec 2026 16:06:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Hoy en día, a medida que el mundo en línea continúa desarrollándose, los foros oficiales War Thunder están siendo reemplazados por otros métodos de comunicación más rápidos.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/forum_Anons_49052d1daec9e043e49de40dcee7cd12_519x293_4ccf99af21f91cbf8254435f77d099eb.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10366-the-war-thunder-forum-closure-en">War Thunder</source>
+  </item>
+  <item>
+    <title>¡El Vijayanta con descuento para el Día de la Bandera de las Fuerzas Armadas de la India!</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10365.html</link>
+    <guid isPermaLink="false">spapewt-10365</guid>
+    <pubDate>Mon, 07 Dec 2026 16:06:00 +0000</pubDate>
+    <category>Shop</category>
+    <description>Cada año, el 7 de diciembre, se lleva a cabo en la India una campaña pública de recaudación de fondos para apoyar a las fuerzas armadas del país, una tradición que existe desde 1949. Los fondos recaudados se utilizan para el tratamiento médico de los heridos en combate, para programas de reentrenamiento del personal militar para carreras civiles y para brindar apoyo a las familias de los caídos. Este día también sirve como ocasión para honrar la memoria de soldados, aviadores y marineros.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/Vijayanta_2_Anons_da8ad57408e85c42218b87472f81712c_519x293_5567cbef50488f79059baf5c6d17a33c.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10365-shop-the-vijayanta-at-a-discount-for-indian-armed-forces-flag-day-en">War Thunder</source>
+  </item>
   <item>
     <title>F-35A: Quinta Generación</title>
     <link>https://davidgori.github.io/SpapeWT/n/10360.html</link>
@@ -377,36 +407,6 @@
     <description>"La situación empeora día a día. Por la mañana estábamos bajo intensos bombardeos, y por la noche nos picaron grandes ratas en las trincheras. Nos ordenaron ir a tierra de nadie, donde muchos de mis amigos fueron asesinados a tiros. No podía creer lo que veía. Escuché que perdimos 50 hombres en apenas unos minutos. Estamos sacrificando a tantos por sólo unos pocos metros de tierra, si acaso. La guerra ha durado 4 años y hoy Vi las últimas modificaciones del gigante blindado avanzar y los aviones sobrevolar y pensé: seguramente el final está a la vista; siento que estoy cerca de volver a casa con ustedes ahora”. – carta de un soldado desconocido, KIA, 1918.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_the_great_war_logo_5b8115a9bb19d9b61e118f5b5b97f537_519x293_5e69b8ab51888da834d513d417e75735.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10318-event-the-great-war-returns-with-new-obtainable-aircraft-to-mark-november-11th-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Sombra del Eagle: ¡Nueva renderizacion! Parte 1</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10317.html</link>
-    <guid isPermaLink="false">spapewt-10317</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Development</category>
-    <description>¡Estamos actualizando el renderizado! Esto traerá nuevos efectos interesantes al juego, algunos de los cuales discutiremos hoy.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_wop_2_60_0_X_71c735dcf5c5898f280eb9968aabab92_519x293_4879ebfc6501535847e4b1850c551251.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10317-development-eagles-shadow-new-rendering-part-1-en">War Thunder</source>
-  </item>
-  <item>
-    <title>¡El He 219 A-7 regresa con descuento por el aniversario de su primer vuelo!</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10316.html</link>
-    <guid isPermaLink="false">spapewt-10316</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Shop</category>
-    <description>Robert Lusser, que había trabajado junto a Willy Messerschmitt en el legendario Bf 109, más tarde se trasladó a la oficina de diseño de Heinkel, donde contribuyó al desarrollo de los primeros aviones de combate He 280 y del caza nocturno He 219. Este último realizó su vuelo inaugural el 6 de noviembre de 1942. Este fue el último avión en el que trabajó Lusser. El He 219 no logró ganarse el favor del Ministerio de Aviación del Reich y se produjo sólo en cantidades limitadas, con un total de sólo 268 unidades construidas.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/He_219_anons_449976cdf78a5e6127bae7afa45d74aa_519x293_8d53424b11233fc96ce82011ce2662cf.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10316-shop-the-he-219-a-7-returns-with-a-discount-for-the-anniversary-of-its-first-flight-en">War Thunder</source>
-  </item>
-  <item>
-    <title>F-15EX y F-15IA Ra'am: ¡La sombra del Eagle!</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10315.html</link>
-    <guid isPermaLink="false">spapewt-10315</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Development</category>
-    <description>Hasta 12 misiles guiados por radar activos, hasta 22 bombas guiadas con precisión, nuevos motores, un mayor suministro de contramedidas y el armamento aire-tierra más avanzado: ¡este es el F-15EX, el avión más sofisticado de su serie!</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_f_15ex_105705ccd83af0b0b9da2cc89563031d_519x293_501e22fbd056bf7d4c721e57f93e26c2.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10315-development-f-15ex-and-f-15ia-raam-the-eagles-shadow-en">War Thunder</source>
   </item>
 </channel>
 </rss>

@@ -1,7 +1,52 @@
 {
- "actualizado": "2026-12-06T23:25:49Z",
+ "actualizado": "2026-12-07T16:06:34Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10367,
+   "titulo": "Su-35S: The Threshold of Generations",
+   "resumen": "Today we’re talking about the most advanced member of the Su-27 family, the Su-35S multirole fighter!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/940x530_01_su_35s_Anons_45fa5a08cc9ab7d98e22907d325535d7_519x293_609aea830a362ff46ed6e31fecf05618.jpg",
+   "fecha": "2026-12-07",
+   "fecha_texto": "7 December 2026",
+   "url": "https://warthunder.com/en/news/10367-development-su-35s-the-threshold-of-generations-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 13,
+   "primera_vez": "2026-12-07T16:06Z",
+   "titulo_es": "Su-35S: el umbral de las generaciones",
+   "resumen_es": "¡Hoy hablamos del miembro más avanzado de la familia Su-27, el caza multiusos Su-35S!"
+  },
+  {
+   "id": 10366,
+   "titulo": "The War Thunder Forum Closure",
+   "resumen": "Today, as the online world continues to develop, the official War Thunder forums are being replaced by other, faster methods of communication.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/forum_Anons_49052d1daec9e043e49de40dcee7cd12_519x293_4ccf99af21f91cbf8254435f77d099eb.jpg",
+   "fecha": "2026-12-07",
+   "fecha_texto": "7 December 2026",
+   "url": "https://warthunder.com/en/news/10366-the-war-thunder-forum-closure-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 60,
+   "primera_vez": "2026-12-07T16:06Z",
+   "titulo_es": "El cierre del foro War Thunder",
+   "resumen_es": "Hoy en día, a medida que el mundo en línea continúa desarrollándose, los foros oficiales War Thunder están siendo reemplazados por otros métodos de comunicación más rápidos."
+  },
+  {
+   "id": 10365,
+   "titulo": "The Vijayanta at a Discount for Indian Armed Forces Flag Day!",
+   "resumen": "Every year on December 7th, a public fundraising campaign is held in India to support the country’s armed forces, a tradition that has existed since 1949. The funds raised are used for the medical treatment of those wounded in combat, for programs to retrain military personnel for civilian careers, and to provide support to the families of the fallen. This day also serves as an occasion to honor the memory of soldiers, airmen, and sailors.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/Vijayanta_2_Anons_da8ad57408e85c42218b87472f81712c_519x293_5567cbef50488f79059baf5c6d17a33c.jpg",
+   "fecha": "2026-12-07",
+   "fecha_texto": "7 December 2026",
+   "url": "https://warthunder.com/en/news/10365-shop-the-vijayanta-at-a-discount-for-indian-armed-forces-flag-day-en",
+   "etiqueta": "Shop",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-07T16:06Z",
+   "titulo_es": "¡El Vijayanta con descuento para el Día de la Bandera de las Fuerzas Armadas de la India!",
+   "resumen_es": "Cada año, el 7 de diciembre, se lleva a cabo en la India una campaña pública de recaudación de fondos para apoyar a las fuerzas armadas del país, una tradición que existe desde 1949. Los fondos recaudados se utilizan para el tratamiento médico de los heridos en combate, para programas de reentrenamiento del personal militar para carreras civiles y para brindar apoyo a las familias de los caídos. Este día también sirve como ocasión para honrar la memoria de soldados, aviadores y marineros."
+  },
   {
    "id": 10364,
    "titulo": "Submarine Testing in Naval Enduring Confrontation!",
@@ -42,7 +87,7 @@
    "url": "https://warthunder.com/en/news/10360-development-f-35a-fifth-generation-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 67,
+   "comentarios": 70,
    "primera_vez": "2026-12-04T18:17Z",
    "titulo_es": "F-35A: Quinta Generación",
    "resumen_es": "Conoce el primer caza de quinta generación de War Thunder, el F-35A Lightning II, ¡uno de los mejores aviones de combate del mundo!"
@@ -1036,51 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Mira la Gran Final de 2026 y gana humo tricolor y más premios Twitch!",
    "resumen_es": "¡2026 ha sido un año de competencia feroz y momentos inolvidables! La serie de campeonatos War Thunder ha seguido evolucionando y sus equipos también. Durante meses de intensas batallas en formatos aéreo, terrestre y de armas combinadas, los competidores han puesto a prueba su habilidad, trabajo en equipo y versatilidad."
-  },
-  {
-   "id": 10274,
-   "titulo": "Pre-order: Stingray II — The Upgraded Commando",
-   "resumen": "Meet the Stingray II, a further development of the American Commando Stingray light tank!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_us_stingray_2_731a8ec81dfe6ce54c72787b246c8c1e_519x293_831c4713443f2ac0f9f15799f5f8a6ba.jpg",
-   "fecha": "2026-10-22",
-   "fecha_texto": "22 October 2026",
-   "url": "https://warthunder.com/en/news/10274-development-pre-order-stingray-ii-the-upgraded-commando-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 12,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Reserva: Stingray II: el comando mejorado",
-   "resumen_es": "¡Conozca el Stingray II, un desarrollo posterior del tanque ligero American Commando Stingray!"
-  },
-  {
-   "id": 10273,
-   "titulo": "Discount on the UH-1C XM-30 on the First Flight Anniversary!",
-   "resumen": "On October 20th 1956, the UH-1C, one of the most iconic helicopters in history made its maiden flight. The Huey gained fame during the Vietnam War, where it provided fire support, assisted with resupply missions, transported troops, and evacuated the wounded. This versatile helicopter also found extensive use in peacetime; in total, more than 16,000 UH-1 units were built and operated by dozens of countries around the world.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Helicopter/_thumbs/519x293/uh_1c_xm_30_xbox_378_08eb5f77e1b4d35efbfd839d195b913c_519x293_e8512bca337d0576779bb987b64aa5d7.jpg",
-   "fecha": "2026-10-22",
-   "fecha_texto": "22 October 2026",
-   "url": "https://warthunder.com/en/news/10273-shop-discount-on-the-uh-1c-xm-30-on-the-first-flight-anniversary-en",
-   "etiqueta": "Shop",
-   "fijada": false,
-   "comentarios": 3,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡Descuento en el UH-1C XM-30 en el aniversario del primer vuelo!",
-   "resumen_es": "El 20 de octubre de 1956, el UH-1C, uno de los helicópteros más emblemáticos de la historia, realizó su vuelo inaugural. El Huey ganó fama durante la Guerra de Vietnam, donde brindó apoyo de fuego, ayudó en misiones de reabastecimiento, transportó tropas y evacuó a los heridos. Este helicóptero versátil también encontró un uso extensivo en tiempos de paz; En total, se construyeron y operaron más de 16.000 unidades UH-1 en decenas de países de todo el mundo."
-  },
-  {
-   "id": 10259,
-   "titulo": "New Roundels and Decals!",
-   "resumen": "Hey everyone! Today we thought we’d put together a small blog about some of the new decals we’ve been working on! Over the last few updates and into the near future as well we’ll be adding new decals for nations and branches that currently don’t have any. This also includes the modern era of some nations that predominantly only have WW2 era decals available. First though, let’s start with some new national insignia coming to the game in the next update!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/MiG21Bison_Anons_365bdd9e92025fcea6df0368c595c59d_519x293_34dee899151fdbaa70be76cce51fa38c.jpg",
-   "fecha": "2026-10-21",
-   "fecha_texto": "21 October 2026",
-   "url": "https://warthunder.com/en/news/10259-development-new-roundels-and-decals-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 45,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡Nuevas rondas y calcomanías!",
-   "resumen_es": "¡Hola a todos! ¡Hoy pensamos en armar un pequeño blog sobre algunas de las nuevas calcomanías en las que hemos estado trabajando! En las últimas actualizaciones y también en el futuro cercano, agregaremos nuevas calcomanías para naciones y sucursales que actualmente no tienen ninguna. Esto también incluye la era moderna de algunas naciones que predominantemente solo tienen disponibles calcomanías de la era de la Segunda Guerra Mundial. Pero primero, ¡comencemos con algunas nuevas insignias nacionales que llegarán al juego en la próxima actualización!"
   }
  ]
 }
