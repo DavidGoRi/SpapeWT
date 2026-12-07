@@ -498,7 +498,30 @@ document.addEventListener("input", (e) => {
 /* ====================================================================== */
 /* ADIVINA EL VEHÍCULO                                                    */
 /* ====================================================================== */
-const Quiz = { modo: "diario", cat: "tierra", dif: "normal", racha: 0, record: leer("quiz-record", 0), aciertos: 0, total: 0, preg: null, resp: null, fallos: 0 };
+const Quiz = { modo: "diario", cat: "tierra", dif: "normal", racha: 0, record: leer("quiz-record", 0), recordE: leer("quiz-record-escribir", 0), aciertos: 0, total: 0, preg: null, resp: null, fallos: 0, escrito: "" };
+/* Modo «Escribir»: sin opciones, se escribe el nombre. Da igual mayúsculas, tildes, espacios, guiones y puntos;
+   vale el nombre completo, el corto, el español o el nombre sin lo que va entre paréntesis («T-34» para «T-34 (1941)»),
+   y se perdona una errata (dos en nombres largos). */
+const normQ = (x) => (x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9\u0400-\u04ff]/g, "");
+function distancia(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function nombreValido(txt, v) {
+  const r = normQ(txt);
+  if (r.length < 2) return false;
+  const completos = new Set([v.n, v.f, v.es].filter(Boolean).map(normQ));
+  const cortos = new Set([v.n, v.f, v.es].filter(Boolean).map((x) => normQ(x.replace(/\([^)]*\)/g, ""))).filter((x) => x.length >= 2));
+  if (completos.has(r) || cortos.has(r)) return true;
+  const margen = (x) => (x.length >= 9 ? 2 : x.length >= 5 ? 1 : 0);
+  return [...completos, ...cortos].some((x) => margen(x) && distancia(r, x) <= margen(x));
+}
 function nuevaPregunta() {
   const Q = Quiz;
   const base = D.vehiculos.filter((v) => !v.oc && v.br[1] != null && (Q.cat === "todas" || v.c === Q.cat || (Q.cat === "aviacion" && v.c === "helicopteros")));
@@ -579,23 +602,32 @@ function pintarDiario(cont, cabecera) {
 }
 Her.pintarQuiz = function (cont) {
   const Q = Quiz;
-  const cabecera = `<p class="nov-nota">${t("quiz.sub")}</p><div class="chips quiz-modo">${[["diario", t("quiz.diario")], ["libre", t("quiz.libre")]].map(([k, x], i) => `<button class="chip ${Q.modo === k ? "activo" : ""}" style="--i:${i}" data-quiz="modo" data-qv="${k}">${k === "diario" && estadoDiario().resp.length < DIARIO_N ? `<i class="dia-nuevo"></i>` : ""}${x}</button>`).join("")}</div>`;
+  const cabecera = `<p class="nov-nota">${t("quiz.sub")}</p><div class="chips quiz-modo">${[["diario", t("quiz.diario")], ["libre", t("quiz.libre")], ["escribir", t("quiz.escribir")]].map(([k, x], i) => `<button class="chip ${Q.modo === k ? "activo" : ""}" style="--i:${i}" data-quiz="modo" data-qv="${k}">${k === "diario" && estadoDiario().resp.length < DIARIO_N ? `<i class="dia-nuevo"></i>` : ""}${x}</button>`).join("")}</div>`;
   if (Q.modo === "diario") { pintarDiario(cont, cabecera); return; }
   if (!Q.preg) nuevaPregunta();
   const v = D.porId.get(Q.preg?.id);
   if (!v) { cont.innerHTML = ""; return; }
   const respondida = Q.resp != null;
+  const escribir = Q.modo === "escribir", acierto = escribir ? Q.resp === "ok" : Q.resp === v.id;
+  const record = escribir ? Q.recordE : Q.record;
+  const opciones = `<div class="quiz-ops">${Q.preg.ops.map((id, i) => { const x = D.porId.get(id); const cl = !respondida ? "" : id === v.id ? "correcta" : id === Q.resp ? "fallo" : "apagada"; return `<button class="quiz-op ${cl}" style="--i:${i}" data-quiz="resp" data-qv="${esc(id)}" ${respondida ? "disabled" : ""}>${Q.dif === "facil" ? bandera(x.p) : ""}${esc(x.n)}</button>`; }).join("")}</div>`;
+  const campo = !respondida
+    ? `<form class="quiz-escribir" data-quizform><input type="text" name="r" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="${t("quiz.escribe")}" placeholder="${t("quiz.escribe")}" required>
+        <button class="boton primario" type="submit">${t("quiz.comprobar")}</button><button class="boton" type="button" data-quiz="rendirse">${t("quiz.rendirse")}</button></form>`
+    : `<div class="quiz-solucion ${acierto ? "bien" : "mal"}"><b>${bandera(v.p)}${esc(v.n)}</b>${Q.escrito ? `<small>${t(acierto ? "quiz.tuya.bien" : "quiz.tuya.mal", { r: esc(Q.escrito) })}</small>` : `<small>${t("quiz.rendido")}</small>`}</div>`;
   cont.innerHTML = `${cabecera}
     <div class="chips">${chipsSel([["tierra", t("cat.tierra")], ["aviacion", t("cat.aviacion")], ["flota", t("cat.flota")], ["costera", t("cat.costera")], ["todas", t("lu.todas")]], Q.cat, 'data-quiz="cat" data-qv')}</div>
     <div class="chips compactos">${chipsSel([["facil", t("quiz.facil")], ["normal", t("quiz.normal")], ["silueta", t("quiz.silueta")]], Q.dif, 'data-quiz="dif" data-qv')}</div>
-    <div class="inv-totales quiz-tot"><div><small>${t("quiz.racha")}</small><b class="${Q.racha >= 5 ? "fuego" : ""}">${Q.racha}</b></div><div><small>${t("quiz.record")}</small><b>${Q.record}</b></div><div><small>${t("quiz.aciertos")}</small><b>${Q.aciertos}/${Q.total}</b></div></div>
-    <div class="quiz ${respondida ? (Q.resp === v.id ? "bien" : "mal") : ""}">
+    <div class="inv-totales quiz-tot"><div><small>${t("quiz.racha")}</small><b class="${Q.racha >= 5 ? "fuego" : ""}">${Q.racha}</b></div><div><small>${t("quiz.record")}</small><b>${record}</b></div><div><small>${t("quiz.aciertos")}</small><b>${Q.aciertos}/${Q.total}</b></div></div>
+    <div class="quiz ${respondida ? (acierto ? "bien" : "mal") : ""}">
       <div class="quiz-img ${Q.dif === "silueta" && !respondida ? "silueta" : ""}">${silueta(v.c)}<img src="${imgVehiculo(v.id)}" alt="" data-quizimg></div>
-      ${Q.dif === "facil" || respondida ? `<p class="quiz-pista">${bandera(v.p)}${esc(nacion(v.p))} · ${ROMANOS[v.r]} · BR ${brTxt(v.br[1])}</p>` : `<p class="quiz-pista">${t("quiz.pregunta")}</p>`}
-      <div class="quiz-ops">${Q.preg.ops.map((id, i) => { const x = D.porId.get(id); const cl = !respondida ? "" : id === v.id ? "correcta" : id === Q.resp ? "fallo" : "apagada"; return `<button class="quiz-op ${cl}" style="--i:${i}" data-quiz="resp" data-qv="${esc(id)}" ${respondida ? "disabled" : ""}>${Q.dif === "facil" ? bandera(x.p) : ""}${esc(x.n)}</button>`; }).join("")}</div>
+      ${Q.dif === "facil" || respondida ? `<p class="quiz-pista">${bandera(v.p)}${esc(nacion(v.p))} · ${ROMANOS[v.r]} · BR ${brTxt(v.br[1])}</p>` : `<p class="quiz-pista">${t(escribir ? "quiz.pregescribe" : "quiz.pregunta")}</p>`}
+      ${escribir ? campo : opciones}
       ${respondida ? `<div class="lector-acciones quiz-sig"><button class="boton primario" data-quiz="sig"><svg><use href="#i-flecha"/></svg>${t("quiz.siguiente")}</button><button class="boton" data-veh="${esc(v.id)}">${t("quiz.ficha")}</button></div>` : ""}
     </div>
-    <p class="pen-nota">${t("quiz.nota")}</p>`;
+    <p class="pen-nota">${t(escribir ? "quiz.notaescribe" : "quiz.nota")}</p>`;
+  if (escribir && !respondida && matchMedia("(pointer: fine)").matches) $(".quiz-escribir input", cont)?.focus({ preventScroll: true });
+  if (escribir && respondida) $(".quiz-sig .primario", cont)?.focus({ preventScroll: true });
   const img = $("[data-quizimg]", cont);
   if (img) img.addEventListener("error", () => { if (Quiz.resp == null && Quiz.fallos++ < 8) { nuevaPregunta(); Her.mostrar(); } }, { once: true });
 };
@@ -603,7 +635,11 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-quiz]");
   if (!b) return;
   const Q = Quiz, k = b.dataset.quiz;
-  if (k === "modo") { Q.modo = b.dataset.qv; Q.dIdx = null; }
+  if (k === "modo") {
+    if (Q.modo !== b.dataset.qv && (Q.modo === "escribir" || b.dataset.qv === "escribir")) { Q.racha = Q.aciertos = Q.total = 0; Q.preg = null; }
+    Q.modo = b.dataset.qv; Q.dIdx = null;
+  }
+  else if (k === "rendirse" && Q.resp == null) { Q.resp = "no"; Q.escrito = ""; Q.total++; Q.racha = 0; }
   else if (k === "dresp") {
     const e = estadoDiario(), i = e.resp.length;
     if (i >= DIARIO_N) return;
@@ -627,6 +663,19 @@ document.addEventListener("click", (e) => {
     else Q.racha = 0;
   } else if (k === "sig") nuevaPregunta();
   else return;
+  Her.mostrar();
+});
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("[data-quizform]");
+  if (!f) return;
+  e.preventDefault();
+  const Q = Quiz, v = D.porId.get(Q.preg?.id), txt = f.elements.r.value.trim();
+  if (!v || Q.resp != null || !txt) return;
+  Q.escrito = txt; Q.total++; Q.fallos = 0;
+  if (nombreValido(txt, v)) {
+    Q.resp = "ok"; Q.aciertos++; Q.racha++;
+    if (Q.racha > Q.recordE) { Q.recordE = Q.racha; guardar("quiz-record-escribir", Q.recordE); if (Q.racha >= 3) aviso(t("quiz.nuevorecord", { n: Q.racha }), { icono: "i-estrella", ms: 2200 }); }
+  } else { Q.resp = "mal"; Q.racha = 0; }
   Her.mostrar();
 });
 
