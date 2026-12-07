@@ -93,7 +93,7 @@ export const GUIA = {
       ["Medallas", "Las medallas del juego con su imagen, por nación, lo que hay que hacer en AB/RB/SB y una casilla para marcar las que tienes."],
       ["Reto diario", "En Adivina: 5 vehículos al día, iguales para todo el mundo (cambian a las 00:00 UTC), con racha de días y resultado para compartir con cuadritos."],
       ["Modo libre", "Adivina sin límite en fácil, normal (BR parecido) o silueta, con racha y récord."],
-      ["Modo Escribir", "Como el libre, con las mismas categorías y dificultades, pero sin opciones: escribes tú el nombre. Da igual mayúsculas, tildes, espacios y guiones, vale el nombre sin el paréntesis («T-34») y se perdona una errata. «Me rindo» enseña la respuesta. Tiene su propio récord."],
+      ["Modo Escribir", "Como el libre, con las mismas categorías y dificultades, pero sin opciones: escribes tú el nombre. Da igual mayúsculas, tildes, espacios y guiones, vale el nombre sin el paréntesis («T-34») y el modelo base («F-14» para el F-14D: en la silueta las variantes no se distinguen), y se perdona una errata (no en las cifras: «Leopard 2A5» no vale para el 2A6). «Me rindo» enseña la respuesta. Tiene su propio récord."],
     ] },
     { id: "herramientas", icono: "i-herramienta", titulo: "Herramientas", ir: "#herramientas", intro: "Calculadoras para planificar.", items: [
       ["Planificador", "Añade los vehículos a los que quieres llegar y suma el RP, los SL y las batallas que faltan por el árbol, con los requisitos de cada rango."],
@@ -202,7 +202,7 @@ export const GUIA = {
       ["Medals", "The game's medals with their image, by nation, what you need to do in AB/RB/SB and a box to tick the ones you have."],
       ["Daily challenge", "In Guess: 5 vehicles a day, the same for everyone (they change at 00:00 UTC), with a day streak and a result to share with squares."],
       ["Free mode", "Guess without limit in easy, normal (similar BR) or silhouette, with a streak and a record."],
-      ["Type it mode", "Like free mode, with the same categories and difficulties, but with no options: you type the name. Case, accents, spaces and hyphens don't matter, the name without the brackets (\"T-34\") is accepted and one typo is forgiven. \"Give up\" shows the answer. It has its own record."],
+      ["Type it mode", "Like free mode, with the same categories and difficulties, but with no options: you type the name. Case, accents, spaces and hyphens don't matter, the name without the brackets (\"T-34\") and the base model (\"F-14\" for the F-14D: variants can't be told apart in silhouette) are accepted, and one typo is forgiven (not in the numbers: \"Leopard 2A5\" is wrong for the 2A6). \"Give up\" shows the answer. It has its own record."],
     ] },
     { id: "herramientas", icono: "i-herramienta", titulo: "Tools", ir: "#herramientas", intro: "Calculators to plan ahead.", items: [
       ["Planner", "Add the vehicles you want to reach and it adds up the RP, SL and battles left through the tree, with each rank's requirements."],

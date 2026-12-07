@@ -501,7 +501,7 @@ document.addEventListener("input", (e) => {
 const Quiz = { modo: "diario", cat: "tierra", dif: "normal", racha: 0, record: leer("quiz-record", 0), recordE: leer("quiz-record-escribir", 0), aciertos: 0, total: 0, preg: null, resp: null, fallos: 0, escrito: "" };
 /* Modo «Escribir»: sin opciones, se escribe el nombre. Da igual mayúsculas, tildes, espacios, guiones y puntos;
    vale el nombre completo, el corto, el español o el nombre sin lo que va entre paréntesis («T-34» para «T-34 (1941)»),
-   y se perdona una errata (dos en nombres largos). */
+   el modelo base («F-14» para «F-14D (VF-11)») y se perdona una errata (dos en nombres largos). */
 const normQ = (x) => (x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9\u0400-\u04ff]/g, "");
 function distancia(a, b) {
   if (Math.abs(a.length - b.length) > 2) return 9;
@@ -519,8 +519,18 @@ function nombreValido(txt, v) {
   const completos = new Set([v.n, v.f, v.es].filter(Boolean).map(normQ));
   const cortos = new Set([v.n, v.f, v.es].filter(Boolean).map((x) => normQ(x.replace(/\([^)]*\)/g, ""))).filter((x) => x.length >= 2));
   if (completos.has(r) || cortos.has(r)) return true;
+  // Modelo base: «F-14» vale para «F-14D (VF-11)», «Su-27» para «Su-27SM», «Leopard 2» para «Leopard 2A6»…
+  // (las variantes muchas veces solo se distinguen por detalles que en la silueta no se ven). Si escribes una
+  // variante concreta tiene que ser la buena: «F-14A» no vale para el F-14D.
+  for (const nom of [v.n, v.f, v.es].filter(Boolean)) {
+    const x = normQ(nom.replace(/\([^)]*\)/g, ""));
+    const fam = normQ(nom.match(/^[^\d(]*\d+/)?.[0]); // hasta el primer número: «F-14», «T-34», «Leopard 2», «Bf 109»
+    if (fam.length >= 2 && /\d/.test(fam) && r.startsWith(fam) && x.startsWith(r)) return true;
+  }
   const margen = (x) => (x.length >= 9 ? 2 : x.length >= 5 ? 1 : 0);
-  return [...completos, ...cortos].some((x) => margen(x) && distancia(r, x) <= margen(x));
+  // La errata no puede estar en las cifras: «Leopard 2A5» no vale para el 2A6
+  const cifras = (x) => x.replace(/\D/g, "");
+  return [...completos, ...cortos].some((x) => margen(x) && cifras(x) === cifras(r) && distancia(r, x) <= margen(x));
 }
 function nuevaPregunta() {
   const Q = Quiz;
