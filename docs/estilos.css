@@ -130,7 +130,7 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 28px 20px 60px; min-hei
 .sub a { color: var(--acento); text-decoration: none; }
 .sub a:hover { text-decoration: underline; }
 .punto-vivo { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 var(--ok); animation: latido 2s infinite; }
-@keyframes latido { 70% { box-shadow: 0 0 0 9px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes latido { 70% { box-shadow: 0 0 0 9px transparent; } 100% { opacity: 1; transform: none; box-shadow: 0 0 0 0 transparent; } }
 
 .buscador-mini { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; min-width: 260px; border-radius: 12px; background: var(--superficie); border: 1px solid var(--borde); transition: border-color var(--rapido), box-shadow var(--medio) var(--curva), min-width var(--medio) var(--curva); }
 .buscador-mini.ancho { min-width: 320px; }
@@ -232,8 +232,8 @@ input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); opaci
 .noticia h3 { margin: 0; font-size: 16.5px; line-height: 1.3; letter-spacing: -.015em; }
 .noticia p { margin: 0; color: var(--texto-2); font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .noticia .meta { margin-top: auto; padding-top: 6px; }
-.noticia.recien { animation: recien 1.6s var(--curva) both; }
-@keyframes recien { 0% { opacity: 0; transform: translateY(-20px) scale(.96); box-shadow: 0 0 0 0 var(--acento); } 40% { opacity: 1; transform: none; box-shadow: 0 0 0 3px var(--acento); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.noticia.recien, .destacada.recien { opacity: 1; transform: none; animation: recien 1.6s var(--curva) both; }
+@keyframes recien { 0% { opacity: 0; transform: translateY(-20px) scale(.96); box-shadow: 0 0 0 0 var(--acento); } 40% { opacity: 1; transform: none; box-shadow: 0 0 0 3px var(--acento); } 100% { opacity: 1; transform: none; box-shadow: 0 0 0 0 transparent; } }
 
 /* ----------------------------------------------------------- Lector de artículos */
 .lector-cab { position: relative; margin: -28px -28px 24px; aspect-ratio: 21 / 8; overflow: hidden; background: var(--superficie-2); border-radius: 18px 18px 0 0; }
