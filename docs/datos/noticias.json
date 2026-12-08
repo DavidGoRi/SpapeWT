@@ -1,7 +1,37 @@
 {
- "actualizado": "2026-12-08T05:04:18Z",
+ "actualizado": "2026-12-08T13:10:34Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10371,
+   "titulo": "Pre-orders: MiG-29M2 and F-4F Phantom II KWS LV WTD61",
+   "resumen": "Today we’re opening pre-orders for the export-version MiG-29M2 of the Egyptian Air Force and the F-4F Phantom II KWS LV of the Luftwaffe’s WTD 61 test unit!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_mig_29m2_egypt_feba7ce2ab4c3932af90c9b6592f0db6_519x293_da996843c95db640978ba0fc2d5f0b6b.jpg",
+   "fecha": "2026-12-08",
+   "fecha_texto": "8 December 2026",
+   "url": "https://warthunder.com/en/news/10371-development-pre-orders-mig-29m2-and-f-4f-phantom-ii-kws-lv-wtd61-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 1,
+   "primera_vez": "2026-12-08T13:10Z",
+   "titulo_es": "Pedidos anticipados: MiG-29M2 y F-4F Phantom II KWS LV WTD61",
+   "resumen_es": "¡Hoy abrimos pedidos anticipados para la versión de exportación MiG-29M2 de la Fuerza Aérea Egipcia y el F-4F Phantom II KWS LV de la unidad de prueba WTD 61 de la Luftwaffe!"
+  },
+  {
+   "id": 10369,
+   "titulo": "C1 Ariete Hitfact Mk.2: The Condottiero",
+   "resumen": "This is the C1 Ariete Hitfact Mk.2, an experimental tank developed by Leonardo, featuring the Hitfact Mk.2 combat module on the chassis of the C1 Ariete tank!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/Ariete_5_anons_55e552c61b0370bb0b3f6a2cb85c79b1_519x293_0fe91e05c2df4659e88129d3838e17c4.jpg",
+   "fecha": "2026-12-08",
+   "fecha_texto": "8 December 2026",
+   "url": "https://warthunder.com/en/news/10369-development-c1-ariete-hitfact-mk2-the-condottiero-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 2,
+   "primera_vez": "2026-12-08T13:10Z",
+   "titulo_es": "C1 Ariete Hitfact Mk.2: El Condottiero",
+   "resumen_es": "¡Este es el C1 Ariete Hitfact Mk.2, un tanque experimental desarrollado por Leonardo, que presenta el módulo de combate Hitfact Mk.2 en el chasis del tanque C1 Ariete!"
+  },
   {
    "id": 10367,
    "titulo": "Su-35S: The Threshold of Generations",
@@ -1051,36 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡El J35A regresa con un descuento para el primer vuelo del Dragon!",
    "resumen_es": "El 25 de octubre de 1955, el Draken (Dragón) sueco surcó los cielos por primera vez. Este caza supersónico presentaba un diseño único de doble ala delta. Podría alcanzar con confianza velocidades de Mach 2, despegar desde pistas cortas y operar eficazmente en todas las condiciones climáticas. ¡No es de extrañar que permaneciera en servicio hasta 2005!"
-  },
-  {
-   "id": 10277,
-   "titulo": "In-Game Discounts for War Thunder’s 14th Birthday!",
-   "resumen": "War Thunder’s 14th anniversary is just around the corner! Get ready to celebrate with discounts on vehicles, modifications, and useful consumables, and don’t forget to extend your Premium Account time at a great price.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_wt_13_years_44200ea0dbb924b93b790081a17070f4_519x293_1b191feccc38028a9dc6edc11ec7f785.jpg",
-   "fecha": "2026-10-23",
-   "fecha_texto": "23 October 2026",
-   "url": "https://warthunder.com/en/news/10277-shop-in-game-discounts-for-war-thunders-14th-birthday-en",
-   "etiqueta": "Shop",
-   "fijada": false,
-   "comentarios": 0,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡Descuentos en el juego por el 14º cumpleaños de War Thunder!",
-   "resumen_es": "¡El 14º aniversario de War Thunder está a la vuelta de la esquina! Prepárate para celebrar con descuentos en vehículos, modificaciones y consumibles útiles, y no olvides extender el tiempo de tu Cuenta Premium a un excelente precio."
-  },
-  {
-   "id": 10275,
-   "titulo": "Watch the 2026 Grand Finals and Earn Tricolor Smoke & More Twitch Drops!",
-   "resumen": "2026 has been a year of fierce competition and unforgettable moments! The War Thunder Championship Series has continued to evolve and so have its teams. Over months of intense battles across air, ground, and combined arms formats, competitors have put their skill, teamwork, and versatility to the test.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_thumbnailsGF_notext_3500f6165627489b279e37a27a906e9a_519x293_05a4391c4fd00e2ee290a8f8527927da.jpg",
-   "fecha": "2026-10-22",
-   "fecha_texto": "22 October 2026",
-   "url": "https://warthunder.com/en/news/10275-esports-watch-the-2026-grand-finals-and-earn-tricolor-smoke-more-twitch-drops-en",
-   "etiqueta": "Esports",
-   "fijada": false,
-   "comentarios": 67,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡Mira la Gran Final de 2026 y gana humo tricolor y más premios Twitch!",
-   "resumen_es": "¡2026 ha sido un año de competencia feroz y momentos inolvidables! La serie de campeonatos War Thunder ha seguido evolucionando y sus equipos también. Durante meses de intensas batallas en formatos aéreo, terrestre y de armas combinadas, los competidores han puesto a prueba su habilidad, trabajo en equipo y versatilidad."
   }
  ]
 }

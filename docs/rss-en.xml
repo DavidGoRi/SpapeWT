@@ -6,8 +6,28 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Mon, 07 Dec 2026 16:06:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 13:10:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>Pre-orders: MiG-29M2 and F-4F Phantom II KWS LV WTD61</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10371</link>
+    <guid isPermaLink="false">spapewt-10371</guid>
+    <pubDate>Tue, 08 Dec 2026 13:10:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Today we’re opening pre-orders for the export-version MiG-29M2 of the Egyptian Air Force and the F-4F Phantom II KWS LV of the Luftwaffe’s WTD 61 test unit!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_mig_29m2_egypt_feba7ce2ab4c3932af90c9b6592f0db6_519x293_da996843c95db640978ba0fc2d5f0b6b.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10371-development-pre-orders-mig-29m2-and-f-4f-phantom-ii-kws-lv-wtd61-en">War Thunder</source>
+  </item>
+  <item>
+    <title>C1 Ariete Hitfact Mk.2: The Condottiero</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10369</link>
+    <guid isPermaLink="false">spapewt-10369</guid>
+    <pubDate>Tue, 08 Dec 2026 13:10:00 +0000</pubDate>
+    <category>Development</category>
+    <description>This is the C1 Ariete Hitfact Mk.2, an experimental tank developed by Leonardo, featuring the Hitfact Mk.2 combat module on the chassis of the C1 Ariete tank!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/Ariete_5_anons_55e552c61b0370bb0b3f6a2cb85c79b1_519x293_0fe91e05c2df4659e88129d3838e17c4.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10369-development-c1-ariete-hitfact-mk2-the-condottiero-en">War Thunder</source>
+  </item>
   <item>
     <title>Su-35S: The Threshold of Generations</title>
     <link>https://davidgori.github.io/SpapeWT/#noticia/10367</link>
@@ -387,26 +407,6 @@
     <description>Hi everyone! Today we’re covering Germany’s huge battleship project. H-39 will be the new top rank ship in the German Bluewater fleet in the upcoming Eagle’s Shadow major update!</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_battleship_pr_h39_241bcb044724d0914b663361d59e47b7_519x293_daba84665b519f2ccb3b78a5da9d0dd6.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10320-development-h-39-the-ephemeral-giant-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Enhancements to Munition Guidance</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10319</link>
-    <guid isPermaLink="false">spapewt-10319</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Development</category>
-    <description>Hey everyone! In addition to refinements in the modeling of directional infrared countermeasures (DIRCM), improvements to the CCRP interface, and the introduction of cluster bombs, the Eagle’s Shadow update will bring several further enhancements to aircraft. Let’s take a look!</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/hornets_sting_Anons_d015680e75fd8d4c4d01980f2c85a75b_519x293_d504cb47ee0386a04e2253adb2436b83.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10319-development-enhancements-to-munition-guidance-en">War Thunder</source>
-  </item>
-  <item>
-    <title>The Great War Returns With New Obtainable Aircraft to Mark November 11th!</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10318</link>
-    <guid isPermaLink="false">spapewt-10318</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Event</category>
-    <description>“The situation is getting worse by the day. In the morning we were under heavy bombardment, and in the evening we got bitten by large rats in the trenches. We were ordered to go over top into no man’s land, where many of my friends were gunned down. I couldn’t believe my eyes. I have heard we lost 50 men in a mere few minutes. We are sacrificing so many for just a few feet of land, if that. The war has been raging for 4 years now, and today I saw the latest armored behemoth modifications roll forward and planes fly over and thought to myself: surely the end is in sight — I feel I am close to coming home to you now.” – letter from an Unknown Soldier, KIA, 1918.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_the_great_war_logo_5b8115a9bb19d9b61e118f5b5b97f537_519x293_5e69b8ab51888da834d513d417e75735.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10318-event-the-great-war-returns-with-new-obtainable-aircraft-to-mark-november-11th-en">War Thunder</source>
   </item>
 </channel>
 </rss>
