@@ -34,7 +34,7 @@ export const GUIA = {
     ] },
     { id: "ficha", icono: "i-tanque", titulo: "Ficha de un vehículo", ir: "#vehiculos", intro: "Se abre al tocar cualquier vehículo. Arriba van los BR y los botones; debajo, los datos y las secciones plegadas.", items: [
       ["Botones", "Ver en la wiki, añadir a favoritos, «Lo tengo» (lo añade a tu garaje), comparar, compartir (con vista previa) e imagen para redes."],
-      ["Mercado y tienda", "En los prémium y los vehículos del mercado: el precio más bajo en trade.gaijin.net, la mediana del mes, si está bien de precio, cuánto ha cambiado desde el escaneo anterior, los packs de la tienda que lo traen y dónde sale más barato. «Vigilar precio» te avisa si baja."],
+      ["Mercado y tienda", "En los prémium y los vehículos del mercado: el precio más bajo en trade.gaijin.net, la mediana del mes, si está bien de precio, cuánto ha cambiado desde el escaneo anterior, una gráfica con su evolución (se completa con cada escaneo), los packs de la tienda que lo traen y dónde sale más barato. «Vigilar precio» te avisa si baja."],
       ["Datos", "Precio, investigación, reparación, multiplicadores, tripulación, blindaje, velocidad, motor, potencia por tonelada, giro de torreta, ángulos del cañón y datos de vuelo o de navegación."],
       ["Guía rápida y puesto a su BR", "Puntos fuertes y débiles y una puntuación de 0 a 100 que compara sus datos técnicos con vehículos de su tipo y BR parecido. No es una tasa de victorias ni tiene en cuenta la habilidad."],
       ["Contra quién juegas", "El rango de BR del emparejamiento (±1.0), los rivales por nación y los que te perforan de frente o que tú perforas."],
@@ -145,7 +145,7 @@ export const GUIA = {
     ] },
     { id: "ficha", icono: "i-tanque", titulo: "Vehicle page", ir: "#vehiculos", intro: "Opens when you tap any vehicle. BRs and buttons at the top; data and folded sections below.", items: [
       ["Buttons", "Open the wiki, add to favourites, «I own it» (adds it to your garage), compare, share (with a preview) and an image for social media."],
-      ["Market and store", "On premiums and market vehicles: the lowest price on trade.gaijin.net, last month's median, whether it is a good price, how much it changed since the previous scan, the store packs that include it and where it is cheaper. «Watch price» warns you when it drops."],
+      ["Market and store", "On premiums and market vehicles: the lowest price on trade.gaijin.net, last month's median, whether it is a good price, how much it changed since the previous scan, a chart of how it evolves (it fills in with every scan), the store packs that include it and where it is cheaper. «Watch price» warns you when it drops."],
       ["Data", "Price, research, repair, multipliers, crew, armour, speed, engine, power-to-weight, turret traverse, gun angles and flight or naval data."],
       ["Quick guide and rank at its BR", "Strengths and weaknesses and a 0–100 score that compares its technical data with vehicles of the same type and a similar BR. It is not a win rate and ignores skill."],
       ["Who you fight", "The matchmaking BR range (±1.0), enemies by nation and the ones that pen you from the front or that you pen."],

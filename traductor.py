@@ -28,14 +28,41 @@ NO_PROTEGER = {
     "Silver", "Combat", "Escort", "Attack", "Fighter", "Bomber", "Cruiser", "Destroyer", "Armored", "Armoured",
     "Tank", "Tanks", "Version", "Mark", "Ground", "Naval", "Navy", "Force", "Forces", "Army", "Coast", "Guard",
     "Standard", "Improved", "Experimental", "Modified", "Upgraded", "Captured", "Victory", "Defender",
+    # Palabras corrientes que salían sin traducir porque algún vehículo las lleva («USS Newport News», «HMS Southampton»...)
+    "News", "Regiment", "City", "South", "Corps", "International", "Desert", "Revenge", "Witch", "Click",
 }
+NACIONALIDADES = {  # gentilicio en inglés -> masculino y femenino en español
+    "Russian": ("ruso", "rusa"), "Soviet": ("soviético", "soviética"), "German": ("alemán", "alemana"),
+    "American": ("estadounidense", "estadounidense"), "British": ("británico", "británica"),
+    "Japanese": ("japonés", "japonesa"), "Chinese": ("chino", "china"), "Italian": ("italiano", "italiana"),
+    "French": ("francés", "francesa"), "Swedish": ("sueco", "sueca"), "Israeli": ("israelí", "israelí"),
+    "Finnish": ("finlandés", "finlandesa"), "Hungarian": ("húngaro", "húngara"), "Dutch": ("neerlandés", "neerlandesa"),
+}
+_NAC = "|".join(NACIONALIDADES)
 GLOSARIO_ES = [  # correcciones después de traducir al español
     (r"\balineaci[oó]n(es)?\b", lambda m: "lineup" + ("s" if m.group(1) else "")),
     (r"\bLeopardo\b", "Leopard"), (r"\bTigre II\b", "Tiger II"), (r"\bPantera\b", "Panther"),
     (r"\bGran Actualización\b", "gran actualización"),
     (r"\bÁguilas de Oro\b", "Águilas de oro"),
     (r"\bvehículos premium\b", "vehículos premium"),
+    # Lo que el traductor deja en inglés o traduce mal (revisado en todos los artículos traducidos)
+    (r"\bALMACENAR\b", "TIENDA"),  # el botón «STORE» de los packs
+    (r"\bGolden Eagles\b", "Águilas de oro"),
+    (r"\b(Ground|Air|Naval|Arcade|Realistic|Simulator) Battles\b", lambda m: "batallas " + {
+        "Ground": "terrestres", "Air": "aéreas", "Naval": "navales", "Arcade": "arcade",
+        "Realistic": "realistas", "Simulator": "simuladas"}[m.group(1)]),
+    # «el nuevo Russian Premium MiG-29M2» -> «el nuevo premium ruso MiG-29M2»
+    (rf"\b({_NAC}) [Pp]remium\b", lambda m: "premium " + NACIONALIDADES[m.group(1)][0]),
 ]
+
+
+def corregir_es(texto):
+    """Aplica solo las correcciones del glosario (para arreglar traducciones ya guardadas)."""
+    if not texto:
+        return texto
+    for pat, rep in GLOSARIO_ES:
+        texto = re.sub(pat, rep, texto)
+    return texto
 GLOSARIO_EN = [
     (r"\bAlignment\b", "Lineup"), (r"\balignment\b", "lineup"),
 ]

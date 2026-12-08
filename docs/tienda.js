@@ -211,6 +211,46 @@ export function instalar(G) {
       [`${c.dif > 0 ? "+" : ""}${c.dif} %`, t(gana[0]), gana[1]]]);
   }
   /* Bloque «Mercado y tienda» de la ficha del vehículo */
+  /* Evolución del precio: el más bajo a la venta en cada escaneo (línea), la franja de ventas del último
+     mes (mín.–máx.) y su mediana. Con pocos escaneos tiene pocos puntos: se completa con cada uno. */
+  function graficaPrecio(x) {
+    const pts = x.h.filter((r) => r[1] > 0).map((r) => ({ f: r[0], p: r[1], t: Date.parse(r[0]) }));
+    if (!pts.length) return "";
+    const estrecho = matchMedia("(max-width: 600px)").matches; // en el móvil, un lienzo más estrecho para que el texto no se encoja
+    const W = estrecho ? 340 : 600, H = estrecho ? 190 : 170, I = estrecho ? 46 : 54, D = 14, A = 24, B = 30; // ancho, alto y márgenes (izq., der., arriba, abajo)
+    const vals = [...pts.map((q) => q.p), x.m?.min, x.m?.max, x.m?.med].filter((n) => n > 0);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = Math.max((hi - lo) * 0.18, hi * 0.04, 0.5);
+    lo = Math.max(0, lo - pad); hi += pad;
+    const t0 = pts[0].t, t1 = pts[pts.length - 1].t;
+    const X = (q) => (t1 > t0 ? I + ((q.t - t0) / (t1 - t0)) * (W - I - D) : (I + W - D) / 2);
+    const Y = (p) => A + (1 - (p - lo) / (hi - lo)) * (H - A - B);
+    const r1 = (n) => Math.round(n * 10) / 10;
+    let s = `<svg class="tnd-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("tnd.g.titulo"))}">`;
+    for (const k of [0, 0.5, 1]) { // tres líneas guía con su precio
+      const y = r1(Y(lo + (hi - lo) * k));
+      s += `<line class="guia" x1="${I}" x2="${W - D}" y1="${y}" y2="${y}"/><text class="eje" x="${I - 8}" y="${y + 4}" text-anchor="end">${gjn(lo + (hi - lo) * k, true)}</text>`;
+    }
+    if (x.m?.min > 0 && x.m?.max > 0) s += `<rect class="franja" x="${I}" width="${W - I - D}" y="${r1(Y(x.m.max))}" height="${r1(Math.max(2, Y(x.m.min) - Y(x.m.max)))}" rx="4"/>`;
+    if (x.m?.med > 0) s += `<line class="mediana" x1="${I}" x2="${W - D}" y1="${r1(Y(x.m.med))}" y2="${r1(Y(x.m.med))}"/>`;
+    if (pts.length > 1) {
+      const d = pts.map((q, i) => `${i ? "L" : "M"}${r1(X(q))},${r1(Y(q.p))}`).join("");
+      s += `<path class="linea" pathLength="1" d="${d}"/>`;
+    }
+    pts.forEach((q, i) => {
+      const cx = r1(X(q)), cy = r1(Y(q.p)), ancla = pts.length > 1 && i === 0 ? "start" : pts.length > 1 && i === pts.length - 1 ? "end" : "middle";
+      s += `<circle class="punto" style="--i:${i}" cx="${cx}" cy="${cy}" r="5"><title>${esc(`${fechaCorta(q.f)}: ${gjn(q.p)}`)}</title></circle>`
+        + `<text class="valor" style="--i:${i}" x="${cx}" y="${r1(cy - 11)}" text-anchor="${ancla}">${gjn(q.p, true)}</text>`
+        + `<text class="eje" x="${cx}" y="${H - 9}" text-anchor="${ancla}">${esc(fechaCorta(q.f))}</text>`;
+    });
+    s += "</svg>";
+    return `<figure class="tnd-grafica">${s}<figcaption>
+      <span><i class="l-linea"></i>${t("tnd.g.desde")}</span>
+      ${x.m?.min > 0 ? `<span><i class="l-franja"></i>${t("tnd.g.franja", { min: gjn(x.m.min), max: gjn(x.m.max) })}</span>` : ""}
+      ${x.m?.med > 0 ? `<span><i class="l-mediana"></i>${t("tnd.g.mediana", { m: gjn(x.m.med) })}</span>` : ""}
+      ${pts.length < 3 ? `<span class="tnd-g-pocos">${t("tnd.g.pocos", { n: pts.length })}</span>` : ""}
+    </figcaption></figure>`;
+  }
   async function fichaPrecio(v, cont) {
     const [{ tienda: T }, P] = await Promise.all([cargar(), cargarPrecios()]);
     if (!cont.isConnected) return false;
@@ -229,6 +269,7 @@ export function instalar(G) {
           <div style="--i:2"><b class="${cls}">${t(`tnd.vd.${x.vd || "pocos"}`)}</b><small>${t("tnd.f.vd")}</small></div>
           <div style="--i:3"><b class="${cam == null ? "" : cam < 0 ? "gana" : cam > 0 ? "pierde" : ""}">${cam == null ? "—" : `${cam < 0 ? "▼" : cam > 0 ? "▲" : ""} ${Math.abs(cam)} %`}</b><small>${ant ? t("tnd.f.desde", { f: fechaCorta(ant[0]) }) : t("tnd.f.unescaneo")}</small></div>
         </div>
+        ${graficaPrecio(x)}
         <p class="pen-nota">${t("tnd.f.nota", { f: fechaCorta(ult[0]), min: gjn(x.m?.min), max: gjn(x.m?.max) })}</p>
         <div class="lector-acciones"><button class="boton ${vig ? "on" : ""}" data-pvig="${esc(v.id)}"><svg><use href="#i-campana"/></svg><span>${t(vig ? "tnd.f.vigilando" : "tnd.f.vigilar")}</span></button>
           <a class="boton" href="https://trade.gaijin.net/market/1067/${encodeURIComponent(x.hn)}" target="_blank" rel="noopener"><svg><use href="#i-externo"/></svg>${t("tnd.f.vermercado")}</a></div>`;

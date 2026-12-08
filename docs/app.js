@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261208f";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261208f";
+import * as SIM from "./simulador.js?v=20261208h";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261208h";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -379,7 +379,7 @@ function pintarNoticias(recientes = new Set()) {
   }
   const nueva = primera.id > News.vistoHasta && News.vistoHasta > 0;
   dest.innerHTML = `<article class="destacada revela ${recientes.has(primera.id) ? "recien" : ""}" data-id="${primera.id}" tabindex="0">
-    <div class="destacada-img">${primera.imagen ? `<img src="${esc(imagenGrande(primera.imagen))}" data-alt="${esc(primera.imagen)}" alt="">` : ""}</div>
+    <div class="destacada-img">${primera.imagen ? `<img src="${esc(imagenGrande(primera.imagen))}" data-alt="${esc(primera.imagen)}" alt="" fetchpriority="high" decoding="async">` : ""}</div>
     <div class="destacada-texto">
       <div class="meta"><span class="etiqueta" data-e="${esc(primera.etiqueta)}">${esc(etiqueta(primera.etiqueta))}</span>${primera.directo ? `<span class="nuevo">${t("not.recien")}</span>` : nueva ? `<span class="nuevo">${t("not.nuevo")}</span>` : ""}<span>${esc(diaRelativo(primera.fecha))}</span></div>
       <h2>${esc(tituloN(primera))}</h2>
@@ -480,7 +480,9 @@ document.addEventListener("click", (e) => {
 
 async function cargarNoticias(inicial) {
   let datos;
-  try { datos = await cargarJSON("datos/noticias.json"); } catch (e) {
+  // La primera vez, las noticias que index.html ya empezó a pedir (se ahorra esperar a que cargue app.js)
+  const pre = inicial && window.__pNoticias; window.__pNoticias = null;
+  try { datos = await (pre ? pre.catch(() => cargarJSON("datos/noticias.json")) : cargarJSON("datos/noticias.json")); } catch (e) {
     if (inicial) $("#noticias-hora").textContent = t("not.error");
     return;
   }
@@ -551,11 +553,19 @@ function unirDirecto(lista) {
 }
 // Título y resumen en español con el mismo traductor gratuito que usa GitHub (solo las que faltan)
 const trDirecto = new Map();
+// Las mismas correcciones que GLOSARIO_ES de traductor.py (lo que el traductor deja en inglés o traduce mal)
+const NAC_ES = { Russian: "ruso", Soviet: "soviético", German: "alemán", American: "estadounidense", British: "británico", Japanese: "japonés", Chinese: "chino", Italian: "italiano", French: "francés", Swedish: "sueco", Israeli: "israelí", Finnish: "finlandés", Hungarian: "húngaro", Dutch: "neerlandés" };
+const MODO_ES = { Ground: "terrestres", Air: "aéreas", Naval: "navales", Arcade: "arcade", Realistic: "realistas", Simulator: "simuladas" };
+const corregirEs = (s) => s
+  .replace(/\balineaci[oó]n(es)?\b/g, (_, p) => "lineup" + (p ? "s" : "")).replace(/\bLeopardo\b/g, "Leopard").replace(/\bPantera\b/g, "Panther")
+  .replace(/\bÁguilas de Oro\b|\bGolden Eagles\b/g, "Águilas de oro").replace(/\bALMACENAR\b/g, "TIENDA")
+  .replace(/\b(Ground|Air|Naval|Arcade|Realistic|Simulator) Battles\b/g, (_, m) => `batallas ${MODO_ES[m]}`)
+  .replace(new RegExp(`\\b(${Object.keys(NAC_ES).join("|")}) [Pp]remium\\b`, "g"), (_, m) => `premium ${NAC_ES[m]}`);
 async function traducirDirecto(lista) {
   const tr = async (txt) => {
     if (!txt) return "";
     const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=es&dt=t&q=${encodeURIComponent(txt)}`);
-    return r.ok ? (await r.json())[0].map((x) => x[0]).join("") : "";
+    return r.ok ? corregirEs((await r.json())[0].map((x) => x[0]).join("")) : "";
   };
   for (const n of lista) {
     try {
@@ -4147,8 +4157,8 @@ const cargarPrecios = () => (promPrecios ||= cargarJSON("datos/mercado_precios.j
   }
   return P;
 }));
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261208f").then((m) => m.instalar({ D, ROMANOS, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261208f").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261208h").then((m) => m.instalar({ D, ROMANOS, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261208h").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -4156,7 +4166,7 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261208f")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261208h")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }
