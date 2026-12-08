@@ -650,7 +650,7 @@ html.cambiando-idioma main, html.cambiando-idioma .nav { animation: cambio-idiom
 .lineup-cab .lineup-br { display: none; }
 
 /* ===================== Móvil: barra superior, categorías y lista de vehículos ===================== */
-#veh-categorias { overflow-x: auto; scrollbar-width: none; }
+#veh-categorias { overflow-x: auto; scrollbar-width: none; min-height: 48px; } /* hueco reservado: las categorías llegan con la lista */
 #veh-categorias::-webkit-scrollbar { display: none; }
 @media (max-width: 640px) {
   .barra { gap: 6px; padding: 0 10px; }
@@ -668,6 +668,7 @@ html.cambiando-idioma main, html.cambiando-idioma .nav { animation: cambio-idiom
 
   /* Categorías: se desplazan de lado en vez de salirse */
   #veh-categorias, #lu-modos { display: flex; width: auto; margin-inline: -14px; border-radius: 0; border-left: 0; border-right: 0; padding-inline: 10px; }
+  #veh-categorias { min-height: 46px; }
   #veh-categorias button, #lu-modos button { padding: 8px 12px; font-size: 13px; }
 
   /* Barra de resultados más compacta */
