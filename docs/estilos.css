@@ -211,6 +211,8 @@ input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); opaci
 .meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--texto-3); font-weight: 500; }
 .meta svg { width: 14px; height: 14px; }
 .meta span { display: inline-flex; align-items: center; gap: 4px; }
+.meta .bandera { display: inline-block; }
+.meta .bandera svg { width: 100%; height: 100%; }
 .etiqueta { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--superficie-3); color: var(--texto-2); }
 .etiqueta[data-e="Development"] { background: rgba(90, 169, 255, .15); color: var(--info); }
 .etiqueta[data-e="Event"] { background: rgba(180, 140, 255, .15); color: var(--evento); }
