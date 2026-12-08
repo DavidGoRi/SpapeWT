@@ -4,10 +4,12 @@ Revisión automática de la web en un navegador de verdad (Chromium con Playwrig
 Abre docs/ con un servidor local en tamaño móvil y de escritorio y comprueba:
   - que no haya errores de JavaScript en ninguna vista ni en las pestañas de Herramientas;
   - que nada se salga de la pantalla, se corte o se solape (auditoria.js);
+  - la accesibilidad (axe-core, normas WCAG 2.1 A y AA) en tema oscuro y claro: contraste, nombres de
+    botones y enlaces, pestañas, teclado...;
   - que las estadísticas funcionen con partidas de prueba (datos inventados que solo
     existen dentro del navegador de la prueba, nunca se publican).
 
-Uso:  pip install playwright && python -m playwright install chromium
+Uso:  pip install playwright axe-playwright-python && python -m playwright install chromium
       python revisar_web.py            (sale con código 1 si encuentra problemas)
 """
 import functools
@@ -102,6 +104,40 @@ def revisar(pw, nombre, tam, auditoria, partidas):
     return problemas
 
 
+# Vistas que se pasan por axe-core (en escritorio, con los dos temas)
+VISTAS_AXE = ["noticias", "proximos", "vehiculos", "armamento", "tienda", "lineups", "simulador", "mapas", "mio", "herramientas", "guia", "vehiculo/uk_fv107_scimitar_mk2"]
+NORMAS_AXE = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]
+
+
+def revisar_accesibilidad(pw):
+    try:
+        from axe_playwright_python.sync_playwright import Axe
+    except ImportError:
+        print("  (sin axe-playwright-python: no se revisa la accesibilidad)")
+        return []
+    axe = Axe()
+    problemas = []
+    nav = pw.chromium.launch()
+    for tema, guardado in (("dark", "oscuro"), ("light", "claro")):
+        pg = nav.new_page(viewport={"width": 1366, "height": 900}, locale="es-ES", color_scheme=tema, reduced_motion="reduce")
+        pg.add_init_script(f"localStorage.setItem('wtr-tema', '{guardado}')")
+        pg.goto(f"http://127.0.0.1:{PUERTO}/#noticias")
+        pg.wait_for_timeout(2500)
+        for vista in VISTAS_AXE:
+            pg.evaluate(f"location.hash = '#{vista}'")
+            pg.wait_for_timeout(2500)
+            r = axe.run(pg, options={"runOnly": {"type": "tag", "values": NORMAS_AXE}})
+            for x in r.response["violations"]:
+                donde = ", ".join((n["target"][0] if n["target"] else "?") for n in x["nodes"][:3])
+                problemas.append(f"[accesibilidad · {guardado}] {vista}: {x['id']} ({x['impact']}) {x['help']} — {len(x['nodes'])} elementos: {donde}")
+            if vista.startswith("vehiculo/"):
+                pg.keyboard.press("Escape")
+                pg.wait_for_timeout(300)
+        pg.close()
+    nav.close()
+    return problemas
+
+
 def main():
     with open(os.path.join(RAIZ, "auditoria.js"), encoding="utf-8") as f:
         auditoria = f.read().strip().rstrip(";")
@@ -112,8 +148,10 @@ def main():
         for nombre, tam in TAMANOS.items():
             print(f"Revisando en {nombre} ({tam['width']}×{tam['height']})…", flush=True)
             problemas += revisar(pw, nombre, tam, auditoria, partidas)
+        print("Revisando la accesibilidad (axe-core)…", flush=True)
+        problemas += revisar_accesibilidad(pw)
     srv.shutdown()
-    resumen = "## Revisión de la web\n\n" + ("Sin problemas en móvil ni en escritorio. ✅\n" if not problemas else
+    resumen = "## Revisión de la web\n\n" + ("Sin problemas en móvil ni en escritorio, ni de accesibilidad. ✅\n" if not problemas else
                                              f"{len(problemas)} problemas:\n\n" + "\n".join(f"- {p}" for p in problemas) + "\n")
     print(resumen)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

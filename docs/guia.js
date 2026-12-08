@@ -7,7 +7,7 @@ export const GUIA = {
       ["Secciones plegadas", "Las páginas largas enseñan primero el resumen y el detalle va plegado: toca el título de una sección para abrirla o cerrarla. La web recuerda lo que dejaste abierto."],
       ["Buscador", "La lupa de arriba (o Ctrl + K en el ordenador) busca vehículos, noticias, munición y armas, lineups, eventos y apartados de la web. Toda la web se puede usar con el teclado (Tab, Intro y Esc) y con lectores de pantalla."],
       ["Idioma y tema", "El botón ES/EN cambia el idioma y el del sol/luna cambia entre tema oscuro y claro. Por defecto sigue el tema de tu dispositivo."],
-      ["Instalar la app y avisos", "En Noticias, «Instalar app» la añade al móvil o al PC (funciona sin conexión con los últimos datos) y «Avisarme» manda una notificación cuando sale una noticia o se anuncia un vehículo."],
+      ["Instalar la app y avisos", "En Noticias, «Instalar app» la añade al móvil o al PC (funciona sin conexión: guarda los últimos datos, las fichas que abres y, con buena conexión, las fotos y fichas de tus favoritos; abajo sale «Sin conexión» con la hora de los datos) y «Avisarme» manda una notificación cuando sale una noticia o se anuncia un vehículo."],
       ["Tus datos", "Favoritos, garaje, estadísticas, notas y ajustes se guardan solo en este navegador; no se suben a ningún sitio. Para pasarlos a otro dispositivo o hacer una copia, usa Herramientas › Mis datos."],
     ] },
     { id: "noticias", icono: "i-noticias", titulo: "Noticias", ir: "#noticias", intro: "Las noticias oficiales de warthunder.com, traducidas al español automáticamente.", items: [
@@ -118,7 +118,7 @@ export const GUIA = {
       ["Folded sections", "Long pages show the summary first and fold the details: tap a section title to open or close it. The site remembers what you left open."],
       ["Search", "The magnifier at the top (or Ctrl + K on a computer) finds vehicles, news, ammo and weapons, lineups, events and parts of the site. The whole site works with the keyboard (Tab, Enter and Esc) and with screen readers."],
       ["Language and theme", "The ES/EN button changes the language and the sun/moon button switches between dark and light. By default it follows your device."],
-      ["Install the app and alerts", "In News, «Install app» adds it to your phone or PC (it works offline with the latest data) and «Notify me» sends a notification when news comes out or a vehicle is announced."],
+      ["Install the app and alerts", "In News, «Install app» adds it to your phone or PC (it works offline: it keeps the latest data, the vehicle pages you open and, on a good connection, the photos and pages of your favourites; «Offline» shows at the bottom with the time of the data) and «Notify me» sends a notification when news comes out or a vehicle is announced."],
       ["Your data", "Favourites, garage, stats, notes and settings are only kept in this browser; nothing is uploaded. To move them to another device or back them up, use Tools › My data."],
     ] },
     { id: "noticias", icono: "i-noticias", titulo: "News", ir: "#noticias", intro: "The official news from warthunder.com.", items: [

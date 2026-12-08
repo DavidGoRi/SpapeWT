@@ -1,7 +1,7 @@
 name: Revisar la web
 
 # Abre la web en un navegador de verdad (móvil y escritorio) cada vez que cambia el código
-# y avisa si hay errores de JavaScript o algo se sale, se corta o se solapa.
+# y avisa si hay errores de JavaScript, algo se sale, se corta o se solapa, o falla la accesibilidad (axe-core).
 on:
   push:
     branches: [main]
@@ -18,7 +18,7 @@ permissions:
 jobs:
   revisar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -26,9 +26,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Instalar Playwright y Chromium
+      - name: Instalar Playwright, axe-core y Chromium
         run: |
-          pip install playwright
+          pip install playwright axe-playwright-python==0.1.9
           python -m playwright install --with-deps chromium
 
       - name: Revisar en móvil y escritorio

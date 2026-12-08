@@ -2080,3 +2080,18 @@ body:has(#modal[open]) #kofi-float { display: none !important; }
 @keyframes tnd-aparece { from { opacity: 0; } }
 @media (max-width: 600px) { .tnd-graf .eje { font-size: 12px; } .tnd-graf .valor { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .tnd-graf * { animation: none !important; stroke-dashoffset: 0 !important; } }
+
+/* Pastilla «Sin conexión» (abajo; en el móvil, a la izquierda; Ko-fi va a la derecha) */
+body.con-bandeja #sin-red { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+#sin-red { position: fixed; inset: auto; margin: 0; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 24px); padding: 8px 14px; border-radius: 999px; background: var(--superficie-2); color: var(--texto); border: 1px solid var(--borde-2); box-shadow: 0 8px 24px rgba(0, 0, 0, .35); font-size: .85rem; font-weight: 600; white-space: nowrap; pointer-events: none; animation: entrar-sinred .4s var(--curva) both; }
+#sin-red b { font-weight: 700; }
+#sin-red span { font-weight: 500; color: var(--texto-2); overflow: hidden; text-overflow: ellipsis; }
+#sin-red svg { width: 16px; height: 16px; color: var(--peligro); flex: none; }
+@keyframes entrar-sinred { from { opacity: 0; transform: translate(-50%, 12px); } }
+@media (max-width: 640px) {
+  #sin-red { left: 12px; transform: none; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); animation-name: entrar-sinred-m; }
+  body.con-bandeja #sin-red { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  #sin-red span { display: none; }
+}
+@keyframes entrar-sinred-m { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { #sin-red { animation: none; } }
