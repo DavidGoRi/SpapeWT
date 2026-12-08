@@ -34,6 +34,7 @@ export const GUIA = {
     ] },
     { id: "ficha", icono: "i-tanque", titulo: "Ficha de un vehículo", ir: "#vehiculos", intro: "Se abre al tocar cualquier vehículo. Arriba van los BR y los botones; debajo, los datos y las secciones plegadas.", items: [
       ["Botones", "Ver en la wiki, añadir a favoritos, «Lo tengo» (lo añade a tu garaje), comparar, compartir (con vista previa) e imagen para redes."],
+      ["Mercado y tienda", "En los prémium y los vehículos del mercado: el precio más bajo en trade.gaijin.net, la mediana del mes, si está bien de precio, cuánto ha cambiado desde el escaneo anterior, los packs de la tienda que lo traen y dónde sale más barato. «Vigilar precio» te avisa si baja."],
       ["Datos", "Precio, investigación, reparación, multiplicadores, tripulación, blindaje, velocidad, motor, potencia por tonelada, giro de torreta, ángulos del cañón y datos de vuelo o de navegación."],
       ["Guía rápida y puesto a su BR", "Puntos fuertes y débiles y una puntuación de 0 a 100 que compara sus datos técnicos con vehículos de su tipo y BR parecido. No es una tasa de victorias ni tiene en cuenta la habilidad."],
       ["Contra quién juegas", "El rango de BR del emparejamiento (±1.0), los rivales por nación y los que te perforan de frente o que tú perforas."],
@@ -52,7 +53,7 @@ export const GUIA = {
       ["Ofertas", "Los packs rebajados ahora en la tienda oficial (store.gaijin.net, se mira cada hora) y los prémium rebajados en Golden Eagles según las noticias, con la fecha en que acaba. Debajo, lo que está en preventa y los packs que acaban de llegar a la tienda."],
       ["Buenos y baratos", "Los 5 prémium más baratos de cada rango que además son buenos a su BR (60 puntos o más en el puesto a su BR). Los barcos no tienen puntuación, así que no salen."],
       ["Suelen rebajarse", "Vehículos que ya han estado rebajados (cuántas veces y cuánto como mucho) y ahora están a precio normal, y los meses con más rebajas. Sirve para decidir si esperar; nadie puede saber cuándo será la próxima."],
-      ["Mercado", "Precios de los vehículos de trade.gaijin.net: los que están a buen precio (el más barato de ahora, al menos un 10 % por debajo de lo vendido el último mes), los caros (un 15 % o más por encima), los nuevos y todos del más barato al más caro, con la tendencia de la última semana. Desde el segundo escaneo, cada vehículo dice cuánto ha subido o bajado desde el anterior y los que han bajado un 5 % o más salen juntos arriba. Como el mercado solo enseña los precios con la sesión iniciada, se leen cuando lo pides a Claude («escanea el mercado») y salen con la fecha del escaneo."],
+      ["Mercado", "Precios de los vehículos de trade.gaijin.net: los que están a buen precio (el más barato de ahora, al menos un 10 % por debajo de lo vendido el último mes), los caros (un 15 % o más por encima), los nuevos y todos del más barato al más caro, con la tendencia de la última semana. Arriba salen los que vigilas y «¿Mercado o tienda?», que compara el precio del mercado con el de los packs de la tienda de un solo vehículo. Desde el segundo escaneo, cada vehículo dice cuánto ha subido o bajado desde el anterior y los que han bajado un 5 % o más salen juntos arriba. Como el mercado solo enseña los precios con la sesión iniciada, se leen cuando lo pides a Claude («escanea el mercado») y salen con la fecha del escaneo."],
       ["Golden Eagles", "Precio de cada prémium en GE y en euros, con el descuento si está en oferta. El precio por 1000 GE se puede cambiar (no hay una fuente oficial fiable)."],
     ] },
     { id: "lineups", icono: "i-capas", titulo: "Lineups", ir: "#lineups", intro: "Dentro de Lineups y mapas: más de 5000 lineups para cada modo, nación y BR.", items: [
@@ -72,6 +73,7 @@ export const GUIA = {
     ] },
     { id: "garaje", icono: "i-estrella", titulo: "Lo mío › Mi garaje", ir: "#mio/garaje", intro: "Los vehículos que tienes. Gaijin no publica esa lista, así que la web la saca de tus repeticiones.", items: [
       ["Importar repeticiones", "Pulsa «Elegir repeticiones (.wrpl)» y selecciona los archivos de la carpeta Replays del juego (por ejemplo, …\\steamapps\\common\\War Thunder\\Replays). Se leen en tu navegador: no se sube nada."],
+      ["Avisos de precio", "Si pulsas «Vigilar precio» en la ficha de un vehículo del mercado, aquí te avisa cuando un escaneo lo encuentra un 5 % o más barato que el anterior o a buen precio."],
       ["Qué sale", "Las cuentas que grabaron las repeticiones se marcan como tuyas; «Añadir todos» mete en el garaje los vehículos que usaste. También ves los vehículos de los demás jugadores de esas partidas."],
       ["A mano", "El buscador «Añadir a mano» o el botón «Lo tengo» de cada ficha."],
       ["¿Qué puedo jugar a BR X?", "Elige modo y BR y ves, por nación, los vehículos de tu garaje que entran en esa partida."],
@@ -93,14 +95,14 @@ export const GUIA = {
       ["Medallas", "Las medallas del juego con su imagen, por nación, lo que hay que hacer en AB/RB/SB y una casilla para marcar las que tienes."],
       ["Reto diario", "En Adivina: 5 vehículos al día, iguales para todo el mundo (cambian a las 00:00 UTC), con racha de días y resultado para compartir con cuadritos."],
       ["Modo libre", "Adivina sin límite en fácil, normal (BR parecido) o silueta, con racha y récord."],
-      ["Modo Escribir", "Como el libre, con las mismas categorías y dificultades, pero sin opciones: escribes tú el nombre. Da igual mayúsculas, tildes, espacios y guiones, vale el nombre sin el paréntesis («T-34») y el modelo base («F-14» para el F-14D: en la silueta las variantes no se distinguen), y se perdona una errata (no en las cifras: «Leopard 2A5» no vale para el 2A6). «Me rindo» enseña la respuesta. Tiene su propio récord."],
+      ["Modo Escribir", "Como el libre, con las mismas categorías y dificultades, pero sin opciones: escribes tú el nombre. Da igual mayúsculas, tildes, espacios y guiones, vale el nombre sin el paréntesis («T-34») y el modelo base («F-14» para el F-14D: en la silueta las variantes no se distinguen), y se perdona una errata (no en las cifras: «Leopard 2A5» no vale para el 2A6). «Me rindo» enseña la respuesta. Tiene su propio récord. El reto diario también se puede jugar escribiendo («Escribiendo»), con su propia racha de días."],
     ] },
     { id: "herramientas", icono: "i-herramienta", titulo: "Herramientas", ir: "#herramientas", intro: "Calculadoras para planificar.", items: [
       ["Planificador", "Añade los vehículos a los que quieres llegar y suma el RP, los SL y las batallas que faltan por el árbol, con los requisitos de cada rango."],
       ["Naciones", "Cuánto tienes investigado de cada árbol, qué falta para abrir cada rango y lo mejor de cada uno."],
       ["Farmear RP", "Los vehículos con mejor multiplicador de RP."],
       ["Escuadrón", "Los vehículos de escuadrón con su puntuación."],
-      ["Partida rápida", "Una lineup con los vehículos mejor puntuados para tu nación y BR."],
+      ["Partida rápida", "Una lineup con los vehículos mejor puntuados para tu nación y BR. Con «Con mi garaje» solo usa los vehículos que tienes."],
       ["Mis datos", "Exporta o importa favoritos, investigados, planificador, notas y ajustes con un archivo o un código, para no perderlos o pasarlos a otro dispositivo."],
     ] },
     { id: "datos", icono: "i-reloj", titulo: "De dónde salen los datos", intro: "Para saber cuánto fiarte de cada cosa.", items: [
@@ -143,6 +145,7 @@ export const GUIA = {
     ] },
     { id: "ficha", icono: "i-tanque", titulo: "Vehicle page", ir: "#vehiculos", intro: "Opens when you tap any vehicle. BRs and buttons at the top; data and folded sections below.", items: [
       ["Buttons", "Open the wiki, add to favourites, «I own it» (adds it to your garage), compare, share (with a preview) and an image for social media."],
+      ["Market and store", "On premiums and market vehicles: the lowest price on trade.gaijin.net, last month's median, whether it is a good price, how much it changed since the previous scan, the store packs that include it and where it is cheaper. «Watch price» warns you when it drops."],
       ["Data", "Price, research, repair, multipliers, crew, armour, speed, engine, power-to-weight, turret traverse, gun angles and flight or naval data."],
       ["Quick guide and rank at its BR", "Strengths and weaknesses and a 0–100 score that compares its technical data with vehicles of the same type and a similar BR. It is not a win rate and ignores skill."],
       ["Who you fight", "The matchmaking BR range (±1.0), enemies by nation and the ones that pen you from the front or that you pen."],
@@ -161,7 +164,7 @@ export const GUIA = {
       ["Deals", "Packs on sale now in the official store (store.gaijin.net, checked every hour) and premiums on sale for Golden Eagles according to the news, with the end date. Below, what is on pre-order and the packs that just arrived in the store."],
       ["Good & cheap", "The 5 cheapest premiums of each rank that are also good at their BR (60 points or more in their BR ranking). Ships have no score, so they do not show up."],
       ["Usually on sale", "Vehicles that have been on sale before (how many times and the biggest discount) and are at full price now, plus the months with the most sales. It helps you decide whether to wait; nobody can know when the next one will be."],
-      ["Market", "Prices of the vehicles on trade.gaijin.net: the well priced ones (today's cheapest at least 10 % below last month's sales), the expensive ones (15 % or more above), the new ones and all of them cheapest first, with last week's trend. From the second scan on, each vehicle shows how much it went up or down since the previous one, and those 5% or more cheaper are listed together at the top. As the market only shows prices when logged in, they are read when you ask Claude (\"scan the market\") and show the scan date."],
+      ["Market", "Prices of the vehicles on trade.gaijin.net: the well priced ones (today's cheapest at least 10 % below last month's sales), the expensive ones (15 % or more above), the new ones and all of them cheapest first, with last week's trend. At the top you see the ones you watch and «Market or store?», which compares the market price with single-vehicle store packs. From the second scan on, each vehicle shows how much it went up or down since the previous one, and those 5% or more cheaper are listed together at the top. As the market only shows prices when logged in, they are read when you ask Claude (\"scan the market\") and show the scan date."],
       ["Golden Eagles", "The price of every premium in GE and euros, with the discount when on sale. The price per 1000 GE can be changed (there is no reliable official source)."],
     ] },
     { id: "lineups", icono: "i-capas", titulo: "Lineups", ir: "#lineups", intro: "Inside Lineups & maps: more than 5000 lineups for every mode, nation and BR.", items: [
@@ -181,6 +184,7 @@ export const GUIA = {
     ] },
     { id: "garaje", icono: "i-estrella", titulo: "My stuff › My garage", ir: "#mio/garaje", intro: "The vehicles you own. Gaijin does not publish that list, so the site reads it from your replays.", items: [
       ["Import replays", "Press «Choose replays (.wrpl)» and select the files in the game's Replays folder (for example …\\steamapps\\common\\War Thunder\\Replays). They are read in your browser: nothing is uploaded."],
+      ["Price alerts", "If you press «Watch price» on a market vehicle's page, you get a notice here when a scan finds it 5% or more cheaper than the previous one or at a good price."],
       ["What you get", "The accounts that recorded the replays are marked as yours; «Add all» puts the vehicles you used in the garage. You also see the other players' vehicles from those battles."],
       ["By hand", "The «Add by hand» search or the «I own it» button on each vehicle page."],
       ["What can I play at BR X?", "Pick a mode and a BR to see, by nation, the vehicles in your garage that fit that battle."],
@@ -202,14 +206,14 @@ export const GUIA = {
       ["Medals", "The game's medals with their image, by nation, what you need to do in AB/RB/SB and a box to tick the ones you have."],
       ["Daily challenge", "In Guess: 5 vehicles a day, the same for everyone (they change at 00:00 UTC), with a day streak and a result to share with squares."],
       ["Free mode", "Guess without limit in easy, normal (similar BR) or silhouette, with a streak and a record."],
-      ["Type it mode", "Like free mode, with the same categories and difficulties, but with no options: you type the name. Case, accents, spaces and hyphens don't matter, the name without the brackets (\"T-34\") and the base model (\"F-14\" for the F-14D: variants can't be told apart in silhouette) are accepted, and one typo is forgiven (not in the numbers: \"Leopard 2A5\" is wrong for the 2A6). \"Give up\" shows the answer. It has its own record."],
+      ["Type it mode", "Like free mode, with the same categories and difficulties, but with no options: you type the name. Case, accents, spaces and hyphens don't matter, the name without the brackets (\"T-34\") and the base model (\"F-14\" for the F-14D: variants can't be told apart in silhouette) are accepted, and one typo is forgiven (not in the numbers: \"Leopard 2A5\" is wrong for the 2A6). \"Give up\" shows the answer. It has its own record. The daily challenge can also be played by typing («Typing»), with its own day streak."],
     ] },
     { id: "herramientas", icono: "i-herramienta", titulo: "Tools", ir: "#herramientas", intro: "Calculators to plan ahead.", items: [
       ["Planner", "Add the vehicles you want to reach and it adds up the RP, SL and battles left through the tree, with each rank's requirements."],
       ["Nations", "How much of each tree you have researched, what is needed to open each rank and the best of each one."],
       ["Farm RP", "The vehicles with the best RP multiplier."],
       ["Squadron", "Squadron vehicles with their score."],
-      ["Quick battle", "A lineup with the best scored vehicles for your nation and BR."],
+      ["Quick battle", "A lineup with the best scored vehicles for your nation and BR. «With my garage» only uses the vehicles you own."],
       ["My data", "Export or import favourites, researched vehicles, planner, notes and settings with a file or a code, to keep them safe or move them to another device."],
     ] },
     { id: "datos", icono: "i-reloj", titulo: "Where the data comes from", intro: "So you know how much to trust each thing.", items: [

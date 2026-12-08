@@ -2021,3 +2021,22 @@ img.sin-img{object-fit:contain;padding:6%}
 .quiz-solucion.bien { background: color-mix(in srgb, var(--ok) 18%, var(--superficie-2)); border-color: var(--ok); }
 .quiz-solucion.mal { background: color-mix(in srgb, var(--peligro) 16%, var(--superficie-2)); border-color: var(--peligro); }
 @media (max-width: 520px) { .quiz-escribir .boton { flex: 1 1 0; justify-content: center; } }
+/* Botón de Ko-fi sin tapar contenido: al bajar se queda en un círculo, no sale con una ficha abierta
+   y al final de la página hay hueco para él */
+.pie { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+#kofi-float .kofi-t { transition: max-width .25s var(--curva), opacity .2s; max-width: 140px; overflow: hidden; white-space: nowrap; display: inline-block; }
+#kofi-float.mini { padding: 10px !important; gap: 0 !important; opacity: .85; }
+#kofi-float.mini .kofi-t { max-width: 0; opacity: 0; }
+#kofi-float.mini:hover, #kofi-float.mini:focus-visible { opacity: 1; }
+body:has(#modal[open]) #kofi-float { display: none !important; }
+@media (prefers-reduced-motion: reduce) { #kofi-float .kofi-t { transition: none; } }
+/* Mercado y tienda en la ficha */
+.tnd-ficha { margin-top: 4px; }
+.tnd-fpacks { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.tnd-fpacks a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--borde); background: var(--superficie-2); color: var(--texto); text-decoration: none; transition: border-color var(--rapido), transform var(--rapido) var(--curva); animation: subir .4s var(--curva) both; animation-delay: calc(var(--i) * 50ms); }
+.tnd-fpacks a:hover { border-color: var(--acento); transform: translateY(-1px); }
+.tnd-fpacks s { color: var(--texto-3); }
+.tnd-veredicto { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--superficie-2); border: 1px solid var(--borde); font-weight: 600; }
+.tnd-veredicto.gana { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--superficie-2)); }
+.tnd-veredicto.pierde { border-color: var(--aviso, var(--acento)); }
+@media (prefers-reduced-motion: reduce) { .tnd-fpacks a { animation: none; } }

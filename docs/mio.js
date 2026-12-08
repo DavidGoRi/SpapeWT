@@ -572,8 +572,11 @@ function preguntasDiario(fecha) {
   }
   return preg;
 }
+Quiz.dEsc = leer("diario-escribir", false);
+const claveDia = () => (Quiz.dEsc ? "diario-e" : "diario");
+const claveRacha = () => (Quiz.dEsc ? "diario-racha-e" : "diario-racha");
 function estadoDiario() {
-  let e = leer("diario", null);
+  let e = leer(claveDia(), null);
   if (!e || e.fecha !== hoyUTC()) e = { fecha: hoyUTC(), resp: [] };
   return e;
 }
@@ -581,11 +584,12 @@ const numeroDiario = () => Math.floor((Date.parse(hoyUTC()) - DIARIO_INICIO) / 8
 function textoDiario(e, preg) {
   const cuadros = e.resp.map((r, i) => (r === preg[i].id ? "🟩" : "🟥")).join("");
   const n = e.resp.filter((r, i) => r === preg[i].id).length;
-  return `SpapeWT · ${t("quiz.diario")} #${numeroDiario()}\n${cuadros} ${n}/${DIARIO_N}\n${location.origin}${location.pathname}#mio/quiz`;
+  return `SpapeWT · ${t("quiz.diario")} #${numeroDiario()}${Quiz.dEsc ? ` (${t("quiz.escribir")})` : ""}\n${cuadros} ${n}/${DIARIO_N}\n${location.origin}${location.pathname}#mio/quiz`;
 }
-function pintarDiario(cont, cabecera) {
+function pintarDiario(cont, cabecera0) {
   const e = estadoDiario(), preg = preguntasDiario(e.fecha);
-  const R = leer("diario-racha", { ultimo: null, racha: 0, max: 0 });
+  const R = leer(claveRacha(), { ultimo: null, racha: 0, max: 0 });
+  const cabecera = `${cabecera0}<div class="chips compactos">${[["0", t("quiz.dopciones")], ["1", t("quiz.describir")]].map(([k, x], j) => `<button class="chip ${(Quiz.dEsc ? "1" : "0") === k ? "activo" : ""}" style="--i:${j}" data-quiz="desc" data-qv="${k}">${x}</button>`).join("")}</div>`;
   const i = Quiz.dIdx ?? Math.min(e.resp.length, DIARIO_N - 1);
   const terminado = e.resp.length >= DIARIO_N && Quiz.dIdx == null;
   const puntos = e.resp.map((r, k) => `<span class="dia-punto ${r == null ? "" : r === preg[k].id ? "bien" : "mal"} ${k === i && !terminado ? "actual" : ""}"></span>`).join("") + Array(DIARIO_N - e.resp.length).fill(0).map((_, k) => `<span class="dia-punto ${e.resp.length + k === i && !terminado ? "actual" : ""}"></span>`).join("");
@@ -605,10 +609,14 @@ function pintarDiario(cont, cabecera) {
     <div class="quiz ${respondida ? (resp === v.id ? "bien" : "mal") : ""}">
       <div class="quiz-img">${silueta(v.c)}<img src="${imgVehiculo(v.id)}" alt=""></div>
       ${respondida ? `<p class="quiz-pista">${bandera(v.p)}${esc(nacion(v.p))} · ${ROMANOS[v.r]} · BR ${brTxt(v.br[1])}</p>` : `<p class="quiz-pista">${t("quiz.diapreg", { n: i + 1, t: DIARIO_N })}</p>`}
-      <div class="quiz-ops">${p.ops.map((id, k) => { const x = D.porId.get(id); const cl = !respondida ? "" : id === v.id ? "correcta" : id === resp ? "fallo" : "apagada"; return `<button class="quiz-op ${cl}" style="--i:${k}" data-quiz="dresp" data-qv="${esc(id)}" ${respondida ? "disabled" : ""}>${esc(x.n)}</button>`; }).join("")}</div>
+      ${Quiz.dEsc ? (!respondida
+        ? `<form class="quiz-escribir" data-quizform data-diario><input type="text" name="r" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="${t("quiz.escribe")}" placeholder="${t("quiz.escribe")}" required><button class="boton primario" type="submit">${t("quiz.comprobar")}</button></form>`
+        : `<div class="quiz-solucion ${resp === v.id ? "bien" : "mal"}"><b>${bandera(v.p)}${esc(v.n)}</b><small>${t("quiz.tuya.bien", { r: esc(e.txt?.[i] || "") })}</small></div>`)
+      : `<div class="quiz-ops">${p.ops.map((id, k) => { const x = D.porId.get(id); const cl = !respondida ? "" : id === v.id ? "correcta" : id === resp ? "fallo" : "apagada"; return `<button class="quiz-op ${cl}" style="--i:${k}" data-quiz="dresp" data-qv="${esc(id)}" ${respondida ? "disabled" : ""}>${esc(x.n)}</button>`; }).join("")}</div>`}
       ${respondida ? `<div class="lector-acciones quiz-sig"><button class="boton primario" data-quiz="dsig"><svg><use href="#i-flecha"/></svg>${i + 1 < DIARIO_N ? t("quiz.siguiente") : t("quiz.diaver")}</button></div>` : ""}
     </div>
-    <p class="pen-nota">${t("quiz.dianota2")}</p>`;
+    <p class="pen-nota">${t(Quiz.dEsc ? "quiz.dianota3" : "quiz.dianota2")}</p>`;
+  if (Quiz.dEsc && !respondida && matchMedia("(pointer: fine)").matches) $(".quiz-escribir input", cont)?.focus({ preventScroll: true });
 }
 Her.pintarQuiz = function (cont) {
   const Q = Quiz;
@@ -650,16 +658,8 @@ document.addEventListener("click", (e) => {
     Q.modo = b.dataset.qv; Q.dIdx = null;
   }
   else if (k === "rendirse" && Q.resp == null) { Q.resp = "no"; Q.escrito = ""; Q.total++; Q.racha = 0; }
-  else if (k === "dresp") {
-    const e = estadoDiario(), i = e.resp.length;
-    if (i >= DIARIO_N) return;
-    e.resp.push(b.dataset.qv); guardar("diario", e); Q.dIdx = i;
-    if (e.resp.length === DIARIO_N) {
-      const R = leer("diario-racha", { ultimo: null, racha: 0, max: 0 });
-      const ayer = new Date(Date.parse(e.fecha) - 86400000).toISOString().slice(0, 10);
-      if (R.ultimo !== e.fecha) { R.racha = R.ultimo === ayer ? R.racha + 1 : 1; R.max = Math.max(R.max, R.racha); R.ultimo = e.fecha; guardar("diario-racha", R); }
-    }
-  } else if (k === "dsig") Q.dIdx = estadoDiario().resp.length >= DIARIO_N ? null : estadoDiario().resp.length;
+  else if (k === "dresp") { if (!responderDiario(b.dataset.qv)) return; }
+  else if (k === "desc") { Q.dEsc = b.dataset.qv === "1"; guardar("diario-escribir", Q.dEsc); Q.dIdx = null; } else if (k === "dsig") Q.dIdx = estadoDiario().resp.length >= DIARIO_N ? null : estadoDiario().resp.length;
   else if (k === "compartir") {
     const e = estadoDiario(), txt = textoDiario(e, preguntasDiario(e.fecha));
     if (navigator.share) navigator.share({ text: txt }).catch(() => {});
@@ -675,10 +675,31 @@ document.addEventListener("click", (e) => {
   else return;
   Her.mostrar();
 });
+/* Guarda la respuesta a la pregunta actual del diario; al acabar las 5 suma la racha de días */
+function responderDiario(id, txt) {
+  const e = estadoDiario(), i = e.resp.length;
+  if (i >= DIARIO_N) return false;
+  e.resp.push(id);
+  if (txt != null) (e.txt ||= [])[i] = txt;
+  guardar(claveDia(), e); Quiz.dIdx = i;
+  if (e.resp.length === DIARIO_N) {
+    const R = leer(claveRacha(), { ultimo: null, racha: 0, max: 0 });
+    const ayer = new Date(Date.parse(e.fecha) - 86400000).toISOString().slice(0, 10);
+    if (R.ultimo !== e.fecha) { R.racha = R.ultimo === ayer ? R.racha + 1 : 1; R.max = Math.max(R.max, R.racha); R.ultimo = e.fecha; guardar(claveRacha(), R); }
+  }
+  return true;
+}
 document.addEventListener("submit", (e) => {
   const f = e.target.closest("[data-quizform]");
   if (!f) return;
   e.preventDefault();
+  if (f.hasAttribute("data-diario")) {
+    const ed = estadoDiario(), p = preguntasDiario(ed.fecha)[ed.resp.length], v = p && D.porId.get(p.id), txt = f.elements.r.value.trim();
+    if (!v || !txt) return;
+    responderDiario(nombreValido(txt, v) ? v.id : "x", txt);
+    Her.mostrar();
+    return;
+  }
   const Q = Quiz, v = D.porId.get(Q.preg?.id), txt = f.elements.r.value.trim();
   if (!v || Q.resp != null || !txt) return;
   Q.escrito = txt; Q.total++; Q.fallos = 0;

@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261207b";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261207b";
+import * as SIM from "./simulador.js?v=20261208a";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261208a";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -301,6 +301,12 @@ let promLineups = null;
 const cargarLineups = () => (promLineups ||= cargarJSON("datos/lineups.json").then((d) => (D.lineups = d)).catch(() => (D.lineups = { modos: {}, lineups: [] })));
 const esperarLineups = () => cargarLineups();
 window.addEventListener("hashchange", irA);
+/* Ko-fi: en cuanto bajas, el botón se reduce al icono para no tapar lo que lees */
+{
+  let kofiT = 0;
+  const kofi = () => { const k = document.getElementById("kofi-float"); if (k) k.classList.toggle("mini", window.scrollY > 240); };
+  window.addEventListener("scroll", () => { if (!kofiT) kofiT = requestAnimationFrame(() => { kofiT = 0; kofi(); }); }, { passive: true });
+}
 
 /* ====================================================================== */
 /* Modal                                                                  */
@@ -948,6 +954,7 @@ function abrirVehiculo(id, conHash = true) {
     <div id="ficha-municion" data-id="${esc(v.id)}"></div>
     <div id="ficha-eco" data-id="${esc(v.id)}"></div>
     <div id="ficha-ofertas" data-id="${esc(v.id)}"></div>
+    <div id="ficha-precio" data-id="${esc(v.id)}"></div>
     <div id="ficha-calc" data-id="${esc(v.id)}"></div>
     <div id="ficha-mods" data-id="${esc(v.id)}"></div>
     <div id="ficha-tripu" data-id="${esc(v.id)}"></div>
@@ -972,6 +979,7 @@ function abrirVehiculo(id, conHash = true) {
   pintarDuelo(v);
   pintarEconomia(v);
   pintarOfertas(v);
+  pintarPrecioFicha(v);
   pintarExtrasFicha(v);
   plegarFicha($("#modal-contenido"));
   $("#ficha-fav").onclick = (e) => {
@@ -2412,6 +2420,14 @@ function filaOferta(o, nid, i, conVeh) {
   return `<li class="oferta" style="--i:${i % 16}">${etq}<span class="oferta-t">${enLista ? `<button class="enlace" data-noticia="${esc(nid)}">${titulo}</button>` : o.u ? `<a href="${esc(o.u)}" target="_blank" rel="noopener">${titulo}</a>` : titulo}
     <small>${o.i ? `${esc(fechaCorta(o.i))} → ` : ""}${esc(fechaCorta(o.f))}</small>${vs.length ? `<span class="chips compactos">${vs.map((v) => `<button class="chip" data-veh="${esc(v.id)}">${bandera(v.p)}${esc(v.n)}</button>`).join("")}</span>` : ""}</span></li>`;
 }
+/* «Mercado y tienda»: solo para vehículos que se pueden comprar (prémium, de evento o vendidos en el mercado) */
+function pintarPrecioFicha(v) {
+  if (v.o === "arbol" && !v.mk) return;
+  cargarTienda().then((T) => {
+    const el = $(`#ficha-precio[data-id="${CSS.escape(v.id)}"]`);
+    if (el) return T.ficha(v, el).then((hay) => { if (hay) { prepararPleg(el, "f-ficha-precio", false); revelar(el); } });
+  }).catch(() => {});
+}
 async function pintarOfertas(v) {
   const cont = $(`#ficha-ofertas[data-id="${CSS.escape(v.id)}"]`);
   if (!cont) return;
@@ -3240,9 +3256,12 @@ Her.pintarPr = async function (cont) {
   const mi = md.i ?? 1;
   const cats = md.c || ["tierra"];
   const brDe = (v) => Lu.brEn(v, f.modo, mi);
-  const brs = [...new Set(D.vehiculos.filter((v) => cats.includes(v.c) && v.p === f.nacion && brDe(v) != null).map(brDe))].sort((a, b) => a - b);
+  // «Con mi garaje»: solo vehículos que tienes (los de tus repeticiones o los que has marcado en la ficha)
+  const mio = f.mio === "1", tengo = (v) => !mio || Garaje.ids.has(v.id);
+  const nMio = D.vehiculos.filter((v) => Garaje.ids.has(v.id) && cats.includes(v.c) && v.p === f.nacion).length;
+  const brs = [...new Set(D.vehiculos.filter((v) => cats.includes(v.c) && v.p === f.nacion && brDe(v) != null && tengo(v)).map(brDe))].sort((a, b) => a - b);
   if (!brs.includes(f.br)) f.br = brs.reduce((a, b) => (Math.abs(b - f.br) < Math.abs(a - f.br) ? b : a), brs[0] ?? 1);
-  const enRango = (v) => !v.oc && !v.id.endsWith("_sm") && v.p === f.nacion && brDe(v) != null && brDe(v) <= f.br + 0.01 && brDe(v) >= f.br - 0.71;
+  const enRango = (v) => !v.oc && !v.id.endsWith("_sm") && v.p === f.nacion && tengo(v) && brDe(v) != null && brDe(v) <= f.br + 0.01 && brDe(v) >= f.br - 0.71;
   const pts = (v) => (v._pt ?? 40) + (brDe(v) - f.br) * 8 + (((f.semilla || 0) * 37 + v.id.length * 13) % 10) * (f.semilla ? 1 : 0);
   const principal = cats[0];
   const vistos = new Set();
@@ -3261,9 +3280,11 @@ Her.pintarPr = async function (cont) {
       <label class="her-campo"><span>${t("f.nacion")}</span><select data-hc="pr.nacion">${PAISES.map((p) => `<option value="${p}" ${p === f.nacion ? "selected" : ""}>${esc(nacion(p))}</option>`).join("")}</select></label>
       <label class="her-campo"><span>BR</span><select data-hc="pr.br">${brs.map((b) => `<option value="${b}" ${b === f.br ? "selected" : ""}>${brTxt(b)}</option>`).join("")}</select></label>
     </div>
+    <div class="chips compactos">${chipsSel([["0", t("pr.todos")], ["1", t("pr.mio", { n: nMio })]], mio ? "1" : "0", 'data-hk="pr.mio" data-hv')}</div>
+    ${mio && !Garaje.ids.size ? `<div class="tnd-aviso"><svg><use href="#i-chispa"/></svg><span>${t("pr.sinGaraje")} <a class="enlace" href="#mio/garaje">${t("pr.irGaraje")}</a></span></div>` : ""}
     ${items.length ? `<article class="lineup pr-lineup">${Lu.cabeceraTres(items, f.modo)}<div class="lineup-vehiculos">${items.map((x, j) => Lu.tarjetaVeh(x, f.modo, null, j)).join("")}</div>
       <div class="lineup-pie"><button class="boton" data-hk="pr.otra"><svg><use href="#i-dado"/></svg>${t("pr.otra")}</button><button class="boton" data-compartir="lineup" data-valor="${esc(f.modo)}/${esc(items.map((x) => x.id).join(","))}"><svg><use href="#i-compartir"/></svg>${t("comp.boton")}</button></div></article>` : `<div class="vacio"><p>${t("sim.vacio")}</p></div>`}
-    <p class="pen-nota">${t("pr.nota")}</p>`;
+    <p class="pen-nota">${t(mio ? "pr.notaMio" : "pr.nota")}</p>`;
 };
 /* Mapas */
 Her.pintarMapas = async function (cont) {
@@ -4024,8 +4045,21 @@ document.addEventListener("keydown", (e) => { const h = e.target.closest?.(".ple
 let promMio = null;
 /* La Tienda va en tienda.js y se descarga la primera vez que hace falta */
 let promTienda = null;
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261207b").then((m) => m.instalar({ D, ROMANOS, plegarSecciones, Her, Rank, CATS_HER, bandera, brTxt, cargarJSON, cargarOfertas, chipsSel, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261207b").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+/* Precios del mercado (escaneos de trade.gaijin.net), con un índice por vehículo (el más barato si hay varios) */
+let promPrecios = null;
+const cargarPrecios = () => (promPrecios ||= cargarJSON("datos/mercado_precios.json").catch(() => null).then((P) => {
+  if (P) {
+    P.porId = new Map();
+    for (const [hn, x] of Object.entries(P.v || {})) {
+      if (!x.id || x.x || !x.h?.length) continue;
+      const y = { ...x, hn }, ya = P.porId.get(x.id);
+      if (!ya || y.h[y.h.length - 1][1] < ya.h[ya.h.length - 1][1]) P.porId.set(x.id, y);
+    }
+  }
+  return P;
+}));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261208a").then((m) => m.instalar({ D, ROMANOS, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261208a").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -4033,7 +4067,7 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261207b")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261208a")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }
@@ -4082,6 +4116,18 @@ async function revisarGaraje(conAviso = true) {
     for (const [nid, o] of Object.entries(O.o || {})) if (o.f >= hoy && (o.v || []).includes(id) && !ev) lista.push({ tipo: "oferta", id, clave: `of-${id}-${nid}`, o, nid });
   }
   guardar("garaje-foto", foto);
+  // Precios vigilados: ha bajado un 5 % o más desde el escaneo anterior, o está a buen precio
+  const vigP = leer("precio-vigila", []);
+  if (vigP.length) {
+    const P = await cargarPrecios();
+    for (const id of vigP) {
+      const x = P?.porId?.get(id);
+      if (!x || !D.porId.has(id)) continue;
+      const ult = x.h[x.h.length - 1], ant = x.h.length > 1 ? x.h[x.h.length - 2] : null;
+      const cam = ant?.[1] && ult[1] ? ult[1] / ant[1] - 1 : 0;
+      if (cam <= -0.05 || x.vd === "bueno") lista.push({ tipo: "precio", id, clave: `pm-${id}-${ult[0]}`, x, cam, ant });
+    }
+  }
   const cambio = lista.map((x) => x.clave).join() !== AlG.lista.map((x) => x.clave).join();
   AlG.lista = lista;
   const nuevas = lista.filter((x) => !vistas.has(x.clave));
@@ -4089,7 +4135,7 @@ async function revisarGaraje(conAviso = true) {
   pintarBurbujaHer();
   if (cambio && enMio("garaje")) Her.mostrar();
   if (conAviso && nuevas.length) {
-    aviso(t("ag.aviso", { n: nuevas.length }), { icono: "i-campana", accion: { texto: t("ag.ver"), fn: () => { location.hash = "#mio/garaje"; } }, ms: 9000 });
+    aviso(t(nuevas.length === 1 ? "ag.aviso1" : "ag.aviso", { n: nuevas.length }), { icono: "i-campana", accion: { texto: t("ag.ver"), fn: () => { location.hash = "#mio/garaje"; } }, ms: 9000 });
     const ya = new Set(leer("garaje-notif", []));
     const sin = nuevas.filter((x) => !ya.has(x.clave));
     if (sin.length) {
@@ -4102,16 +4148,21 @@ function textoAlerta(x, plano = false) {
   const v = D.porId.get(x.id), b = (h) => (plano ? h.replace(/<[^>]+>/g, "") : h);
   if (x.tipo === "br") return b(MODOS_BR.map((m, i) => (x.antes[i] != null && v.br[i] != null && Math.abs(x.antes[i] - v.br[i]) > 0.05 ? `${m} ${brTxt(x.antes[i])} → <b>${brTxt(v.br[i])}</b>` : "")).filter(Boolean).join(" · "));
   if (x.tipo === "previsto") return b(`${t("ag.previsto")}: ${[["AB", x.f.ab], ["RB", x.f.rb], ["SB", x.f.sb]].filter(([, y]) => y).map(([m, y]) => `${m} ${brTxt(y[0])} → <b>${brTxt(y[1])}</b>`).join(" · ")}`);
+  if (x.tipo === "precio") {
+    const ult = x.x.h[x.x.h.length - 1];
+    const precio = `${new Intl.NumberFormat(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(ult[1])} GJN`;
+    return b(`${t("ag.mercado")}: <b>${precio}</b>${x.cam <= -0.05 ? ` · ▼ ${Math.round(-x.cam * 100)} % ${t("ag.desde", { f: fechaCorta(x.ant[0]) })}` : ""}${x.x.vd === "bueno" ? ` · ${t("tnd.vd.bueno")}` : ""}`);
+  }
   if (x.tipo === "evento") return b(`${esc(titEvento(x.ev))} · ${t("ag.hasta", { f: new Date(x.ev.fin).toLocaleDateString(locale(), { day: "numeric", month: "short" }) })}`);
   return b(`${esc((L === "es" && x.o.te) || x.o.t)}${x.o.d ? ` · <b>−${x.o.d} %</b>` : ""} · ${t("ag.hasta", { f: new Date(x.o.f + "T00:00:00").toLocaleDateString(locale(), { day: "numeric", month: "short" }) })}`);
 }
 function htmlAlertasGaraje() {
   if (!AlG.lista.length) return "";
   const vistas = new Set(leer("garaje-vistas", []));
-  const ico = { br: "i-flecha", previsto: "i-reloj", evento: "i-campana", oferta: "i-campana" };
-  const orden = { br: 0, previsto: 1, evento: 2, oferta: 3 };
+  const ico = { br: "i-flecha", previsto: "i-reloj", evento: "i-campana", oferta: "i-campana", precio: "i-campana" };
+  const orden = { br: 0, previsto: 1, precio: 2, evento: 3, oferta: 4 };
   return `<h3 class="seccion-titulo">${t("ag.titulo")} ${AlG.nuevas ? `<span class="burbuja">${AlG.nuevas}</span>` : ""}</h3>
-    <ul class="ag-lista">${[...AlG.lista].sort((a, b) => vistas.has(a.clave) - vistas.has(b.clave) || orden[a.tipo] - orden[b.tipo]).map((x, i) => { const v = D.porId.get(x.id); return `<li class="ag ag-${x.tipo} ${vistas.has(x.clave) ? "" : "nueva"}" style="--i:${i % 20}"><button class="gar-img" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"></button><span class="ag-t"><b><svg><use href="#${ico[x.tipo]}"/></svg>${esc(v.n)} <small>${t(`ag.t.${x.tipo}`)}</small></b><small>${textoAlerta(x)}</small></span>${x.tipo === "oferta" ? `<button class="boton" data-noticia="${esc(x.nid)}">${t("ag.leer")}</button>` : x.tipo === "evento" ? `<button class="boton" data-noticia="${esc(x.ev.id)}">${t("ag.leer")}</button>` : ""}</li>`; }).join("")}</ul>
+    <ul class="ag-lista">${[...AlG.lista].sort((a, b) => vistas.has(a.clave) - vistas.has(b.clave) || orden[a.tipo] - orden[b.tipo]).map((x, i) => { const v = D.porId.get(x.id); return `<li class="ag ag-${x.tipo} ${vistas.has(x.clave) ? "" : "nueva"}" style="--i:${i % 20}"><button class="gar-img" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"></button><span class="ag-t"><b><svg><use href="#${ico[x.tipo]}"/></svg>${esc(v.n)} <small>${t(`ag.t.${x.tipo}`)}</small></b><small>${textoAlerta(x)}</small></span>${x.tipo === "precio" ? `<a class="boton" href="https://trade.gaijin.net/market/1067/${encodeURIComponent(x.x.hn)}" target="_blank" rel="noopener">${t("tnd.f.vermercado")}</a>` : x.tipo === "oferta" ? `<button class="boton" data-noticia="${esc(x.nid)}">${t("ag.leer")}</button>` : x.tipo === "evento" ? `<button class="boton" data-noticia="${esc(x.ev.id)}">${t("ag.leer")}</button>` : ""}</li>`; }).join("")}</ul>
     ${AlG.nuevas ? `<div class="lector-acciones"><button class="boton" data-ag="vistas"><svg><use href="#i-check"/></svg>${t("ag.marcar")}</button></div>` : ""}
     <p class="pen-nota">${t("ag.nota")}</p>`;
 }

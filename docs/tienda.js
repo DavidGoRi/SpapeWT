@@ -3,7 +3,7 @@
    Datos: datos/tienda.json (store.gaijin.net, cada hora), datos/ofertas.json (rebajas anunciadas en las noticias),
    datos/mercado.json (vehículos que se venden en trade.gaijin.net, del datamine). */
 export function instalar(G) {
-  const { D, Her, Rank, CATS_HER, bandera, brTxt, cargarJSON, cargarOfertas, chipsSel, esc, fechaCorta, imgVehiculo, nacion, num, t } = G;
+  const { D, Her, Rank, CATS_HER, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, esc, fechaCorta, imgVehiculo, nacion, num, t } = G;
   const S = { datos: null };
   const hoy = () => new Date().toISOString().slice(0, 10);
   const cargar = async () => {
@@ -157,8 +157,7 @@ export function instalar(G) {
   async function pintarMercado(cont) {
     await Rank.calcularTodos();
     const { mercado: M } = await cargar();
-    if (!S.precios) S.precios = await cargarJSON("datos/mercado_precios.json").catch(() => null);
-    const P = S.precios;
+    const P = await cargarPrecios();
     const ultimo = P?.escaneos?.[P.escaneos.length - 1], primero = P?.escaneos?.[0];
     const hace14 = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
     const todos = Object.entries(P?.v || {}).map(([hn, x]) => ({ ...x, hn, u: `https://trade.gaijin.net/market/1067/${encodeURIComponent(hn)}` }))
@@ -172,6 +171,10 @@ export function instalar(G) {
     const bajan = todos.filter((x) => cambio(x) <= -0.05).sort((a, b) => cambio(a) - cambio(b));
     const resto = [...todos].sort((a, b) => a.h[a.h.length - 1][1] - b.h[b.h.length - 1][1]);
     const fecha = (v) => M[v.id] || v.fs || "";
+    const { tienda: T } = await cargar();
+    const vig = vigilaP();
+    const vigilados = todos.filter((x) => x.id && vig.has(x.id));
+    const comparados = todos.map((x) => ({ x, c: comparar(x, T) })).filter((y) => y.c).sort((a, b) => a.c.dif - b.c.dif);
     const conPrecio = new Set(todos.map((x) => x.id));
     const llegados = D.vehiculos.filter((v) => v.mk && filtroCat(v) && !conPrecio.has(v.id) && (fecha(v) || "") >= hace14);
     cont.innerHTML = `<p class="nov-nota">${t("tnd.mercado.sub")}</p>
@@ -179,14 +182,78 @@ export function instalar(G) {
         <div style="--i:3"><b>${fechaCorta(ultimo)}</b><small>${t("tnd.escaneo", { n: P.escaneos.length })}</small></div></div>` : `<div class="tnd-aviso"><svg><use href="#i-chispa"/></svg><span>${t("tnd.sinescaneo")}</span></div>`}
       ${chipsCat()}
       ${P ? `${titulo("tnd.buenprecio", { n: buenos.length })}<div class="her-tabla">${buenos.map(filaMercado).join("") || `<div class="vacio"><p>${t("tnd.ninguno")}</p></div>`}</div>
+      ${vigilados.length ? `${titulo("tnd.vigilados", { n: vigilados.length })}<div class="her-tabla">${vigilados.map(filaMercado).join("")}</div>` : ""}
+      ${comparados.length ? `${titulo("tnd.mot", { n: comparados.length })}<div class="her-tabla">${comparados.map(({ x, c }, i) => filaComparada(x, c, i)).join("")}</div>${nota("tnd.mot.nota")}` : ""}
       ${bajan.length ? `${titulo("tnd.bajan", { n: bajan.length })}<div class="her-tabla">${bajan.map(filaMercado).join("")}</div>` : ""}
       ${titulo("tnd.nuevosm", { n: nuevos.length })}<div class="her-tabla">${nuevos.map(filaMercado).join("") || `<div class="vacio"><p>${t("tnd.ninguno")}</p></div>`}</div>
       ${titulo("tnd.caros", { n: caros.length })}<div class="her-tabla">${caros.map(filaMercado).join("") || `<div class="vacio"><p>${t("tnd.ninguno")}</p></div>`}</div>
       ${titulo("tnd.todos", { n: resto.length })}<div class="her-tabla">${resto.map(filaMercado).join("")}</div>` : ""}
       ${llegados.length ? `${titulo("tnd.recientes")}<div class="her-tabla">${llegados.map((v, i) => fila(v, i, [[fechaCorta(fecha(v)), t("tnd.llego")]])).join("")}</div>` : ""}
       ${nota("tnd.mercado.nota2", { b: "−10 %", c: "+15 %" })}`;
-    G.plegarSecciones(cont, "mercado", [t("tnd.buenprecio", { n: buenos.length }), t("tnd.nuevosm", { n: nuevos.length }), t("tnd.recientes")]);
+    G.plegarSecciones(cont, "mercado", [t("tnd.vigilados", { n: vigilados.length }), t("tnd.buenprecio", { n: buenos.length }), t("tnd.nuevosm", { n: nuevos.length }), t("tnd.recientes")]);
   }
 
-  return { ofertas: pintarOfertas, baratos: pintarBaratos, esperar: pintarEsperar, mercado: pintarMercado, cargar };
+  /* ------------------------------------------------- ¿Mercado o tienda? y vigilar precios */
+  const vigilaP = () => new Set(G.leer("precio-vigila", []));
+  /* Solo se comparan packs de la tienda con un único vehículo (los demás traen más cosas y no son comparables) */
+  function comparar(x, T) {
+    const ult = x.h[x.h.length - 1], mercado = ult?.[1];
+    if (!x.id || !mercado) return null;
+    const packs = (T?.packs || []).filter((p) => p.v.length === 1 && !p.vn.length && p.v[0] === x.id && p.p);
+    if (!packs.length) return null;
+    const pack = packs.reduce((a, b) => (b.p < a.p ? b : a));
+    return { mercado, tienda: pack.p, pack, dif: Math.round((mercado / pack.p - 1) * 100) };
+  }
+  function filaComparada(x, c, i) {
+    const v = D.porId.get(x.id);
+    const gana = c.dif <= -3 ? ["tnd.mot.mercado", "gana"] : c.dif >= 3 ? ["tnd.mot.tienda", "pierde"] : ["tnd.mot.igual", ""];
+    return fila(v, i, [[gjn(c.mercado), t("tnd.mot.enmercado")], [dinero(c.tienda, c.pack.mon), c.pack.d ? `${t("tnd.mot.entienda")} · −${c.pack.d} %` : t("tnd.mot.entienda")],
+      [`${c.dif > 0 ? "+" : ""}${c.dif} %`, t(gana[0]), gana[1]]]);
+  }
+  /* Bloque «Mercado y tienda» de la ficha del vehículo */
+  async function fichaPrecio(v, cont) {
+    const [{ tienda: T }, P] = await Promise.all([cargar(), cargarPrecios()]);
+    if (!cont.isConnected) return false;
+    const x = P?.porId?.get(v.id) || null;
+    const packs = (T?.packs || []).filter((p) => p.v.includes(v.id));
+    if (!x && !packs.length) { cont.innerHTML = ""; return false; }
+    let h = `<h3 class="seccion-titulo">${t("tnd.ficha")}</h3>`;
+    if (x) {
+      const ult = x.h[x.h.length - 1], ant = x.h.length > 1 ? x.h[x.h.length - 2] : null;
+      const cam = ant?.[1] && ult[1] ? Math.round((ult[1] / ant[1] - 1) * 100) : null;
+      const cls = x.vd === "bueno" ? "gana" : x.vd === "caro" ? "pierde" : "";
+      const vig = vigilaP().has(v.id);
+      h += `<div class="tnd-resumen tnd-ficha">
+          <div style="--i:0"><b>${gjn(ult[1])}</b><small>${t("tnd.desdeventa", { n: num(ult[2]) })}</small></div>
+          <div style="--i:1"><b>${gjn(x.m?.med)}</b><small>${t("tnd.f.med")}</small></div>
+          <div style="--i:2"><b class="${cls}">${t(`tnd.vd.${x.vd || "pocos"}`)}</b><small>${t("tnd.f.vd")}</small></div>
+          <div style="--i:3"><b class="${cam == null ? "" : cam < 0 ? "gana" : cam > 0 ? "pierde" : ""}">${cam == null ? "—" : `${cam < 0 ? "▼" : cam > 0 ? "▲" : ""} ${Math.abs(cam)} %`}</b><small>${ant ? t("tnd.f.desde", { f: fechaCorta(ant[0]) }) : t("tnd.f.unescaneo")}</small></div>
+        </div>
+        <p class="pen-nota">${t("tnd.f.nota", { f: fechaCorta(ult[0]), min: gjn(x.m?.min), max: gjn(x.m?.max) })}</p>
+        <div class="lector-acciones"><button class="boton ${vig ? "on" : ""}" data-pvig="${esc(v.id)}"><svg><use href="#i-campana"/></svg><span>${t(vig ? "tnd.f.vigilando" : "tnd.f.vigilar")}</span></button>
+          <a class="boton" href="https://trade.gaijin.net/market/1067/${encodeURIComponent(x.hn)}" target="_blank" rel="noopener"><svg><use href="#i-externo"/></svg>${t("tnd.f.vermercado")}</a></div>`;
+    }
+    if (packs.length) {
+      h += `<ul class="tnd-fpacks">${packs.map((p, i) => `<li style="--i:${i}"><a href="${esc(p.u)}" target="_blank" rel="noopener"><b>${esc(p.t)}</b><span>${p.d ? `<s>${dinero(p.po, p.mon)}</s> ` : ""}<b>${dinero(p.p, p.mon)}</b>${p.d ? ` <span class="gana">−${p.d} %</span>` : ""}</span></a></li>`).join("")}</ul>`;
+      const c = x && comparar(x, T);
+      if (c) h += `<p class="tnd-veredicto ${c.dif <= -3 ? "gana" : c.dif >= 3 ? "pierde" : ""}">${t(c.dif <= -3 ? "tnd.f.mejormercado" : c.dif >= 3 ? "tnd.f.mejortienda" : "tnd.f.igual", { m: gjn(c.mercado), t: dinero(c.tienda, c.pack.mon), p: Math.abs(c.dif) })}</p>`;
+      else if (x) h += `<p class="pen-nota">${t("tnd.f.packvarios")}</p>`;
+      h += `<p class="pen-nota">${t("tnd.mot.nota")}</p>`;
+    }
+    cont.innerHTML = h;
+    return true;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-pvig]");
+    if (!b) return;
+    const id = b.dataset.pvig, s0 = vigilaP();
+    if (s0.has(id)) s0.delete(id); else s0.add(id);
+    G.guardar("precio-vigila", [...s0]);
+    const on = s0.has(id);
+    b.classList.toggle("on", on);
+    b.querySelector("span").textContent = t(on ? "tnd.f.vigilando" : "tnd.f.vigilar");
+    G.aviso(t(on ? "tnd.f.avisoon" : "tnd.f.avisooff"), { icono: "i-campana", ms: 3500 });
+  });
+
+  return { ofertas: pintarOfertas, baratos: pintarBaratos, esperar: pintarEsperar, mercado: pintarMercado, cargar, ficha: fichaPrecio };
 }
