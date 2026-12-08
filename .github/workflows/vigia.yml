@@ -1,0 +1,47 @@
+name: Vigía de noticias
+
+# GitHub retrasa horas las tareas programadas. Esta se queda en marcha casi 6 horas mirando
+# warthunder.com cada 45 s y lanza «Actualizar datos» en cuanto sale una noticia (y cada 15 min).
+# Al terminar se relanza sola; la programación de abajo solo sirve para arrancarla si la cadena se corta.
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: vigia
+  cancel-in-progress: false
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            vigia.py
+            actualizar.py
+            traductor.py
+            vehiculos_util.py
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Vigilar las noticias
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python vigia.py
+
+      - name: Relanzar el vigía
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run vigia.yml --repo "$GITHUB_REPOSITORY"

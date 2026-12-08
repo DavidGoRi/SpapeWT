@@ -16,7 +16,7 @@ export const GUIA = {
       ["Resumen de la semana", "Un resumen con las noticias, los eventos que terminan, las ofertas, los cambios de BR, los vehículos nuevos y los BR previstos."],
       ["RSS", "El botón RSS da el feed de noticias para leerlas en tu lector de RSS (en español o en inglés según el idioma de la web)."],
       ["Compartir", "Al compartir una noticia, en Discord, WhatsApp o Telegram sale su imagen y su título."],
-      ["Frecuencia", "Con la web abierta, las noticias de warthunder.com se miran cada minuto: una nueva sale aquí en menos de 1 minuto, con el título y el resumen traducidos y la etiqueta «Recién publicada». El artículo completo y el resto de datos los actualiza GitHub, que está programado cada 15 minutos pero a veces se retrasa varias horas."],
+      ["Frecuencia", "Con la web abierta, las noticias de warthunder.com se miran cada minuto: una nueva sale aquí en menos de 1 minuto, con el título y el resumen traducidos y la etiqueta «Recién publicada». Además, un vigía en GitHub mira warthunder.com cada 45 segundos y, en cuanto sale una noticia, actualiza todo (artículo traducido, Novedades, eventos): en unos 2 minutos está en la web. El resto de datos se actualiza cada 15 minutos."],
     ] },
     { id: "novedades", icono: "i-radar", titulo: "Novedades", ir: "#proximos", intro: "Dentro de Noticias: lo que llega, lo que ha cambiado y lo que va a cambiar.", items: [
       ["Próximos vehículos", "Los anunciados en los dev blogs que todavía no están en el juego."],
@@ -107,7 +107,7 @@ export const GUIA = {
     ] },
     { id: "datos", icono: "i-reloj", titulo: "De dónde salen los datos", intro: "Para saber cuánto fiarte de cada cosa.", items: [
       ["Vehículos y BR", "Del datamine público del juego; se actualizan una vez por semana."],
-      ["Noticias y eventos", "De warthunder.com: la lista, cada minuto con la web abierta; el artículo completo, con cada actualización de GitHub. Las fechas de eventos y ofertas se leen de las propias noticias."],
+      ["Noticias y eventos", "De warthunder.com: la lista, cada minuto con la web abierta; el artículo completo, Novedades y eventos, en unos 2 minutos. Las fechas de eventos y ofertas se leen de las propias noticias."],
       ["Estado de los datos", "El enlace del pie de página dice cuándo se actualizó cada fuente y si algo ha fallado. Antes de publicar, los datos se revisan solos: si algo sale roto, se queda la versión anterior."],
       ["Puntuaciones", "Son objetivas (comparan datos técnicos), no estadísticas de victorias de los jugadores."],
     ] },
@@ -127,7 +127,7 @@ export const GUIA = {
       ["Weekly summary", "A summary with the news, events ending, sales, BR changes, new vehicles and planned BRs."],
       ["RSS", "The RSS button gives the news feed for your RSS reader."],
       ["Share", "When you share a news item, Discord, WhatsApp or Telegram show its image and title."],
-      ["How often", "While the site is open, warthunder.com news is checked every minute: a new article shows up here in under 1 minute, tagged “Just published”. The full article and the rest of the data are updated by GitHub, which is scheduled every 15 minutes but is sometimes several hours late."],
+      ["How often", "While the site is open, warthunder.com news is checked every minute: a new article shows up here in under 1 minute, tagged “Just published”. On top of that, a watcher on GitHub checks warthunder.com every 45 seconds and, as soon as an article appears, updates everything (translated article, What's new, events): it's on the site in about 2 minutes. The rest of the data updates every 15 minutes."],
     ] },
     { id: "novedades", icono: "i-radar", titulo: "What's new", ir: "#proximos", intro: "Inside News: what's coming, what changed and what will change.", items: [
       ["Upcoming vehicles", "Vehicles announced in the dev blogs that are not in the game yet."],
@@ -218,7 +218,7 @@ export const GUIA = {
     ] },
     { id: "datos", icono: "i-reloj", titulo: "Where the data comes from", intro: "So you know how much to trust each thing.", items: [
       ["Vehicles and BRs", "From the game's public datamine; updated once a week."],
-      ["News and events", "From warthunder.com: the list every minute while the site is open; the full article with each GitHub update. Event and sale dates are read from the news itself."],
+      ["News and events", "From warthunder.com: the list every minute while the site is open; the full article, What's new and events in about 2 minutes. Event and sale dates are read from the news itself."],
       ["Data status", "The link in the footer says when each source was updated and whether something failed. Data is checked before publishing: if something comes out broken, the previous version stays."],
       ["Scores", "They are objective (they compare technical data), not players' win statistics."],
     ] },
