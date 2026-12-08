@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261208d";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261208d";
+import * as SIM from "./simulador.js?v=20261208e";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261208e";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -1122,11 +1122,13 @@ async function cargarProximos() {
   if (antes.size) for (const p of D.proximos.vehiculos.filter((x) => !antes.has(x.clave) && x.estado !== "en_juego")) notificar(t("av.nuevovehiculo", { n: p.nombre }), (L === "es" && p.resumen_es) || p.resumen || "", "#proximos");
   pintarProximos();
 }
+// Un anuncio puede llegar a varias naciones a la vez (el F-35A: EE. UU., Alemania, Gran Bretaña...)
+const nacsP = (p) => (p.naciones?.length ? p.naciones : [p.nacion]);
 function pintarProximos() {
   const todos = D.proximos?.vehiculos || [];
   const pend = todos.filter((p) => p.estado !== "en_juego");
   const disp = todos.filter((p) => p.estado === "en_juego");
-  const naciones = [...new Set(pend.map((p) => p.nacion))];
+  const naciones = [...new Set(pend.flatMap(nacsP))];
   const corte = D.proximos?.ultima_actualizacion_mayor;
   $("#prox-estadisticas").innerHTML = [
     [t("prox.anunciados"), pend.length, true],
@@ -1135,9 +1137,9 @@ function pintarProximos() {
     [t("prox.ultima"), corte ? new Date(corte + "T00:00:00").toLocaleDateString(locale(), { day: "numeric", month: "short" }) : "—", false],
   ].map(([a, v, n], i) => `<div class="estadistica revela" style="--i:${i}"><small>${a}</small><b ${n ? `data-contar="${v}"` : ""}>${n ? 0 : esc(v)}</b></div>`).join("");
   setTimeout(() => $$("#prox-estadisticas [data-contar]").forEach((b) => contar(b, Number(b.dataset.contar))), 200);
-  const ops = [["todos", t("prox.todos"), pend.length], ...naciones.map((p) => [p, nacion(p), pend.filter((x) => x.nacion === p).length])];
+  const ops = [["todos", t("prox.todos"), pend.length], ...naciones.map((p) => [p, nacion(p), pend.filter((x) => nacsP(x).includes(p)).length])];
   $("#prox-filtros").innerHTML = ops.map(([k, x, n], i) => `<button class="chip ${Prox.filtro === k ? "activo" : ""}" style="--i:${i}" data-k="${esc(k)}">${k !== "todos" ? bandera(k) : ""}${esc(x)} <span class="n">${n}</span></button>`).join("");
-  const lista = pend.filter((p) => Prox.filtro === "todos" || p.nacion === Prox.filtro);
+  const lista = pend.filter((p) => Prox.filtro === "todos" || nacsP(p).includes(Prox.filtro));
   $("#prox-lista").innerHTML = lista.length ? lista.map((p, i) => tarjetaAnuncio(p, i)).join("") : `<div class="vacio"><svg><use href="#i-radar"/></svg><p>${t("prox.vacio")}</p></div>`;
   $("#prox-disponibles").innerHTML = disp.length ? `<h3 class="seccion-titulo">${t("prox.disponibles")}</h3><div class="linea-tiempo">${disp.map((p, i) => tarjetaAnuncio(p, i)).join("")}</div>` : "";
   revelar($("#vista-proximos"));
@@ -1151,7 +1153,7 @@ function tarjetaAnuncio(p, i) {
   return `<article class="anuncio revela" style="--i:${i}">
     <div class="anuncio-media"><img src="${esc(p.imagen || p.miniatura)}" data-alt="${esc(p.miniatura)}" alt="" loading="lazy"></div>
     <div class="anuncio-texto">
-      <div class="meta">${bandera(p.nacion)}<span>${esc(nacion(p.nacion))}</span><span class="pildora">${t("prox.rango", { r: ROMANOS[p.rango] || "?" })}</span><span>${esc(tipoTxt)}</span><span class="estado ${p.estado}">${t(`estado.${p.estado}`)}</span>${p.evento ? `<span class="pildora evento">${t("prox.evento")}</span>` : ""}</div>
+      <div class="meta">${nacsP(p).length > 1 ? `<span class="banderas" title="${esc(nacsP(p).map(nacion).join(", "))}">${nacsP(p).map((x) => bandera(x)).join("")}</span><span>${t("prox.nnaciones", { n: nacsP(p).length })}</span>` : `${bandera(p.nacion)}<span>${esc(nacion(p.nacion))}</span>`}<span class="pildora">${t("prox.rango", { r: ROMANOS[p.rango] || "?" })}</span><span>${esc(tipoTxt)}</span><span class="estado ${p.estado}">${t(`estado.${p.estado}`)}</span>${p.evento ? `<span class="pildora evento">${t("prox.evento")}</span>` : ""}</div>
       <h2>${esc(p.nombre)}</h2>
       ${resumen ? `<p>${esc(resumen)}</p>` : ""}
       ${vistazo?.length ? `<ul class="vistazo">${vistazo.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
@@ -4145,8 +4147,8 @@ const cargarPrecios = () => (promPrecios ||= cargarJSON("datos/mercado_precios.j
   }
   return P;
 }));
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261208d").then((m) => m.instalar({ D, ROMANOS, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261208d").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261208e").then((m) => m.instalar({ D, ROMANOS, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261208e").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -4154,7 +4156,7 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261208d")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261208e")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }

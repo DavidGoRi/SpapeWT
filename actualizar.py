@@ -419,8 +419,48 @@ def traducir_textos_seguro(textos):
 # Próximos vehículos (dev blogs)                                              #
 # --------------------------------------------------------------------------- #
 PATRON_ANUNCIO = re.compile(
-    r"^(?P<nombre>.+?)\s*:\s*(?:an?|the)?\s*(?P<tipo>.+?)\s+for\s+(?P<nacion>[A-Za-z .]+?)\s+at\s+rank\s+(?P<rango>[IVX]+)\b",
+    r"^(?P<nombre>.+?)\s*:\s*(?:an?|the)?\s*(?P<tipo>.+?)\s+for\s+(?P<nacion>[A-Za-z .,]+?)\s+at\s+rank\s+(?P<rango>[IVX]+)\b",
     re.I)
+
+
+def naciones_de(texto):
+    """«the United States, Germany, ..., and Sweden» -> ["usa", "germany", ..., "sweden"] (solo las conocidas)."""
+    out = []
+    for x in re.split(r"\s*,\s*(?:and\s+)?|\s+and\s+", texto or ""):
+        c = NACIONES.get(x.strip().lower().rstrip("."))
+        if c and c not in out:
+            out.append(c)
+    return out
+
+
+def secciones_articulo(art):
+    """Trocea el artículo por sus <h2>: para cada uno, sus imágenes, párrafos y lista «At a glance».
+    Lo mismo para la traducción (mismo orden), si tiene los mismos <h2>."""
+    def trocear(h):
+        res = []
+        for s in re.split(r"<h2[^>]*>", h or "")[1:]:
+            cuerpo = s.split("</h2>", 1)[1] if "</h2>" in s else s
+            glance = []
+            m = re.search(r"(?:at a glance|de un vistazo|a simple vista)[^<]*</[^>]+>(.*?)</ul>", cuerpo, re.S | re.I)
+            if m:
+                glance = [limpiar(x) for x in re.findall(r"<li[^>]*>(.*?)</li>", m.group(1), re.S)]
+            res.append({
+                "imgs": [url_abs(u) for u in re.findall(r'<img[^>]+src="([^"]+)"', cuerpo)],
+                "ps": [p for p in (limpiar(x) for x in re.findall(r"<p[^>]*>(.*?)</p>", cuerpo, re.S)) if len(p) > 40],
+                "glance": [g for g in glance if g],
+            })
+        return res
+    en = trocear(art.get("html"))
+    es = trocear((art.get("es") or {}).get("html"))
+    return en, (es if len(es) == len(en) else [])
+
+
+def recortar(texto, maximo=420):
+    if len(texto) <= maximo:
+        return texto
+    corte = texto[:maximo]
+    fin = max(corte.rfind(". "), corte.rfind("! "), corte.rfind("? "))
+    return corte[:fin + 1] if fin > 120 else corte.rsplit(" ", 1)[0] + "…"
 # A veces Gaijin se come el «for» («A Premium Jet Germany at Rank VIII»): de respaldo, la nación tiene que ser una conocida
 PATRON_ANUNCIO_2 = re.compile(
     r"^(?P<nombre>.+?)\s*:\s*(?:an?|the)?\s*(?P<tipo>.+?)\s+(?P<nacion>" + "|".join(sorted(map(re.escape, NACIONES), key=len, reverse=True))
@@ -459,13 +499,43 @@ def actualizar_proximos(noticias, vehiculos):
         art = leer_json(os.path.join(ARTICULOS, f"{n['id']}.json"))
         if not art:
             continue
-        for h2 in art.get("crudo_titulos", []):
+        titulos = art.get("crudo_titulos", [])
+        secs, secs_es = secciones_articulo(art)
+        if len(secs) != len(titulos):
+            secs, secs_es = [], []
+        anuncios = {k for k, h in enumerate(titulos) if PATRON_ANUNCIO.match(h) or PATRON_ANUNCIO_2.match(h)}
+        usadas_img, usados_p = set(), set()
+        for k, h2 in enumerate(titulos):
             m = PATRON_ANUNCIO.match(h2) or PATRON_ANUNCIO_2.match(h2)
             if not m:
                 continue
             nombre = m.group("nombre").strip(" :")
             nombre = re.sub(r"^(introducing|meet)\s+(the\s+)?", "", nombre, flags=re.I)
-            nac = NACIONES.get(m.group("nacion").strip().lower().rstrip("."))
+            nacs = naciones_de(m.group("nacion"))
+            nac = nacs[0] if nacs else None
+            # Cada vehículo, con lo de su propia sección del artículo (si un dev blog trae dos, no repite imagen ni texto)
+            imagen = next((u for s in secs[k:] for u in s["imgs"] if u not in usadas_img), None) if secs else None
+            pos_p = None
+            if secs:
+                if secs[k]["ps"]:
+                    pos_p = (k, 0)
+                else:
+                    pos_p = next(((j, 0) for j in range(k + 1, len(secs)) if j not in anuncios and secs[j]["ps"]), None)
+                if pos_p and secs[pos_p[0]]["ps"][0] in usados_p:
+                    pos_p = None
+            pos_g = next((j for j in range(k, len(secs)) if secs[j]["glance"]), None) if secs else None
+            if imagen:
+                usadas_img.add(imagen)
+            if pos_p:
+                usados_p.add(secs[pos_p[0]]["ps"][0])
+            if secs:
+                resumen = recortar(secs[pos_p[0]]["ps"][0]) if pos_p else ""
+                vistazo = secs[pos_g]["glance"][:8] if pos_g is not None else []
+                resumen_es = recortar(secs_es[pos_p[0]]["ps"][0]) if pos_p and secs_es and secs_es[pos_p[0]]["ps"] else None
+                vistazo_es = secs_es[pos_g]["glance"][:8] if pos_g is not None and secs_es else []
+            else:
+                resumen, vistazo = art.get("primer_parrafo", ""), art.get("crudo_vistazo", [])[:8]
+                resumen_es, vistazo_es = (art.get("es") or {}).get("primer_parrafo"), ((art.get("es") or {}).get("vistazo") or [])[:8]
             clave = normalizar(nombre)
             if not clave or clave in vistos:
                 continue
@@ -479,21 +549,22 @@ def actualizar_proximos(noticias, vehiculos):
                 "nombre": nombre,
                 "tipo": m.group("tipo").strip(),
                 "nacion": nac or m.group("nacion").strip(),
+                "naciones": nacs if len(nacs) > 1 else None,
                 "rango": ROMANOS.get(m.group("rango").upper()),
                 "fecha": n["fecha"],
                 "noticia": n["id"],
                 "url": n["url"],
                 "titulo": n["titulo"],
-                "resumen": art.get("primer_parrafo", ""),
-                "vistazo": art.get("crudo_vistazo", [])[:8],
-                "imagen": art.get("primera_imagen") or n["imagen"],
+                "resumen": resumen,
+                "vistazo": vistazo,
+                "imagen": imagen or art.get("primera_imagen") or n["imagen"],
                 "miniatura": n["imagen"],
                 "video": art.get("video", ""),
                 "en_juego": en_juego if en_juego and en_juego != "?" else None,
                 "estado": "en_juego" if en_juego else ("wip" if "work-in-progress" in n["titulo"].lower() or "work in progress" in n["titulo"].lower() else "anunciado"),
                 "titulo_es": (art.get("es") or {}).get("titulo"),
-                "resumen_es": (art.get("es") or {}).get("primer_parrafo"),
-                "vistazo_es": ((art.get("es") or {}).get("vistazo") or [])[:8],
+                "resumen_es": resumen_es,
+                "vistazo_es": vistazo_es,
                 "evento": bool(re.search(r"\b(event|marketplace|pre-?order|pack|premium)\b", (art.get("primer_parrafo", "") + " " + n["titulo"]).lower())),
             })
     try:
