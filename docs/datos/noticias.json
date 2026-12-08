@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-08T13:10:34Z",
+ "actualizado": "2026-12-08T15:06:37Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10373,
+   "titulo": "Nuclear Escalation: Coastal Missile Systems",
+   "resumen": "Today we’re welcoming a new participant to Nuclear Escalation battles: coastal anti-ship missile systems, supported by surface-to-air missile systems!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_coastal_missile_launchers_081226_13_940_d17fd080681f8bb72993e49e49e0db15_519x293_7d463d4056bcb7083ac099ec8500e348.jpg",
+   "fecha": "2026-12-08",
+   "fecha_texto": "8 December 2026",
+   "url": "https://warthunder.com/en/news/10373-development-nuclear-escalation-coastal-missile-systems-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-08T15:06Z",
+   "titulo_es": "Escalada nuclear: sistemas de misiles costeros",
+   "resumen_es": "Hoy damos la bienvenida a un nuevo participante en las batallas de la Escalada Nuclear: ¡sistemas de misiles antibuque costeros, apoyados por sistemas de misiles tierra-aire!"
+  },
   {
    "id": 10371,
    "titulo": "Pre-orders: MiG-29M2 and F-4F Phantom II KWS LV WTD61",
@@ -12,7 +27,7 @@
    "url": "https://warthunder.com/en/news/10371-development-pre-orders-mig-29m2-and-f-4f-phantom-ii-kws-lv-wtd61-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 1,
+   "comentarios": 7,
    "primera_vez": "2026-12-08T13:10Z",
    "titulo_es": "Pedidos anticipados: MiG-29M2 y F-4F Phantom II KWS LV WTD61",
    "resumen_es": "¡Hoy abrimos pedidos anticipados para la versión de exportación MiG-29M2 de la Fuerza Aérea Egipcia y el F-4F Phantom II KWS LV de la unidad de prueba WTD 61 de la Luftwaffe!"
@@ -27,7 +42,7 @@
    "url": "https://warthunder.com/en/news/10369-development-c1-ariete-hitfact-mk2-the-condottiero-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 2,
+   "comentarios": 6,
    "primera_vez": "2026-12-08T13:10Z",
    "titulo_es": "C1 Ariete Hitfact Mk.2: El Condottiero",
    "resumen_es": "¡Este es el C1 Ariete Hitfact Mk.2, un tanque experimental desarrollado por Leonardo, que presenta el módulo de combate Hitfact Mk.2 en el chasis del tanque C1 Ariete!"
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "Mejoras a DIRCM",
    "resumen_es": "En la próxima actualización importante, lanzaremos una versión revisada de DIRCM que soluciona varias deficiencias."
-  },
-  {
-   "id": 10278,
-   "titulo": "The J35A Returns with a Discount for the Dragon’s First Flight!",
-   "resumen": "On October 25th 1955, the Swedish Draken (Dragon) took to the skies for the first time. This supersonic fighter featured a unique double-delta wing design. It could confidently reach speeds of Mach 2, take off from short runways, and operate effectively in all weather conditions. It is no wonder that it remained in service until as late as 2005!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/saab_j35_anons_e57a2ef8bb2a4f8752010338fb512b17_519x293_0da88841ffcefd8adc076d9a78b97470.jpg",
-   "fecha": "2026-10-23",
-   "fecha_texto": "23 October 2026",
-   "url": "https://warthunder.com/en/news/10278-shop-the-j35a-returns-with-a-discount-for-the-dragons-first-flight-en",
-   "etiqueta": "Shop",
-   "fijada": false,
-   "comentarios": 1,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡El J35A regresa con un descuento para el primer vuelo del Dragon!",
-   "resumen_es": "El 25 de octubre de 1955, el Draken (Dragón) sueco surcó los cielos por primera vez. Este caza supersónico presentaba un diseño único de doble ala delta. Podría alcanzar con confianza velocidades de Mach 2, despegar desde pistas cortas y operar eficazmente en todas las condiciones climáticas. ¡No es de extrañar que permaneciera en servicio hasta 2005!"
   }
  ]
 }

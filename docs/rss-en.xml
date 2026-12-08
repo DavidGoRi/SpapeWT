@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Tue, 08 Dec 2026 13:10:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 15:06:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>Nuclear Escalation: Coastal Missile Systems</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10373</link>
+    <guid isPermaLink="false">spapewt-10373</guid>
+    <pubDate>Tue, 08 Dec 2026 15:06:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Today we’re welcoming a new participant to Nuclear Escalation battles: coastal anti-ship missile systems, supported by surface-to-air missile systems!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_coastal_missile_launchers_081226_13_940_d17fd080681f8bb72993e49e49e0db15_519x293_7d463d4056bcb7083ac099ec8500e348.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10373-development-nuclear-escalation-coastal-missile-systems-en">War Thunder</source>
+  </item>
   <item>
     <title>Pre-orders: MiG-29M2 and F-4F Phantom II KWS LV WTD61</title>
     <link>https://davidgori.github.io/SpapeWT/#noticia/10371</link>
@@ -397,16 +407,6 @@
     <description>Although aircraft first appeared in Norway as early as 1912, the country’s separate air force was not established until November 10th 1944. This was at a time when the King of Norway was in exile in Great Britain and Norwegian pilots were flying as part of the British Royal Air Force. Subsequently, Norway became one of the founding members of NATO, and its air force patrolled the border with the Soviet Union, utilizing American-made fighter jets.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/F_16AM_anons_7ef7cccc17aed0ae55b07c4074f44ced_519x293_988d1fbd92c47d3a1cc0a5da7532a871.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10322-special-a-decal-marking-the-anniversary-of-the-founding-of-the-royal-norwegian-air-force-en">War Thunder</source>
-  </item>
-  <item>
-    <title>H-39: The Ephemeral Giant</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10320</link>
-    <guid isPermaLink="false">spapewt-10320</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Development</category>
-    <description>Hi everyone! Today we’re covering Germany’s huge battleship project. H-39 will be the new top rank ship in the German Bluewater fleet in the upcoming Eagle’s Shadow major update!</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_battleship_pr_h39_241bcb044724d0914b663361d59e47b7_519x293_daba84665b519f2ccb3b78a5da9d0dd6.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10320-development-h-39-the-ephemeral-giant-en">War Thunder</source>
   </item>
 </channel>
 </rss>
