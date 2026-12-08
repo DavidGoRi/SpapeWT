@@ -9,7 +9,7 @@
     const fuera = [], cortado = [], solapes = [];
     raiz.querySelectorAll("*").forEach((el) => {
       const cs = getComputedStyle(el);
-      if (cs.display === "none" || cs.visibility === "hidden" || el.closest("#kofi-float,.fondo,svg,dialog:not([open]),.lector-cab") || (W <= 900 && el.closest(".filtros:not(.abierto)"))) return;
+      if (cs.display === "none" || cs.visibility === "hidden" || el.closest("#kofi-float,.fondo,svg,dialog:not([open]),.lector-cab,.solo-lector,.saltar") || (W <= 900 && el.closest(".filtros:not(.abierto)"))) return;
       const r = el.getBoundingClientRect();
       if (!r.width) return;
       if (!el.closest(desplazables) && !enDesplazable(el) && cs.transform === "none" && (r.right > W + 1 || r.left < -1)) fuera.push(nombre(el) + ` [${Math.round(r.left)}-${Math.round(r.right)}]`);

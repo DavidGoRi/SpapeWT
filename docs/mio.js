@@ -607,7 +607,7 @@ function pintarDiario(cont, cabecera0) {
   const p = preg[i], v = D.porId.get(p.id), resp = e.resp[i], respondida = resp != null;
   cont.innerHTML = `${cabecera}<div class="dia-puntos">${puntos}</div>
     <div class="quiz ${respondida ? (resp === v.id ? "bien" : "mal") : ""}">
-      <div class="quiz-img">${silueta(v.c)}<img src="${imgVehiculo(v.id)}" alt=""></div>
+      <div class="quiz-img">${silueta(v.c)}<img src="${imgVehiculo(v.id, true)}" alt=""></div>
       ${respondida ? `<p class="quiz-pista">${bandera(v.p)}${esc(nacion(v.p))} · ${ROMANOS[v.r]} · BR ${brTxt(v.br[1])}</p>` : `<p class="quiz-pista">${t("quiz.diapreg", { n: i + 1, t: DIARIO_N })}</p>`}
       ${Quiz.dEsc ? (!respondida
         ? `<form class="quiz-escribir" data-quizform data-diario><input type="text" name="r" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="${t("quiz.escribe")}" placeholder="${t("quiz.escribe")}" required><button class="boton primario" type="submit">${t("quiz.comprobar")}</button></form>`
@@ -638,7 +638,7 @@ Her.pintarQuiz = function (cont) {
     <div class="chips compactos">${chipsSel([["facil", t("quiz.facil")], ["normal", t("quiz.normal")], ["silueta", t("quiz.silueta")]], Q.dif, 'data-quiz="dif" data-qv')}</div>
     <div class="inv-totales quiz-tot"><div><small>${t("quiz.racha")}</small><b class="${Q.racha >= 5 ? "fuego" : ""}">${Q.racha}</b></div><div><small>${t("quiz.record")}</small><b>${record}</b></div><div><small>${t("quiz.aciertos")}</small><b>${Q.aciertos}/${Q.total}</b></div></div>
     <div class="quiz ${respondida ? (acierto ? "bien" : "mal") : ""}">
-      <div class="quiz-img ${Q.dif === "silueta" && !respondida ? "silueta" : ""}">${silueta(v.c)}<img src="${imgVehiculo(v.id)}" alt="" data-quizimg></div>
+      <div class="quiz-img ${Q.dif === "silueta" && !respondida ? "silueta" : ""}">${silueta(v.c)}<img src="${imgVehiculo(v.id, true)}" alt="" data-quizimg></div>
       ${Q.dif === "facil" || respondida ? `<p class="quiz-pista">${bandera(v.p)}${esc(nacion(v.p))} · ${ROMANOS[v.r]} · BR ${brTxt(v.br[1])}</p>` : `<p class="quiz-pista">${t(escribir ? "quiz.pregescribe" : "quiz.pregunta")}</p>`}
       ${escribir ? campo : opciones}
       ${respondida ? `<div class="lector-acciones quiz-sig"><button class="boton primario" data-quiz="sig"><svg><use href="#i-flecha"/></svg>${t("quiz.siguiente")}</button><button class="boton" data-veh="${esc(v.id)}">${t("quiz.ficha")}</button></div>` : ""}

@@ -21,9 +21,9 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <!-- Rendimiento: las noticias (lo primero que se ve) se piden ya, y los módulos de app.js se bajan a la vez que él -->
 <script>window.__pNoticias = fetch("datos/noticias.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });</script>
-<link rel="modulepreload" href="app.js?v=20261208m">
-<link rel="modulepreload" href="i18n.js?v=20261208m">
-<link rel="modulepreload" href="simulador.js?v=20261208m">
+<link rel="modulepreload" href="app.js?v=20261208o">
+<link rel="modulepreload" href="i18n.js?v=20261208o">
+<link rel="modulepreload" href="simulador.js?v=20261208o">
 <script>
   // Lista de vehículos en dos partes: la básica con prioridad baja si entras por Noticias (que no la necesitan
   // para verse) y alta en el resto; el detalle, siempre después. En Lo mío y Tienda se adelanta su módulo.
@@ -39,7 +39,8 @@
     pre("datos/vehiculos-base.json", noticias ? "low" : "high");
     pre("datos/vehiculos-detalle.json", "low");
     var m = /^#(mio|tienda)/.exec(h);
-    if (m) pre(m[1] + ".js?v=20261208m", null, "modulepreload");
+    if (m) pre(m[1] + ".js?v=20261208o", null, "modulepreload");
+    if (/^#(vehiculo|comparar)\//.test(h)) pre("ficha.js?v=20261208o", null, "modulepreload");
   })();
 </script>
   <link rel="manifest" href="manifest.webmanifest">
@@ -50,7 +51,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="estilos.css?v=20261208m">
+<link rel="stylesheet" href="estilos.css?v=20261208o">
 <script>
   // Tema e idioma antes de pintar para que no parpadee
   (function () {
@@ -65,6 +66,7 @@
 </script>
 </head>
 <body>
+<a class="saltar" href="#app" data-i18n="saltar">Saltar al contenido</a>
 <div class="fondo" aria-hidden="true"><span></span><span></span></div>
 
 <header class="barra">
@@ -82,15 +84,15 @@
   </nav>
   <div class="barra-acciones">
     <a class="boton-icono" id="abrir-guia" href="#guia" data-i18n-title="ayuda.titulo" title="Cómo usar" aria-label="Cómo usar"><svg><use href="#i-ayuda"/></svg></a>
-    <button class="boton-icono" id="abrir-busqueda" data-i18n-title="buscar.titulo" title="Buscar (Ctrl+K)" aria-label="Buscar"><svg><use href="#i-lupa"/></svg><kbd>Ctrl K</kbd></button>
-    <button class="boton-icono" id="cambiar-idioma" data-i18n-title="idioma.titulo" title="Cambiar idioma" aria-label="Cambiar idioma"><span class="idioma-op" data-l="es">ES</span><span class="idioma-op" data-l="en">EN</span><span class="idioma-pastilla"></span></button>
+    <button class="boton-icono" id="abrir-busqueda" data-i18n-title="buscar.titulo" title="Buscar (Ctrl+K)"><svg><use href="#i-lupa"/></svg><span class="solo-lector" data-i18n="buscar.aria">Buscar (Ctrl K)</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+    <button class="boton-icono" id="cambiar-idioma" data-i18n-title="idioma.titulo" title="Cambiar idioma"><span class="solo-lector" data-i18n="idioma.aria">Cambiar idioma</span><span class="idioma-op" data-l="es" aria-hidden="true">ES</span><span class="idioma-op" data-l="en" aria-hidden="true">EN</span><span class="idioma-pastilla"></span></button>
     <button class="boton-icono" id="cambiar-tema" data-i18n-title="tema.titulo" title="Cambiar tema" aria-label="Cambiar entre tema claro y oscuro">
       <svg class="sol"><use href="#i-sol"/></svg><svg class="luna"><use href="#i-luna"/></svg>
     </button>
   </div>
 </header>
 
-<main id="app">
+<main id="app" tabindex="-1">
   <div class="segmentos subnav" id="subnav" role="tablist" hidden></div>
   <!-- NOTICIAS -->
   <section class="vista" id="vista-noticias" data-vista="noticias" hidden>
@@ -412,11 +414,11 @@
   </defs>
 </svg>
 
-<script type="module" src="app.js?v=20261208m"></script>
+<script type="module" src="app.js?v=20261208o"></script>
 <!-- kofi-float: botón flotante de donaciones -->
-<a id="kofi-float" href="https://ko-fi.com/davidgmri" target="_blank" rel="noopener" translate="no" title="Apoya mi trabajo con una donación en Ko-fi" aria-label="Apoya mi trabajo con una donación en Ko-fi"><span aria-hidden="true">☕</span> <span class="kofi-t">Donar en Ko-fi</span></a>
-<script>(function(){var a=document.getElementById("kofi-float");if(!a)return;var t=a.querySelector(".kofi-t"),h=document.documentElement;function f(){var en=/^en/i.test(h.lang||"");t.textContent=en?"Donate on Ko-fi":"Donar en Ko-fi";var d=en?"Support my work with a donation on Ko-fi":"Apoya mi trabajo con una donación en Ko-fi";a.title=d;a.setAttribute("aria-label",d)}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]})})();</script>
-<style>#kofi-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;background:#FF5E5B;color:#fff!important;font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s,background .15s}#kofi-float:hover,#kofi-float:focus-visible{background:#e84a47;transform:translateY(-2px)}#kofi-float:focus-visible{outline:2px solid #fff;outline-offset:2px}@media print{#kofi-float{display:none!important}}</style>
+<a id="kofi-float" href="https://ko-fi.com/davidgmri" target="_blank" rel="noopener" translate="no" title="Apoya mi trabajo con una donación en Ko-fi"><span aria-hidden="true">☕</span> <span class="kofi-t">Donar en Ko-fi</span></a>
+<script>(function(){var a=document.getElementById("kofi-float");if(!a)return;var t=a.querySelector(".kofi-t"),h=document.documentElement;function f(){var en=/^en/i.test(h.lang||"");t.textContent=en?"Donate on Ko-fi":"Donar en Ko-fi";var d=en?"Support my work with a donation on Ko-fi":"Apoya mi trabajo con una donación en Ko-fi";a.title=d}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]})})();</script>
+<style>#kofi-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;background:#D6302D;color:#fff!important;font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s,background .15s}#kofi-float:hover,#kofi-float:focus-visible{background:#e84a47;transform:translateY(-2px)}#kofi-float:focus-visible{outline:2px solid #fff;outline-offset:2px}@media print{#kofi-float{display:none!important}}</style>
 <!-- /kofi-float -->
 </body>
 </html>

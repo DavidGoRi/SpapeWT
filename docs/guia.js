@@ -5,7 +5,7 @@ export const GUIA = {
     { id: "empezar", icono: "i-chispa", titulo: "Primeros pasos", intro: "Lo básico para moverte por la web.", items: [
       ["El menú", "Arriba hay 5 apartados: Noticias, Vehículos, Lineups y mapas, Lo mío y Herramientas. Cuando un apartado tiene varias partes, debajo del menú sale una barra para cambiar entre ellas (por ejemplo, Vehículos · Armamento · Tienda)."],
       ["Secciones plegadas", "Las páginas largas enseñan primero el resumen y el detalle va plegado: toca el título de una sección para abrirla o cerrarla. La web recuerda lo que dejaste abierto."],
-      ["Buscador", "La lupa de arriba (o Ctrl + K en el ordenador) busca vehículos, noticias, munición y armas, lineups, eventos y apartados de la web."],
+      ["Buscador", "La lupa de arriba (o Ctrl + K en el ordenador) busca vehículos, noticias, munición y armas, lineups, eventos y apartados de la web. Toda la web se puede usar con el teclado (Tab, Intro y Esc) y con lectores de pantalla."],
       ["Idioma y tema", "El botón ES/EN cambia el idioma y el del sol/luna cambia entre tema oscuro y claro. Por defecto sigue el tema de tu dispositivo."],
       ["Instalar la app y avisos", "En Noticias, «Instalar app» la añade al móvil o al PC (funciona sin conexión con los últimos datos) y «Avisarme» manda una notificación cuando sale una noticia o se anuncia un vehículo."],
       ["Tus datos", "Favoritos, garaje, estadísticas, notas y ajustes se guardan solo en este navegador; no se suben a ningún sitio. Para pasarlos a otro dispositivo o hacer una copia, usa Herramientas › Mis datos."],
@@ -116,7 +116,7 @@ export const GUIA = {
     { id: "empezar", icono: "i-chispa", titulo: "Getting started", intro: "The basics to find your way around.", items: [
       ["The menu", "There are 5 sections at the top: News, Vehicles, Lineups & maps, My stuff and Tools. When a section has several parts, a bar under the menu switches between them (for example Vehicles · Weapons · Store)."],
       ["Folded sections", "Long pages show the summary first and fold the details: tap a section title to open or close it. The site remembers what you left open."],
-      ["Search", "The magnifier at the top (or Ctrl + K on a computer) finds vehicles, news, ammo and weapons, lineups, events and parts of the site."],
+      ["Search", "The magnifier at the top (or Ctrl + K on a computer) finds vehicles, news, ammo and weapons, lineups, events and parts of the site. The whole site works with the keyboard (Tab, Enter and Esc) and with screen readers."],
       ["Language and theme", "The ES/EN button changes the language and the sun/moon button switches between dark and light. By default it follows your device."],
       ["Install the app and alerts", "In News, «Install app» adds it to your phone or PC (it works offline with the latest data) and «Notify me» sends a notification when news comes out or a vehicle is announced."],
       ["Your data", "Favourites, garage, stats, notes and settings are only kept in this browser; nothing is uploaded. To move them to another device or back them up, use Tools › My data."],

@@ -1,6 +1,7 @@
 """Parte docs/datos/vehiculos.json en dos archivos para que la web cargue antes.
 
-* vehiculos-base.json: lo que hace falta para las tarjetas, los filtros y la búsqueda (llega primero).
+* vehiculos-base.json: lo que hace falta para las tarjetas, los filtros y la búsqueda (llega primero),
+  con la marca «fo» de las fotos que no tienen miniatura.
 * vehiculos-detalle.json: economía, datos de vuelo y barco, blindaje, investigación, posición en el árbol...
   Va en el mismo orden que la base (una lista de valores por vehículo, en el orden de DETALLE) y lleva
   la misma huella, así la web sabe que las dos partes son de la misma versión.
@@ -33,6 +34,19 @@ def partir():
     base = {k: x for k, x in datos.items() if k != "vehiculos"}
     base["huella"] = huella
     base["vehiculos"] = [{k: x for k, x in v.items() if k not in DETALLE} for v in vs]
+    # Fotos (miniaturas.py): sin marca = tiene miniatura en datos/mini; fo 0 = no tiene foto (silueta);
+    # fo 2 = aún sin miniatura (se usa la foto grande de la enciclopedia)
+    mini = os.path.join(DATOS, "mini")
+    hechas = {x[:-5] for x in os.listdir(mini) if x.endswith(".webp")} if os.path.isdir(mini) else set()
+    try:
+        with open(os.path.join(mini, "sin_foto.json"), encoding="utf-8") as f:
+            sin = json.load(f)
+    except (OSError, ValueError):
+        sin = {}
+    for v in base["vehiculos"]:
+        if v["id"].lower() in hechas:
+            continue
+        v["fo"] = 0 if v["id"] in sin else 2
     detalle = {"huella": huella, "campos": DETALLE, "d": [[v.get(k) for k in DETALLE] for v in vs]}
     # Quita los null del final de cada fila (casi todos los vehículos no tienen todos los campos)
     for fila in detalle["d"]:
