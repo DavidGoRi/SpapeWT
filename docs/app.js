@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261208a";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261208a";
+import * as SIM from "./simulador.js?v=20261208b";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261208b";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -358,7 +358,7 @@ function tarjetaNoticia(n, i) {
     <div class="noticia-cuerpo">
       <h3>${esc(tituloN(n))}</h3>
       ${resumenN(n) ? `<p>${esc(resumenN(n))}</p>` : ""}
-      <div class="meta">${nueva ? `<span class="nuevo">${t("not.nuevo")}</span>` : ""}<span>${esc(diaRelativo(n.fecha))}</span>${n.comentarios ? `<span><svg><use href="#i-comentario"/></svg>${num(n.comentarios)}</span>` : ""}</div>
+      <div class="meta">${n.directo ? `<span class="nuevo">${t("not.recien")}</span>` : nueva ? `<span class="nuevo">${t("not.nuevo")}</span>` : ""}<span>${esc(diaRelativo(n.fecha))}</span>${n.comentarios ? `<span><svg><use href="#i-comentario"/></svg>${num(n.comentarios)}</span>` : ""}</div>
     </div></button>`;
 }
 
@@ -381,7 +381,7 @@ function pintarNoticias(recientes = new Set()) {
   dest.innerHTML = `<article class="destacada revela ${recientes.has(primera.id) ? "recien" : ""}" data-id="${primera.id}" tabindex="0">
     <div class="destacada-img">${primera.imagen ? `<img src="${esc(imagenGrande(primera.imagen))}" data-alt="${esc(primera.imagen)}" alt="">` : ""}</div>
     <div class="destacada-texto">
-      <div class="meta"><span class="etiqueta" data-e="${esc(primera.etiqueta)}">${esc(etiqueta(primera.etiqueta))}</span>${nueva ? `<span class="nuevo">${t("not.nuevo")}</span>` : ""}<span>${esc(diaRelativo(primera.fecha))}</span></div>
+      <div class="meta"><span class="etiqueta" data-e="${esc(primera.etiqueta)}">${esc(etiqueta(primera.etiqueta))}</span>${primera.directo ? `<span class="nuevo">${t("not.recien")}</span>` : nueva ? `<span class="nuevo">${t("not.nuevo")}</span>` : ""}<span>${esc(diaRelativo(primera.fecha))}</span></div>
       <h2>${esc(tituloN(primera))}</h2>
       <p>${esc(resumenN(primera))}</p>
       <span class="leer">${t("not.leer")} <svg><use href="#i-flecha"/></svg></span>
@@ -420,11 +420,13 @@ async function abrirNoticia(id, conHash = true) {
   pintarLector(true, conHash);
   if (!conHash && hashAntesModal == null) hashAntesModal = "#noticias";
   try {
+    if (n.directo) throw new Error("aún sin descargar"); // recién publicada: evita pedir un artículo que no existe
     lectorActual.art = await cargarJSON(`datos/articulos/${id}.json`, false);
     if (String(lectorActual?.n.id) === String(id)) pintarCuerpoArticulo();
   } catch (err) {
     const cont = $("#articulo");
-    if (cont) cont.innerHTML = `<p>${t("not.fallo")} <a href="${esc(n.url)}" target="_blank" rel="noopener">${t("not.abrela")}</a>.</p>`;
+    if (cont && n.directo) cont.innerHTML = `${n.resumen ? `<p>${esc(L === "es" && !lectorActual.enOriginal && n.resumen_es ? n.resumen_es : n.resumen)}</p>` : ""}<p class="pen-nota">${t("not.directo")} <a href="${esc(n.url)}" target="_blank" rel="noopener">${t("not.abrela")}</a>.</p>`;
+    else if (cont) cont.innerHTML = `<p>${t("not.fallo")} <a href="${esc(n.url)}" target="_blank" rel="noopener">${t("not.abrela")}</a>.</p>`;
   }
 }
 function pintarLector(nuevo, conHash) {
@@ -484,7 +486,7 @@ async function cargarNoticias(inicial) {
   }
   const antes = new Set(D.noticias.map((n) => n.id));
   const traducidasAntes = D.noticias.filter((n) => n.titulo_es).length;
-  D.noticias = datos.noticias || [];
+  D.noticias = unirDirecto(datos.noticias || []);
   D.actualizado = datos.actualizado;
   try {
     const est = await cargarJSON("datos/estado.json");
@@ -511,9 +513,94 @@ async function cargarNoticias(inicial) {
     pintarNoticias(); // han llegado traducciones nuevas
   }
 }
+/* Noticias en directo: GitHub solo actualiza los datos unas pocas veces al día, así que la web lee
+   la portada de warthunder.com cada minuto a través de r.jina.ai (gratis y sin cuenta, que deja leerla
+   desde el navegador). Las que aún no están en noticias.json salen arriba en inglés y con el enlace
+   al original; la traducción y el artículo completo llegan con la siguiente actualización. */
+const DIRECTO = "https://r.jina.ai/https://warthunder.com/en/news/";
+const ETQ_SLUG = [["development", "Development"], ["event", "Event"], ["shop", "Shop"], ["market", "Market"], ["esports", "Esports"], ["fair-play", "Fair Play"], ["changelog", "Changelog"], ["update", "Update"], ["special", "Special"], ["video", "Video"], ["technical", "Technical"], ["tournament", "Esports"], ["community", "Community"], ["wallpaper", "Community"]];
+const MESES_EN = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+D.directo = [];
+function leerDirecto(md) {
+  const out = [];
+  // Cada noticia: ![imagen](url) · título · resumen · [comentarios](url#comments) · fecha
+  for (const b of md.split(/\n(?=!\[Image \d+\])/).slice(1)) {
+    const img = b.match(/^!\[[^\]]*\]\((https:\/\/[^)\s]+)\)/)?.[1];
+    const enl = b.match(/\[(\d*)\]\((https:\/\/warthunder\.com\/en\/news\/(\d+)-([a-z0-9-]+?))(?:#comments)?\)/);
+    const f = b.match(/^\*\s+(\d{1,2}) ([A-Za-z]+) (\d{4})\s*$/m);
+    if (!enl || !f) continue;
+    const lineas = b.split("\n").map((x) => x.trim()).filter((x) => x && !x.startsWith("!") && !x.startsWith("*"));
+    const mes = MESES_EN.indexOf(f[2].toLowerCase());
+    if (mes < 0 || !lineas[0]) continue;
+    const slug = enl[4].replace(/-en$/, "");
+    out.push({
+      id: enl[3], titulo: lineas[0], resumen: lineas.slice(1).join(" ").slice(0, 400), imagen: img || "",
+      fecha: `${f[3]}-${String(mes + 1).padStart(2, "0")}-${f[1].padStart(2, "0")}`, fecha_texto: `${f[1]} ${f[2]} ${f[3]}`,
+      url: enl[2], etiqueta: ETQ_SLUG.find(([pre]) => slug.startsWith(pre + "-"))?.[1] || "News",
+      comentarios: enl[1] || "", directo: true,
+    });
+  }
+  return out;
+}
+// Añade las noticias en directo que todavía no están en los datos de GitHub
+function unirDirecto(lista) {
+  const ids = new Set(lista.map((n) => String(n.id)));
+  const extra = D.directo.filter((n) => !ids.has(n.id));
+  if (!extra.length) return lista;
+  return [...extra, ...lista].sort((a, b) => (b.fijada === true) - (a.fijada === true) || b.fecha.localeCompare(a.fecha) || Number(b.id) - Number(a.id));
+}
+// Título y resumen en español con el mismo traductor gratuito que usa GitHub (solo las que faltan)
+const trDirecto = new Map();
+async function traducirDirecto(lista) {
+  const tr = async (txt) => {
+    if (!txt) return "";
+    const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=es&dt=t&q=${encodeURIComponent(txt)}`);
+    return r.ok ? (await r.json())[0].map((x) => x[0]).join("") : "";
+  };
+  for (const n of lista) {
+    try {
+      if (!trDirecto.has(n.id)) trDirecto.set(n.id, await Promise.all([tr(n.titulo), tr(n.resumen)]));
+      const [ti, re] = trDirecto.get(n.id);
+      if (ti) { n.titulo_es = ti; n.resumen_es = re || n.resumen; }
+    } catch (e) { /* se queda en inglés */ }
+  }
+}
+let directoOcupado = false;
+async function comprobarDirecto() {
+  if (directoOcupado || document.hidden || !navigator.onLine || !D.noticias.length) return;
+  directoOcupado = true;
+  const ctl = new AbortController(), tope = setTimeout(() => ctl.abort(), 25000);
+  try {
+    const r = await fetch(DIRECTO, { signal: ctl.signal, cache: "no-store" });
+    if (!r.ok) return;
+    const vivas = leerDirecto(await r.text());
+    if (vivas.length < 3) return; // la página ha cambiado de formato: mejor no tocar nada
+    D.directoHora = new Date().toISOString();
+    if (L === "es") await traducirDirecto(vivas.filter((n) => !D.noticias.some((x) => !x.directo && String(x.id) === n.id)));
+    const antes = new Set(D.noticias.map((n) => String(n.id)));
+    D.directo = vivas;
+    D.noticias = unirDirecto(D.noticias.filter((n) => !n.directo));
+    const nuevas = D.noticias.filter((n) => n.directo && !antes.has(String(n.id)));
+    pintarHora();
+    if (!nuevas.length) return;
+    pintarNoticias(new Set(nuevas.map((n) => n.id)));
+    aviso(nuevas.length === 1 ? t("not.nueva1", { t: esc(tituloN(nuevas[0])) }) : t("not.nuevas", { n: nuevas.length }),
+      { accion: { texto: t("ver"), fn: () => { location.hash = "#noticias"; } }, ms: 12000 });
+    if (document.hidden) document.title = `(${nuevas.length}) ${t("nav.noticias")} · SpapeWT`;
+    for (const n of nuevas.slice(0, 3)) notificar(tituloN(n), resumenN(n).slice(0, 140), `#noticia/${n.id}`);
+    guardar("visto", Math.max(...D.noticias.map((n) => Number(n.id))));
+  } catch (e) { /* sin conexión o r.jina.ai no responde: se queda lo de GitHub */ }
+  finally { clearTimeout(tope); directoOcupado = false; }
+}
+setTimeout(comprobarDirecto, 2500);
+setInterval(comprobarDirecto, 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - Date.parse(D.directoHora || 0) > 50000) comprobarDirecto(); });
+
 function pintarHora() {
+  // Noticias: la comprobación más reciente (la de GitHub o la de en directo); el pie, solo la de GitHub
+  const hn = [D.actualizado, D.directoHora].filter(Boolean).sort().pop();
+  if (hn) $("#noticias-hora").textContent = t("not.comprobado", { t: haceCuanto(hn) });
   if (!D.actualizado) return;
-  $("#noticias-hora").textContent = t("not.comprobado", { t: haceCuanto(D.actualizado) });
   $("#pie-estado").innerHTML = `${esc(t("pie.estado", { t: haceCuanto(D.actualizado) }))} · <a href="#estado">${esc(t("est.enlace"))}</a>`;
 }
 setInterval(pintarHora, 30000);
@@ -4058,8 +4145,8 @@ const cargarPrecios = () => (promPrecios ||= cargarJSON("datos/mercado_precios.j
   }
   return P;
 }));
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261208a").then((m) => m.instalar({ D, ROMANOS, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261208a").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261208b").then((m) => m.instalar({ D, ROMANOS, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261208b").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -4067,7 +4154,7 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261208a")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261208b")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }
