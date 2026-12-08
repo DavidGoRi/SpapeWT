@@ -70,7 +70,17 @@ def emparejar(hn, vehiculos, visible=None):
         return mejor["id"]
     # Vehículo recién llegado al mercado cuyo número aún no trae el datamine: nombre exacto y misma nación
     exactos = [v for v in vehiculos if (not pais or v["p"] == pais) and norm(nom) in (norm(v["n"]), norm(v.get("f")), norm(v.get("es")))]
-    return exactos[0]["id"] if len(exactos) == 1 else None
+    if len(exactos) == 1:
+        return exactos[0]["id"]
+    # Variante por año: «MBK-161 (1943) (USSR)» es ussr_mbk_161_1943 (en el juego se llama «MBK-161 early»)
+    m = re.match(r"(.+?)\s*\((\d{4})\)\s*\(([^()]+)\)\s*$", hn)
+    if m:
+        base = re.sub(r"[^a-z0-9]+", "_", m.group(1).lower()).strip("_")
+        pais = PAISES.get(m.group(3).lower())
+        por_id = [v for v in vehiculos if (not pais or v["p"] == pais) and v["id"].lower().endswith(f"{base}_{m.group(2)}")]
+        if len(por_id) == 1:
+            return por_id[0]["id"]
+    return None
 
 
 def palabras(x):
