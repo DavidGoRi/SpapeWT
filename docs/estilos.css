@@ -296,6 +296,7 @@ input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); opaci
 .interruptor input:focus-visible + span { outline: 2px solid var(--acento); outline-offset: 2px; }
 
 .resultados-barra { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+#veh-vista:empty { width: 120px; height: 34px; } /* hueco del selector de vista hasta que llegan los vehículos (sin salto) */
 .cuenta { margin: 0; color: var(--texto-2); font-size: 14px; }
 .cuenta b { color: var(--texto); font-variant-numeric: tabular-nums; font-size: 16px; }
 .activos { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0; }
