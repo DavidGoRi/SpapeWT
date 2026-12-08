@@ -2095,3 +2095,6 @@ body.con-bandeja #sin-red { bottom: calc(96px + env(safe-area-inset-bottom, 0px)
 }
 @keyframes entrar-sinred-m { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) { #sin-red { animation: none; } }
+
+/* Entrada por el enlace de una ficha: la lista de detrás no se ve (ni compite con la ficha) hasta cerrarla */
+.entrada-ficha #app { visibility: hidden; }
