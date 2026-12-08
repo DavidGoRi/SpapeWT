@@ -696,7 +696,8 @@ html.cambiando-idioma main, html.cambiando-idioma .nav { animation: cambio-idiom
   .nav a { padding: 7px 8px; }
   .logo { display: none; }
 }
-.fechas-br { display: block; }
+.fechas-br { display: block; line-height: 1.45; min-height: 1.45em; } /* hueco reservado: se rellena al llegar los vehículos */
+@media (max-width: 640px) { .fechas-br { min-height: 2.9em; } }
 .fechas-br svg { vertical-align: -2px; margin-right: 5px; }
 @media (max-width: 640px) {
   .rejilla-vehiculos.lista .vehiculo-fav { left: auto; }
