@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08T13:10:36Z",
+ "actualizado": "2026-12-08T13:13:57Z",
  "ultima_actualizacion_mayor": "2026-11-11",
  "vehiculos": [
   {
@@ -7,6 +7,29 @@
    "nombre": "MiG-29M2",
    "tipo": "Premium (Pre-order) Jet",
    "nacion": "ussr",
+   "rango": 8,
+   "fecha": "2026-12-08",
+   "noticia": 10371,
+   "url": "https://warthunder.com/en/news/10371-development-pre-orders-mig-29m2-and-f-4f-phantom-ii-kws-lv-wtd61-en",
+   "titulo": "Pre-orders: MiG-29M2 and F-4F Phantom II KWS LV WTD61",
+   "resumen": "Today we’re opening pre-orders for the export-version MiG-29M2 of the Egyptian Air Force and the F-4F Phantom II KWS LV of the Luftwaffe’s WTD 61 test unit!",
+   "vistazo": [],
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2026/12_December/Pre_Orders_2/940x530_mig_29m2_egypt_01_b776ff3f2cd4a99ff2b8b5d037883f67.jpg",
+   "miniatura": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_mig_29m2_egypt_feba7ce2ab4c3932af90c9b6592f0db6_519x293_da996843c95db640978ba0fc2d5f0b6b.jpg",
+   "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/mig_29m2_egypt_logo_5849daea12d363046dfef07070c3f8f5.mp4",
+   "en_juego": null,
+   "estado": "anunciado",
+   "titulo_es": "Pedidos anticipados: MiG-29M2 y F-4F Phantom II KWS LV WTD61",
+   "resumen_es": "¡Hoy abrimos pedidos anticipados para la versión de exportación MiG-29M2 de la Fuerza Aérea Egipcia y el F-4F Phantom II KWS LV de la unidad de prueba WTD 61 de la Luftwaffe!",
+   "vistazo_es": [],
+   "evento": false,
+   "tipo_es": "Jet Premium (reserva)"
+  },
+  {
+   "clave": "f4fkwslvwtd61",
+   "nombre": "F-4F KWS LV WTD 61",
+   "tipo": "Premium (Pre-order) Jet",
+   "nacion": "germany",
    "rango": 8,
    "fecha": "2026-12-08",
    "noticia": 10371,
@@ -61,6 +84,43 @@
    ],
    "evento": false,
    "tipo_es": "Tanque ligero"
+  },
+  {
+   "clave": "f35a",
+   "nombre": "F-35A",
+   "tipo": "Jet Fighter for the United States, Germany, Great Britain, Japan, Italy, France, and",
+   "nacion": "sweden",
+   "rango": 9,
+   "fecha": "2026-12-04",
+   "noticia": 10360,
+   "url": "https://warthunder.com/en/news/10360-development-f-35a-fifth-generation-en",
+   "titulo": "F-35A: Fifth Generation",
+   "resumen": "",
+   "vistazo": [
+    "Excellent flight performance",
+    "Up to 12 AMRAAM ARH missiles and the new AIM-9X Block II air-to-air missiles with Datalink",
+    "Air-to-surface guided weapons",
+    "Stealth technology",
+    "Advanced AN/APG-81 radar",
+    "Airborne defense suite with MAWS"
+   ],
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2026/12_December/F_35A/F_35A_7_940_4dd48ec67adc72c45ce3ac73f0982268.jpg",
+   "miniatura": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/F_35A_7_Anons_0897409c5fc2fa31ebc6c641f5556cf5_519x293_70327518193b63a33d2b3947fc9f4c17.jpg",
+   "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/f_35a_df495d306425269c8a6046a37a8acf7c.mp4",
+   "en_juego": null,
+   "estado": "anunciado",
+   "titulo_es": "F-35A: Quinta Generación",
+   "resumen_es": "",
+   "vistazo_es": [
+    "Excelente rendimiento de vuelo",
+    "Hasta 12 misiles AMRAAM ARH y los nuevos misiles aire-aire AIM-9X Block II con Datalink",
+    "Armas guiadas aire-tierra",
+    "Tecnología sigilosa",
+    "Radar avanzado AN/APG-81",
+    "Suite de defensa aerotransportada con MAWS"
+   ],
+   "evento": false,
+   "tipo_es": "Jet Fighter para Estados Unidos, Alemania, Gran Bretaña, Japón, Italia, Francia y"
   },
   {
    "clave": "f35iadir",
