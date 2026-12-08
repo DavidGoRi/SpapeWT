@@ -66,7 +66,11 @@ def emparejar(hn, vehiculos, visible=None):
         p = (1 + len(pn) / 100) if pn <= fx else 0  # todas las palabras del nombre corto; gana el más concreto
         if p > punt:
             mejor, punt = v, p
-    return mejor["id"] if mejor and punt >= 0.99 else None
+    if mejor and punt >= 0.99:
+        return mejor["id"]
+    # Vehículo recién llegado al mercado cuyo número aún no trae el datamine: nombre exacto y misma nación
+    exactos = [v for v in vehiculos if (not pais or v["p"] == pais) and norm(nom) in (norm(v["n"]), norm(v.get("f")), norm(v.get("es")))]
+    return exactos[0]["id"] if len(exactos) == 1 else None
 
 
 def palabras(x):
