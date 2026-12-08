@@ -421,6 +421,10 @@ def traducir_textos_seguro(textos):
 PATRON_ANUNCIO = re.compile(
     r"^(?P<nombre>.+?)\s*:\s*(?:an?|the)?\s*(?P<tipo>.+?)\s+for\s+(?P<nacion>[A-Za-z .]+?)\s+at\s+rank\s+(?P<rango>[IVX]+)\b",
     re.I)
+# A veces Gaijin se come el «for» («A Premium Jet Germany at Rank VIII»): de respaldo, la nación tiene que ser una conocida
+PATRON_ANUNCIO_2 = re.compile(
+    r"^(?P<nombre>.+?)\s*:\s*(?:an?|the)?\s*(?P<tipo>.+?)\s+(?P<nacion>" + "|".join(sorted(map(re.escape, NACIONES), key=len, reverse=True))
+    + r")\s+at\s+rank\s+(?P<rango>[IVX]+)\b", re.I)
 
 
 def normalizar(nombre):
@@ -456,7 +460,7 @@ def actualizar_proximos(noticias, vehiculos):
         if not art:
             continue
         for h2 in art.get("crudo_titulos", []):
-            m = PATRON_ANUNCIO.match(h2)
+            m = PATRON_ANUNCIO.match(h2) or PATRON_ANUNCIO_2.match(h2)
             if not m:
                 continue
             nombre = m.group("nombre").strip(" :")
