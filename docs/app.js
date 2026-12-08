@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261208l";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261208l";
+import * as SIM from "./simulador.js?v=20261208m";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261208m";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -628,6 +628,10 @@ const Veh = {
   favoritos: new Set(leer("favoritos", [])),
   lista: [], pintados: 0, listo: false, esperas: [], maxEr: 42, montado: false,
   esperar() { return this.listo ? Promise.resolve() : new Promise((r) => this.esperas.push(r)); },
+  // La lista llega en dos partes (vehiculos-base.json primero y vehiculos-detalle.json después): lo que use
+  // economía, datos de vuelo, blindaje, investigación o el árbol espera aquí a tener el detalle
+  det: false, esperasDet: [],
+  esperarDet() { return this.det ? Promise.resolve() : new Promise((r) => this.esperasDet.push(r)); },
   iniciar() { if (this.listo && !this.montado) this.montar(); },
 };
 const erABr = (er) => Math.round((1 + er / 3) * 10) / 10;
@@ -982,6 +986,7 @@ async function pintarArmamento(v) {
   });
 }
 function abrirVehiculo(id, conHash = true) {
+  if (!Veh.det) { Veh.esperarDet().then(() => abrirVehiculo(id, conHash)); return; }
   const v = D.porId.get(id);
   if (!v) return;
   const tinte = { premium: "var(--premium)", escuadron: "var(--escuadron)", evento: "var(--evento)" }[v.o] || "var(--acento)";
@@ -1126,9 +1131,9 @@ document.addEventListener("click", (e) => {
 /* PRÓXIMOS                                                               */
 /* ====================================================================== */
 const Prox = { filtro: "todos" };
-async function cargarProximos() {
+async function cargarProximos(pre) {
   const antes = new Set((D.proximos?.vehiculos || []).map((p) => p.clave));
-  try { D.proximos = await cargarJSON("datos/proximos.json"); } catch (e) { D.proximos = { vehiculos: [] }; }
+  try { D.proximos = await (pre || cargarJSON("datos/proximos.json")); } catch (e) { D.proximos = { vehiculos: [] }; }
   if (antes.size) for (const p of D.proximos.vehiculos.filter((x) => !antes.has(x.clave) && x.estado !== "en_juego")) notificar(t("av.nuevovehiculo", { n: p.nombre }), (L === "es" && p.resumen_es) || p.resumen || "", "#proximos");
   pintarProximos();
 }
@@ -1863,6 +1868,7 @@ document.addEventListener("click", (e) => {
   }
 });
 async function abrirComparador() {
+  await Veh.esperarDet();
   const vs = Cmp.ids.map((id) => D.porId.get(id)).filter(Boolean);
   if (vs.length < 2) return;
   const A = await cargarArmamentoDe(vs.map((v) => v.id));
@@ -2334,6 +2340,7 @@ Rank.datosDe = function (v) {
 };
 Rank.preparar = async function () {
   if (this.listo) return;
+  await Veh.esperarDet(); // la puntuación usa blindaje y datos de vuelo
   this.R = await cargarResumen();
   for (const v of D.vehiculos) if (METRICAS[v.c]) this.datos.set(v.id, this.datosDe(v));
   this.listo = true;
@@ -2729,8 +2736,8 @@ const cargarPrevistos = () => (promPrevistos ||= cargarJSON("datos/previstos.jso
   for (const f of p?.filas || []) if (f.id) Nov.porVeh.set(f.id, f);
   return p;
 }));
-Nov.cargar = async function () {
-  const e = await cargarJSON("datos/eventos.json").catch(() => null);
+Nov.cargar = async function (pre) {
+  const e = await (pre || cargarJSON("datos/eventos.json")).catch(() => null);
   this.eventos = e;
   this.ofertas = new Map();
   const ahora = Date.now();
@@ -3206,6 +3213,7 @@ Her.segMio = "garaje";
 const enMio = (seg) => vistaActual === "mio" && Her.segMio === seg;
 Her.iniciar = function () {
   if (!D.vehiculos.length) return;
+  if (!Veh.det) { if (!this._esperaDet) { this._esperaDet = true; Veh.esperarDet().then(() => { this._esperaDet = false; if (["herramientas", "mio", "tienda"].includes(vistaActual)) this.iniciar(); }); } return; }
   if (!this.montado) {
     this.montado = true;
     for (const id of ["#vista-herramientas", "#vista-mio", "#vista-tienda"]) {
@@ -3408,6 +3416,7 @@ Her.pintarMapas = async function (cont) {
 /* RESUMEN DE LA SEMANA                                                   */
 /* ====================================================================== */
 async function abrirResumen() {
+  await Veh.esperarDet();
   abrirModal(`<div class="resumen"><h2>${t("res.titulo")}</h2><div class="esqueleto" style="height:300px;border-radius:14px"></div></div>`, { hash: "#resumen" });
   const [H, O] = await Promise.all([cargarHistorial(), cargarOfertas(), cargarPrevistos()]);
   if (location.hash !== "#resumen") return;
@@ -4157,8 +4166,8 @@ const cargarPrecios = () => (promPrecios ||= cargarJSON("datos/mercado_precios.j
   }
   return P;
 }));
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261208l").then((m) => m.instalar({ D, ROMANOS, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261208l").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261208m").then((m) => m.instalar({ D, ROMANOS, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261208m").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -4166,7 +4175,7 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261208l")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261208m")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }
@@ -4459,6 +4468,28 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
 /* ====================================================================== */
 /* Arranque                                                               */
 /* ====================================================================== */
+// Campos que van en vehiculos-detalle.json (partir_vehiculos.py). Mientras no llega, valen vacíos.
+const VACIOS_DET = { rep: [], mul: [], ord: 0, col: 0 };
+async function unirDetalle(pDet) {
+  if (D.huellaVeh) {
+    let det = await pDet;
+    if (!det || det.huella !== D.huellaVeh || det.d?.length !== D.vehiculos.length) {
+      // Partes de versiones distintas (se actualizó entre una descarga y otra): se pide la lista entera
+      const todo = await cargarJSON("datos/vehiculos.json", false).catch(() => null);
+      det = todo && { campos: VEH_CAMPOS_DET, d: todo.vehiculos.map((v) => VEH_CAMPOS_DET.map((k) => v[k])) };
+    }
+    if (det) {
+      const campos = det.campos || VEH_CAMPOS_DET;
+      D.vehiculos.forEach((v, i) => { const fila = det.d[i] || []; campos.forEach((k, j) => { if (fila[j] != null) v[k] = fila[j]; }); });
+    }
+  }
+  D.vehiculos.forEach((v) => { for (const [k, x] of Object.entries(VACIOS_DET)) if (v[k] == null) v[k] = Array.isArray(x) ? [] : x; });
+  Veh.det = true;
+  Veh.esperasDet.forEach((r) => r()); Veh.esperasDet = [];
+  // Lo que ya se pintó con la parte básica se vuelve a pintar con todo (orden por reparación, árbol...)
+  if (Veh.montado && vistaActual === "vehiculos") Veh.aplicar();
+}
+const VEH_CAMPOS_DET = ["rep", "mul", "fv", "xp", "rp", "tri", "nv", "ord", "col", "fs", "bl", "blt"];
 (async function arrancar() {
   textosFijos();
   pintarBotonAvisos();
@@ -4469,10 +4500,14 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
   requestAnimationFrame(moverIndicador);
 
   const pNoticias = cargarNoticias(true);
-  const pVeh = cargarJSON("datos/vehiculos.json", false).then((d) => {
+  // Primero la parte básica de la lista (tarjetas, filtros, búsqueda) y a la vez el detalle, que se une al llegar.
+  // Si faltase alguna de las dos, se usa vehiculos.json entero como antes.
+  const pDet = cargarJSON("datos/vehiculos-detalle.json", false).catch(() => null);
+  const pVeh = cargarJSON("datos/vehiculos-base.json", false).catch(() => cargarJSON("datos/vehiculos.json", false)).then((d) => {
     D.vehiculos = d.vehiculos || [];
+    D.huellaVeh = d.huella || null; // sin huella = vehiculos.json completo (ya trae el detalle)
     D.versionVeh = d.version;
-    D.vehiculos.forEach((v) => { v.car ||= []; v.f ||= v.n; }); // el archivo no trae los campos vacíos
+    D.vehiculos.forEach((v) => { v.car ||= []; v.f ||= v.n; v.rep ||= []; v.mul ||= []; }); // el archivo no trae los campos vacíos
     D.vehiculos.forEach((v) => { v._q = norm(`${v.n} ${v.f} ${v.es || ""} ${v.id}`) + (v.brc ? " " + norm(v.brc.flatMap((g) => g.armas.map((a) => a.n)).join(" ")) : ""); D.porId.set(v.id, v); });
     Veh.maxEr = Math.max(...D.vehiculos.flatMap((v) => v.br.filter(Boolean).map(brAEr)));
     if (Veh.f.brMax > Veh.maxEr) Veh.f.brMax = Veh.maxEr;
@@ -4484,11 +4519,15 @@ modal.addEventListener("close", () => { Gen.abierto = false; });
     Veh.listo = true;
     Veh.esperas.forEach((r) => r());
     if (vistaActual === "vehiculos") Veh.iniciar();
+    unirDetalle(pDet);
   }).catch(() => { $("#veh-lista").innerHTML = `<div class="vacio"><p>${t("veh.error")}</p></div>`; });
   const pLu = vistaActual === "lineups" || /^#lineup\//.test(location.hash) ? cargarLineups() : null;
+  // Próximos y eventos se piden ya, a la vez que la lista (antes iban uno detrás de otro)
+  const pProx = cargarJSON("datos/proximos.json"), pEv = cargarJSON("datos/eventos.json");
+  pProx.catch(() => {}); pEv.catch(() => {});
   await Promise.all([pNoticias, pVeh, pLu]);
-  await cargarProximos();
-  await Nov.cargar();
+  await cargarProximos(pProx);
+  await Nov.cargar(pEv);
   Nov.listo = true;
   Nov.mostrar();
   if (vistaActual === "lineups") Lu.iniciar();

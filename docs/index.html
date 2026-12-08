@@ -21,16 +21,25 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <!-- Rendimiento: las noticias (lo primero que se ve) se piden ya, y los módulos de app.js se bajan a la vez que él -->
 <script>window.__pNoticias = fetch("datos/noticias.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });</script>
-<link rel="modulepreload" href="app.js?v=20261208l">
-<link rel="modulepreload" href="i18n.js?v=20261208l">
-<link rel="modulepreload" href="simulador.js?v=20261208l">
+<link rel="modulepreload" href="app.js?v=20261208m">
+<link rel="modulepreload" href="i18n.js?v=20261208m">
+<link rel="modulepreload" href="simulador.js?v=20261208m">
 <script>
-  // Lista de vehículos: prioridad baja si entras por Noticias (que no la necesitan para verse) y alta en el resto
+  // Lista de vehículos en dos partes: la básica con prioridad baja si entras por Noticias (que no la necesitan
+  // para verse) y alta en el resto; el detalle, siempre después. En Lo mío y Tienda se adelanta su módulo.
   (function () {
-    var l = document.createElement("link");
-    l.rel = "preload"; l.as = "fetch"; l.crossOrigin = "anonymous"; l.href = "datos/vehiculos.json";
-    l.setAttribute("fetchpriority", !location.hash || /^#(noticias|noticia\/)/.test(location.hash) ? "low" : "high");
-    document.head.appendChild(l);
+    var h = location.hash, noticias = !h || /^#(noticias|noticia\/)/.test(h);
+    function pre(href, prio, rel) {
+      var l = document.createElement("link");
+      l.rel = rel || "preload"; l.href = href;
+      if (!rel) { l.as = "fetch"; l.crossOrigin = "anonymous"; }
+      if (prio) l.setAttribute("fetchpriority", prio);
+      document.head.appendChild(l);
+    }
+    pre("datos/vehiculos-base.json", noticias ? "low" : "high");
+    pre("datos/vehiculos-detalle.json", "low");
+    var m = /^#(mio|tienda)/.exec(h);
+    if (m) pre(m[1] + ".js?v=20261208m", null, "modulepreload");
   })();
 </script>
   <link rel="manifest" href="manifest.webmanifest">
@@ -41,7 +50,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="estilos.css?v=20261208l">
+<link rel="stylesheet" href="estilos.css?v=20261208m">
 <script>
   // Tema e idioma antes de pintar para que no parpadee
   (function () {
@@ -403,7 +412,7 @@
   </defs>
 </svg>
 
-<script type="module" src="app.js?v=20261208l"></script>
+<script type="module" src="app.js?v=20261208m"></script>
 <!-- kofi-float: botón flotante de donaciones -->
 <a id="kofi-float" href="https://ko-fi.com/davidgmri" target="_blank" rel="noopener" translate="no" title="Apoya mi trabajo con una donación en Ko-fi" aria-label="Apoya mi trabajo con una donación en Ko-fi"><span aria-hidden="true">☕</span> <span class="kofi-t">Donar en Ko-fi</span></a>
 <script>(function(){var a=document.getElementById("kofi-float");if(!a)return;var t=a.querySelector(".kofi-t"),h=document.documentElement;function f(){var en=/^en/i.test(h.lang||"");t.textContent=en?"Donate on Ko-fi":"Donar en Ko-fi";var d=en?"Support my work with a donation on Ko-fi":"Apoya mi trabajo con una donación en Ko-fi";a.title=d;a.setAttribute("aria-label",d)}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]})})();</script>

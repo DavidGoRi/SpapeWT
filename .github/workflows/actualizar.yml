@@ -11,7 +11,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["actualizar.py", "tienda.py", "lineups_fuente.py", "lineups_auto.py", "traductor.py", "armamento.py", "wiki.py", "historial.py", "novedades.py", "mapas.py", "vehiculos_util.py", "extras.py", "paginas.py", "validar.py"]
+    paths: ["actualizar.py", "tienda.py", "lineups_fuente.py", "lineups_auto.py", "traductor.py", "armamento.py", "wiki.py", "historial.py", "novedades.py", "mapas.py", "vehiculos_util.py", "extras.py", "paginas.py", "validar.py", "partir_vehiculos.py"]
 
 permissions:
   contents: write
@@ -57,6 +57,9 @@ jobs:
 
       - name: Comprobar los datos (si algo sale roto, se recupera la versión anterior)
         run: python validar.py
+
+      - name: Partir la lista de vehículos (la web carga antes la parte básica)
+        run: python partir_vehiculos.py
 
       - name: Páginas para compartir con vista previa y sitemap
         run: python paginas.py
