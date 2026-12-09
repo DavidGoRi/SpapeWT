@@ -11,7 +11,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["actualizar.py", "tienda.py", "lineups_fuente.py", "lineups_auto.py", "traductor.py", "armamento.py", "wiki.py", "historial.py", "novedades.py", "mapas.py", "vehiculos_util.py", "extras.py", "paginas.py", "validar.py", "partir_vehiculos.py", "miniaturas.py", "calendario.py", "ocultos.py", "aviones.py", "blindaje.py"]
+    paths: ["actualizar.py", "tienda.py", "lineups_fuente.py", "lineups_auto.py", "traductor.py", "armamento.py", "wiki.py", "historial.py", "novedades.py", "mapas.py", "vehiculos_util.py", "extras.py", "paginas.py", "validar.py", "partir_vehiculos.py", "miniaturas.py", "calendario.py", "ocultos.py", "aviones.py"]
 
 permissions:
   contents: write

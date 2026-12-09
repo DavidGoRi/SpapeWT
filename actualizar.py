@@ -870,11 +870,6 @@ def actualizar_vehiculos(forzar=False):
         aviones.generar([v["id"] for v in lista if v["c"] == "aviacion"])
     except Exception as e:  # noqa: BLE001
         log(f"  ERROR aviones: {e}")
-    try:  # blindaje, medidas y módulos de tanques, aviones y barcos (simulador de disparos)
-        import blindaje
-        blindaje.generar([(v["id"], v["c"]) for v in lista])
-    except Exception as e:  # noqa: BLE001
-        log(f"  ERROR blindaje: {e}")
     try:
         import mapas
         mapas.generar()

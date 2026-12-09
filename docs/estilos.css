@@ -2257,46 +2257,13 @@ button.oc-vcab { cursor: pointer; }
 /* ===== Balística 3D, aviones y regla de los mapas ===== */
 .lab-q { background: var(--superficie); border: 1px solid var(--borde-2); color: var(--texto); border-radius: 10px; padding: 9px 11px; font: inherit; font-size: 14px; width: 100%; }
 .lab-q:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
-.bal-ctrl { justify-content: space-between; }
-.bal-escena { position: relative; border: 1px solid var(--borde); border-radius: 18px; overflow: hidden; background: var(--superficie); animation: aparece-bal .6s var(--curva) both; }
-.bal-escena canvas { display: block; width: 100%; height: clamp(300px, 52vw, 520px); touch-action: pan-y; cursor: grab; }
-.bal-escena canvas:active { cursor: grabbing; }
-.bal-cams { position: absolute; top: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: calc(100% - 20px); }
-.bal-cams .boton { padding: 6px 10px; font-size: 12px; min-height: 0; background: color-mix(in srgb, var(--superficie) 82%, transparent); backdrop-filter: blur(6px); }
-.bal-escala { position: absolute; left: 12px; bottom: 10px; font-size: 11.5px; color: var(--texto-3); background: color-mix(in srgb, var(--superficie) 80%, transparent); padding: 3px 8px; border-radius: 99px; }
-@media (max-width: 600px) { .bal-cams { position: static; justify-content: flex-start; max-width: none; padding: 8px; border-top: 1px solid var(--borde); } .bal-cams .boton { background: var(--superficie-2); } .bal-escena canvas { height: 320px; } .bal-escala { top: 10px; bottom: auto; } }
-@keyframes aparece-bal { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
-.bal-leyenda { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
-.bal-p { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--c) 55%, var(--borde)); background: color-mix(in srgb, var(--c) 12%, var(--superficie)); color: var(--texto); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity var(--rapido), transform var(--rapido) var(--curva-rebote); }
-.bal-p:hover { transform: translateY(-1px); }
-.bal-p i, .bal-pt, .avi-pt, .avi-chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); display: inline-block; flex: none; box-shadow: 0 0 8px var(--c); }
-.bal-pt, .avi-pt { margin-right: 7px; vertical-align: middle; }
-.bal-p small { color: var(--texto-3); font-weight: 500; }
-.bal-p.fuera { opacity: .45; }
-.bal-p.fuera i { box-shadow: none; background: transparent; border: 2px solid var(--c); }
+.avi-pt, .avi-chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); display: inline-block; flex: none; box-shadow: 0 0 8px var(--c); }
+.avi-pt { margin-right: 7px; vertical-align: middle; }
 .lab-tabla { width: 100%; border-collapse: collapse; font-size: 13px; }
 .lab-tabla th, .lab-tabla td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--borde); white-space: nowrap; }
 .lab-tabla thead th { color: var(--texto-3); font-weight: 700; font-size: 12px; }
 .lab-tabla tbody tr:last-child > * { border-bottom: 0; }
 .lab-tabla td small, .lab-tabla th small { color: var(--texto-3); display: block; font-weight: 500; font-size: 11px; white-space: normal; }
-.bal-tabla td small { display: inline; }
-.bal-escena canvas { cursor: crosshair; }
-.bal-cams .boton.primario { background: var(--acento); color: var(--acento-texto); }
-.bal-cams .boton.activo { border-color: var(--acento); color: var(--acento); }
-.bal-mapa-ley { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 2px 0; font-size: 12.5px; color: var(--texto-2); }
-.bal-mapa-ley span { display: inline-flex; align-items: center; gap: 6px; }
-.bal-mapa-ley i { width: 12px; height: 12px; border-radius: 4px; background: var(--c); opacity: .85; }
-.bal-res { --c: var(--texto-3); margin: 12px 0 4px; padding: 14px 16px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--c) 50%, var(--borde)); background: color-mix(in srgb, var(--c) 10%, var(--superficie)); animation: aparece-bal .45s var(--curva) both; }
-.bal-res.r-penetra { --c: var(--ok); } .bal-res.r-limite { --c: var(--evento); } .bal-res.r-no { --c: var(--peligro); } .bal-res.r-rebote { --c: var(--info); }
-.bal-res-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
-.bal-res-cab strong { font-size: 22px; color: var(--c); letter-spacing: .01em; }
-.bal-res-cab small { color: var(--texto-3); }
-.bal-res-det { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: 13.5px; color: var(--texto-2); }
-.bal-res-det b { color: var(--texto); }
-.bal-res p { margin: 8px 0 0; font-size: 13.5px; }
-.bal-mini { --c: var(--texto-3); display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
-.bal-mini.r-penetra { --c: var(--ok); } .bal-mini.r-limite { --c: var(--evento); } .bal-mini.r-no { --c: var(--peligro); } .bal-mini.r-rebote { --c: var(--info); }
-.bal-tabla tr.sel td { background: color-mix(in srgb, var(--acento) 8%, transparent); }
 .avi-sel { flex: 1 1 100%; }
 .avi-chip { gap: 6px; cursor: default; }
 .avi-x { background: none; border: 0; color: inherit; font-size: 17px; line-height: 1; padding: 0 2px; margin-left: 2px; cursor: pointer; opacity: .75; }
@@ -2324,27 +2291,8 @@ button.oc-vcab { cursor: pointer; }
 @keyframes aparece-dist { from { opacity: 0; } }
 .mapa-svg[data-mapa-regla] { cursor: crosshair; }
 .mapa-regla line { stroke: var(--acento-2); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: dibuja-linea .45s var(--curva) forwards; }
-.mapa-regla circle { fill: var(--acento); stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; animation: aparece-bal .3s var(--curva-rebote) both; transform-box: fill-box; transform-origin: center; }
+.mapa-regla circle { fill: var(--acento); stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; animation: aparece-suave .3s var(--curva-rebote) both; transform-box: fill-box; transform-origin: center; }
 .mapa-regla text.sub { font-weight: 600; fill: #ffe2bf; }
 .mapa-regla-ayuda { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-@media (prefers-reduced-motion: reduce) { .avi-linea { animation: none; stroke-dashoffset: 0; } .avi-barra, .mapa-dist line, .bal-escena, .bal-res, .bal-golpes b { animation: none; } .mapa-regla line { animation: none; stroke-dashoffset: 0; } }
-.bal-golpes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px; color: var(--texto-2); }
-.bal-golpes b { padding: 2px 9px; border-radius: 99px; background: color-mix(in srgb, var(--peligro) 16%, transparent); color: var(--peligro); font-size: 12.5px; animation: aparece-bal .4s var(--curva) both; }
-.bal-res p.bal-fin { font-weight: 700; color: var(--texto); }
-.bal-res p.bal-aviso { font-size: 12.5px; color: var(--texto-3); }
-.bal-ficha { margin: 14px 0 4px; border: 1px solid var(--borde); border-radius: 16px; background: var(--superficie); padding: 0 14px; }
-.bal-ficha summary { cursor: pointer; padding: 12px 0; font-weight: 700; }
-.bal-ficha-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 22px; align-items: start; }
-.bal-ficha dl { margin: 0; display: grid; gap: 6px; font-size: 13.5px; }
-.bal-ficha dl div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--borde); padding-bottom: 5px; }
-.bal-ficha dt { color: var(--texto-3); }
-.bal-ficha dd { margin: 0; text-align: right; font-weight: 600; }
-.bal-ficha .lab-tabla th, .bal-ficha .lab-tabla td { white-space: normal; }
-@media (max-width: 700px) { .bal-ficha-in { grid-template-columns: 1fr; } }
-.bal-mapa-ley i.redondo { border-radius: 50%; }
-.bal-leyenda .bal-p.fuera { opacity: 1; background: var(--superficie); border-color: var(--borde-2); } .bal-leyenda .bal-p.fuera small { color: var(--texto-2); } .bal-leyenda .bal-p:not(.fuera) { box-shadow: 0 0 0 1px var(--c) inset; }
-.bal-golpes b { animation: none; color: color-mix(in srgb, var(--peligro) 60%, var(--texto)); } .bal-mini { color: color-mix(in srgb, var(--c) 60%, var(--texto)); }
-
-/* Categorías del simulador de disparos */
-.bal-cats { margin: 0.1rem 0 0.9rem; }
-.bal-cats .chip { font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .avi-linea { animation: none; stroke-dashoffset: 0; } .avi-barra, .mapa-dist line { animation: none; } .mapa-regla line { animation: none; stroke-dashoffset: 0; } }
+@keyframes aparece-suave { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
