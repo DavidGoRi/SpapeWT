@@ -3,7 +3,7 @@
 export const GUIA = {
   es: [
     { id: "empezar", icono: "i-chispa", titulo: "Primeros pasos", intro: "Lo básico para moverte por la web.", items: [
-      ["El menú", "Arriba hay 6 apartados: Noticias, Vehículos, Lineups y mapas, Lo mío, Jugadores y Herramientas. Cuando un apartado tiene varias partes, debajo del menú sale una barra para cambiar entre ellas (por ejemplo, Vehículos · Armamento · Tienda)."],
+      ["El menú", "Arriba hay 5 apartados: Noticias, Vehículos, Lineups y mapas, Lo mío y Herramientas. Cuando un apartado tiene varias partes, debajo del menú sale una barra para cambiar entre ellas (por ejemplo, Vehículos · Armamento · Tienda)."],
       ["Secciones plegadas", "Las páginas largas enseñan primero el resumen y el detalle va plegado: toca el título de una sección para abrirla o cerrarla. La web recuerda lo que dejaste abierto."],
       ["Buscador", "La lupa de arriba (o Ctrl + K en el ordenador) busca vehículos, noticias, munición y armas, lineups, eventos y apartados de la web. Toda la web se puede usar con el teclado (Tab, Intro y Esc) y con lectores de pantalla."],
       ["Idioma y tema", "El botón del idioma (ES) cambia entre español, inglés, francés, alemán y portugués y el del sol/luna cambia entre tema oscuro y claro. Por defecto sigue el tema de tu dispositivo."],
@@ -11,7 +11,6 @@ export const GUIA = {
       ["Tus datos", "Favoritos, garaje, estadísticas, notas y ajustes se guardan solo en este navegador; no se suben a ningún sitio. Para pasarlos a otro dispositivo o hacer una copia, usa Herramientas › Mis datos."],
     ] },
     { id: "cambios", icono: "i-chispa", titulo: "Novedades de la web", intro: "Lo último que ha cambiado en SpapeWT, de lo más nuevo a lo más antiguo.", items: [
-      ["9 dic 2026 · Jugadores", "Nuevo apartado arriba: busca a cualquier jugador por su nombre en StatShark y mira sus estadísticas, vehículos y partidas. También tienes tus búsquedas recientes, jugadores fijados y con quién más coincides. Se ha retirado la Balística 3D."],
       ["9 dic 2026 · Aviones y distancias en los mapas", "En Herramientas › Aviones, la potencia según la altura y una tabla cara a cara de hasta tres aviones; en los mapas, la distancia de cada salida a cada zona y una regla para medir."],
       ["9 dic 2026 · Cambios ocultos e historial de precios", "En Novedades › Cambios ocultos, lo que cambia en los archivos del juego en cada versión y no sale en las notas oficiales; en la ficha de los vehículos del mercado, su historial de precios completo (revalorización, mínimo y máximo, precio por mes y épocas de evento u oferta)."],
       ["9 dic 2026 · Eventos, naciones y camuflajes", "Calculadora de eventos con los bonus de cada modo y rango (Herramientas › Eventos), mapa de naciones por BR con los huecos de tu garaje (Herramientas › Naciones), galería de camuflajes (Tienda › Camuflajes), un glosario y consejos para quien empieza."],
@@ -146,10 +145,6 @@ export const GUIA = {
       ["Modo libre", "Adivina sin límite en fácil, normal (BR parecido) o silueta, con racha y récord."],
       ["Modo Escribir", "Como el libre, con las mismas categorías y dificultades, pero sin opciones: escribes tú el nombre. Da igual mayúsculas, tildes, espacios y guiones, vale el nombre sin el paréntesis («T-34») y el modelo base («F-14» para el F-14D: en la silueta las variantes no se distinguen), y se perdona una errata (no en las cifras: «Leopard 2A5» no vale para el 2A6). «Me rindo» enseña la respuesta. Tiene su propio récord. El reto diario también se puede jugar escribiendo («Escribiendo»), con su propia racha de días."],
     ] },
-    { id: "jugadores", icono: "i-jugadores", titulo: "Jugadores", ir: "#jugadores", intro: "Busca a cualquier jugador de War Thunder.", items: [
-      ["Buscar a un jugador", "Escribe su nombre y toca «Buscar en StatShark»: el nombre se copia y StatShark (statshark.net) se abre en una pestaña nueva; pégalo en su buscador y verás sus estadísticas, los vehículos que juega y sus últimas partidas. Gaijin no publica estas estadísticas sin iniciar sesión, y StatShark nos deja enlazar su web, así que los datos los muestra ella y no SpapeWT."],
-      ["Recientes, fijados y tus cuentas", "Las últimas 12 búsquedas quedan a mano; con la estrella fijas a un jugador para tenerlo siempre arriba. Si has importado tus repeticiones en Lo mío › Estadísticas, salen también tus cuentas y los jugadores con los que más coincides (cuántas veces con ellos y contra ellos). Todo se guarda solo en este navegador."],
-    ] },
     { id: "herramientas", icono: "i-herramienta", titulo: "Herramientas", ir: "#herramientas", intro: "Calculadoras para planificar.", items: [
       ["Planificador", "Añade los vehículos a los que quieres llegar y suma el RP, los SL y las batallas que faltan por el árbol, con los requisitos de cada rango."],
       ["Eventos", "Elige un evento (o pon tú la fecha), los puntos que pide y los que llevas, y tus puntos por partida sin bonus (o calcúlalos con una partida). Pon los multiplicadores de ese evento por modo (AB, RB, SB) y por rango, que cambian en cada uno y se guardan por evento, y te dice cuántas partidas y cuánto tiempo al día te faltan, si llegas con el límite diario y qué modo y rango es el más rápido. Desde cada evento de Novedades › Eventos, «Calcular» lo abre ya elegido."],
@@ -169,7 +164,7 @@ export const GUIA = {
   ],
   en: [
     { id: "empezar", icono: "i-chispa", titulo: "Getting started", intro: "The basics to find your way around.", items: [
-      ["The menu", "There are 6 sections at the top: News, Vehicles, Lineups & maps, My stuff, Players and Tools. When a section has several parts, a bar under the menu switches between them (for example Vehicles · Weapons · Store)."],
+      ["The menu", "There are 5 sections at the top: News, Vehicles, Lineups & maps, My stuff and Tools. When a section has several parts, a bar under the menu switches between them (for example Vehicles · Weapons · Store)."],
       ["Folded sections", "Long pages show the summary first and fold the details: tap a section title to open or close it. The site remembers what you left open."],
       ["Search", "The magnifier at the top (or Ctrl + K on a computer) finds vehicles, news, ammo and weapons, lineups, events and parts of the site. The whole site works with the keyboard (Tab, Enter and Esc) and with screen readers."],
       ["Language and theme", "The language button (EN) switches between Spanish, English, French, German and Portuguese and the sun/moon button switches between dark and light. By default it follows your device."],
@@ -177,7 +172,6 @@ export const GUIA = {
       ["Your data", "Favourites, garage, stats, notes and settings are only kept in this browser; nothing is uploaded. To move them to another device or back them up, use Tools › My data."],
     ] },
     { id: "cambios", icono: "i-chispa", titulo: "What's new on the site", intro: "The latest changes to SpapeWT, newest first.", items: [
-      ["9 Dec 2026 · Players", "New section at the top: look up any player by name on StatShark and see their stats, vehicles and battles. You also get your recent searches, pinned players and who you meet most. 3D ballistics has been removed."],
       ["9 Dec 2026 · Aircraft and map distances", "In Tools › Aircraft, power by altitude and a head-to-head table of up to three aircraft; on the maps, the distance from each spawn to each zone and a ruler to measure."],
       ["9 Dec 2026 · Hidden changes and price history", "In What's new › Hidden changes, what changes in the game files in each version and is not in the official notes; on the page of market vehicles, their full price history (change in value, lowest and highest, price per month and event or sale periods)."],
       ["9 Dec 2026 · Events, nations and camouflages", "Event calculator with the bonuses for each mode and rank (Tools › Events), nations by BR map with the gaps in your garage (Tools › Nations), camouflage gallery (Store › Camouflages), a glossary and tips for newcomers."],
@@ -311,10 +305,6 @@ export const GUIA = {
       ["Daily challenge", "In Guess: 5 vehicles a day, the same for everyone (they change at 00:00 UTC), with a day streak and a result to share with squares."],
       ["Free mode", "Guess without limit in easy, normal (similar BR) or silhouette, with a streak and a record."],
       ["Type it mode", "Like free mode, with the same categories and difficulties, but with no options: you type the name. Case, accents, spaces and hyphens don't matter, the name without the brackets (\"T-34\") and the base model (\"F-14\" for the F-14D: variants can't be told apart in silhouette) are accepted, and one typo is forgiven (not in the numbers: \"Leopard 2A5\" is wrong for the 2A6). \"Give up\" shows the answer. It has its own record. The daily challenge can also be played by typing («Typing»), with its own day streak."],
-    ] },
-    { id: "jugadores", icono: "i-jugadores", titulo: "Players", ir: "#jugadores", intro: "Look up any War Thunder player.", items: [
-      ["Look up a player", "Type their name and tap «Search on StatShark»: the name is copied and StatShark (statshark.net) opens in a new tab; paste it into its search box to see their stats, the vehicles they play and their latest battles. Gaijin does not publish these stats without signing in, and StatShark lets us link to its site, so the data is shown there, not on SpapeWT."],
-      ["Recent, pinned and your accounts", "Your last 12 searches stay at hand; the star pins a player so they are always at the top. If you have imported your replays in My stuff › Stats, your accounts and the players you meet most also appear (how many times with them and against them). Everything is saved only in this browser."],
     ] },
     { id: "herramientas", icono: "i-herramienta", titulo: "Tools", ir: "#herramientas", intro: "Calculators to plan ahead.", items: [
       ["Planner", "Add the vehicles you want to reach and it adds up the RP, SL and battles left through the tree, with each rank's requirements."],

@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261209i";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261209i";
+import * as SIM from "./simulador.js?v=20261209k";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261209k";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -22,7 +22,7 @@ const LOCALES = { es: "es-ES", en: "en-GB", fr: "fr-FR", de: "de-DE", pt: "pt-BR
 const EXTRA = {};
 async function cargarIdioma(l) {
   if (l === "es" || l === "en" || EXTRA[l]) return;
-  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261209i`)).default;
+  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261209k`)).default;
 }
 let L = IDIOMAS.some(([c]) => c === document.documentElement.lang) ? document.documentElement.lang : "es";
 try { await cargarIdioma(L); } catch (e) { L = "en"; }
@@ -290,11 +290,11 @@ const D = { noticias: [], vehiculos: [], porId: new Map(), proximos: null, lineu
 /* ====================================================================== */
 /* Navegación                                                             */
 /* ====================================================================== */
-const VISTAS = ["noticias", "vehiculos", "armamento", "proximos", "lineups", "simulador", "mapas", "mio", "jugadores", "tienda", "herramientas", "guia"];
-/* Apartados del menú: cada uno agrupa vistas que se eligen con la barra de debajo del menú */
-const GRUPOS = { noticias: ["noticias", "proximos"], vehiculos: ["vehiculos", "armamento", "tienda"], lineups: ["lineups", "simulador", "mapas"], mio: ["mio"], jugadores: ["jugadores"], herramientas: ["herramientas"] };
+const VISTAS = ["noticias", "vehiculos", "armamento", "proximos", "lineups", "simulador", "mapas", "mio", "tienda", "herramientas", "guia"];
+/* Menú de 5 apartados: cada uno agrupa vistas que se eligen con la barra de debajo del menú */
+const GRUPOS = { noticias: ["noticias", "proximos"], vehiculos: ["vehiculos", "armamento", "tienda"], lineups: ["lineups", "simulador", "mapas"], mio: ["mio"], herramientas: ["herramientas"] };
 const GRUPO_DE = Object.fromEntries(Object.entries(GRUPOS).flatMap(([g, vs]) => vs.map((v) => [v, g])));
-const CLAVE_VISTA = { noticias: "nav.noticias", vehiculos: "nav.vehiculos", proximos: "nav.proximos", lineups: "nav.lineups", simulador: "nav.simulador", armamento: "nav.armamento", herramientas: "nav.herramientas", mapas: "nav.mapas", mio: "nav.mio", jugadores: "nav.jugadores", tienda: "nav.tienda", guia: "ayuda.titulo" };
+const CLAVE_VISTA = { noticias: "nav.noticias", vehiculos: "nav.vehiculos", proximos: "nav.proximos", lineups: "nav.lineups", simulador: "nav.simulador", armamento: "nav.armamento", herramientas: "nav.herramientas", mapas: "nav.mapas", mio: "nav.mio", tienda: "nav.tienda", guia: "ayuda.titulo" };
 function pintarSubnav() {
   const el = $("#subnav"), g = GRUPOS[GRUPO_DE[vistaActual]];
   if (!el) return;
@@ -351,7 +351,6 @@ function irA() {
     if (v === "mio") { if (SEG_MIO.includes(param)) Her.segMio = param; Her.iniciar(); }
     if (v === "tienda") { if (SEG_TIENDA.includes(param)) Her.segTienda = param; Her.iniciar(); }
     if (v === "guia") pintarGuia_();
-    if (v === "jugadores") Jug.iniciar();
     if (v === "mapas") Veh.esperar().then(() => Mapas.iniciar());
   } else if (v === "herramientas" && SEG_HER.includes(param) && param !== Her.seg) { Her.seg = param; Her.mostrar(); }
   else if (v === "mio" && SEG_MIO.includes(param) && param !== Her.segMio) { Her.segMio = param; Her.mostrar(); }
@@ -1151,9 +1150,9 @@ function abrirVehiculo(id, conHash = true) {
 }
 /* La ficha completa (armamento, duelo, economía, trayectoria, extras...) y el comparador van en ficha.js */
 let promFicha = null;
-const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261209i").then((m) => m.instalar({ $, $$, Cmp, D, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
+const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261209k").then((m) => m.instalar({ $, $$, Cmp, D, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
 let promCalc = null;
-const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261209i").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
+const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261209k").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
 async function abrirComparador() { (await cargarFicha()).abrirComparador(); }
 document.addEventListener("click", (e) => {
   const m = e.target.closest("[data-veh]");
@@ -2339,7 +2338,7 @@ const SECCIONES_PALETA = () => [
   ["#noticias", t("nav.noticias"), "i-noticias"], ["#vehiculos", t("nav.vehiculos"), "i-tanque"], ["#armamento", t("nav.armamento"), "i-misil"],
   ["#proximos", t("nov.proximos"), "i-radar"], ["#proximos/parches", t("nov.parches"), "i-radar"], ["#proximos/eventos", t("nov.eventos"), "i-campana"],
   ["#proximos/previstos", t("nov.previstos"), "i-reloj"], ["#proximos/tendencias", t("nov.tendencias"), "i-radar"], ["#lineups", t("nav.lineups"), "i-capas"], ["#simulador", t("nav.simulador"), "i-sim"], ["#estado", t("est.titulo"), "i-check"],
-  ["#mapas", t("nav.mapas"), "i-mapa"], ["#jugadores", t("nav.jugadores"), "i-jugadores"], ["#resumen", t("res.titulo"), "i-noticias"], ...SEG_HER.map((k) => [`#herramientas/${k}`, t(`her.${k}`), "i-herramienta"]), ...SEG_MIO.map((k) => [`#mio/${k}`, t(`her.${k}`), "i-estrella"]), ...SEG_TIENDA.map((k) => [`#tienda/${k}`, `${t("nav.tienda")} · ${t(`her.${k}`)}`, "i-tienda"]), ["#guia", t("ayuda.titulo"), "i-ayuda"],
+  ["#mapas", t("nav.mapas"), "i-mapa"], ["#resumen", t("res.titulo"), "i-noticias"], ...SEG_HER.map((k) => [`#herramientas/${k}`, t(`her.${k}`), "i-herramienta"]), ...SEG_MIO.map((k) => [`#mio/${k}`, t(`her.${k}`), "i-estrella"]), ...SEG_TIENDA.map((k) => [`#tienda/${k}`, `${t("nav.tienda")} · ${t(`her.${k}`)}`, "i-tienda"]), ["#guia", t("ayuda.titulo"), "i-ayuda"],
 ];
 function resultadosExtra(q, i0) {
   let i = i0;
@@ -2782,96 +2781,6 @@ async function abrirEstado() {
 }
 
 /* ====================================================================== */
-/* JUGADORES: buscar a cualquier jugador (las estadísticas las muestra StatShark, que nos deja enlazarla)  */
-/* ====================================================================== */
-// Gaijin no publica las estadísticas sin iniciar sesión: StatShark sí las tiene y nos ha dado permiso para enlazarla.
-// StatShark pide que se use su buscador: se copia el nombre y se abre su portada para pegarlo allí
-const STATSHARK = "https://statshark.net/";
-const Jug = {
-  rec: leer("jug-rec", []), // búsquedas recientes (solo en este navegador)
-  fijos: leer("jug-fijos", []),
-  guardar() { guardar("jug-rec", this.rec); guardar("jug-fijos", this.fijos); },
-  apuntar(nick) {
-    this.rec = [nick, ...this.rec.filter((x) => x.toLowerCase() !== nick.toLowerCase())].slice(0, 12);
-    this.guardar();
-  },
-  abrir(nick) {
-    nick = String(nick || "").trim();
-    if (!nick) return false;
-    this.apuntar(nick);
-    window.open(STATSHARK, "_blank", "noopener"); // antes del portapapeles: si no, el navegador puede bloquear la pestaña
-    const avisar = (ok) => aviso(esc(t(ok ? "jug.copiado" : "jug.nocopiado", { n: nick })), { icono: "i-copiar", ms: 7000 });
-    navigator.clipboard?.writeText(nick).then(() => avisar(true), () => avisar(false)) ?? avisar(false);
-    this.pintar();
-    return true;
-  },
-  // Con quién más coincides en las partidas que importaste en «Lo mío» (aliados y rivales)
-  coincidencias() {
-    const ps = leer("partidas", []), m = new Map(), mias = new Map();
-    for (const p of ps) {
-      if (p.a && p.an) mias.set(p.a, p.an);
-      for (const [uid, n, c, mismo] of p.j || []) {
-        if (!n || n === "?") continue;
-        const x = m.get(uid) || { n, c, a: 0, r: 0 };
-        x.n = n; x.c = c || x.c; mismo ? x.a++ : x.r++; m.set(uid, x);
-      }
-    }
-    for (const uid of mias.keys()) m.delete(uid);
-    return { mias: [...mias.values()], gente: [...m.values()].filter((x) => x.a + x.r >= 2).sort((a, b) => b.a + b.r - (a.a + a.r)).slice(0, 18), hay: ps.length };
-  },
-  chip(nick, i, extra = "") {
-    const fijo = this.fijos.includes(nick);
-    return `<span class="jug-chip" style="--i:${i}"><button type="button" data-jug-abrir="${esc(nick)}" aria-label="${esc(t("jug.buscarde", { n: nick }))}">${esc(nick)}${extra}<svg><use href="#i-externo"/></svg></button>
-      <button class="jug-mini ${fijo ? "activo" : ""}" data-jug-fijar="${esc(nick)}" aria-pressed="${fijo}" aria-label="${esc(t(fijo ? "jug.quitarfijo" : "jug.fijar", { n: nick }))}" title="${esc(t(fijo ? "jug.quitarfijo" : "jug.fijar", { n: nick }))}"><svg><use href="#i-estrella"/></svg></button></span>`;
-  },
-  pintar() {
-    const cont = $("#jug-cont");
-    if (!cont) return;
-    const { mias, gente, hay } = this.coincidencias();
-    const lista = (titulo, nicks, vacio, borrar) => `<section class="jug-bloque revela"><div class="jug-bloque-cab"><h2 class="seccion-titulo">${titulo}</h2>${borrar && nicks.length ? `<button class="boton" data-jug-borrar>${t("jug.borrar")}</button>` : ""}</div>
-      ${nicks.length ? `<div class="jug-chips">${nicks.map((x, i) => this.chip(x, i)).join("")}</div>` : `<p class="mods-sub">${vacio}</p>`}</section>`;
-    cont.innerHTML = `<form class="jug-buscar revela" data-jug-form role="search">
-        <label class="jug-campo"><svg><use href="#i-lupa"/></svg><input type="search" name="nick" data-jug-q maxlength="40" autocomplete="off" spellcheck="false" placeholder="${esc(t("jug.ph"))}" aria-label="${esc(t("jug.ph"))}"></label>
-        <button class="boton primario" type="submit"><svg><use href="#i-externo"/></svg>${t("jug.ver")}</button>
-      </form>
-      <p class="jug-nota">${t("jug.nota")}</p>
-      ${mias.length ? lista(t("jug.mias"), mias, "", false) : ""}
-      ${lista(t("jug.fijos"), this.fijos, t("jug.sinfijos"), false)}
-      ${lista(t("jug.recientes"), this.rec, t("jug.sinrec"), true)}
-      <section class="jug-bloque revela"><h2 class="seccion-titulo">${t("jug.coinc")}</h2>
-        ${gente.length ? `<div class="jug-chips">${gente.map((x, i) => this.chip(x.n, i, ` <small>${x.c ? `[${esc(x.c)}] ` : ""}${t("jug.veces", { a: num(x.a), r: num(x.r) })}</small>`)).join("")}</div>`
-          : `<p class="mods-sub">${hay ? t("jug.pocas") : t("jug.sinpartidas")} <a href="#mio/stats">${t("jug.importar")}</a></p>`}</section>`;
-    revelar(cont);
-  },
-  iniciar() {
-    const cont = $("#jug-cont");
-    if (!cont) return;
-    if (!this.montado) {
-      this.montado = true;
-      cont.addEventListener("submit", (e) => {
-        if (!e.target.matches("[data-jug-form]")) return;
-        e.preventDefault();
-        const q = e.target.querySelector("[data-jug-q]");
-        if (!this.abrir(q.value)) q.focus();
-      });
-      cont.addEventListener("click", (e) => {
-        const a = e.target.closest("[data-jug-abrir]");
-        if (a) { this.abrir(a.dataset.jugAbrir); return; }
-        const f = e.target.closest("[data-jug-fijar]");
-        if (f) {
-          const n = f.dataset.jugFijar;
-          this.fijos = this.fijos.includes(n) ? this.fijos.filter((x) => x !== n) : [...this.fijos, n].slice(-24);
-          this.guardar(); this.pintar(); return;
-        }
-        if (e.target.closest("[data-jug-borrar]")) { this.rec = []; this.guardar(); this.pintar(); }
-      });
-    }
-    this.pintar();
-    if (matchMedia("(hover: hover)").matches) cont.querySelector("[data-jug-q]")?.focus({ preventScroll: true });
-  },
-};
-
-/* ====================================================================== */
 /* GUÍA RÁPIDA: puntos fuertes y débiles a partir de los datos            */
 /* ====================================================================== */
 const Her = { seg: "plan", montado: false, plan: leer("plan", []), farm: { cat: "tierra", nacion: "todas", modo: 1 }, esc: { cat: "todas" }, ge: { eur: leer("ge-eur", 6.6), cat: "todas", q: "" }, pr: { modo: "tierra_rb", nacion: "germany", br: 6.7 }, tienda: { cat: "todas" }, mapas: { cat: "tierra", q: "" }, datosMapas: null };
@@ -2995,7 +2904,7 @@ Her.pintarFarm = function (cont) {
 /* Calculadora de eventos y galería de camuflajes (calc.js) */
 Her.pintarEvento = async function (cont) { const C = await cargarCalc(); const p = this.evPedido; this.evPedido = null; await C.evento(cont, p); };
 let promLab = null;
-const cargarLab = () => (promLab ||= import("./lab.js?v=20261209i").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
+const cargarLab = () => (promLab ||= import("./lab.js?v=20261209k").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
 Her.pintarAvi = async function (cont) { await (await cargarLab()).aviones(cont); };
 Her.pintarCamos = async function (cont) { await (await cargarCalc()).camos(cont); };
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-evcalc]"); if (b) Her.evPedido = b.dataset.evcalc; });
@@ -3669,8 +3578,8 @@ const cargarPrecios = () => (promPrecios ||= cargarJSON("datos/mercado_precios.j
   }
   return P;
 }));
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261209i").then((m) => m.instalar({ D, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261209i").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261209k").then((m) => m.instalar({ D, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261209k").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -3678,7 +3587,7 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261209i")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261209k")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }
