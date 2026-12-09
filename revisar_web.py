@@ -26,7 +26,7 @@ RAIZ = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(RAIZ, "docs")
 PUERTO = 8765
 TAMANOS = {"móvil": {"width": 375, "height": 812, "mobile": True}, "escritorio": {"width": 1366, "height": 850, "mobile": False}}
-PESTANAS = ["herramientas/" + x for x in ("plan", "nac", "farm", "esc", "pr", "datos")] + ["tienda/" + x for x in ("ofertas", "baratos", "esperar", "mercado", "ge")] + ["mio/" + x for x in ("garaje", "stats", "med", "quiz")] + ["guia", "proximos", "armamento", "simulador", "mapas"]
+PESTANAS = ["herramientas/" + x for x in ("plan", "evento", "nac", "farm", "esc", "pr", "datos")] + ["tienda/" + x for x in ("ofertas", "baratos", "esperar", "mercado", "ge", "camos")] + ["mio/" + x for x in ("garaje", "stats", "med", "quiz")] + ["guia", "proximos", "armamento", "simulador", "mapas"]
 # Avisos de la consola que no son fallos de la web (imágenes externas que no cargan, etc.)
 IGNORAR = ("Failed to load resource", "net::ERR_", "favicon", "the server responded with a status")
 
@@ -105,7 +105,7 @@ def revisar(pw, nombre, tam, auditoria, partidas):
 
 
 # Vistas que se pasan por axe-core (en escritorio, con los dos temas)
-VISTAS_AXE = ["noticias", "proximos", "vehiculos", "armamento", "tienda", "lineups", "simulador", "mapas", "mio", "herramientas", "guia", "vehiculo/uk_fv107_scimitar_mk2"]
+VISTAS_AXE = ["noticias", "proximos", "vehiculos", "armamento", "tienda", "lineups", "simulador", "mapas", "mio", "herramientas", "guia", "herramientas/evento", "herramientas/nac", "tienda/camos", "vehiculo/uk_fv107_scimitar_mk2"]
 NORMAS_AXE = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]
 
 

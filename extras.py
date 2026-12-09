@@ -112,6 +112,35 @@ def condicion_camo(info, unlock):
     return ["u", 0, 0, 0, 0]
 
 
+def indice_camos(salida, nombres_skin):
+    """docs/datos/camos.json para la galería: {"n": [[es, en]…], "v": {uid: [[nombre, cod, num, mAB, mRB, mSB, ge]…]}}"""
+    nombres, pos, v = [], {}, {}
+    for uid, r in salida.items():
+        for c in r.get("c", []):
+            nom = tuple(nombres_skin.get(f"{uid}/{c[0]}") or [c[0], c[0]])
+            if nom not in pos:
+                pos[nom] = len(nombres)
+                nombres.append(list(nom))
+            v.setdefault(uid, []).append([pos[nom], *c[1:]])
+    with open(os.path.join(DATOS, "camos.json"), "w", encoding="utf-8") as f:
+        json.dump({"n": nombres, "v": v}, f, ensure_ascii=False, separators=(",", ":"))
+    log(f"  galería: {sum(len(x) for x in v.values())} camuflajes, {len(nombres)} nombres distintos")
+
+
+def camos_desde_extra():
+    """Rehace camos.json con los archivos extra ya descargados (sin red)."""
+    salida, nombres = {}, {}
+    for k in range(TROZOS):
+        try:
+            with open(os.path.join(DATOS, "extra", f"{k}.json"), encoding="utf-8") as f:
+                d = json.load(f)
+        except OSError:
+            continue
+        salida.update(d.get("v", {}))
+        nombres.update(d.get("s", {}))
+    indice_camos(salida, nombres)
+
+
 def generar(wpcost=None, ids=None):
     if wpcost is None:
         log("  descargando wpcost…")
@@ -184,6 +213,7 @@ def generar(wpcost=None, ids=None):
             json.dump({"v": vs, "n": n, "s": s}, f, ensure_ascii=False, separators=(",", ":"))
     log(f"  extra: {len(salida)} vehículos, {sum(len(r.get('m', [])) for r in salida.values())} modificaciones, "
         f"{sum(len(r.get('c', [])) for r in salida.values())} camuflajes")
+    indice_camos(salida, nombres_skin)
 
     # Medallas
     try:
@@ -227,4 +257,7 @@ def generar(wpcost=None, ids=None):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    generar()
+    if "--camos" in sys.argv:
+        camos_desde_extra()
+    else:
+        generar()

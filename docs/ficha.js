@@ -805,5 +805,5 @@ function pintarFicha(v) {
   pintarExtrasFicha(v);
   plegarFicha($("#modal-contenido"));
 }
-return { abrirComparador, pintarFicha };
+return { abrirComparador, pintarFicha, textoCamo, ICONO_CAMO };
 }

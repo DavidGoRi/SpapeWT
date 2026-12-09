@@ -1,0 +1,271 @@
+/* SpapeWT · calculadora de eventos, mapa nación × BR y galería de camuflajes (se descarga al abrirlas) */
+export function instalar(G) {
+const { $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL } = G;
+const MODOS = ["AB", "RB", "SB"];
+const DIA = 86400000;
+
+/* ---------------------------------------------------------------------- */
+/* Calculadora de eventos: multiplicadores por modo y por rango editables  */
+/* ---------------------------------------------------------------------- */
+// Valores de ejemplo: cada evento trae los suyos (se copian del artículo y se guardan por evento)
+const EJEMPLO = { mm: [1, 1.5, 2], mr: [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1, 1], min: [8, 12, 16] };
+const Ev = { todos: leer("evcalc", {}), sel: leer("evcalc-sel", ""), eventos: [] };
+const nuevo = () => ({ obj: 0, llevo: 0, base: 0, mm: [...EJEMPLO.mm], mr: [...EJEMPLO.mr], min: [...EJEMPLO.min], modo: 1, rango: 5, lim: 0, fin: "" });
+const datosEv = (k) => (Ev.todos[k] ||= nuevo());
+const guardarEv = () => { guardar("evcalc", Ev.todos); guardar("evcalc-sel", Ev.sel); };
+const n0 = (x) => { const v = Number(String(x).replace(",", ".")); return isFinite(v) && v > 0 ? v : 0; };
+const horas = (min) => { const h = Math.floor(min / 60), m = Math.round(min % 60); return h ? `${h} h${m ? ` ${m} min` : ""}` : `${m} min`; };
+
+async function evento(cont, pedido) {
+  const E = await cargarJSON("datos/eventos.json").catch(() => ({ eventos: [] }));
+  const ahora = Date.now();
+  Ev.eventos = (E.eventos || []).filter((e) => e.fin && new Date(e.fin).getTime() > ahora && e.etiqueta !== "Shop").sort((a, b) => new Date(a.fin) - new Date(b.fin));
+  if (pedido) Ev.sel = String(pedido);
+  if (!Ev.sel || (Ev.sel !== "propio" && !Ev.eventos.some((e) => String(e.id) === Ev.sel))) Ev.sel = Ev.eventos[0] ? String(Ev.eventos[0].id) : "propio";
+  const x = datosEv(Ev.sel), e = Ev.eventos.find((y) => String(y.id) === Ev.sel);
+  const tit = (y) => (G.L === "es" && y.titulo_es) || y.titulo;
+  const campo = (et, k, v, extra = "") => `<label class="her-campo"><span>${et}</span><input type="number" inputmode="decimal" min="0" step="any" value="${v || ""}" data-ev="${k}" ${extra}></label>`;
+  cont.innerHTML = `<p class="nov-nota">${t("evc.sub")}</p>
+    <div class="her-fila">
+      <label class="her-campo ancho"><span>${t("evc.evento")}</span><select data-ev="sel">
+        ${Ev.eventos.map((y) => `<option value="${esc(y.id)}" ${String(y.id) === Ev.sel ? "selected" : ""}>${esc(tit(y))}</option>`).join("")}
+        <option value="propio" ${Ev.sel === "propio" ? "selected" : ""}>${t("evc.propio")}</option></select></label>
+      ${Ev.sel === "propio" ? `<label class="her-campo"><span>${t("evc.fin")}</span><input type="datetime-local" value="${esc(x.fin)}" data-ev="fin"></label>` : ""}
+    </div>
+    ${e ? `<p class="ev-info"><svg><use href="#i-reloj"/></svg>${t("evc.termina", { f: esc(new Date(e.fin).toLocaleString(locale(), { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })) })} · <button class="enlace" data-noticia="${esc(e.id)}">${t("evc.articulo")}</button></p>` : ""}
+    <h3 class="seccion-titulo">${t("evc.objetivo")}</h3>
+    <div class="her-fila">${campo(t("evc.obj"), "obj", x.obj)}${campo(t("evc.llevo"), "llevo", x.llevo)}${campo(t("evc.base"), "base", x.base)}${campo(t("evc.lim"), "lim", x.lim, `placeholder="${esc(t("evc.sinlim"))}"`)}</div>
+    <details class="ev-ayuda"><summary>${t("evc.desde")}</summary>
+      <p>${t("evc.desde.texto")}</p>
+      <div class="her-fila">${campo(t("evc.recibi"), "rec", "")}
+        <label class="her-campo"><span>${t("evc.modo")}</span><select data-ev="recm">${MODOS.map((m, i) => `<option value="${i}" ${i === x.modo ? "selected" : ""}>${m}</option>`).join("")}</select></label>
+        <label class="her-campo"><span>${t("evc.rango")}</span><select data-ev="recr">${ROMANOS.slice(1, 9).map((r, i) => `<option value="${i + 1}" ${i + 1 === x.rango ? "selected" : ""}>${r}</option>`).join("")}</select></label>
+        <button class="boton" data-ev-accion="base">${t("evc.usar")}</button></div>
+    </details>
+    <h3 class="seccion-titulo">${t("evc.multis")}</h3>
+    <p class="pen-nota">${t("evc.multis.nota")}</p>
+    <div class="ev-multis">
+      <div class="ev-grupo"><b>${t("evc.pormodo")}</b><div class="ev-celdas">${MODOS.map((m, i) => `<label><span>${m}</span><input type="number" inputmode="decimal" min="0" step="any" value="${x.mm[i]}" data-ev="mm.${i}"></label>`).join("")}</div></div>
+      <div class="ev-grupo"><b>${t("evc.porrango")}</b><div class="ev-celdas">${x.mr.map((v, i) => `<label><span>${ROMANOS[i + 1]}</span><input type="number" inputmode="decimal" min="0" step="any" value="${v}" data-ev="mr.${i}"></label>`).join("")}</div></div>
+      <div class="ev-grupo"><b>${t("evc.minutos")}</b><div class="ev-celdas">${MODOS.map((m, i) => `<label><span>${m}</span><input type="number" inputmode="decimal" min="1" step="any" value="${x.min[i]}" data-ev="min.${i}"></label>`).join("")}</div></div>
+    </div>
+    <div class="lector-acciones"><button class="enlace" data-ev-accion="ejemplo">${t("evc.restablecer")}</button></div>
+    <h3 class="seccion-titulo">${t("evc.plan")}</h3>
+    <div class="her-fila">
+      <label class="her-campo"><span>${t("evc.modo")}</span><select data-ev="modo">${MODOS.map((m, i) => `<option value="${i}" ${i === x.modo ? "selected" : ""}>${m}</option>`).join("")}</select></label>
+      <label class="her-campo"><span>${t("evc.rango")}</span><select data-ev="rango">${ROMANOS.slice(1, 9).map((r, i) => `<option value="${i + 1}" ${i + 1 === x.rango ? "selected" : ""}>${r}</option>`).join("")}</select></label>
+    </div>
+    <div id="ev-res" aria-live="polite"></div>
+    <p class="pen-nota">${t("evc.nota")}</p>`;
+  const fin = () => (e ? new Date(e.fin).getTime() : x.fin ? new Date(x.fin).getTime() : 0);
+  const res = () => {
+    const out = $("#ev-res", cont);
+    if (!out) return;
+    const falta = Math.max(0, n0(x.obj) - n0(x.llevo)), base = n0(x.base), quedaMs = fin() - Date.now();
+    if (!n0(x.obj) || !base) { out.innerHTML = `<div class="vacio"><svg><use href="#i-reloj"/></svg><p>${t("evc.rellena")}</p></div>`; return; }
+    if (!falta) { out.innerHTML = `<div class="vacio ev-ok"><svg><use href="#i-check"/></svg><p>${t("evc.hecho")}</p></div>`; return; }
+    const dias = quedaMs > 0 ? Math.max(1, Math.ceil(quedaMs / DIA)) : 0;
+    const calc = (m, r) => {
+      const pts = base * n0(x.mm[m]) * n0(x.mr[r - 1]);
+      if (!pts) return null;
+      const partidas = Math.ceil(falta / pts), min = partidas * n0(x.min[m] || 1);
+      return { pts, partidas, min, porDia: dias ? partidas / dias : partidas, minDia: dias ? min / dias : min };
+    };
+    const c = calc(x.modo, x.rango);
+    const lim = n0(x.lim), diasLim = lim ? Math.ceil(falta / lim) : 0;
+    const noLlega = !dias || (lim && diasLim > dias);
+    const celdas = [];
+    for (let m = 0; m < 3; m++) for (let r = 1; r <= 8; r++) { const y = calc(m, r); if (y) celdas.push([m, r, y]); }
+    const mejor = celdas.reduce((a, b) => (!a || b[2].min < a[2].min ? b : a), null);
+    out.innerHTML = `${c ? `<div class="inv-totales ev-tot">
+        <div><small>${t("evc.porpartida")}</small><b>${num(Math.round(c.pts))}</b><span>${MODOS[x.modo]} · ${ROMANOS[x.rango]}</span></div>
+        <div><small>${t("evc.partidas")}</small><b>${num(c.partidas)}</b><span>${t("evc.total", { h: horas(c.min) })}</span></div>
+        <div><small>${t("evc.aldia")}</small><b>${dias ? (c.porDia < 10 ? c.porDia.toFixed(1).replace(".0", "") : num(Math.ceil(c.porDia))) : "—"}</b><span>${dias ? `${horas(c.minDia)} · ${t("evc.quedan", { n: dias })}` : t("evc.acabado")}</span></div>
+      </div>` : ""}
+      ${noLlega ? `<p class="ev-aviso"><svg><use href="#i-campana"/></svg>${!dias ? t("evc.acabado") : t("evc.nollega", { n: diasLim, d: dias, l: num(lim) })}</p>` : lim ? `<p class="ev-info">${t("evc.limok", { n: diasLim, l: num(lim) })}</p>` : ""}
+      ${mejor && c && mejor[2].min < c.min * 0.97 ? `<p class="ev-info ev-mejor"><svg><use href="#i-chispa"/></svg>${t("evc.mejor", { m: MODOS[mejor[0]], r: ROMANOS[mejor[1]], h: horas(mejor[2].min), a: horas(c.min) })}</p>` : ""}
+      <h3 class="seccion-titulo">${t("evc.tabla")}</h3>
+      <div class="ev-tabla-scroll" tabindex="0" role="region" aria-label="${esc(t("evc.tabla"))}"><table class="ev-tabla">
+        <thead><tr><th scope="col">${t("evc.rango")}</th>${MODOS.map((m) => `<th scope="col">${m}</th>`).join("")}</tr></thead>
+        <tbody>${[1, 2, 3, 4, 5, 6, 7, 8].map((r) => `<tr><th scope="row">${ROMANOS[r]}</th>${[0, 1, 2].map((m) => {
+          const y = calc(m, r);
+          if (!y) return `<td>—</td>`;
+          const cls = [mejor && mejor[0] === m && mejor[1] === r ? "mejor" : "", m === x.modo && r === x.rango ? "elegido" : ""].join(" ");
+          return `<td class="${cls}"><button class="ev-celda" data-ev-elegir="${m}.${r}"><b>${dias ? horas(y.minDia) : horas(y.min)}</b><small>${t("evc.npartidas", { n: num(y.partidas) })}</small></button></td>`;
+        }).join("")}</tr>`).join("")}</tbody></table></div>
+      <p class="pen-nota">${dias ? t("evc.tabla.nota") : t("evc.tabla.nota2")}</p>`;
+  };
+  res();
+  const leerCampo = (el) => {
+    const k = el.dataset.ev;
+    if (k === "sel") { Ev.sel = el.value; guardarEv(); evento(cont); return; }
+    if (["rec", "recm", "recr"].includes(k)) return;
+    if (k === "fin") x.fin = el.value;
+    else if (k.includes(".")) { const [a, i] = k.split("."); x[a][Number(i)] = n0(el.value); }
+    else if (k === "modo" || k === "rango") x[k] = Number(el.value);
+    else x[k] = n0(el.value);
+    guardarEv(); res();
+  };
+  cont.oninput = (ev) => { const el = ev.target.closest("[data-ev]"); if (el && el.tagName === "INPUT") leerCampo(el); };
+  cont.onchange = (ev) => { const el = ev.target.closest("[data-ev]"); if (el && el.tagName === "SELECT") leerCampo(el); };
+  cont.onclick = (ev) => {
+    const b = ev.target.closest("[data-ev-accion], [data-ev-elegir]");
+    if (!b) return;
+    if (b.dataset.evElegir) {
+      const [m, r] = b.dataset.evElegir.split(".").map(Number);
+      x.modo = m; x.rango = r; guardarEv();
+      $('[data-ev="modo"]', cont).value = m; $('[data-ev="rango"]', cont).value = r; res();
+      $("#ev-res", cont).scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } else if (b.dataset.evAccion === "ejemplo") {
+      Object.assign(x, { mm: [...EJEMPLO.mm], mr: [...EJEMPLO.mr], min: [...EJEMPLO.min] }); guardarEv(); evento(cont);
+    } else if (b.dataset.evAccion === "base") {
+      const rec = n0($('[data-ev="rec"]', cont).value), m = Number($('[data-ev="recm"]', cont).value), r = Number($('[data-ev="recr"]', cont).value);
+      const mul = n0(x.mm[m]) * n0(x.mr[r - 1]);
+      if (!rec || !mul) return;
+      x.base = Math.round((rec / mul) * 100) / 100; guardarEv();
+      $('[data-ev="base"]', cont).value = x.base; res();
+      G.aviso?.(t("evc.baseok", { n: num(x.base) }), { icono: "i-check", ms: 2500 });
+    }
+  };
+}
+
+/* ---------------------------------------------------------------------- */
+/* Mapa nación × BR: cuántos vehículos hay y los huecos de tu garaje       */
+/* ---------------------------------------------------------------------- */
+const Mapa = { cat: "tierra", modo: 1, mios: false, celda: null };
+function mapa(cont, cat) {
+  if (cat) Mapa.cat = cat;
+  const m = Mapa.modo;
+  const vs = D.vehiculos.filter((v) => v.c === Mapa.cat && !v.oc && v.br[m] != null);
+  const banda = (v) => Math.floor(v.br[m] + 0.001);
+  const bandas = [...new Set(vs.map(banda))].sort((a, b) => a - b);
+  const paises = PAISES.filter((p) => vs.some((v) => v.p === p));
+  const celdas = new Map();
+  for (const v of vs) { const k = `${v.p}|${banda(v)}`; (celdas.get(k) || celdas.set(k, []).get(k)).push(v); }
+  const tengo = (v) => investigado(v.id);
+  const hayMios = vs.some(tengo);
+  const maxN = Math.max(1, ...[...celdas.values()].map((l) => (Mapa.mios ? l.filter(tengo).length : l.length)));
+  const tipoDe = (v) => (v.st && v.st[0]) || "";
+  const domina = (l) => { const c = {}; for (const v of l) c[tipoDe(v)] = (c[tipoDe(v)] || 0) + 1; return Object.entries(c).sort((a, b) => b[1] - a[1])[0]?.[0] || ""; };
+  const etq = (b) => `${brTxt(b)}–${brTxt(b + 0.7)}`;
+  // Huecos: en las naciones y BR donde tienes algo, los tipos que existen y no tienes
+  const huecos = [];
+  if (hayMios) for (const p of paises) for (const b of bandas) {
+    const l = celdas.get(`${p}|${b}`) || [];
+    const mios = l.filter(tengo);
+    if (!mios.length) continue;
+    const faltan = [...new Set(l.map(tipoDe))].filter((tp) => tp && !mios.some((v) => tipoDe(v) === tp));
+    if (faltan.length) huecos.push({ p, b, faltan, n: mios.length });
+  }
+  huecos.sort((a, b) => b.n - a.n || a.b - b.b);
+  const sel = Mapa.celda && celdas.get(Mapa.celda);
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("mbr.titulo")}</h3>
+    <p class="nov-nota">${t("mbr.sub")}</p>
+    <div class="chips">${chipsSel(CATS_HER.map(([k, x]) => [k, t(x)]), Mapa.cat, "data-mbr-cat")}</div>
+    <div class="chips compactos">${chipsSel(MODOS.map((x, i) => [i, x]), m, "data-mbr-modo")}</div>
+    <div class="chips compactos">${chipsSel([["0", t("gc.todosveh")], ["1", t("mbr.mios")]], Mapa.mios ? "1" : "0", "data-mbr-mios")}</div>
+    ${Mapa.mios && !hayMios ? `<p class="ev-aviso"><svg><use href="#i-estrella"/></svg>${t("mbr.sinmios")} <a class="enlace" href="#mio/garaje">${t("mbr.importar")}</a></p>` : ""}
+    <div class="mbr-scroll" tabindex="0" role="region" aria-label="${esc(t("mbr.titulo"))}"><table class="mbr">
+      <thead><tr><th scope="col"><span class="solo-lector">${t("mbr.nacion")}</span></th>${bandas.map((b) => `<th scope="col">${brTxt(b)}</th>`).join("")}</tr></thead>
+      <tbody>${paises.map((p) => `<tr><th scope="row" title="${esc(nacion(p))}">${bandera(p)}<span class="mbr-nom">${esc(nacion(p))}</span></th>${bandas.map((b) => {
+        const k = `${p}|${b}`, l = celdas.get(k) || [];
+        const n = Mapa.mios ? l.filter(tengo).length : l.length;
+        if (!l.length) return `<td class="vacia"></td>`;
+        const hueco = Mapa.mios && !n;
+        const d = domina(l);
+        return `<td><button class="mbr-c ${hueco ? "hueco" : ""} ${n / maxN >= 0.5 ? "fuerte" : ""} ${Mapa.celda === k ? "activa" : ""}" style="--p:${(n / maxN).toFixed(2)}" data-mbr-celda="${esc(k)}" aria-label="${esc(`${nacion(p)} · BR ${etq(b)}: ${n} · ${tipo(d)}`)}">${n || "·"}</button></td>`;
+      }).join("")}</tr>`).join("")}</tbody></table></div>
+    <p class="pen-nota">${t("mbr.nota", { m: MODOS[m] })}</p>
+    ${sel ? (() => {
+      const [p, b] = Mapa.celda.split("|");
+      const tipos = {};
+      for (const v of sel) (tipos[tipoDe(v)] ||= []).push(v);
+      return `<div class="mbr-detalle"><h4>${bandera(p)}${esc(nacion(p))} · BR ${etq(Number(b))} <small>${t("mbr.nveh", { n: sel.length })}</small></h4>
+        ${Object.entries(tipos).sort((a, c) => c[1].length - a[1].length).map(([tp, l]) => `<p class="mbr-tipo"><b>${esc(tipo(tp))}</b> <small>${l.length}${hayMios ? ` · ${t("mbr.tienes", { n: l.filter(tengo).length })}` : ""}</small></p>
+          <div class="mini-lista">${l.sort((a, c) => a.br[m] - c.br[m]).map((v, i) => `<button class="mini ${tengo(v) ? "mio" : ""}" style="--i:${i}" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span>${esc(v.n)} <small>BR ${brTxt(v.br[m])}${tengo(v) ? " · ✓" : ""}</small></span></button>`).join("")}</div>`).join("")}
+      </div>`;
+    })() : ""}
+    ${hayMios ? `<h3 class="seccion-titulo">${t("mbr.huecos")}</h3>
+      ${huecos.length ? `<ul class="mbr-huecos">${huecos.slice(0, 14).map((h, i) => `<li style="--i:${i}"><button class="enlace" data-mbr-celda="${esc(`${h.p}|${h.b}`)}">${bandera(h.p)}${esc(nacion(h.p))} · BR ${etq(h.b)}</button> <span>${t("mbr.notienes", { t: h.faltan.map((x) => esc(tipo(x))).join(", ") })}</span></li>`).join("")}</ul>` : `<p class="nov-nota">${t("mbr.sinhuecos")}</p>`}
+      <p class="pen-nota">${t("mbr.huecos.nota")}</p>` : ""}`;
+  cont.onclick = (e) => {
+    const b = e.target.closest("[data-mbr-cat], [data-mbr-modo], [data-mbr-mios], [data-mbr-celda]");
+    if (!b) return;
+    if (b.dataset.mbrCat) { Mapa.cat = b.dataset.mbrCat; Mapa.celda = null; }
+    else if (b.dataset.mbrModo) Mapa.modo = Number(b.dataset.mbrModo);
+    else if (b.dataset.mbrMios) Mapa.mios = b.dataset.mbrMios === "1";
+    else Mapa.celda = Mapa.celda === b.dataset.mbrCelda ? null : b.dataset.mbrCelda;
+    const foco = b.dataset.mbrCelda;
+    mapa(cont);
+    if (foco) { const d = $(".mbr-detalle", cont); if (d) d.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+  };
+}
+
+/* ---------------------------------------------------------------------- */
+/* Galería de camuflajes                                                   */
+/* ---------------------------------------------------------------------- */
+const GRUPOS_CAMO = { jugando: "kdz", ge: "g", mercado: "m", otros: "euo" };
+const Cam = { q: "", raw: "", p: "todas", cat: "todas", como: "todos", mios: false, cuantos: 48, datos: null };
+async function camos(cont) {
+  if (!Cam.datos) {
+    cont.innerHTML = `<div class="esqueleto" style="height:260px;border-radius:16px"></div>`;
+    Cam.datos = await cargarJSON("datos/camos.json", false).catch(() => ({ n: [], v: {} }));
+  }
+  const F = await G.cargarFicha();
+  const C = Cam.datos, N = C.n;
+  const norm = G.norm;
+  const lista = [];
+  for (const [id, cs] of Object.entries(C.v)) {
+    const v = D.porId.get(id);
+    if (!v || v.oc) continue;
+    if (Cam.p !== "todas" && v.p !== Cam.p) continue;
+    if (Cam.cat !== "todas" && v.c !== Cam.cat) continue;
+    if (Cam.mios && !investigado(id)) continue;
+    for (const c of cs) {
+      if (Cam.como !== "todos" && !GRUPOS_CAMO[Cam.como].includes(c[1])) continue;
+      const nom = nomL(N[c[0]], "");
+      if (Cam.q && !norm(`${nom} ${v.n} ${v.es || ""}`).includes(Cam.q)) continue;
+      lista.push([v, c, nom]);
+    }
+  }
+  lista.sort((a, b) => b[0].r - a[0].r || (b[0].br[1] ?? 0) - (a[0].br[1] ?? 0) || a[0].n.localeCompare(b[0].n) || "kdzgeumo".indexOf(a[1][1]) - "kdzgeumo".indexOf(b[1][1]));
+  const total = Object.entries(C.v).reduce((s, [id, x]) => s + (D.porId.get(id) && !D.porId.get(id).oc ? x.length : 0), 0);
+  const ver = lista.slice(0, Cam.cuantos);
+  cont.innerHTML = `<p class="nov-nota">${t("gc.sub", { n: num(total) })}</p>
+    <div class="her-fila"><label class="her-campo ancho"><span>${t("gc.buscar")}</span><input type="search" value="${esc(Cam.raw)}" placeholder="${esc(t("gc.buscar.ph"))}" data-gc-q></label></div>
+    <div class="chips">${chipsSel([["todas", t("lu.todas")], ...CATS_HER.map(([k, x]) => [k, t(x)])], Cam.cat, "data-gc-cat")}</div>
+    <div class="chips">${chipsSel([["todas", t("lu.todas")], ...PAISES.map((p) => [p, `${bandera(p)}${esc(nacion(p))}`])], Cam.p, "data-gc-p")}</div>
+    <div class="chips compactos">${chipsSel([["todos", t("gc.todos")], ["jugando", t("gc.jugando")], ["ge", t("gc.ge")], ["mercado", t("gc.mercado")], ["otros", t("gc.otros")]], Cam.como, "data-gc-como")}</div>
+    <div class="chips compactos">${chipsSel([["0", t("gc.todosveh")], ["1", t("gc.mios")]], Cam.mios ? "1" : "0", "data-gc-mios")}</div>
+    <p class="gc-n" aria-live="polite">${t("gc.n", { n: num(lista.length) })}</p>
+    ${ver.length ? `<ul class="gc-lista">${ver.map(([v, c, nom], i) => `<li class="gc revela" style="--i:${i % 24}" data-cod="${c[1]}">
+        <button class="gc-veh" data-veh="${esc(v.id)}" aria-label="${esc(`${v.n} · ${nom}`)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy" width="128" height="80"></button>
+        <div class="gc-txt"><b>${esc(nom)}</b><span>${bandera(v.p)}${esc(v.n)} <small>${ROMANOS[v.r]} · BR ${brTxt(v.br[1])}</small></span>
+          <small class="gc-como"><svg><use href="#${F.ICONO_CAMO[c[1]] || "i-chispa"}"/></svg>${F.textoCamo(c)}</small></div></li>`).join("")}</ul>
+      ${lista.length > ver.length ? `<div class="lector-acciones"><button class="boton" data-gc-mas>${t("gc.mas", { n: num(Math.min(48, lista.length - ver.length)) })}</button></div>` : ""}`
+      : `<div class="vacio"><svg><use href="#i-buscar"/></svg><p>${t("gc.vacio")}</p></div>`}
+    <p class="pen-nota">${t("gc.nota")}</p>`;
+  G.revelar?.(cont);
+  cont.onclick = (e) => {
+    const b = e.target.closest("[data-gc-cat], [data-gc-p], [data-gc-como], [data-gc-mios], [data-gc-mas]");
+    if (!b) return;
+    if (b.dataset.gcCat) Cam.cat = b.dataset.gcCat;
+    else if (b.dataset.gcP) Cam.p = b.dataset.gcP;
+    else if (b.dataset.gcComo) Cam.como = b.dataset.gcComo;
+    else if (b.dataset.gcMios) Cam.mios = b.dataset.gcMios === "1";
+    if ("gcMas" in b.dataset) Cam.cuantos += 48; else Cam.cuantos = 48;
+    const y = window.scrollY;
+    camos(cont).then(() => { if ("gcMas" in b.dataset) { window.scrollTo(0, y); $(".gc-lista li:nth-child(" + (Cam.cuantos - 47) + ") .gc-veh", cont)?.focus({ preventScroll: true }); } else $(`[data-gc-${Object.keys(b.dataset)[0].slice(2).toLowerCase()}="${CSS.escape(Object.values(b.dataset)[0])}"]`, cont)?.focus(); });
+  };
+  cont.oninput = (e) => {
+    if (!e.target.matches("[data-gc-q]")) return;
+    clearTimeout(Cam._t);
+    Cam._t = setTimeout(() => {
+      Cam.raw = e.target.value; Cam.q = norm(Cam.raw); Cam.cuantos = 48;
+      camos(cont).then(() => { const i = $("[data-gc-q]", cont); if (i) { i.focus(); i.setSelectionRange(Cam.raw.length, Cam.raw.length); } });
+    }, 200);
+  };
+}
+
+return { evento, mapa, camos };
+}
