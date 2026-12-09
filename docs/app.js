@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261209k";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261209k";
+import * as SIM from "./simulador.js?v=20261209l";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261209l";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -22,7 +22,7 @@ const LOCALES = { es: "es-ES", en: "en-GB", fr: "fr-FR", de: "de-DE", pt: "pt-BR
 const EXTRA = {};
 async function cargarIdioma(l) {
   if (l === "es" || l === "en" || EXTRA[l]) return;
-  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261209k`)).default;
+  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261209l`)).default;
 }
 let L = IDIOMAS.some(([c]) => c === document.documentElement.lang) ? document.documentElement.lang : "es";
 try { await cargarIdioma(L); } catch (e) { L = "en"; }
@@ -1150,9 +1150,9 @@ function abrirVehiculo(id, conHash = true) {
 }
 /* La ficha completa (armamento, duelo, economía, trayectoria, extras...) y el comparador van en ficha.js */
 let promFicha = null;
-const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261209k").then((m) => m.instalar({ $, $$, Cmp, D, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
+const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261209l").then((m) => m.instalar({ $, $$, Cmp, D, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
 let promCalc = null;
-const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261209k").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
+const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261209l").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
 async function abrirComparador() { (await cargarFicha()).abrirComparador(); }
 document.addEventListener("click", (e) => {
   const m = e.target.closest("[data-veh]");
@@ -2787,7 +2787,7 @@ const Her = { seg: "plan", montado: false, plan: leer("plan", []), farm: { cat: 
 const SEG_HER = ["plan", "evento", "nac", "avi", "farm", "esc", "pr", "datos"];
 const SEG_TIENDA = ["ofertas", "baratos", "esperar", "mercado", "ge", "camos"];
 Her.segTienda = "ofertas";
-const SEG_MIO = ["garaje", "stats", "med", "quiz"];
+const SEG_MIO = ["garaje", "stats", "repe", "directo", "med", "quiz"];
 Her.segMio = "garaje";
 const enMio = (seg) => vistaActual === "mio" && Her.segMio === seg;
 Her.iniciar = function () {
@@ -2819,7 +2819,7 @@ Her.mostrar = async function () {
     revelar(cont);
     return;
   }
-  const f = { plan: this.pintarPlan, evento: this.pintarEvento, avi: this.pintarAvi, camos: this.pintarCamos, nac: this.pintarNaciones, farm: this.pintarFarm, esc: this.pintarEsc, ge: this.pintarGe, pr: this.pintarPr, datos: this.pintarDatos, mapas: this.pintarMapas, garaje: this.pintarGaraje, stats: this.pintarStats, med: this.pintarMedallas, quiz: this.pintarQuiz }[sel];
+  const f = { plan: this.pintarPlan, evento: this.pintarEvento, avi: this.pintarAvi, camos: this.pintarCamos, nac: this.pintarNaciones, farm: this.pintarFarm, esc: this.pintarEsc, ge: this.pintarGe, pr: this.pintarPr, datos: this.pintarDatos, mapas: this.pintarMapas, garaje: this.pintarGaraje, stats: this.pintarStats, repe: this.pintarRepe, directo: this.pintarDirecto, med: this.pintarMedallas, quiz: this.pintarQuiz }[sel];
   await f.call(this, cont);
   if (mio) plegarSecciones(cont, sel, { garaje: [t("ag.titulo"), t("gar.importar"), t("gar.tus")], stats: [t("mst.anadir")] }[sel]);
   revelar(cont);
@@ -2904,7 +2904,7 @@ Her.pintarFarm = function (cont) {
 /* Calculadora de eventos y galería de camuflajes (calc.js) */
 Her.pintarEvento = async function (cont) { const C = await cargarCalc(); const p = this.evPedido; this.evPedido = null; await C.evento(cont, p); };
 let promLab = null;
-const cargarLab = () => (promLab ||= import("./lab.js?v=20261209k").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
+const cargarLab = () => (promLab ||= import("./lab.js?v=20261209l").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
 Her.pintarAvi = async function (cont) { await (await cargarLab()).aviones(cont); };
 Her.pintarCamos = async function (cont) { await (await cargarCalc()).camos(cont); };
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-evcalc]"); if (b) Her.evPedido = b.dataset.evcalc; });
@@ -3035,7 +3035,21 @@ async function abrirResumen() {
 /* ====================================================================== */
 /* MAPA: imagen táctica real con las zonas, bases y límites de cada variante */
 /* ====================================================================== */
-const VMapa = { m: null, v: 0, bt: null, ver: "zona", dist: leer("mapa-dist", true), regla: [] };
+const VMapa = { m: null, v: 0, bt: null, ver: "zona", dist: leer("mapa-dist", true), regla: [], calor: null };
+// Partidas tuyas en este mapa (las guarda «Lo mío › Repeticiones»): dónde mueres, dónde destruyes, dónde cae todo el mundo y por dónde vas
+const calorDeMapa = (m) => { const ks = new Set((m.va || []).map((v) => v.k)); return Object.values(leer("calor", {})).filter((c) => ks.has(c.m)); };
+function capaCalor(m, cs, tipo, P, esc1) {
+  const [x0, z0, x1, z1] = m.co, lado = Math.max(x1 - x0, z1 - z0) / 70, celdas = new Map();
+  if (tipo === "tr") {
+    return `<g class="calor-tr">${cs.map((c) => (c.tr.length > 1 ? `<polyline points="${c.tr.map((p) => P(...p).join(",")).join(" ")}" style="stroke-width:${esc1 * 0.25}"/>` : "")).join("")}</g>`;
+  }
+  for (const c of cs) for (const [x, z] of c[tipo] || []) { const k = `${Math.floor(x / lado)},${Math.floor(z / lado)}`; celdas.set(k, (celdas.get(k) || 0) + 1); }
+  const max = Math.max(1, ...celdas.values());
+  return `<g class="calor ${tipo}" filter="url(#calor-blur)">${[...celdas.entries()].map(([k, n]) => {
+    const [i, j] = k.split(",").map(Number), [px, pz] = P((i + 0.5) * lado, (j + 0.5) * lado);
+    return `<circle cx="${px}" cy="${pz}" r="${lado * (0.8 + 0.7 * Math.sqrt(n / max))}" style="opacity:${(0.25 + 0.75 * n / max).toFixed(2)}"/>`;
+  }).join("")}</g>`;
+}
 const txtDist = (d) => (d >= 1000 ? `${num(Math.round(d / 100) / 10)} km` : `${num(Math.round(d / 10) * 10)} m`);
 const imgMapa = (tex, mini) => `datos/mapas/${encodeURIComponent(tex)}${mini ? "_thumb" : ""}.webp`;
 const cargarMapas = async () => (Her.datosMapas ||= await cargarJSON("datos/mapas.json").catch(() => ({ mapas: [] })));
@@ -3119,8 +3133,11 @@ function planoSvg(m, g) {
       return `<g class="mapa-cap" style="--i:${i}"><circle cx="${px}" cy="${pz}" r="${Math.max(r, esc1 * 1.6)}" style="stroke-width:${esc1 * 0.35}"/><text x="${px}" y="${pz + esc1 * 1}" style="font-size:${esc1 * 3}px">${caps.length > 1 ? letras[i] : "★"}</text></g>`;
     }).join("");
   }
+  const cs = VMapa.calor ? calorDeMapa(m) : [];
+  const calor = cs.length ? capaCalor(m, cs, VMapa.calor, P, esc1) : "";
   return `<svg class="mapa-svg" viewBox="${vb.join(" ")}" preserveAspectRatio="xMidYMid meet" role="img" data-mapa-regla data-esc="${esc1}">
-    <image href="${imgMapa(m.tex)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>${capa}<g class="mapa-regla"></g></svg>`;
+    <defs><filter id="calor-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(Math.max(W, H) / 140).toFixed(1)}"/></filter></defs>
+    <image href="${imgMapa(m.tex)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>${calor}${capa}<g class="mapa-regla"></g></svg>`;
 }
 /* Modos de cada variante: si salen en las batallas aleatorias normales y en qué consisten */
 const MODOS_MAPA = {
@@ -3188,6 +3205,7 @@ function pintarMapa(conHash) {
         ${inf && inf[1] ? `<p class="mapa-desc ${inf[0] ? "" : "evento"}"><b>${esc(nom(v))}:</b> ${esc(L === "es" ? inf[1] : inf[2])}</p>` : ""}`;
     })() : ""}
     <div class="mapa-ctrl">${bts.length ? `<div class="segmentos mini" id="mapa-bt"></div>` : ""}${m.co && (g?.a || g) ? `<div class="segmentos mini" id="mapa-ver"></div>` : ""}${g?.c.length && m.co ? `<button class="chip ${VMapa.dist ? "activo" : ""}" data-mapa-dist aria-pressed="${VMapa.dist}">${t("mapa.dist")}</button>` : ""}</div>
+    ${m.tex && m.co ? (() => { const n = calorDeMapa(m).length; return n ? `<div class="mapa-ctrl mapa-calor-ctrl"><span class="mapa-ayuda">${t("mapa.calor", { n: num(n) })}</span><div class="chips compactos">${chipsSel([["", t("mapa.calor.no")], ["mu", t("mapa.calor.mu")], ["ba", t("mapa.calor.ba")], ["to", t("mapa.calor.to")], ["tr", t("mapa.calor.tr")]], VMapa.calor || "", "data-mapa-calor")}</div></div>` : ""; })() : ""}
     ${m.tex && m.co ? `<p class="mapa-ayuda mapa-regla-ayuda"><span>${t("mapa.regla")}</span><button class="enlace" data-mapa-borrar hidden>${t("mapa.reglaq")}</button></p>` : ""}
     <div class="mapa-vista">${m.tex && m.co ? planoSvg(m, g) : m.tex ? `<img class="mapa-sola" src="${imgMapa(m.tex)}" alt="">` : `<div class="vacio"><p>${t("mapa.sinimg")}</p></div>`}</div>
     ${g ? `<div class="mapa-leyenda"><span class="ley-cap">${t("mapa.captura", { n: g.c.length })}</span>${g.s1.length || g.o1?.length ? `<span class="ley-eq1">${t("mapa.eq1")}</span>` : ""}${g.s2.length || g.o2?.length ? `<span class="ley-eq2">${t("mapa.eq2")}</span>` : ""}${g.a ? `<span class="ley-zona">${t("mapa.limite")}</span>` : ""}${g.o1?.length || g.o2?.length ? `<span class="ley-obj">${t("mapa.objetivos")}</span>` : ""}</div>` : ""}
@@ -3212,6 +3230,8 @@ document.addEventListener("click", (e) => {
   }
   const v = e.target.closest("[data-mapav]");
   if (v) { VMapa.v = Number(v.dataset.mapav); pintarMapa(false); return; }
+  const mc = e.target.closest("[data-mapa-calor]");
+  if (mc) { VMapa.calor = mc.dataset.mapaCalor || null; if (VMapa.calor) VMapa.ver = "todo"; pintarMapa(false); return; }
   if (e.target.closest("[data-mapa-dist]")) { VMapa.dist = !VMapa.dist; guardar("mapa-dist", VMapa.dist); pintarMapa(false); return; }
   if (e.target.closest("[data-mapa-borrar]")) { VMapa.regla = []; pintarRegla(); return; }
   const svg = e.target.closest("[data-mapa-regla]");
@@ -3561,6 +3581,11 @@ function alternarPleg(h) {
 }
 document.addEventListener("click", (e) => { const h = e.target.closest(".pleg > .seccion-titulo"); if (h) alternarPleg(h); });
 document.addEventListener("keydown", (e) => { const h = e.target.closest?.(".pleg > .seccion-titulo"); if (h && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); alternarPleg(h); } });
+/* Visor de repeticiones y panel en directo (repes.js + lector wtacrp/): solo se descargan al abrir su pestaña */
+let promRepes = null;
+const cargarRepes = () => (promRepes ||= import("./repes.js?v=20261209l").then((m) => m.instalar({ $, D, Garaje, aviso, cargarMapas, esc, guardar, leer, locale, num, t, get L() { return L; } })));
+Her.pintarRepe = async (cont) => (await cargarRepes()).pintarRepe(cont);
+Her.pintarDirecto = async (cont) => (await cargarRepes()).pintarDirecto(cont);
 /* «Lo mío» va en mio.js y se descarga la primera vez que hace falta */
 let promMio = null;
 /* La Tienda va en tienda.js y se descarga la primera vez que hace falta */
@@ -3578,8 +3603,8 @@ const cargarPrecios = () => (promPrecios ||= cargarJSON("datos/mercado_precios.j
   }
   return P;
 }));
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261209k").then((m) => m.instalar({ D, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261209k").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261209l").then((m) => m.instalar({ D, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261209l").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -3587,7 +3612,7 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261209k")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261209l")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }

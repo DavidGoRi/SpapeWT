@@ -11,6 +11,7 @@ export const GUIA = {
       ["Tus datos", "Favoritos, garaje, estadísticas, notas y ajustes se guardan solo en este navegador; no se suben a ningún sitio. Para pasarlos a otro dispositivo o hacer una copia, usa Herramientas › Mis datos."],
     ] },
     { id: "cambios", icono: "i-chispa", titulo: "Novedades de la web", intro: "Lo último que ha cambiado en SpapeWT, de lo más nuevo a lo más antiguo.", items: [
+      ["9 dic 2026 · Repeticiones, mapas de calor y partida en directo", "En Lo mío › Repeticiones, vuelve a ver tus partidas sobre el mapa real con todos los jugadores y quién destruyó a quién; con ellas se hacen mapas de calor de cada mapa (dónde mueres, dónde destruyes, tus recorridos). En Lo mío › En directo, el mapa y los datos de tu vehículo mientras juegas."],
       ["9 dic 2026 · Aviones y distancias en los mapas", "En Herramientas › Aviones, la potencia según la altura y una tabla cara a cara de hasta tres aviones; en los mapas, la distancia de cada salida a cada zona y una regla para medir."],
       ["9 dic 2026 · Cambios ocultos e historial de precios", "En Novedades › Cambios ocultos, lo que cambia en los archivos del juego en cada versión y no sale en las notas oficiales; en la ficha de los vehículos del mercado, su historial de precios completo (revalorización, mínimo y máximo, precio por mes y épocas de evento u oferta)."],
       ["9 dic 2026 · Eventos, naciones y camuflajes", "Calculadora de eventos con los bonus de cada modo y rango (Herramientas › Eventos), mapa de naciones por BR con los huecos de tu garaje (Herramientas › Naciones), galería de camuflajes (Tienda › Camuflajes), un glosario y consejos para quien empieza."],
@@ -128,6 +129,16 @@ export const GUIA = {
       ["Novedades de tu garaje", "Avisa cuando un vehículo de tu garaje o de tus favoritos cambia de BR, tiene un cambio de BR anunciado o está en oferta o en un evento. Sale un número en el menú y, si activaste «Avisarme», una notificación."],
       ["Límite", "Solo aparecen los vehículos que sacaste en alguna partida de la que tienes repetición."],
     ] },
+    { id: "repe", icono: "i-mapa", titulo: "Lo mío › Repeticiones", ir: "#mio/repe", intro: "Tus partidas vueltas a ver sobre el mapa, con todo lo que pasó.", items: [
+      ["Ver una partida", "Elige un .wrpl de la carpeta «Replays» del juego. Sale el mapa real con todos los aviones, barcos y tanques moviéndose (tú en amarillo, aliados en azul, enemigos en rojo), sus rastros y un aspa donde cae cada uno. Dale a reproducir (1×, 4×, 10× o 30×) o arrastra la barra de tiempo."],
+      ["Moverse y saber quién es quién", "Arrastra para moverte, rueda del ratón o pellizco para el zoom, y toca una unidad para ver su vehículo. En «Quién destruyó a quién» toca cualquier baja para ir a ese momento; las tuyas salen en verde y tus muertes en amarillo."],
+      ["Mapas de calor", "Cada repetición que abres (o las que eliges en «Analizar varias») se guarda en tu navegador. En Lineups y mapas › Mapas, al abrir ese mapa, elige «Dónde mueres», «Dónde destruyes», «Dónde cae todo el mundo» o «Tus recorridos»."],
+      ["Privacidad y límites", "Todo se lee en tu navegador: el archivo no se sube a ningún sitio. Usa el lector de código abierto WTACRP (licencia MIT). Los aviones se ven unas 4 veces por segundo; barcos y tanques, cada pocos segundos (entre medias van en línea recta)."],
+    ] },
+    { id: "directo", icono: "i-radar", titulo: "Lo mío › En directo", ir: "#mio/directo", intro: "La partida que estás jugando, en otra pantalla.", items: [
+      ["Cómo se usa", "Con War Thunder abierto en el mismo PC, abre la web (mejor en un segundo monitor) y pulsa «Conectar». Sale el mapa de la partida con las unidades que ves en el minimapa, los datos de tu vehículo (velocidad, altitud, combustible…) y los mensajes de combate."],
+      ["Si no conecta", "El juego publica esos datos en http://localhost:8111. Si el navegador pregunta por el acceso a la red local, pulsa «Permitir». Si aun así no conecta, abre localhost:8111 directamente: es el mapa propio del juego. Solo funciona en el PC donde juegas, no en el móvil."],
+    ] },
     { id: "stats", icono: "i-estrella", titulo: "Lo mío › Estadísticas", ir: "#mio/stats", intro: "Tus partidas, sacadas de las mismas repeticiones. Se suman cada vez que importas más, sin repetirse.", items: [
       ["Resumen", "Partidas, horas, derribos, muertes, K/D y puntos por partida, con tu mejor y peor mapa y tu mejor vehículo. Puedes filtrar por cuenta y por tierra, aire o naval."],
       ["Imagen para compartir", "Descarga una imagen con tus cifras y tu mejor vehículo."],
@@ -172,6 +183,7 @@ export const GUIA = {
       ["Your data", "Favourites, garage, stats, notes and settings are only kept in this browser; nothing is uploaded. To move them to another device or back them up, use Tools › My data."],
     ] },
     { id: "cambios", icono: "i-chispa", titulo: "What's new on the site", intro: "The latest changes to SpapeWT, newest first.", items: [
+      ["9 Dec 2026 · Replays, heatmaps and live battle", "In My stuff › Replays, rewatch your battles on the real map with every player and who destroyed whom; they also build heatmaps of each map (where you die, where you destroy, your routes). In My stuff › Live, the map and your vehicle's data while you play."],
       ["9 Dec 2026 · Aircraft and map distances", "In Tools › Aircraft, power by altitude and a head-to-head table of up to three aircraft; on the maps, the distance from each spawn to each zone and a ruler to measure."],
       ["9 Dec 2026 · Hidden changes and price history", "In What's new › Hidden changes, what changes in the game files in each version and is not in the official notes; on the page of market vehicles, their full price history (change in value, lowest and highest, price per month and event or sale periods)."],
       ["9 Dec 2026 · Events, nations and camouflages", "Event calculator with the bonuses for each mode and rank (Tools › Events), nations by BR map with the gaps in your garage (Tools › Nations), camouflage gallery (Store › Camouflages), a glossary and tips for newcomers."],
@@ -288,6 +300,16 @@ export const GUIA = {
       ["What can I play at BR X?", "Pick a mode and a BR to see, by nation, the vehicles in your garage that fit that battle."],
       ["Garage news", "Alerts you when a vehicle in your garage or favourites changes BR, has an announced BR change or is on sale or in an event. A number shows in the menu and, if you turned on «Notify me», a notification."],
       ["Limit", "Only vehicles you took into a battle you have a replay of show up."],
+    ] },
+    { id: "repe", icono: "i-mapa", titulo: "My stuff › Replays", ir: "#mio/repe", intro: "Your battles replayed on the map, with everything that happened.", items: [
+      ["Watch a battle", "Pick a .wrpl from the game's «Replays» folder. The real map shows every aircraft, ship and tank moving (you in yellow, allies in blue, enemies in red), their trails and a cross where each one falls. Press play (1×, 4×, 10× or 30×) or drag the time bar."],
+      ["Moving around and who is who", "Drag to move, mouse wheel or pinch to zoom, and tap a unit to see its vehicle. In «Who destroyed whom» tap any kill to jump to that moment; yours are green and your deaths yellow."],
+      ["Heatmaps", "Every replay you open (or pick in «Analyse several») is saved in your browser. In Lineups & maps › Maps, open that map and choose «Where you die», «Where you destroy», «Where everyone dies» or «Your routes»."],
+      ["Privacy and limits", "Everything is read in your browser: the file is not uploaded anywhere. It uses the open-source WTACRP reader (MIT licence). Aircraft are sampled about 4 times a second; ships and tanks every few seconds (straight lines in between)."],
+    ] },
+    { id: "directo", icono: "i-radar", titulo: "My stuff › Live", ir: "#mio/directo", intro: "The battle you are playing, on another screen.", items: [
+      ["How to use it", "With War Thunder running on the same PC, open the site (ideally on a second monitor) and press «Connect». You get the battle map with the units you see on the minimap, your vehicle's data (speed, altitude, fuel…) and the combat messages."],
+      ["If it does not connect", "The game publishes that data at http://localhost:8111. If the browser asks about local network access, press «Allow». If it still does not connect, open localhost:8111 directly: it is the game's own map. It only works on the PC you play on, not on a phone."],
     ] },
     { id: "stats", icono: "i-estrella", titulo: "My stuff › Stats", ir: "#mio/stats", intro: "Your battles, from the same replays. They add up every time you import more, without duplicates.", items: [
       ["Summary", "Battles, hours, kills, deaths, K/D and points per battle, with your best and worst map and your best vehicle. Filter by account and by ground, air or naval."],

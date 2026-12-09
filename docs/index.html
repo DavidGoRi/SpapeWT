@@ -21,9 +21,9 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <!-- Rendimiento: las noticias (lo primero que se ve) se piden ya, y los módulos de app.js se bajan a la vez que él -->
 <script>window.__pNoticias = fetch("datos/noticias.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });</script>
-<link rel="modulepreload" href="app.js?v=20261209k">
-<link rel="modulepreload" href="i18n.js?v=20261209k">
-<link rel="modulepreload" href="simulador.js?v=20261209k">
+<link rel="modulepreload" href="app.js?v=20261209l">
+<link rel="modulepreload" href="i18n.js?v=20261209l">
+<link rel="modulepreload" href="simulador.js?v=20261209l">
 <script>
   // Lista de vehículos en dos partes: la básica con prioridad baja si entras por Noticias (que no la necesitan
   // para verse) y alta en el resto; el detalle, siempre después. En Lo mío y Tienda se adelanta su módulo.
@@ -39,8 +39,8 @@
     pre("datos/vehiculos-base.json", noticias ? "low" : "high");
     pre("datos/vehiculos-detalle.json", "low");
     var m = /^#(mio|tienda)/.exec(h);
-    if (m) pre(m[1] + ".js?v=20261209k", null, "modulepreload");
-    if (/^#(vehiculo|comparar)\//.test(h)) pre("ficha.js?v=20261209k", null, "modulepreload");
+    if (m) pre(m[1] + ".js?v=20261209l", null, "modulepreload");
+    if (/^#(vehiculo|comparar)\//.test(h)) pre("ficha.js?v=20261209l", null, "modulepreload");
     // Enlace a una ficha: su foto, que es lo más grande que se ve, también desde el principio
     if (/^#(vehiculo|comparar)\//.test(h)) document.documentElement.classList.add("entrada-ficha");
     var f = /^#vehiculo\/([\w.-]+)$/.exec(h);
@@ -55,7 +55,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="estilos.css?v=20261209k">
+<link rel="stylesheet" href="estilos.css?v=20261209l">
 <script>
   // Tema e idioma antes de pintar para que no parpadee
   (function () {
@@ -67,7 +67,7 @@
     if (!/^(es|en|fr|de|pt)$/.test(l || "")) { l = (navigator.language || "").slice(0, 2).toLowerCase(); if (!/^(es|en|fr|de|pt)$/.test(l)) l = "en"; }
     document.documentElement.lang = l;
     // Francés, alemán y portugués: sus textos se bajan a la vez que app.js
-    if (/^(fr|de|pt)$/.test(l)) { var m = document.createElement("link"); m.rel = "modulepreload"; m.href = "i18n-" + l + ".js?v=20261209k"; document.head.appendChild(m); }
+    if (/^(fr|de|pt)$/.test(l)) { var m = document.createElement("link"); m.rel = "modulepreload"; m.href = "i18n-" + l + ".js?v=20261209l"; document.head.appendChild(m); }
   })();
 </script>
 </head>
@@ -414,7 +414,7 @@
     <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2Zm4 4a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-compartir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></g></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol><symbol id="i-pausa" viewBox="0 0 24 24"><path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z" fill="currentColor"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-herramienta" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.4-.4-2.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-tienda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 11h10.2l2-8H6.3"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></g></symbol>
@@ -422,7 +422,7 @@
   </defs>
 </svg>
 
-<script type="module" src="app.js?v=20261209k"></script>
+<script type="module" src="app.js?v=20261209l"></script>
 <!-- kofi-float: botón flotante de donaciones -->
 <a id="kofi-float" href="https://ko-fi.com/davidgmri" target="_blank" rel="noopener" translate="no" title="Apoya mi trabajo con una donación en Ko-fi"><span aria-hidden="true">☕</span> <span class="kofi-t">Donar en Ko-fi</span></a>
 <script>(function(){var a=document.getElementById("kofi-float");if(!a)return;var t=a.querySelector(".kofi-t"),h=document.documentElement;function f(){var en=/^en/i.test(h.lang||"");t.textContent=en?"Donate on Ko-fi":"Donar en Ko-fi";var d=en?"Support my work with a donation on Ko-fi":"Apoya mi trabajo con una donación en Ko-fi";a.title=d}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]})})();</script>
