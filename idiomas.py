@@ -243,6 +243,10 @@ _V.update({
     'Plate behind the pilot': ('Plaque derrière le pilote', 'Platte hinter dem Piloten', 'Placa atrás do piloto'),
     'Planes': ('Avions', 'Flugzeuge', 'Aviões'),
     'Ships': ('Navires', 'Schiffe', 'Navios'),
+    'See stats': ('Voir les statistiques', 'Statistiken ansehen', 'Ver estatísticas'),
+    'Pin {n}': ('Épingler {n}', '{n} anheften', 'Fixar {n}'),
+    'Unpin {n}': ('Désépingler {n}', '{n} lösen', 'Desafixar {n}'),
+    'Stats, vehicles and battles are shown by StatShark (statshark.net), which lets us link to its site: they open in a new tab. Gaijin does not publish them without signing in. Your searches are only saved in this browser.': ("Les statistiques, les véhicules et les batailles sont affichés par StatShark (statshark.net), qui nous autorise à mettre un lien vers son site : ils s'ouvrent dans un nouvel onglet. Gaijin ne les publie pas sans connexion. Vos recherches ne sont enregistrées que dans ce navigateur.", 'Statistiken, Fahrzeuge und Gefechte zeigt StatShark (statshark.net), das uns erlaubt, auf seine Website zu verlinken: Sie öffnen sich in einem neuen Tab. Gaijin veröffentlicht sie nicht ohne Anmeldung. Deine Suchen werden nur in diesem Browser gespeichert.', 'As estatísticas, os veículos e as batalhas são mostrados pelo StatShark (statshark.net), que nos permite criar um link para o seu site: abrem num novo separador. A Gaijin não os publica sem iniciar sessão. As suas pesquisas só ficam guardadas neste navegador.'),
     "Cambiar a español": ("Passer en espagnol", "Auf Spanisch wechseln", "Mudar para espanhol"), "Read the article": ("Lire l'article", "Artikel lesen", "Ler o artigo"),
     "Read the dev blog": ("Lire le dev blog", "Devblog lesen", "Ler o dev blog"), "Open planner ": ("Ouvrir le planificateur", "Planer öffnen", "Abrir planejador"),
 })
