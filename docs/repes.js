@@ -375,7 +375,8 @@ async function sondear(cont) {
     DIR.fallos = 0;
     const estado = $("#dir-estado"), mapa = $("#dir-mapa");
     if (estado) { estado.className = "dir-estado ok"; estado.textContent = info.valid ? t("dir.enpartida") : t("dir.enhangar"); }
-    if (info.valid && info.map_generation !== DIR.gen) { DIR.gen = info.map_generation; mapa.querySelector("img").src = `${SRV}/map.img?gen=${info.map_generation}`; }
+    if (info.valid && info.map_generation !== DIR.gen) { if (DIR.gen != null) DIR.msgs = []; DIR.gen = info.map_generation; // partida nueva: registro limpio
+      mapa.querySelector("img").src = `${SRV}/map.img?gen=${info.map_generation}`; }
     mapa.classList.toggle("sinmapa", !info.valid);
     mapa.querySelector("svg").innerHTML = info.valid ? htmlObjetos(Array.isArray(objs) ? objs : []) : "";
     const ind = $("#dir-ind");
