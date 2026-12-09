@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Tue, 08 Dec 2026 15:06:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 15:02:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>¡Submarinos en War Thunder!</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10375.html</link>
+    <guid isPermaLink="false">spapewt-10375</guid>
+    <pubDate>Wed, 09 Dec 2026 15:02:00 +0000</pubDate>
+    <category>Development</category>
+    <description>En la actualización Spectre 35, llega al juego un nuevo tipo de vehículo: ¡submarinos!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/USS_Plunger_1_Anons_bcf8226735bad7f9d3a3cea4063fb773_519x293_57ddb56b35d6811d07db40468e613d2b.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10375-development-submarines-in-war-thunder-en">War Thunder</source>
+  </item>
   <item>
     <title>Escalada nuclear: sistemas de misiles costeros</title>
     <link>https://davidgori.github.io/SpapeWT/n/10373.html</link>
@@ -397,16 +407,6 @@
     <description>Eagle 's Shadow presenta una amplia selección de vehículos. El homónimo de la actualización está inspirado en el nuevo F-15EX, que presenta excelentes opciones de armamento y potentes motores. También está el moderno Leopard 2A8 equipado con Trophy APS y el Fulmar Mk.II de la Segunda Guerra Mundial con 8.000 cartuchos de munición, junto con el Su-15TM equipado con los misiles R-98 recién añadidos.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_eagles_shadow_logo_eng_8d72f6d58d32a5fd0451de98bd541fc0_519x293_cfa676c20a4af2261b12c89e16e65f9a.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en">War Thunder</source>
-  </item>
-  <item>
-    <title>¡Una calcomanía que conmemora el aniversario de la fundación de la Real Fuerza Aérea Noruega!</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10322.html</link>
-    <guid isPermaLink="false">spapewt-10322</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Special</category>
-    <description>Aunque los aviones aparecieron por primera vez en Noruega ya en 1912, la fuerza aérea independiente del país no se estableció hasta el 10 de noviembre de 1944. Esto fue en un momento en que el King de Noruega estaba exiliado en Gran Bretaña y los pilotos noruegos volaban como parte de la Royal Air Force británica. Posteriormente, Noruega se convirtió en uno de los miembros fundadores de la OTAN y su fuerza aérea patrulló la frontera con la Unión Soviética utilizando aviones de combate de fabricación estadounidense.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/F_16AM_anons_7ef7cccc17aed0ae55b07c4074f44ced_519x293_988d1fbd92c47d3a1cc0a5da7532a871.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10322-special-a-decal-marking-the-anniversary-of-the-founding-of-the-royal-norwegian-air-force-en">War Thunder</source>
   </item>
 </channel>
 </rss>

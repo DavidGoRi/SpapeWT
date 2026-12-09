@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-09T09:34:16Z",
+ "actualizado": "2026-12-09T15:02:25Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10375,
+   "titulo": "Submarines in War Thunder!",
+   "resumen": "In the Spectre 35 update, a new type of vehicle is coming to the game: Submarines!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/USS_Plunger_1_Anons_bcf8226735bad7f9d3a3cea4063fb773_519x293_57ddb56b35d6811d07db40468e613d2b.jpg",
+   "fecha": "2026-12-09",
+   "fecha_texto": "9 December 2026",
+   "url": "https://warthunder.com/en/news/10375-development-submarines-in-war-thunder-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-09T15:02Z",
+   "titulo_es": "¡Submarinos en War Thunder!",
+   "resumen_es": "En la actualización Spectre 35, llega al juego un nuevo tipo de vehículo: ¡submarinos!"
+  },
   {
    "id": 10373,
    "titulo": "Nuclear Escalation: Coastal Missile Systems",
@@ -12,7 +27,7 @@
    "url": "https://warthunder.com/en/news/10373-development-nuclear-escalation-coastal-missile-systems-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 0,
+   "comentarios": 14,
    "primera_vez": "2026-12-08T15:06Z",
    "titulo_es": "Escalada nuclear: sistemas de misiles costeros",
    "resumen_es": "Hoy damos la bienvenida a un nuevo participante en las batallas de la Escalada Nuclear: ¡sistemas de misiles antibuque costeros, apoyados por sistemas de misiles tierra-aire!"
@@ -42,7 +57,7 @@
    "url": "https://warthunder.com/en/news/10369-development-c1-ariete-hitfact-mk2-the-condottiero-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 6,
+   "comentarios": 10,
    "primera_vez": "2026-12-08T13:10Z",
    "titulo_es": "C1 Ariete Hitfact Mk.2: El Condottiero",
    "resumen_es": "¡Este es el C1 Ariete Hitfact Mk.2, un tanque experimental desarrollado por Leonardo, que presenta el módulo de combate Hitfact Mk.2 en el chasis del tanque C1 Ariete!"
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡El A-20 británico está disponible con descuento para celebrar el primer vuelo del A-20!",
    "resumen_es": "El prototipo Douglas A-20 despegó por primera vez el 26 de octubre de 1938. Sirvió de base para una amplia gama de aviones diseñados para diversas funciones, incluidos bombarderos ligeros, aviones de ataque, aviones de reconocimiento y cazas nocturnos. Conocido con el sobrenombre de “ Havoc ”, el A-20 entró en servicio en las fuerzas aéreas de Francia, Gran Bretaña, Estados Unidos y la URSS. La URSS recibió una gran cantidad de aviones a través del programa Préstamo y Arrendamiento."
-  },
-  {
-   "id": 10279,
-   "titulo": "Improvements to DIRCM",
-   "resumen": "In the upcoming major update, we’ll be releasing an overhauled version of DIRCM that addresses several shortcomings.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Helicopter/_thumbs/519x293/news_tusk_force_Anons_886f93eae5d3d46005e60c7f2d2b816e_519x293_f6974e5862d37c9980b57e837909cbd5.jpg",
-   "fecha": "2026-10-23",
-   "fecha_texto": "23 October 2026",
-   "url": "https://warthunder.com/en/news/10279-development-improvements-to-dircm-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 8,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Mejoras a DIRCM",
-   "resumen_es": "En la próxima actualización importante, lanzaremos una versión revisada de DIRCM que soluciona varias deficiencias."
   }
  ]
 }
