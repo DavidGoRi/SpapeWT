@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261208s";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261208s";
+import * as SIM from "./simulador.js?v=20261209a";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261209a";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -15,20 +15,31 @@ const guardar = (k, v) => { try { localStorage.setItem("wtr-" + k, JSON.stringif
 const leer = (k, d) => { try { const v = localStorage.getItem("wtr-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
 
 /* ---------------------------------------------------------------- Idioma */
-let L = document.documentElement.lang === "en" ? "en" : "es";
-const locale = () => (L === "es" ? "es-ES" : "en-GB");
+// Español e inglés van en i18n.js; francés, alemán y portugués (traducción automática con idiomas.py) se
+// descargan solo si se eligen. Lo que no está traducido sale en inglés (y si no, en español).
+const IDIOMAS = [["es", "Español"], ["en", "English"], ["fr", "Français"], ["de", "Deutsch"], ["pt", "Português"]];
+const LOCALES = { es: "es-ES", en: "en-GB", fr: "fr-FR", de: "de-DE", pt: "pt-BR" };
+const EXTRA = {};
+async function cargarIdioma(l) {
+  if (l === "es" || l === "en" || EXTRA[l]) return;
+  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261209a`)).default;
+}
+let L = IDIOMAS.some(([c]) => c === document.documentElement.lang) ? document.documentElement.lang : "es";
+try { await cargarIdioma(L); } catch (e) { L = "en"; }
+const locale = () => LOCALES[L] || "en-GB";
 const t = (k, vars) => {
-  let s = TEXTOS[L][k] ?? TEXTOS.es[k] ?? k;
+  let s = (TEXTOS[L] || EXTRA[L]?.TEXTOS)?.[k] ?? (L !== "es" ? TEXTOS.en[k] : undefined) ?? TEXTOS.es[k] ?? k;
   if (vars) for (const [a, b] of Object.entries(vars)) s = s.replaceAll(`{${a}}`, b);
   return s;
 };
-const nacion = (p) => NAC[L][p] || p;
-const tipo = (s) => (L === "en" ? TIPOS_EN[s] || s : s);
-const etiqueta = (e) => (L === "es" ? ETIQUETAS_ES[e] || e : e);
-const rol = (r) => ROLES_I18N[L][r] || r;
-const modoNombre = (k) => (L === "en" ? MODOS_EN[k] : D.lineups?.modos?.[k]?.nombre) || k;
-const tituloN = (n) => (L === "es" && n.titulo_es) || n.titulo;
-const resumenN = (n) => (L === "es" && n.titulo_es ? n.resumen_es : n.resumen) || "";
+const nacion = (p) => (NAC[L] || EXTRA[L]?.NACIONES || NAC.en)[p] || NAC.en[p] || p;
+const tipo = (s) => (L === "es" ? s : (L !== "en" && EXTRA[L]?.TIPOS?.[s]) || TIPOS_EN[s] || s);
+const etiqueta = (e) => (L === "es" ? ETIQUETAS_ES[e] || e : (L !== "en" && EXTRA[L]?.ETIQUETAS?.[e]) || e);
+const rol = (r) => (ROLES_I18N[L] || EXTRA[L]?.ROLES || ROLES_I18N.en)[r] || ROLES_I18N.en[r] || r;
+const modoNombre = (k) => (L === "es" ? D.lineups?.modos?.[k]?.nombre : (L !== "en" && EXTRA[L]?.MODOS?.[k]) || MODOS_EN[k]) || k;
+// Noticias: en español, la traducción guardada; en francés, alemán y portugués, la que hace el navegador (trNoticias)
+const tituloN = (n) => (L === "es" && n.titulo_es) || (L !== "en" && n[`titulo_${L}`]) || n.titulo;
+const resumenN = (n) => (L === "es" && n.titulo_es ? n.resumen_es : L !== "en" && n[`titulo_${L}`] ? n[`resumen_${L}`] : n.resumen) || "";
 const num = (n) => (n == null ? "—" : new Intl.NumberFormat(locale()).format(n));
 const brTxt = (b) => (b == null ? "—" : b.toFixed(1));
 
@@ -431,6 +442,7 @@ function tarjetaNoticia(n, i) {
 }
 
 function pintarNoticias(recientes = new Set()) {
+  if (L !== "es" && L !== "en") { for (const n of D.noticias) if (!n[`titulo_${L}`]) { setTimeout(traducirNoticias, 0); break; } }
   const lista = D.noticias.filter((n) => (News.etiqueta === "Todas" || n.etiqueta === News.etiqueta)
     && (!News.texto || norm(`${n.titulo} ${n.resumen} ${n.titulo_es || ""} ${n.resumen_es || ""}`).includes(News.texto)));
   const cuenta = {};
@@ -484,7 +496,7 @@ async function abrirNoticia(id, conHash = true) {
     if (!p) return;
     n = { id, titulo: p.titulo, titulo_es: p.titulo_es, url: p.url, imagen: p.miniatura, etiqueta: "Development", fecha: p.fecha };
   }
-  lectorActual = { n, art: null, enOriginal: L === "en" };
+  lectorActual = { n, art: null, enOriginal: L !== "es" };
   pintarLector(true, conHash);
   if (!conHash && hashAntesModal == null) hashAntesModal = "#noticias";
   try {
@@ -642,6 +654,35 @@ async function traducirDirecto(lista) {
       if (ti) { n.titulo_es = ti; n.resumen_es = re || n.resumen; }
     } catch (e) { /* se queda en inglés */ }
   }
+}
+/* Francés, alemán y portugués: títulos y resúmenes de las últimas noticias traducidos en el navegador (con el
+   mismo traductor gratuito), en lotes y guardados en este navegador para no repetir */
+const trNoticias = { ocupado: false };
+async function traducirNoticias() {
+  if (L === "es" || L === "en" || trNoticias.ocupado || !navigator.onLine) return;
+  const l = L, clave = `trad-${l}`, guardadas = leer(clave, {});
+  const poner = () => { for (const n of D.noticias) { const x = guardadas[n.id]; if (x) { n[`titulo_${l}`] = x[0]; n[`resumen_${l}`] = x[1]; } } };
+  poner();
+  const faltan = D.noticias.slice(0, 60).filter((n) => !guardadas[n.id] && n.titulo);
+  if (!faltan.length) return;
+  trNoticias.ocupado = true;
+  try {
+    for (let i = 0; i < faltan.length && L === l; i += 8) {
+      const lote = faltan.slice(i, i + 8);
+      const lineas = lote.flatMap((n) => [n.titulo, n.resumen || "-"].map((x) => String(x).replace(/\s+/g, " ").trim()));
+      const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${l}&dt=t&q=${encodeURIComponent(lineas.join("\n"))}`);
+      if (!r.ok) break;
+      const sal = (await r.json())[0].map((x) => x[0]).join("").split("\n").map((x) => x.trim());
+      if (sal.length !== lineas.length) continue; // el lote no ha vuelto entero: se queda en inglés
+      lote.forEach((n, k) => { guardadas[n.id] = [sal[2 * k], lineas[2 * k + 1] === "-" ? "" : sal[2 * k + 1]]; });
+    }
+    const ids = Object.keys(guardadas);
+    for (const id of ids.slice(0, Math.max(0, ids.length - 300))) delete guardadas[id];
+    guardar(clave, guardadas);
+    poner();
+    if (L === l && D.noticias.length) pintarNoticias();
+  } catch (e) { /* sin conexión o el traductor no responde: se quedan en inglés */ }
+  finally { trNoticias.ocupado = false; }
 }
 let directoOcupado = false;
 async function comprobarDirecto() {
@@ -1107,7 +1148,7 @@ function abrirVehiculo(id, conHash = true) {
 }
 /* La ficha completa (armamento, duelo, economía, trayectoria, extras...) y el comparador van en ficha.js */
 let promFicha = null;
-const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261208s").then((m) => m.instalar({ $, $$, Cmp, D, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
+const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261209a").then((m) => m.instalar({ $, $$, Cmp, D, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
 async function abrirComparador() { (await cargarFicha()).abrirComparador(); }
 document.addEventListener("click", (e) => {
   const m = e.target.closest("[data-veh]");
@@ -1201,7 +1242,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("[data-no
 /* ====================================================================== */
 /* LINEUPS                                                                */
 /* ====================================================================== */
-const luTexto = (l, k) => (l.auto ? textoAuto(l)[k] : (L === "en" && l.en?.[k]) || l[k]);
+const luTexto = (l, k) => (l.auto ? textoAuto(l)[k] : (L !== "es" && l.en?.[k]) || l[k]);
 const Lu = { modo: leer("lu-modo", "tierra_rb"), nacion: "todas", variante: "todas", brMin: null, brMax: null, q: "", montado: false, lista: [], pintados: 0, cargando: null };
 D.luAuto = {};
 D.luIndice = {};
@@ -1255,7 +1296,7 @@ function textoAuto(l) {
   const desc = L === "es"
     ? `${comp}. ${igual ? `Todos a BR ${brTxt(l.top)}` : `Todos entre BR ${brTxt(l.b)} y ${brTxt(l.top)}`} en ${modoNombre(l.modo)}.`
     : `${comp}. ${igual ? `All at BR ${brTxt(l.top)}` : `All between BR ${brTxt(l.b)} and ${brTxt(l.top)}`} in ${modoNombre(l.modo)}.`;
-  const C = CONSEJO[L];
+  const C = CONSEJO[L] || CONSEJO.en;
   const consejos = [C.mejor.replace("{x}", mejor)];
   const naval = l.modo.startsWith("naval");
   for (const r of ["explorador", "cazacarros", "antiaereo", "aire", "heli", "caza", "ataque", "bombardero"]) {
@@ -1264,7 +1305,7 @@ function textoAuto(l) {
   }
   if (naval && vs[1]) consejos.push(C.naval.replace("{x}", vs[0].v.n));
   if (prem.length) consejos.push(C.premium.replace("{x}", prem.slice(0, 3).join(", ")));
-  l._txt = { L, titulo: VAR_TITULO[L][l.var].replace("{b}", mejor), estilo: VAR_TXT[L][l.var], descripcion: desc, consejos };
+  l._txt = { L, titulo: (VAR_TITULO[L] || VAR_TITULO.en)[l.var].replace("{b}", mejor), estilo: (VAR_TXT[L] || VAR_TXT.en)[l.var], descripcion: desc, consejos };
   return l._txt;
 }
 
@@ -1372,7 +1413,7 @@ Lu.pintar = async function (cambioModo) {
   $("#lu-br-min").innerHTML = opc(this.brMin, t("lu.brcualquiera"));
   $("#lu-br-max").innerHTML = opc(this.brMax, t("lu.brcualquiera"));
   const vars = [...new Set(auto.map((l) => l.var))];
-  $("#lu-variantes").innerHTML = [["todas", t("lu.todas")], ["recomendadas", "★ " + t("lu.recomendadas")], ...vars.map((k) => [k, VAR_TXT[L][k]])]
+  $("#lu-variantes").innerHTML = [["todas", t("lu.todas")], ["recomendadas", "★ " + t("lu.recomendadas")], ...vars.map((k) => [k, (VAR_TXT[L] || VAR_TXT.en)[k]])]
     .filter(([k]) => k !== "recomendadas" || curadas.length)
     .map(([k, x], i) => `<button class="chip ${this.variante === k ? "activo" : ""}" style="--i:${i}" data-k="${k}">${esc(x)}</button>`).join("");
   // Filtrado
@@ -2171,8 +2212,32 @@ function calendarioEventos(evs) {
         }).join("")}
       </div>
       <div class="lector-acciones"><button class="boton" data-ics="todos"><svg><use href="#i-reloj"/></svg>${t("cal.todos")}</button></div>
+      ${calSuscribir()}
     </div>`;
 }
+/* Calendario para suscribirse: calendario.py lo rehace en GitHub con cada evento u oferta nueva y los
+   calendarios lo vuelven a leer solos cada pocas horas (en inglés para los demás idiomas) */
+const urlCalendario = () => new URL(L === "es" ? "calendario.ics" : "calendario-en.ics", location.href.split("#")[0]).href;
+function calSuscribir() {
+  const url = urlCalendario(), webcal = url.replace(/^https?:/, "webcal:");
+  return `<details class="cal-sus">
+    <summary class="boton"><svg><use href="#i-campana"/></svg>${t("cal.sus")}</summary>
+    <div class="cal-sus-cuerpo">
+      <p>${t("cal.sus.texto")}</p>
+      <div class="lector-acciones">
+        <a class="boton primario" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}" target="_blank" rel="noopener"><svg><use href="#i-externo"/></svg>Google Calendar</a>
+        <a class="boton" href="${esc(webcal)}"><svg><use href="#i-reloj"/></svg>${t("cal.sus.movil")}</a>
+        <button class="boton" data-copiar-cal><svg><use href="#i-copiar"/></svg>${t("cal.sus.copiar")}</button>
+      </div>
+      <p class="cal-sus-nota">${t("cal.sus.nota")}</p>
+    </div>
+  </details>`;
+}
+document.addEventListener("click", async (e) => {
+  if (!e.target.closest("[data-copiar-cal]")) return;
+  const url = urlCalendario();
+  try { await navigator.clipboard.writeText(url); aviso(esc(t("comp.copiado")), { icono: "i-copiar", ms: 2500 }); } catch { prompt(t("comp.copia"), url); }
+});
 const fechaIcs = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 const textoIcs = (s) => String(s || "").replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
 function eventoIcs(e) {
@@ -3453,8 +3518,8 @@ const cargarPrecios = () => (promPrecios ||= cargarJSON("datos/mercado_precios.j
   }
   return P;
 }));
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261208s").then((m) => m.instalar({ D, ROMANOS, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261208s").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261209a").then((m) => m.instalar({ D, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261209a").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -3462,12 +3527,12 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261208s")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261209a")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }
   const q = Guia.q;
-  const secs = (Guia.datos[L] || Guia.datos.es).map((g) => ({ ...g, items: q ? g.items.filter(([a, b]) => norm(`${a} ${b} ${g.titulo}`).includes(q)) : g.items })).filter((g) => g.items.length);
+  const secs = (Guia.datos[L] || EXTRA[L]?.GUIA || Guia.datos.en).map((g) => ({ ...g, items: q ? g.items.filter(([a, b]) => norm(`${a} ${b} ${g.titulo}`).includes(q)) : g.items })).filter((g) => g.items.length);
   const marca = (x) => { const e = esc(x); if (!q) return e; const n = norm(e), i = n.indexOf(q); return i < 0 || n.length !== e.length ? e : `${e.slice(0, i)}<mark>${e.slice(i, i + q.length)}</mark>${e.slice(i + q.length)}`; };
   cont.innerHTML = `${q ? "" : `<div class="chips guia-indice">${secs.map((g, i) => `<button class="chip" style="--i:${i}" data-guia-ir="${g.id}"><svg><use href="#${g.icono}"/></svg>${esc(g.titulo)}</button>`).join("")}</div>`}
     ${secs.length ? secs.map((g, i) => `<section class="guia-sec" id="guia-${g.id}" style="--i:${i}"><h3 class="seccion-titulo"><svg><use href="#${g.icono}"/></svg>${esc(g.titulo)}</h3>
@@ -3688,6 +3753,7 @@ document.addEventListener("keydown", (e) => {
 /* ====================================================================== */
 function textosFijos() {
   document.documentElement.lang = L;
+  const cod = $(".idioma-cod"); if (cod) cod.textContent = L.toUpperCase();
   $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
   const rss = $("#rss-boton"); if (rss) rss.href = L === "es" ? "rss.xml" : "rss-en.xml";
   $$("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
@@ -3725,15 +3791,36 @@ function repintarTodo() {
   if (Lu.montado) { Lu.pintarSegmentos(); Lu.pintar(); }
   requestAnimationFrame(() => { moverIndicador(); $$(".segmentos").forEach(moverPastilla); });
 }
-$("#cambiar-idioma").addEventListener("click", () => {
-  const nuevo = L === "es" ? "en" : "es";
+const menuIdioma = $("#idioma-menu"), botonIdioma = $("#cambiar-idioma");
+function abrirMenuIdioma(abrir = menuIdioma.hidden) {
+  menuIdioma.hidden = !abrir;
+  botonIdioma.setAttribute("aria-expanded", abrir);
+  if (abrir) {
+    menuIdioma.innerHTML = IDIOMAS.map(([c, n]) => `<button role="menuitemradio" aria-checked="${c === L}" lang="${c}" data-idioma="${c}"><b>${c.toUpperCase()}</b>${n}</button>`).join("");
+    $(`[data-idioma="${L}"]`, menuIdioma).focus();
+  }
+}
+botonIdioma.addEventListener("click", (e) => { e.stopPropagation(); abrirMenuIdioma(); });
+document.addEventListener("click", (e) => { if (!menuIdioma.hidden && !e.target.closest("#idioma-menu")) abrirMenuIdioma(false); });
+menuIdioma.addEventListener("keydown", (e) => {
+  const bs = $$("button", menuIdioma), i = bs.indexOf(document.activeElement);
+  if (e.key === "Escape") { abrirMenuIdioma(false); botonIdioma.focus(); }
+  else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); bs[(i + (e.key === "ArrowDown" ? 1 : bs.length - 1)) % bs.length].focus(); }
+});
+menuIdioma.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-idioma]");
+  if (!b) return;
+  abrirMenuIdioma(false);
+  const nuevo = b.dataset.idioma;
+  if (nuevo === L) return;
+  try { await cargarIdioma(nuevo); } catch (err) { aviso(esc(t("not.fallo")), { icono: "i-traducir" }); return; }
   const aplicar = () => {
     L = nuevo;
     guardar("idioma", L);
     // Si hay una ventana abierta, se vuelve a pintar en el nuevo idioma
     if (modal.open) {
       const h = location.hash;
-      if (h.startsWith("#noticia/") && lectorActual) { lectorActual.enOriginal = L === "en"; pintarLector(false); if (lectorActual.art) pintarCuerpoArticulo(); }
+      if (h.startsWith("#noticia/") && lectorActual) { lectorActual.enOriginal = L !== "es"; pintarLector(false); if (lectorActual.art) pintarCuerpoArticulo(); }
       else if (h.startsWith("#vehiculo/")) abrirVehiculo(h.split("/")[1], false);
       else if (Gen.abierto) abrirGenerador();
       else if (h.startsWith("#comparar/")) abrirComparador();

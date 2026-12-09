@@ -11,7 +11,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["actualizar.py", "tienda.py", "lineups_fuente.py", "lineups_auto.py", "traductor.py", "armamento.py", "wiki.py", "historial.py", "novedades.py", "mapas.py", "vehiculos_util.py", "extras.py", "paginas.py", "validar.py", "partir_vehiculos.py", "miniaturas.py"]
+    paths: ["actualizar.py", "tienda.py", "lineups_fuente.py", "lineups_auto.py", "traductor.py", "armamento.py", "wiki.py", "historial.py", "novedades.py", "mapas.py", "vehiculos_util.py", "extras.py", "paginas.py", "validar.py", "partir_vehiculos.py", "miniaturas.py", "calendario.py"]
 
 permissions:
   contents: write
@@ -58,6 +58,9 @@ jobs:
       - name: Comprobar los datos (si algo sale roto, se recupera la versión anterior)
         run: python validar.py
 
+      - name: Calendario para suscribirse (eventos y ofertas)
+        run: python calendario.py || echo "::warning::No se pudo hacer el calendario"
+
       - name: Miniaturas de los vehículos (solo las que faltan)
         run: |
           pip install --quiet pillow
@@ -73,7 +76,7 @@ jobs:
         run: |
           git config user.name "spapewt-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/datos docs/v docs/n docs/sitemap.xml docs/robots.txt docs/rss.xml docs/rss-en.xml traducciones.json cache_armamento.json cache_wiki.json cache_mapas.json
+          git add docs/datos docs/v docs/n docs/calendario.ics docs/calendario-en.ics docs/sitemap.xml docs/robots.txt docs/rss.xml docs/rss-en.xml traducciones.json cache_armamento.json cache_wiki.json cache_mapas.json
           # actualizar.py solo reescribe los archivos si hay novedades (y estado.json una vez por hora)
           if git diff --cached --quiet; then
             echo "Sin novedades"

@@ -1,0 +1,493 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SpapeWT//War Thunder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:War Thunder · SpapeWT
+X-WR-CALDESC:War Thunder events and sales. Updated automatically by SpapeWT
+ .
+X-PUBLISHED-TTL:PT6H
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VEVENT
+UID:spapewt-10243@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261001
+DTEND;VALUE=DATE:20261020
+SUMMARY:War Thunder · Get the AMV (BMP-3) in the Desert Predator Event!
+CATEGORIES:Event
+URL:https://davidgori.github.io/SpapeWT/
+DESCRIPTION:Event: Get the AMV (BMP-3) in the Desert Predator Event!\nhttps
+ ://davidgori.github.io/SpapeWT/\nMore on SpapeWT: https://davidgori.github
+ .io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: Get the AMV (BMP-3) in the Desert Predator Event
+ !
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10257@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261013
+DTEND;VALUE=DATE:20261017
+SUMMARY:War Thunder · A Decal and Discounts on American Ships for the US N
+ avy’s Birthday!
+CATEGORIES:Shop sale
+URL:https://davidgori.github.io/SpapeWT/
+DESCRIPTION:Shop sale: A Decal and Discounts on American Ships for the US N
+ avy’s Birthday!\nhttps://davidgori.github.io/SpapeWT/\nMore on SpapeWT: 
+ https://davidgori.github.io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: A Decal and Discounts on American Ships for the 
+ US Navy’s Birthday!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10269@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261021
+DTEND;VALUE=DATE:20261025
+SUMMARY:War Thunder · A Decal and Discount on British Ships for the Battle
+  of Trafalgar Anniversary!
+CATEGORIES:Shop sale
+URL:https://warthunder.com/en/news/10269-shop-special-a-decal-and-discount-
+ on-british-ships-for-the-battle-of-trafalgar-anniversary-en
+DESCRIPTION:Shop sale: A Decal and Discount on British Ships for the Battle
+  of Trafalgar Anniversary!\nhttps://warthunder.com/en/news/10269-shop-spec
+ ial-a-decal-and-discount-on-british-ships-for-the-battle-of-trafalgar-anni
+ versary-en\nMore on SpapeWT: https://davidgori.github.io/SpapeWT/#proximos
+ /eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: A Decal and Discount on British Ships for the Ba
+ ttle of Trafalgar Anniversary!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10270@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261021
+DTEND;VALUE=DATE:20261025
+SUMMARY:War Thunder · Honoring the Canadian Navy with a Discount on HMCS H
+ aida on Niobe Day!
+CATEGORIES:Shop sale
+URL:https://warthunder.com/en/news/10270-shop-honoring-the-canadian-navy-wi
+ th-a-discount-on-hmcs-haida-on-niobe-day-en
+DESCRIPTION:Shop sale: Honoring the Canadian Navy with a Discount on HMCS H
+ aida on Niobe Day!\nhttps://warthunder.com/en/news/10270-shop-honoring-the
+ -canadian-navy-with-a-discount-on-hmcs-haida-on-niobe-day-en\nMore on Spap
+ eWT: https://davidgori.github.io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: Honoring the Canadian Navy with a Discount on HM
+ CS Haida on Niobe Day!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10273@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261022
+DTEND;VALUE=DATE:20261027
+SUMMARY:War Thunder · Discount on the UH-1C XM-30 on the First Flight Anni
+ versary!
+CATEGORIES:Shop sale
+URL:https://warthunder.com/en/news/10273-shop-discount-on-the-uh-1c-xm-30-o
+ n-the-first-flight-anniversary-en
+DESCRIPTION:Shop sale: Discount on the UH-1C XM-30 on the First Flight Anni
+ versary!\nhttps://warthunder.com/en/news/10273-shop-discount-on-the-uh-1c-
+ xm-30-on-the-first-flight-anniversary-en\nMore on SpapeWT: https://davidgo
+ ri.github.io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: Discount on the UH-1C XM-30 on the First Flight 
+ Anniversary!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10281@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261026
+DTEND;VALUE=DATE:20261030
+SUMMARY:War Thunder · The British A-20 is Available with a Discount To cel
+ ebrate the A-20’s First Flight!
+CATEGORIES:Shop sale
+URL:https://warthunder.com/en/news/10281-shop-the-british-a-20-is-available
+ -with-a-discount-to-celebrate-the-a-20s-first-flight-en
+DESCRIPTION:Shop sale: The British A-20 is Available with a Discount To cel
+ ebrate the A-20’s First Flight!\nhttps://warthunder.com/en/news/10281-sh
+ op-the-british-a-20-is-available-with-a-discount-to-celebrate-the-a-20s-fi
+ rst-flight-en\nMore on SpapeWT: https://davidgori.github.io/SpapeWT/#proxi
+ mos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: The British A-20 is Available with a Discount To
+  celebrate the A-20’s First Flight!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10282@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261028
+DTEND;VALUE=DATE:20261112
+SUMMARY:War Thunder · Dreams Come True: Mistel 2
+CATEGORIES:Event
+URL:https://warthunder.com/en/news/10282-event-dreams-come-true-mistel-2-en
+DESCRIPTION:Event: Dreams Come True: Mistel 2\nhttps://warthunder.com/en/ne
+ ws/10282-event-dreams-come-true-mistel-2-en\nMore on SpapeWT: https://davi
+ dgori.github.io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: Dreams Come True: Mistel 2
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10288@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261028
+DTEND;VALUE=DATE:20261103
+SUMMARY:War Thunder · Discounts in the Gaijin Store for War Thunder’s 14
+ th Anniversary!
+CATEGORIES:Shop sale
+URL:https://warthunder.com/en/news/10288-shop-discounts-in-the-gaijin-store
+ -for-war-thunders-14th-anniversary-en
+DESCRIPTION:Shop sale: Discounts in the Gaijin Store for War Thunder’s 14
+ th Anniversary!\nhttps://warthunder.com/en/news/10288-shop-discounts-in-th
+ e-gaijin-store-for-war-thunders-14th-anniversary-en\nMore on SpapeWT: http
+ s://davidgori.github.io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: Discounts in the Gaijin Store for War Thunder’
+ s 14th Anniversary!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10299@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261028
+DTEND;VALUE=DATE:20261112
+SUMMARY:War Thunder · War Thunder is 14 Years Old: Join the Celebration!
+CATEGORIES:Event
+URL:https://warthunder.com/en/news/10299-special-war-thunder-is-14-years-ol
+ d-join-the-celebration-en
+DESCRIPTION:Event: War Thunder is 14 Years Old: Join the Celebration!\nhttp
+ s://warthunder.com/en/news/10299-special-war-thunder-is-14-years-old-join-
+ the-celebration-en\nMore on SpapeWT: https://davidgori.github.io/SpapeWT/#
+ proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: War Thunder is 14 Years Old: Join the Celebratio
+ n!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10316@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261111
+SUMMARY:War Thunder · The He 219 A-7 Returns with a Discount for the Anniv
+ ersary of its First Flight!
+CATEGORIES:Shop sale
+URL:https://warthunder.com/en/news/10316-shop-the-he-219-a-7-returns-with-a
+ -discount-for-the-anniversary-of-its-first-flight-en
+DESCRIPTION:Shop sale: The He 219 A-7 Returns with a Discount for the Anniv
+ ersary of its First Flight!\nhttps://warthunder.com/en/news/10316-shop-the
+ -he-219-a-7-returns-with-a-discount-for-the-anniversary-of-its-first-fligh
+ t-en\nMore on SpapeWT: https://davidgori.github.io/SpapeWT/#proximos/event
+ os
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: The He 219 A-7 Returns with a Discount for the A
+ nniversary of its First Flight!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10325@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261115
+SUMMARY:War Thunder · A Decal Trophy and Lanovski’s P-47M-1-RE Thunderbo
+ lt for Poland’s National Independence Day!
+CATEGORIES:Event
+URL:https://warthunder.com/en/news/10325-special-a-decal-trophy-and-lanovsk
+ is-p-47m-1-re-thunderbolt-for-polands-national-independence-day-en
+DESCRIPTION:Event: A Decal Trophy and Lanovski’s P-47M-1-RE Thunderbolt f
+ or Poland’s National Independence Day!\nhttps://warthunder.com/en/news/1
+ 0325-special-a-decal-trophy-and-lanovskis-p-47m-1-re-thunderbolt-for-polan
+ ds-national-independence-day-en\nMore on SpapeWT: https://davidgori.github
+ .io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: A Decal Trophy and Lanovski’s P-47M-1-RE Thund
+ erbolt for Poland’s National Independence Day!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10329@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261112
+DTEND;VALUE=DATE:20261117
+SUMMARY:War Thunder · A Decal Trophy and Discounts for Bundeswehr Foundati
+ on Day!
+CATEGORIES:Shop sale
+URL:https://warthunder.com/en/news/10329-shop-special-a-decal-trophy-and-di
+ scounts-for-bundeswehr-foundation-day-en
+DESCRIPTION:Shop sale: A Decal Trophy and Discounts for Bundeswehr Foundati
+ on Day!\nhttps://warthunder.com/en/news/10329-shop-special-a-decal-trophy-
+ and-discounts-for-bundeswehr-foundation-day-en\nMore on SpapeWT: https://d
+ avidgori.github.io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: A Decal Trophy and Discounts for Bundeswehr Foun
+ dation Day!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10330@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART:20261112T110000Z
+DTEND:20261211T090000Z
+SUMMARY:War Thunder · Monthly Decals for November!
+CATEGORIES:Event
+URL:https://warthunder.com/en/news/10330-decals-monthly-decals-for-november
+ -en
+DESCRIPTION:Event: Monthly Decals for November!\nhttps://warthunder.com/en/
+ news/10330-decals-monthly-decals-for-november-en\nMore on SpapeWT: https:/
+ /davidgori.github.io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: Monthly Decals for November!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10335@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261118
+DTEND;VALUE=DATE:20261203
+SUMMARY:War Thunder · Get PCE-842 in the Coastal Defender Event!
+CATEGORIES:Event
+URL:https://warthunder.com/en/news/10335-event-get-pce-842-in-the-coastal-d
+ efender-event-en
+DESCRIPTION:Event: Get PCE-842 in the Coastal Defender Event!\nhttps://wart
+ hunder.com/en/news/10335-event-get-pce-842-in-the-coastal-defender-event-e
+ n\nMore on SpapeWT: https://davidgori.github.io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: Get PCE-842 in the Coastal Defender Event!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10341@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261124
+SUMMARY:War Thunder · The NF-5A Returns for the Anniversary of the F-5A-21
+ ’s Victory in the IFA Competition!
+CATEGORIES:Shop sale
+URL:https://warthunder.com/en/news/10341-shop-the-nf-5a-returns-for-the-ann
+ iversary-of-the-f-5a-21s-victory-in-the-ifa-competition-en
+DESCRIPTION:Shop sale: The NF-5A Returns for the Anniversary of the F-5A-21
+ ’s Victory in the IFA Competition!\nhttps://warthunder.com/en/news/10341
+ -shop-the-nf-5a-returns-for-the-anniversary-of-the-f-5a-21s-victory-in-the
+ -ifa-competition-en\nMore on SpapeWT: https://davidgori.github.io/SpapeWT/
+ #proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: The NF-5A Returns for the Anniversary of the F-5
+ A-21’s Victory in the IFA Competition!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10343@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART:20261201T110000Z
+DTEND:20261231T110000Z
+SUMMARY:War Thunder · Pages of History (December): Operation Little Saturn
+CATEGORIES:Event
+URL:https://warthunder.com/en/news/10343-event-pages-of-history-december-op
+ eration-little-saturn-en
+DESCRIPTION:Event: Pages of History (December): Operation Little Saturn\nht
+ tps://warthunder.com/en/news/10343-event-pages-of-history-december-operati
+ on-little-saturn-en\nMore on SpapeWT: https://davidgori.github.io/SpapeWT/
+ #proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: Pages of History (December): Operation Little Sa
+ turn
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10344@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261201
+SUMMARY:War Thunder · Testing Submarines in War Thunder!
+CATEGORIES:Event
+URL:https://warthunder.com/en/news/10344-event-testing-submarines-in-war-th
+ under-en
+DESCRIPTION:Event: Testing Submarines in War Thunder!\nhttps://warthunder.c
+ om/en/news/10344-event-testing-submarines-in-war-thunder-en\nMore on Spape
+ WT: https://davidgori.github.io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: Testing Submarines in War Thunder!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10345@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261205
+SUMMARY:War Thunder · It’s Time for Black Friday in War Thunder!
+CATEGORIES:Shop sale
+URL:https://warthunder.com/en/news/10345-shop-its-time-for-black-friday-in-
+ war-thunder-en
+DESCRIPTION:Shop sale: It’s Time for Black Friday in War Thunder!\nhttps:
+ //warthunder.com/en/news/10345-shop-its-time-for-black-friday-in-war-thund
+ er-en\nMore on SpapeWT: https://davidgori.github.io/SpapeWT/#proximos/even
+ tos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: It’s Time for Black Friday in War Thunder!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10351@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART:20261202T110000Z
+DTEND:20261214T110000Z
+SUMMARY:War Thunder · Get the T-34-85 (TPO-50) in the Dragon Tank Event!
+CATEGORIES:Event
+URL:https://warthunder.com/en/news/10351-event-get-the-t-34-85-tpo-50-in-th
+ e-dragon-tank-event-en
+DESCRIPTION:Event: Get the T-34-85 (TPO-50) in the Dragon Tank Event!\nhttp
+ s://warthunder.com/en/news/10351-event-get-the-t-34-85-tpo-50-in-the-drago
+ n-tank-event-en\nMore on SpapeWT: https://davidgori.github.io/SpapeWT/#pro
+ ximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: Get the T-34-85 (TPO-50) in the Dragon Tank Even
+ t!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10353@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART:20261202T110000Z
+DTEND:20271002T110000Z
+SUMMARY:War Thunder · The 2026 Season Team Packs Are Here!
+CATEGORIES:Shop sale
+URL:https://warthunder.com/en/news/10353-shop-esports-the-2026-season-team-
+ packs-are-here-en
+DESCRIPTION:Shop sale: The 2026 Season Team Packs Are Here!\nhttps://warthu
+ nder.com/en/news/10353-shop-esports-the-2026-season-team-packs-are-here-en
+ \nMore on SpapeWT: https://davidgori.github.io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: The 2026 Season Team Packs Are Here!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10356@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART:20261203T110000Z
+DTEND:20271002T110000Z
+SUMMARY:War Thunder · 40 New Camouflages Now Available in the WTCS Trophy 
+ VII!
+CATEGORIES:Event
+URL:https://warthunder.com/en/news/10356-market-40-new-camouflages-now-avai
+ lable-in-the-wtcs-trophy-vii-en
+DESCRIPTION:Event: 40 New Camouflages Now Available in the WTCS Trophy VII!
+ \nhttps://warthunder.com/en/news/10356-market-40-new-camouflages-now-avail
+ able-in-the-wtcs-trophy-vii-en\nMore on SpapeWT: https://davidgori.github.
+ io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: 40 New Camouflages Now Available in the WTCS Tro
+ phy VII!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10361@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART:20261204T110000Z
+DTEND:20261207T110000Z
+SUMMARY:War Thunder · 85 Years Since the Soviet Counteroffensive in the Ba
+ ttle of Moscow!
+CATEGORIES:Event
+URL:https://warthunder.com/en/news/10361-special-85-years-since-the-soviet-
+ counteroffensive-in-the-battle-of-moscow-en
+DESCRIPTION:Event: 85 Years Since the Soviet Counteroffensive in the Battle
+  of Moscow!\nhttps://warthunder.com/en/news/10361-special-85-years-since-t
+ he-soviet-counteroffensive-in-the-battle-of-moscow-en\nMore on SpapeWT: ht
+ tps://davidgori.github.io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: 85 Years Since the Soviet Counteroffensive in th
+ e Battle of Moscow!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10364@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART:20261204T110000Z
+DTEND:20261207T090000Z
+SUMMARY:War Thunder · Submarine Testing in Naval Enduring Confrontation!
+CATEGORIES:Event
+URL:https://warthunder.com/en/news/10364-event-submarine-testing-in-naval-e
+ nduring-confrontation-en
+DESCRIPTION:Event: Submarine Testing in Naval Enduring Confrontation!\nhttp
+ s://warthunder.com/en/news/10364-event-submarine-testing-in-naval-enduring
+ -confrontation-en\nMore on SpapeWT: https://davidgori.github.io/SpapeWT/#p
+ roximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: Submarine Testing in Naval Enduring Confrontatio
+ n!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:spapewt-10365@davidgori.github.io
+DTSTAMP:20261207T160642Z
+DTSTART:20261207T110000Z
+DTEND:20261210T110000Z
+SUMMARY:War Thunder · The Vijayanta at a Discount for Indian Armed Forces 
+ Flag Day!
+CATEGORIES:Shop sale
+URL:https://warthunder.com/en/news/10365-shop-the-vijayanta-at-a-discount-f
+ or-indian-armed-forces-flag-day-en
+DESCRIPTION:Shop sale: The Vijayanta at a Discount for Indian Armed Forces 
+ Flag Day!\nhttps://warthunder.com/en/news/10365-shop-the-vijayanta-at-a-di
+ scount-for-indian-armed-forces-flag-day-en\nMore on SpapeWT: https://david
+ gori.github.io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ends tomorrow: The Vijayanta at a Discount for Indian Armed For
+ ces Flag Day!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

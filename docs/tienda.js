@@ -14,7 +14,7 @@ export function instalar(G) {
     }
     return S.datos;
   };
-  const dinero = (p, mon = "EUR") => (p == null ? "—" : new Intl.NumberFormat(G.L === "es" ? "es-ES" : "en-GB", { style: "currency", currency: mon || "EUR" }).format(p));
+  const dinero = (p, mon = "EUR") => (p == null ? "—" : new Intl.NumberFormat(G.locale(), { style: "currency", currency: mon || "EUR" }).format(p));
   const geEur = (ge) => Math.round(((ge * Her.ge.eur) / 1000) * 100) / 100;
   const filtroCat = (v) => Her.tienda.cat === "todas" || v.c === Her.tienda.cat || (Her.tienda.cat === "flota" && v.c === "costera");
   const chipsCat = () => `<div class="chips">${chipsSel([["todas", t("lu.todas")], ...CATS_HER.filter(([k]) => k !== "costera").map(([k, x]) => [k, t(k === "flota" ? "tnd.barcos" : x)])], Her.tienda.cat, 'data-hk="tienda.cat" data-hv')}</div>`;
@@ -42,7 +42,7 @@ export function instalar(G) {
     }
     return m;
   };
-  const mesNombre = (m) => new Date(2000, m - 1, 1).toLocaleDateString(G.L === "es" ? "es-ES" : "en-GB", { month: "long" });
+  const mesNombre = (m) => new Date(2000, m - 1, 1).toLocaleDateString(G.locale(), { month: "long" });
 
   /* Fila de vehículo (mismo aspecto que el resto de herramientas) */
   const fila = (v, i, datos, extra = "") => `<button class="her-v" style="--i:${i % 20}" data-veh="${esc(v.id)}" data-o="${v.o}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy">
@@ -83,7 +83,7 @@ export function instalar(G) {
       ${ge.length ? `<div class="her-tabla">${ge.map(([v, o], i) => { const g = Math.round(v.oro * (1 - o.d / 100)); return fila(v, i, [[`${num(g)} GE`, `<s>${num(v.oro)}</s>`], [`−${o.d} %`, `≈ ${dinero(geEur(g))}`, "gana"]], ` · ${t("tnd.hasta", { f: fechaCorta(o.f) })}`); }).join("")}</div>` : ""}
       ${preventa.length ? `${titulo("tnd.enpreventa")}<div class="tnd-packs">${preventa.map((p, i) => tarjetaPack(p, i)).join("")}</div>` : ""}
       ${nuevos.length ? `${titulo("tnd.nuevos")}<div class="tnd-packs">${nuevos.map((p, i) => tarjetaPack(p, i, `<small class="tnd-cuando">${t("tnd.desde", { f: fechaCorta(p.hs.a) })}</small>`)).join("")}</div>` : ""}
-      ${T ? nota("tnd.ofertas.nota", { f: new Date(T.leido).toLocaleString(G.L === "es" ? "es-ES" : "en-GB", { dateStyle: "medium", timeStyle: "short" }) }) : sinTienda()}`;
+      ${T ? nota("tnd.ofertas.nota", { f: new Date(T.leido).toLocaleString(G.locale(), { dateStyle: "medium", timeStyle: "short" }) }) : sinTienda()}`;
   }
 
   /* ---------------------------------------------------------- Buenos y baratos */
@@ -133,7 +133,7 @@ export function instalar(G) {
   }
 
   /* ---------------------------------------------------------- Mercado */
-  const gjn = (x, sin) => (x == null ? "—" : `${new Intl.NumberFormat(G.L === "es" ? "es-ES" : "en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x)}${sin ? "" : " GJN"}`);
+  const gjn = (x, sin) => (x == null ? "—" : `${new Intl.NumberFormat(G.locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x)}${sin ? "" : " GJN"}`);
   /* «dd.mm» del gráfico → fecha (si el mes es posterior al actual, es del año pasado) */
   const fechaDM = (dm) => {
     const m = /^(\d\d)\.(\d\d)$/.exec(dm || ""); if (!m) return null;
