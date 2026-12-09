@@ -1,5 +1,5 @@
 /* SpapeWT · service worker: app instalable, funciona sin conexión con los últimos datos y avisa de noticias */
-const VERSION = "spapewt-20261209h";
+const VERSION = "spapewt-20261209i";
 const BASE = ["./", "index.html", "estilos.css", "app.js", "i18n.js", "simulador.js", "mio.js", "guia.js", "tienda.js", "ficha.js", "calc.js", "lab.js", "icono.svg", "icono-192.png", "icono-512.png", "manifest.webmanifest"];
 
 // Cachés: la web (se renueva con cada versión), los datos y las imágenes (se conservan entre versiones para

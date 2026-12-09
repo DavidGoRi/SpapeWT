@@ -2312,9 +2312,9 @@ button.oc-vcab { cursor: pointer; }
 .jug-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .jug-chip { display: inline-flex; align-items: center; border: 1px solid var(--borde); border-radius: 999px; background: var(--superficie); overflow: hidden; animation: aparecer-chip .4s var(--curva) both; animation-delay: calc(var(--i, 0) * 25ms); transition: border-color var(--rapido), transform var(--rapido) var(--curva); max-width: 100%; }
 .jug-chip:hover { border-color: var(--acento); transform: translateY(-1px); }
-.jug-chip a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 6px 7px 14px; color: var(--texto); text-decoration: none; font-weight: 600; font-size: 13.5px; min-width: 0; overflow-wrap: anywhere; }
-.jug-chip a small { color: var(--texto-3); font-weight: 500; }
-.jug-chip a svg { width: 13px; height: 13px; color: var(--texto-3); flex: none; }
+.jug-chip > button:first-child { border: 0; background: transparent; cursor: pointer; font-family: inherit; text-align: start; display: inline-flex; align-items: center; gap: 7px; padding: 7px 6px 7px 14px; color: var(--texto); text-decoration: none; font-weight: 600; font-size: 13.5px; min-width: 0; overflow-wrap: anywhere; }
+.jug-chip > button:first-child small { color: var(--texto-3); font-weight: 500; }
+.jug-chip > button:first-child svg { width: 13px; height: 13px; color: var(--texto-3); flex: none; }
 .jug-mini { display: grid; place-items: center; width: 34px; align-self: stretch; border: 0; border-left: 1px solid var(--borde); background: transparent; color: var(--texto-3); cursor: pointer; }
 .jug-mini svg { width: 15px; height: 15px; transition: transform var(--medio) var(--curva-rebote); }
 .jug-mini:hover svg { transform: scale(1.2) rotate(-8deg); }
