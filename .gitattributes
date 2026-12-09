@@ -1,0 +1,2 @@
+# Los calendarios (.ics) van con saltos de línea CRLF, como pide el formato
+*.ics -text
