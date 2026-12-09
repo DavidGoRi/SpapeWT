@@ -337,8 +337,16 @@ function pintarRepe(cont) {
 // War Thunder abre en el propio PC un servidor (http://localhost:8111) con el mapa y los datos de la partida
 const SRV = "http://localhost:8111";
 const DIR = { activo: false, gen: null, evt: 0, dmg: 0, msgs: [], fallos: 0 };
-const pedir = async (ruta) => { const r = await fetch(SRV + ruta, { cache: "no-store" }); if (!r.ok) throw new Error(r.status); return r.json(); };
+// El juego a veces contesta 200 sin nada (p. ej. map_obj.json fuera de combate): eso no es un fallo de conexión
+const pedir = async (ruta) => {
+  const r = await fetch(SRV + ruta, { cache: "no-store" });
+  if (!r.ok) throw new Error(r.status);
+  const txt = (await r.text()).trim();
+  if (!txt) return null;
+  try { return JSON.parse(txt); } catch (e) { return null; }
+};
 const ICONOS_DIR = { Player: "mio", Fighter: "avion", Assault: "avion", Bomber: "avion", Heavyfighter: "avion", Airdefence: "aa", Tracked: "tanque", LightTank: "tanque", MediumTank: "tanque", HeavyTank: "tanque", TankDestroyer: "tanque", SPAA: "aa", Ship: "barco", Wheeled: "tanque" };
+const NOMBRES_TIERRA = [["speed", "dir.vel"], ["rpm", "dir.rpm"], ["gear", "dir.marcha"], ["water_temperature", "dir.agua"], ["oil_temperature", "dir.aceite"], ["crew_total", "dir.tripu"], ["first_stage_ammo", "dir.municion"]];
 const NOMBRES_IND = [["TAS, km/h", "dir.vel"], ["IAS, km/h", "dir.ias"], ["H, m", "dir.alt"], ["Vy, m/s", "dir.vy"], ["M", "dir.mach"], ["AoA, deg", "dir.aoa"], ["Ny", "dir.g"], ["Mfuel, kg", "dir.comb"], ["throttle 1, %", "dir.motor"]];
 
 function htmlObjetos(objs) {
@@ -362,7 +370,8 @@ function htmlObjetos(objs) {
 async function sondear(cont) {
   if (!DIR.activo || !cont.isConnected || !document.body.contains($("#dir-mapa"))) { DIR.activo = false; return; }
   try {
-    const [info, objs, st, hud] = await Promise.all([pedir("/map_info.json"), pedir("/map_obj.json"), pedir("/state").catch(() => ({})), pedir(`/hudmsg?lastEvt=${DIR.evt}&lastDmg=${DIR.dmg}`).catch(() => null)]);
+    const [info0, objs, st0, in0, hud] = await Promise.all([pedir("/map_info.json"), pedir("/map_obj.json").catch(() => null), pedir("/state").catch(() => null), pedir("/indicators").catch(() => null), pedir(`/hudmsg?lastEvt=${DIR.evt}&lastDmg=${DIR.dmg}`).catch(() => null)]);
+    const info = info0 || {}, st = st0 || {}, inds = in0 || {};
     DIR.fallos = 0;
     const estado = $("#dir-estado"), mapa = $("#dir-mapa");
     if (estado) { estado.className = "dir-estado ok"; estado.textContent = info.valid ? t("dir.enpartida") : t("dir.enhangar"); }
@@ -370,7 +379,10 @@ async function sondear(cont) {
     mapa.classList.toggle("sinmapa", !info.valid);
     mapa.querySelector("svg").innerHTML = info.valid ? htmlObjetos(Array.isArray(objs) ? objs : []) : "";
     const ind = $("#dir-ind");
-    if (ind) ind.innerHTML = st.valid ? NOMBRES_IND.filter(([k]) => st[k] != null).map(([k, n]) => `<div><small>${t(n)}</small><b>${num(Math.round(Number(st[k]) * 10) / 10)}</b></div>`).join("") : `<p class="mods-sub">${t("dir.sinind")}</p>`;
+    // Aviones: /state; tanques y barcos: /indicators (velocidad, revoluciones, marcha…)
+    const cajas = st.valid ? NOMBRES_IND.filter(([k]) => st[k] != null).map(([k, n]) => [t(n), st[k]])
+      : inds.valid ? NOMBRES_TIERRA.filter(([k]) => Number.isFinite(Number(inds[k]))).map(([k, n]) => [t(n), inds[k]]) : [];
+    if (ind) ind.innerHTML = cajas.length ? cajas.map(([n, v]) => `<div><small>${n}</small><b>${num(Math.round(Number(v) * 10) / 10)}</b></div>`).join("") : `<p class="mods-sub">${t("dir.sinind")}</p>`;
     if (hud) {
       for (const d of hud.damage || []) { DIR.dmg = Math.max(DIR.dmg, d.id); DIR.msgs.unshift(d); }
       for (const d of hud.events || []) DIR.evt = Math.max(DIR.evt, d.id);
