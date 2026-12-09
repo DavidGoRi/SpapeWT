@@ -30,6 +30,7 @@ URL = "https://static.encyclopedia.warthunder.com/images/{}.png"
 UA = "Mozilla/5.0 (SpapeWT; miniaturas)"
 ANCHO, ALTO, CALIDAD = 320, 160, 80
 REPROBAR = 7 * 86400
+REPROBAR_NUEVO = 86400  # vehículos nuevos: la foto suele salir el día de la actualización
 BASE = re.compile(r"_(event|killstreak|race|tutorial|ny|nw|prem(ium)?|[a-z]{2,3}_event)$")
 
 
@@ -68,7 +69,9 @@ def main():
     maximo = int(sys.argv[sys.argv.index("--max") + 1]) if "--max" in sys.argv else 10**6
     os.makedirs(CARPETA, exist_ok=True)
     with open(os.path.join(DATOS, "vehiculos.json"), encoding="utf-8") as f:
-        ids = [v["id"] for v in json.load(f)["vehiculos"]]
+        vs = json.load(f)["vehiculos"]
+    ids = [v["id"] for v in vs]
+    nuevos = {v["id"] for v in vs if v.get("nuevo")}
     try:
         with open(SIN_FOTO, encoding="utf-8") as f:
             sin = json.load(f)
@@ -76,7 +79,7 @@ def main():
         sin = {}
     ahora = int(time.time())
     hechas = {x[:-5] for x in os.listdir(CARPETA) if x.endswith(".webp")}
-    pend = [i for i in ids if i.lower() not in hechas and ahora - sin.get(i, 0) > REPROBAR][:maximo]
+    pend = [i for i in ids if i.lower() not in hechas and ahora - sin.get(i, 0) > (REPROBAR_NUEVO if i in nuevos else REPROBAR)][:maximo]
     nuevas = fallos = 0
     with cf.ThreadPoolExecutor(8) as ex:
         for fut in cf.as_completed([ex.submit(miniatura, i) for i in pend]):

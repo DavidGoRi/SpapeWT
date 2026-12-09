@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261209o";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261209o";
+import * as SIM from "./simulador.js?v=20261209p";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261209p";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -22,7 +22,7 @@ const LOCALES = { es: "es-ES", en: "en-GB", fr: "fr-FR", de: "de-DE", pt: "pt-BR
 const EXTRA = {};
 async function cargarIdioma(l) {
   if (l === "es" || l === "en" || EXTRA[l]) return;
-  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261209o`)).default;
+  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261209p`)).default;
 }
 let L = IDIOMAS.some(([c]) => c === document.documentElement.lang) ? document.documentElement.lang : "es";
 try { await cargarIdioma(L); } catch (e) { L = "en"; }
@@ -33,6 +33,16 @@ const t = (k, vars) => {
   return s;
 };
 const nacion = (p) => (NAC[L] || EXTRA[L]?.NACIONES || NAC.en)[p] || NAC.en[p] || p;
+/* País que usó el vehículo cuando no es el de su árbol (F-35A australiano en el árbol británico…), traducido por el navegador.
+   Las variantes históricas del mismo país (Reino de Italia, RDA…) no se marcan en las tarjetas. */
+const ISO_OP = {finland:"FI",hungary:"HU",south_africa:"ZA",australia:"AU",netherlands:"NL",thailand:"TH",canada:"CA",norway:"NO",romania:"RO",greece:"GR",belgium:"BE",india:"IN",indonesia:"ID",israel:"IL",switzerland:"CH",pakistan:"PK",france:"FR",argentina:"AR",malaysia:"MY",czech:"CZ",turkey:"TR",denmark:"DK",egypt:"EG",poland:"PL",new_zealand:"NZ",uae:"AE",austria:"AT",iran:"IR",syria:"SY",spain:"ES",vietnam:"VN",bangladesh:"BD",china:"CN",saudi_arabia:"SA",north_korea:"KP",colombia:"CO",portugal:"PT",brazil:"BR",philippines:"PH",serbia:"RS",cuba:"CU",kazakhstan:"KZ",venezuela:"VE",ireland:"IE",jordan:"JO",kuwait:"KW",lithuania:"LT",singapore:"SG",somalia:"SO",oman:"OM",britain:"GB",slovakia:"SK",sweden:"SE",republic_china:"TW",germany:"DE",usa:"US",japan:"JP",italy:"IT",south_vietnam:"VN"};
+const ISO_ARBOL = { usa: "US", germany: "DE", britain: "GB", japan: "JP", china: "CN", italy: "IT", france: "FR", sweden: "SE", israel: "IL" };
+let nombresPais = null, nombresPaisL = "";
+const operador = (v) => {
+  if (!v.op || v.op === v.p || !ISO_OP[v.op] || ISO_OP[v.op] === ISO_ARBOL[v.p]) return "";
+  if (nombresPaisL !== L) { try { nombresPais = new Intl.DisplayNames([L], { type: "region" }); } catch (e) { nombresPais = null; } nombresPaisL = L; }
+  return nombresPais?.of(ISO_OP[v.op]) || "";
+};
 const tipo = (s) => (L === "es" ? s : (L !== "en" && EXTRA[L]?.TIPOS?.[s]) || TIPOS_EN[s] || s);
 const etiqueta = (e) => (L === "es" ? ETIQUETAS_ES[e] || e : (L !== "en" && EXTRA[L]?.ETIQUETAS?.[e]) || e);
 const rol = (r) => (ROLES_I18N[L] || EXTRA[L]?.ROLES || ROLES_I18N.en)[r] || ROLES_I18N.en[r] || r;
@@ -792,6 +802,11 @@ Veh.montar = function () {
   pintarBr();
 
   let tq;
+  $("#veh-vacio-otras").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-veh-cat]");
+    if (!b) return;
+    f.cat = b.dataset.vehCat; f.tipos = []; this.pintarSegmentos(); this.pintarFiltros(); this.aplicar();
+  });
   $("#veh-buscar").addEventListener("input", (e) => { clearTimeout(tq); tq = setTimeout(() => { f.q = e.target.value; this.aplicar(); }, 120); });
   $("#veh-orden").addEventListener("change", (e) => { f.orden = e.target.value; this.aplicar(); });
   Object.entries(CHECKS).forEach(([k, id]) => $(`#${id}`).addEventListener("change", (e) => {
@@ -932,6 +947,11 @@ Veh.aplicar = function (soloRepintar) {
   if (!soloRepintar) this.lista = this.ordenar(this.filtrar());
   contar($("#veh-cuenta"), this.lista.length, 500);
   $("#veh-vacio").hidden = this.lista.length > 0;
+  // Sin resultados en esta pestaña pero sí en otras (buscar «F-35» con Tierra puesta): botones para ir a ellas
+  const otras = !this.lista.length && f.cat !== "todas" ? CATEGORIAS.filter((k) => k !== "todas" && k !== f.cat)
+    .map((k) => [k, this.filtrar.call({ ...this, f: { ...f, cat: k, tipos: [] } }).length]).filter(([, n]) => n) : [];
+  $("#veh-vacio-otras").innerHTML = otras.map(([k, n]) => `<button class="chip" data-veh-cat="${k}">${esc(t(`cat.${k}`))} <span class="n">${num(n)}</span></button>`).join("");
+  $("#veh-vacio-otras").hidden = !otras.length;
   const act = [];
   if (f.q) act.push(["q", "", `“${esc(f.q)}”`]);
   if (f.arma) act.push(["arma", "", `${t("fa.lleva")} “${esc(f.arma)}”`]);
@@ -955,10 +975,10 @@ Veh.tarjeta = function (v, i) {
   const fav = this.favoritos.has(v.id);
   const obt = v.o !== "arbol" ? `<span class="pildora ${v.o}">${t(`obt.corto.${v.o}`)}</span>` : "";
   return `<button class="vehiculo revela ${Notas.datos[v.id] ? "con-nota" : ""}" style="--i:${i % 12}" data-id="${esc(v.id)}" data-o="${v.o}">
-    <div class="vehiculo-img">${silueta(v.c)}<img src="${imgVehiculo(v.id)}" alt="" ${i < 4 && !entradaFicha ? 'fetchpriority="high"' : 'loading="lazy" fetchpriority="low"'}>${v.cb ? `<span class="vehiculo-cambio" title="${esc(t("br.cambio"))}">${flechaCambio(v)}</span>` : ""}</div>
+    <div class="vehiculo-img">${silueta(v.c)}${v.fo === 0 ? `<span class="vehiculo-sinfoto">${t("veh.sinfoto")}</span>` : ""}<img src="${imgVehiculo(v.id)}" alt="" ${i < 4 && !entradaFicha ? 'fetchpriority="high"' : 'loading="lazy" fetchpriority="low"'}>${v.cb ? `<span class="vehiculo-cambio" title="${esc(t("br.cambio"))}">${flechaCambio(v)}</span>` : ""}</div>
     <span class="vehiculo-fav ${fav ? "on" : ""}" data-id="${esc(v.id)}" role="button" aria-label="★"><svg><use href="#i-estrella"/></svg></span>
     <div class="vehiculo-cuerpo">
-      <div class="vehiculo-nombre">${bandera(v.p)}<span title="${esc(v.f)}">${esc(v.n)}</span></div>
+      <div class="vehiculo-nombre">${bandera(v.p)}<span title="${esc(v.f)}">${esc(v.n)}</span>${operador(v) ? `<small class="vehiculo-op">${esc(operador(v))}</small>` : ""}</div>
       ${filaBR(v, m)}
       <div class="vehiculo-datos"><span class="pildora">${ROMANOS[v.r] || "?"}</span><span>${esc(tipo(v.st[0]))}</span>${obt}${v.nuevo ? `<span class="pildora nuevo-v">${t("veh.nuevo")}</span>` : ""}</div>
     </div></button>`;
@@ -1049,7 +1069,7 @@ function abrirVehiculo(id, conHash = true) {
   if (!v) return;
   const tinte = { premium: "var(--premium)", escuadron: "var(--escuadron)", evento: "var(--evento)" }[v.o] || "var(--acento)";
   const datos = [];
-  datos.push([t("d.nacion"), `${esc(nacion(v.p))}${v.op && v.op !== v.p ? ` (${t("d.de", { p: esc(nacion(v.op)) })})` : ""}`]);
+  datos.push([t("d.nacion"), `${esc(nacion(v.p))}${operador(v) ? ` (${t("d.de", { p: esc(operador(v)) })})` : ""}`]);
   datos.push([t("d.rango"), ROMANOS[v.r] || "?"]);
   datos.push([t("d.tipo"), esc(v.st.map(tipo).join(" · "))]);
   datos.push([t("d.obtencion"), t(`obt.${v.o}`)]);
@@ -1150,9 +1170,9 @@ function abrirVehiculo(id, conHash = true) {
 }
 /* La ficha completa (armamento, duelo, economía, trayectoria, extras...) y el comparador van en ficha.js */
 let promFicha = null;
-const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261209o").then((m) => m.instalar({ $, $$, Cmp, D, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
+const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261209p").then((m) => m.instalar({ $, $$, Cmp, D, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
 let promCalc = null;
-const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261209o").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
+const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261209p").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
 async function abrirComparador() { (await cargarFicha()).abrirComparador(); }
 document.addEventListener("click", (e) => {
   const m = e.target.closest("[data-veh]");
@@ -2906,7 +2926,7 @@ Her.pintarFarm = function (cont) {
 /* Calculadora de eventos y galería de camuflajes (calc.js) */
 Her.pintarEvento = async function (cont) { const C = await cargarCalc(); const p = this.evPedido; this.evPedido = null; await C.evento(cont, p); };
 let promLab = null;
-const cargarLab = () => (promLab ||= import("./lab.js?v=20261209o").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
+const cargarLab = () => (promLab ||= import("./lab.js?v=20261209p").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
 Her.pintarAvi = async function (cont) { await (await cargarLab()).aviones(cont); };
 Her.pintarCamos = async function (cont) { await (await cargarCalc()).camos(cont); };
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-evcalc]"); if (b) Her.evPedido = b.dataset.evcalc; });
@@ -3585,7 +3605,7 @@ document.addEventListener("click", (e) => { const h = e.target.closest(".pleg > 
 document.addEventListener("keydown", (e) => { const h = e.target.closest?.(".pleg > .seccion-titulo"); if (h && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); alternarPleg(h); } });
 /* Visor de repeticiones y panel en directo (repes.js + lector wtacrp/): solo se descargan al abrir su pestaña */
 let promRepes = null;
-const cargarRepes = () => (promRepes ||= import("./repes.js?v=20261209o").then((m) => m.instalar({ $, D, Garaje, aviso, cargarMapas, esc, guardar, leer, locale, num, t, get L() { return L; } })));
+const cargarRepes = () => (promRepes ||= import("./repes.js?v=20261209p").then((m) => m.instalar({ $, D, Garaje, aviso, cargarMapas, esc, guardar, leer, locale, num, t, get L() { return L; } })));
 Her.pintarRepe = async (cont) => (await cargarRepes()).pintarRepe(cont);
 Her.pintarDirecto = async (cont) => (await cargarRepes()).pintarDirecto(cont);
 /* «Lo mío» va en mio.js y se descarga la primera vez que hace falta */
@@ -3605,8 +3625,8 @@ const cargarPrecios = () => (promPrecios ||= cargarJSON("datos/mercado_precios.j
   }
   return P;
 }));
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261209o").then((m) => m.instalar({ D, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261209o").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261209p").then((m) => m.instalar({ D, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261209p").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -3614,7 +3634,7 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261209o")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261209p")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }

@@ -768,6 +768,11 @@ def actualizar_vehiculos(forzar=False):
         brc = br_por_armamento(w, er, ert, armas)
         n_corto = tuple(quitar_simbolos(x) for x in nombres.get(uid + "_shop", (uid, uid)))
         n_largo = tuple(quitar_simbolos(x) for x in nombres.get(uid + "_0", n_corto))
+        # Algunos vehículos de evento traen el nombre vacío (us_m551_football): sin esto salen tarjetas en blanco
+        if not n_corto[0]:
+            n_corto = (n_largo[0] or uid.replace("_", " "), n_corto[1] or n_largo[1])
+        if not n_largo[0]:
+            n_largo = (n_corto[0], n_largo[1])
         fecha_sal = (t.get("releaseDate") or "")[:10]
         shp = t.get("Shop", {}) if isinstance(t.get("Shop"), dict) else {}
         blindaje = shp.get("armorThicknessHull")
