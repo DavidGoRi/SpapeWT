@@ -105,7 +105,7 @@ def revisar(pw, nombre, tam, auditoria, partidas):
 
 
 # Vistas que se pasan por axe-core (en escritorio, con los dos temas)
-VISTAS_AXE = ["noticias", "proximos", "vehiculos", "armamento", "tienda", "lineups", "simulador", "mapas", "mio", "herramientas", "guia", "herramientas/evento", "herramientas/nac", "tienda/camos", "vehiculo/uk_fv107_scimitar_mk2"]
+VISTAS_AXE = ["noticias", "proximos", "vehiculos", "armamento", "tienda", "lineups", "simulador", "mapas", "mio", "herramientas", "guia", "herramientas/evento", "herramientas/nac", "tienda/camos", "proximos/ocultos", "vehiculo/uk_fv107_scimitar_mk2"]
 NORMAS_AXE = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]
 
 

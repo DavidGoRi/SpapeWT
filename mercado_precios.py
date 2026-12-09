@@ -6,7 +6,12 @@ Claude abre trade.gaijin.net con su sesión en el navegador de la app, recorre l
 Helicóptero y Barco) y la ficha de cada uno, y guarda lo leído en un JSON con una fila por vehículo:
 
   [nombre del mercado (hashname), nombre visible, en venta, precio más bajo, compradores, mejor compra,
-   mediana 30 días, mínimo 30 días, máximo 30 días, mediana 7 días, puntos del historial, primera fecha (dd.mm)]
+   mediana 30 días, mínimo 30 días, máximo 30 días, mediana 7 días, puntos del historial, primera fecha (dd.mm),
+   (opcional) serie del gráfico «Historial de precios»: [[AAAA-MM-DD, precio mediano de ese día], …]]
+
+La serie de cada escaneo se une a la que ya había ("s", un punto por día; el escaneo nuevo manda en los días que
+se repiten), así el historial completo de cada vehículo crece aunque el gráfico del mercado solo enseñe una parte.
+Ver mercado_escaneo.js para leer la serie del gráfico.
 
   python mercado_precios.py escaneo.json [AAAA-MM-DD]
 
@@ -109,7 +114,9 @@ def main():
         datos["escaneos"].append(fecha)
     vistos = set()
     sin = []
-    for hn, nombre, nventa, desde, ncompra, compra, med, mn, mx, med7, pts, ini in filas:
+    for fila in filas:
+        hn, nombre, nventa, desde, ncompra, compra, med, mn, mx, med7, pts, ini = fila[:12]
+        serie = fila[12] if len(fila) > 12 else None
         vistos.add(hn)
         r = datos["v"].get(hn)
         if not r:
@@ -123,6 +130,10 @@ def main():
                 sin.append(hn)
         r["h"] = [x for x in r["h"] if x[0] != fecha] + [[fecha, desde, nventa, compra]]
         r["m"] = {"med": med, "min": mn, "max": mx, "med7": med7, "pts": pts, "ini": ini}
+        if serie:
+            dias = {d: p for d, p in r.get("s", [])}
+            dias.update({d: round(p, 2) for d, p in serie if p and re.match(r"\d{4}-\d{2}-\d{2}$", d)})
+            r["s"] = sorted([d, p] for d, p in dias.items())
         r["vd"] = veredicto(desde, med, pts or 0)
         r.pop("x", None)
     for hn, r in datos["v"].items():

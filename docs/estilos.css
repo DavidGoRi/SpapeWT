@@ -2195,3 +2195,61 @@ html[lang="de"] body, html[lang="fr"] body, html[lang="pt"] body { hyphens: auto
   .mbr-nom { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .mbr-c, .ev-grupo, .mbr-huecos li { animation: none; } }
+
+/* ===== Historial completo de precios del mercado ===== */
+.tnd-hist-tit { margin: 16px 0 8px; font-size: 14px; }
+.tnd-hist .area { fill: var(--acento); opacity: .12; animation: tnd-aparece .8s var(--curva) both; }
+.tnd-hist .linea { stroke-width: 2.4; }
+.tnd-hist .epoca { fill: var(--evento); opacity: .16; animation: tnd-aparece .6s var(--curva) both; }
+.tnd-hist .epoca.oferta { fill: var(--ok); }
+.tnd-hist .punto.min { stroke: var(--ok); }
+.tnd-hist .punto.max { stroke: var(--peligro); }
+.tnd-grafica .l-epoca { display: inline-block; width: 14px; height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--evento) 35%, transparent); margin-right: 5px; vertical-align: -1px; }
+.tnd-grafica .l-epoca.oferta { background: color-mix(in srgb, var(--ok) 35%, transparent); }
+.hp-meses { display: flex; align-items: flex-end; gap: 6px; height: 110px; margin: 14px 0 4px; padding: 8px 10px 0; border: 1px solid var(--borde); border-radius: 14px; background: var(--superficie-2); overflow-x: auto; }
+.hp-meses > div { flex: 1 0 34px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+.hp-meses i { display: block; width: 70%; height: var(--h); min-height: 4px; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--acento) 60%, var(--superficie-3)); transform-origin: bottom; animation: hp-crece .6s var(--curva) both; animation-delay: calc(var(--i) * 50ms); }
+.hp-meses .barato i { background: var(--ok); }
+.hp-meses small { font-size: 10.5px; color: var(--texto-3); white-space: nowrap; padding-bottom: 6px; }
+@keyframes hp-crece { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .hp-meses i { animation: none; } }
+
+/* ===== Cambios ocultos ===== */
+.oc-ver { border: 1px solid var(--borde); border-radius: 16px; background: var(--superficie); margin-bottom: 10px; overflow: hidden; }
+.oc-cab { width: 100%; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 12px 14px; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background var(--rapido); }
+.oc-cab:hover { background: var(--superficie-2); }
+.oc-v { font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; }
+.oc-f { color: var(--texto-3); font-size: 13px; }
+.oc-n { color: var(--texto-2); font-size: 13px; justify-self: end; text-align: right; }
+.oc-n b { color: var(--evento); }
+.oc-flecha { width: 18px; height: 18px; transition: transform var(--medio) var(--curva); }
+.oc-cab[aria-expanded="true"] .oc-flecha { transform: rotate(90deg); }
+.oc-cuerpo { padding: 0 14px 14px; animation: subir .35s var(--curva) both; }
+.oc-sub { margin: 16px 0 8px; font-size: 14px; }
+.oc-veh { border: 1px solid var(--borde); border-radius: 14px; background: var(--superficie-2); padding: 8px 10px; margin-top: 8px; animation: subir .4s var(--curva) both; animation-delay: calc(var(--i) * 30ms); }
+.oc-vcab { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; padding: 0; }
+div.oc-vcab { grid-template-columns: minmax(0, 1fr) auto; }
+button.oc-vcab { cursor: pointer; }
+.oc-vcab img { width: 72px; height: 45px; object-fit: contain; border-radius: 8px; background: var(--superficie-3); }
+.oc-vcab > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.oc-vcab b { overflow-wrap: anywhere; }
+.oc-vcab small { color: var(--texto-3); font-size: 12px; }
+.oc-pil { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); white-space: nowrap; }
+.oc-pil.oculto { background: color-mix(in srgb, var(--evento) 18%, transparent); color: var(--evento); }
+.oc-pil.sin { background: var(--superficie-3); color: var(--texto-3); }
+.oc-cambios { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; }
+.oc-cambios li { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 4px 8px; border-radius: 8px; background: var(--superficie); }
+.oc-cambios li > span { color: var(--texto-2); min-width: 0; overflow-wrap: anywhere; }
+.oc-cambios li b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.oc-cambios li.oc-sube i { color: var(--ok); font-style: normal; }
+.oc-cambios li.oc-baja i { color: var(--peligro); font-style: normal; }
+.oc-cambios li.oc-nuevo i, .oc-cambios li.oc-quitado i { color: var(--info); font-style: normal; }
+.oc-cambios.tecnico code { font-size: 11.5px; color: var(--texto-3); word-break: break-all; }
+.oc-tec { margin-top: 6px; }
+.oc-tec > summary { cursor: pointer; font-size: 12.5px; color: var(--acento); font-weight: 600; }
+@media (max-width: 520px) {
+  .oc-cab { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .oc-n { grid-column: 1 / -1; justify-self: start; text-align: left; grid-row: 2; }
+  .oc-flecha { grid-column: 3; grid-row: 1; }
+  .oc-cambios li { flex-direction: column; gap: 0; }
+}

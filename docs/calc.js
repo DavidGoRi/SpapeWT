@@ -267,5 +267,88 @@ async function camos(cont) {
   };
 }
 
-return { evento, mapa, camos };
+/* ---------------------------------------------------------------------- */
+/* Cambios ocultos: lo que cambia en los archivos del juego en cada versión */
+/* ---------------------------------------------------------------------- */
+const Oc = { datos: null, solo: true, cat: "todas", abiertas: new Set() };
+// Nombre de cada dato (última clave de la ruta, sin el índice)
+const CLAVES = { armorThickness: "armor", horsePowers: "hp", maxFwdSpeed: "vmax", maxRevSpeed: "vrev", mass: "masa", Empty: "masa", TakeOff: "masadesp", Fuel: "fuel",
+  reloadTime: "recarga", shotFreq: "cadencia", speed: "vproy", explosiveMass: "expl", caliber: "calibre", maxAngSpeed: "giro", speedYaw: "torreta", speedPitch: "elev",
+  hp: "vida", hitPoints: "vida", maxSpeed: "vmax", maxDeltaAngle: "angulo", maxAmmo: "municion", bulletsCount: "municion", mass_fuel: "fuel", crewCount: "tripu", fuseDelay: "espoleta", explodeTreshold: "sensib" };
+const PIEZAS_ES = { body: "casco", hull: "casco", turret: "torreta", front: "frontal", side: "lateral", back: "trasero", rear: "trasero", top: "superior", bottom: "inferior", mask: "mantelete", gun: "cañón", superstructure: "superestructura", composite: "compuesto", screens: "faldones", screen: "faldón", armor: "blindaje", ex: "extra", track: "oruga", tracks: "orugas", engine: "motor", commander: "comandante", cupola: "cúpula", left: "izq.", right: "der.", l: "izq.", r: "der.", inner: "interior", roof: "techo", deck: "cubierta", belt: "cintura", citadel: "ciudadela", wing: "ala", fuselage: "fuselaje", cockpit: "cabina", tail: "cola", pilot: "piloto" };
+const parte = (ruta) => {
+  const segs = ruta.split("/").slice(0, -1).filter((x) => x !== "DamageParts");
+  const p = segs[segs.length - 1] || "";
+  const toks = p.replace(/_dm$/, "").split("_").filter((x) => x && !/^\d+$/.test(x));
+  const tr = toks.filter((x) => !/^(armor|dm)$/.test(x));
+  return G.L === "es" ? tr.map((x) => PIEZAS_ES[x] || x).join(" ") : tr.join(" ");
+};
+const fmtN = (x) => (x == null ? "—" : typeof x === "boolean" ? (x ? t("oc.si") : t("oc.no")) : num(Math.round(x * 100) / 100));
+function etiqueta(ruta) {
+  const ult = ruta.split("/").pop().replace(/\[\d+\]$/, "");
+  let k = CLAVES[ult];
+  if (!k && /armorpower/i.test(ruta)) k = "pen";
+  if (!k && ult === "reloadTimeMult") k = "recargam";
+  if (!k) return null;
+  const bala = ruta.match(/bullet\[(\d+)\]/);
+  const extra = k === "armor" || (k === "vida" && ruta.startsWith("DamageParts")) ? parte(ruta) : bala ? t("oc.proy", { n: Number(bala[1]) + 1 }) : "";
+  return `${t(`oc.k.${k}`)}${extra ? ` · ${esc(extra)}` : ""}`;
+}
+function filaCambio([ruta, a, b], tecnico) {
+  const et = tecnico ? `<code>${esc(ruta)}</code>` : etiqueta(ruta);
+  const sube = typeof a === "number" && typeof b === "number" ? (b > a ? "sube" : "baja") : a == null ? "nuevo" : b == null ? "quitado" : "";
+  const flecha = { sube: "▲", baja: "▼", nuevo: "+", quitado: "−" }[sube] || "";
+  return `<li class="oc-${sube}"><span>${et}</span><b>${fmtN(a)} → ${fmtN(b)} <i aria-hidden="true">${flecha}</i></b></li>`;
+}
+function bloqueCambios(x, total) {
+  const num2 = (c) => typeof c[1] === "number" && typeof c[2] === "number";
+  const conocidos = x.filter((c) => num2(c) && etiqueta(c[0]));
+  const resto = x.filter((c) => !(num2(c) && etiqueta(c[0])));
+  return `${conocidos.length ? `<ul class="oc-cambios">${conocidos.slice(0, 12).map((c) => filaCambio(c)).join("")}</ul>` : ""}
+    ${resto.length || conocidos.length > 12 ? `<details class="oc-tec"><summary>${t("oc.tecnicos", { n: num(Math.max(0, total - Math.min(12, conocidos.length))) })}</summary>
+      <ul class="oc-cambios tecnico">${[...conocidos.slice(12), ...resto].map((c) => filaCambio(c, true)).join("")}</ul>${total > x.length ? `<p class="pen-nota">${t("oc.recortado", { n: num(x.length) })}</p>` : ""}</details>` : ""}`;
+}
+const pildoraNotas = (n) => (n === 0 ? `<span class="oc-pil oculto">${t("oc.oculto")}</span>` : n === 1 ? `<span class="oc-pil">${t("oc.ennotas")}</span>` : `<span class="oc-pil sin">${t("oc.sinnotas")}</span>`);
+const CATS_OC = { todas: null, tierra: ["tierra"], aire: ["aviacion", "helicopteros"], naval: ["flota", "costera"] };
+async function ocultos(cont) {
+  if (!Oc.datos) Oc.datos = await cargarJSON("datos/ocultos.json").catch(() => ({ versiones: [] }));
+  const cats = CATS_OC[Oc.cat];
+  const vale = (c) => { const v = D.porId.get(c.id); return v && (!cats || cats.includes(v.c)) && (!Oc.solo || c.n !== 1); };
+  const peso = (c) => c.x.filter((y) => typeof y[1] === "number" && typeof y[2] === "number" && etiqueta(y[0])).length;
+  const vers = (Oc.datos.versiones || []).map((x) => ({ ...x, cs: (x.c || []).filter(vale).sort((a, b) => peso(b) - peso(a) || b.t - a.t), as: (x.a || []).filter((a) => (!Oc.solo || a.n !== 1) && (!cats || cats.includes("tierra"))) }))
+    .filter((x) => x.cs.length || x.as.length);
+  if (!Oc.abiertas.size && vers[0]) Oc.abiertas.add(vers[0].sha);
+  cont.innerHTML = `<p class="nov-nota">${t("oc.sub")}</p>
+    <div class="chips">${chipsSel(Object.keys(CATS_OC).map((k) => [k, t(`nov.cat.${k}`)]), Oc.cat, "data-oc-cat")}</div>
+    <div class="chips compactos">${chipsSel([["1", t("oc.solo")], ["0", t("oc.todos")]], Oc.solo ? "1" : "0", "data-oc-solo")}</div>
+    ${vers.length ? vers.map((x, i) => {
+      const abierta = Oc.abiertas.has(x.sha);
+      const ocu = x.cs.filter((c) => c.n === 0).length;
+      return `<section class="oc-ver revela" style="--i:${i % 8}">
+        <button class="oc-cab" data-oc-ver="${esc(x.sha)}" aria-expanded="${abierta}"><span class="oc-v">${esc(x.v)}</span><span class="oc-f">${esc(G.fechaLarga ? G.fechaLarga(x.f) : x.f)}</span>
+          <span class="oc-n">${t("oc.nveh", { n: num(x.cs.length) })}${x.as.length ? ` · ${t("oc.narm", { n: num(x.as.length) })}` : ""}${x.url && ocu ? ` · <b>${t("oc.nocultos", { n: num(ocu) })}</b>` : ""}</span><svg class="oc-flecha"><use href="#i-flecha"/></svg></button>
+        ${abierta ? `<div class="oc-cuerpo">
+          ${x.url ? `<p class="ev-info"><svg><use href="#i-noticias"/></svg><a class="enlace" href="${esc(x.url)}" target="_blank" rel="noopener">${t("oc.notas")}</a></p>` : `<p class="ev-info">${t("oc.sinnotas.txt")}</p>`}
+          ${x.cs.slice(0, Oc.cuantos?.[x.sha] || 30).map((c, k) => { const v = D.porId.get(c.id); return `<article class="oc-veh" style="--i:${k % 10}">
+            <button class="oc-vcab" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy" width="96" height="60"><span><b>${bandera(v.p)}${esc(v.n)}</b><small>${esc(tipo(v.st?.[0] || ""))} · ${ROMANOS[v.r]} · BR ${brTxt(v.br[1])}</small></span>${x.url ? pildoraNotas(c.n) : ""}</button>
+            ${bloqueCambios(c.x, c.t)}</article>`; }).join("")}
+          ${x.cs.length > (Oc.cuantos?.[x.sha] || 30) ? `<div class="lector-acciones"><button class="boton" data-oc-mas="${esc(x.sha)}">${t("gc.mas", { n: num(Math.min(30, x.cs.length - (Oc.cuantos?.[x.sha] || 30))) })}</button></div>` : ""}
+          ${x.as.length ? `<h4 class="oc-sub">${t("oc.armas")}</h4>${x.as.slice(0, 20).map((a, k) => `<article class="oc-veh" style="--i:${k % 10}"><div class="oc-vcab"><span><b>${esc(a.w.replace(/_/g, " "))}</b><small>${a.ids.slice(0, 6).map((id) => D.porId.get(id)).filter(Boolean).map((v) => `<button class="enlace" data-veh="${esc(v.id)}">${esc(v.n)}</button>`).join(", ")}${a.ids.length > 6 ? ` +${a.ids.length - 6}` : ""}</small></span>${x.url ? pildoraNotas(a.n) : ""}</div>${bloqueCambios(a.x, a.t)}</article>`).join("")}` : ""}
+        </div>` : ""}
+      </section>`;
+    }).join("") : `<div class="vacio"><svg><use href="#i-radar"/></svg><p>${t("oc.vacio")}</p></div>`}
+    <p class="pen-nota">${t("oc.nota")}</p>`;
+  cont.onclick = (e) => {
+    const b = e.target.closest("[data-oc-cat], [data-oc-solo], [data-oc-ver], [data-oc-mas]");
+    if (!b) return;
+    if (b.dataset.ocCat) Oc.cat = b.dataset.ocCat;
+    else if (b.dataset.ocSolo) Oc.solo = b.dataset.ocSolo === "1";
+    else if (b.dataset.ocMas) { Oc.cuantos ||= {}; Oc.cuantos[b.dataset.ocMas] = (Oc.cuantos[b.dataset.ocMas] || 30) + 30; }
+    else { const k = b.dataset.ocVer; if (Oc.abiertas.has(k)) Oc.abiertas.delete(k); else Oc.abiertas.add(k); }
+    const sel = b.dataset.ocVer ? `[data-oc-ver="${CSS.escape(b.dataset.ocVer)}"]` : null;
+    ocultos(cont).then(() => { G.revelar?.(cont); if (sel) $(sel, cont)?.focus(); });
+  };
+}
+
+return { evento, mapa, camos, ocultos };
 }

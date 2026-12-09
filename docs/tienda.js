@@ -176,6 +176,7 @@ export function instalar(G) {
     const vigilados = todos.filter((x) => x.id && vig.has(x.id));
     const comparados = todos.map((x) => ({ x, c: comparar(x, T) })).filter((y) => y.c).sort((a, b) => a.c.dif - b.c.dif);
     const conPrecio = new Set(todos.map((x) => x.id));
+    const revs = todos.map((x) => ({ x, r: cambioSerie(x, 92) })).filter((y) => y.r != null && Math.abs(y.r) >= 0.02);
     const llegados = D.vehiculos.filter((v) => v.mk && filtroCat(v) && !conPrecio.has(v.id) && (fecha(v) || "") >= hace14);
     cont.innerHTML = `<p class="nov-nota">${t("tnd.mercado.sub")}</p>
       ${P ? `<div class="tnd-resumen">${[["bueno", buenos.length, "gana"], ["caro", caros.length, "pierde"], ["nuevo", nuevos.length, ""]].map(([k, n, c], i) => `<div style="--i:${i}"><b class="${c}">${n}</b><small>${t("tnd.r." + k)}</small></div>`).join("")}
@@ -184,6 +185,8 @@ export function instalar(G) {
       ${P ? `${titulo("tnd.buenprecio", { n: buenos.length })}<div class="her-tabla">${buenos.map(filaMercado).join("") || `<div class="vacio"><p>${t("tnd.ninguno")}</p></div>`}</div>
       ${vigilados.length ? `${titulo("tnd.vigilados", { n: vigilados.length })}<div class="her-tabla">${vigilados.map(filaMercado).join("")}</div>` : ""}
       ${comparados.length ? `${titulo("tnd.mot", { n: comparados.length })}<div class="her-tabla">${comparados.map(({ x, c }, i) => filaComparada(x, c, i)).join("")}</div>${nota("tnd.mot.nota")}` : ""}
+      ${revs.length ? `${titulo("hp.suben", { n: revs.filter((y) => y.r > 0).length })}<div class="her-tabla">${revs.filter((y) => y.r > 0).sort((a, b) => b.r - a.r).slice(0, 15).map(({ x }, i) => filaMercado(x, i)).join("") || `<div class="vacio"><p>${t("tnd.ninguno")}</p></div>`}</div>
+        ${titulo("hp.bajan", { n: revs.filter((y) => y.r < 0).length })}<div class="her-tabla">${revs.filter((y) => y.r < 0).sort((a, b) => a.r - b.r).slice(0, 15).map(({ x }, i) => filaMercado(x, i)).join("") || `<div class="vacio"><p>${t("tnd.ninguno")}</p></div>`}</div>${nota("hp.ranking.nota")}` : ""}
       ${bajan.length ? `${titulo("tnd.bajan", { n: bajan.length })}<div class="her-tabla">${bajan.map(filaMercado).join("")}</div>` : ""}
       ${titulo("tnd.nuevosm", { n: nuevos.length })}<div class="her-tabla">${nuevos.map(filaMercado).join("") || `<div class="vacio"><p>${t("tnd.ninguno")}</p></div>`}</div>
       ${titulo("tnd.caros", { n: caros.length })}<div class="her-tabla">${caros.map(filaMercado).join("") || `<div class="vacio"><p>${t("tnd.ninguno")}</p></div>`}</div>
@@ -251,6 +254,86 @@ export function instalar(G) {
       ${pts.length < 3 ? `<span class="tnd-g-pocos">${t("tnd.g.pocos", { n: pts.length })}</span>` : ""}
     </figcaption></figure>`;
   }
+
+  /* ------------------------------------------------- Historial completo de precios (serie diaria «s») */
+  const H = { rango: G.leer("precio-rango", "todo") };
+  const cambioSerie = (x, dias) => {
+    const s = x.s || [];
+    if (s.length < 2) return null;
+    const fin = s[s.length - 1], lim = dias ? new Date(Date.parse(fin[0]) - dias * 864e5).toISOString().slice(0, 10) : "";
+    const ini = s.find((q) => q[0] >= lim) || s[0];
+    return ini === fin || !ini[1] ? null : fin[1] / ini[1] - 1;
+  };
+  function historiaPrecio(x, v, O) {
+    const todo = (x.s || []).filter((q) => q[1] > 0).map(([f, p]) => ({ f, p, t: Date.parse(f) }));
+    if (todo.length < 3) return "";
+    const dias = { "1m": 31, "3m": 92, "1a": 366 }[H.rango];
+    const desde = dias ? todo[todo.length - 1].t - dias * 864e5 : 0;
+    const pts = todo.filter((q) => q.t >= desde).length >= 3 ? todo.filter((q) => q.t >= desde) : todo;
+    const estrecho = matchMedia("(max-width: 600px)").matches;
+    const W = estrecho ? 340 : 600, Hh = estrecho ? 200 : 190, I = estrecho ? 46 : 54, Dd = 14, A = 18, B = 28;
+    const ps = pts.map((q) => q.p);
+    let lo = Math.min(...ps), hi = Math.max(...ps);
+    const pad = Math.max((hi - lo) * 0.12, hi * 0.03, 0.3);
+    lo = Math.max(0, lo - pad); hi += pad;
+    const t0 = pts[0].t, t1 = pts[pts.length - 1].t || t0 + 1;
+    const X = (tt) => I + ((tt - t0) / Math.max(1, t1 - t0)) * (W - I - Dd);
+    const Y = (pp) => A + (1 - (pp - lo) / (hi - lo)) * (Hh - A - B);
+    const r1 = (n) => Math.round(n * 10) / 10;
+    let g = `<svg class="tnd-graf tnd-hist" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(t("hp.titulo"))}">`;
+    // Épocas en que el vehículo estuvo en un evento o en oferta (tienda): suelen mover el precio
+    const epocas = (O?.v?.[v.id] || []).map((id) => O.o?.[id]).filter((o) => o?.i && o?.f).map((o) => ({ a: Date.parse(o.i), b: Date.parse(o.f) + 864e5, e: o.e, txt: (G.L === "es" && o.te) || o.t }))
+      .filter((o) => o.b > t0 && o.a < t1);
+    for (const o of epocas) {
+      const a = Math.max(I, X(o.a)), b = Math.min(W - Dd, X(o.b));
+      g += `<rect class="epoca ${o.e === "Shop" ? "oferta" : ""}" x="${r1(a)}" y="${A - 6}" width="${r1(Math.max(2, b - a))}" height="${Hh - A - B + 6}" rx="3"><title>${esc(o.txt || "")}</title></rect>`;
+    }
+    for (const k of [0, 0.5, 1]) {
+      const y = r1(Y(lo + (hi - lo) * k));
+      g += `<line class="guia" x1="${I}" x2="${W - Dd}" y1="${y}" y2="${y}"/><text class="eje" x="${I - 8}" y="${y + 4}" text-anchor="end">${gjn(lo + (hi - lo) * k, true)}</text>`;
+    }
+    const d = pts.map((q, i) => `${i ? "L" : "M"}${r1(X(q.t))},${r1(Y(q.p))}`).join("");
+    g += `<path class="area" d="${d}L${r1(X(t1))},${Hh - B}L${r1(X(t0))},${Hh - B}Z"/><path class="linea" pathLength="1" d="${d}"/>`;
+    const mn = pts.reduce((a, b) => (b.p < a.p ? b : a)), mx = pts.reduce((a, b) => (b.p > a.p ? b : a));
+    for (const [q, c] of [[mn, "min"], [mx, "max"]]) g += `<circle class="punto ${c}" cx="${r1(X(q.t))}" cy="${r1(Y(q.p))}" r="4.5"><title>${esc(`${fechaCorta(q.f)}: ${gjn(q.p)}`)}</title></circle>`;
+    const fechasEje = [pts[0], pts[Math.floor(pts.length / 2)], pts[pts.length - 1]];
+    fechasEje.forEach((q, i) => { g += `<text class="eje" x="${r1(X(q.t))}" y="${Hh - 8}" text-anchor="${["start", "middle", "end"][i]}">${esc(fechaCorta(q.f))}</text>`; });
+    g += "</svg>";
+    // Datos: revalorización, mínimo y máximo de todo el historial, y media por mes
+    const primero = todo[0], ultimo = todo[todo.length - 1];
+    const rev = primero.p ? ultimo.p / primero.p - 1 : null;
+    const minT = todo.reduce((a, b) => (b.p < a.p ? b : a)), maxT = todo.reduce((a, b) => (b.p > a.p ? b : a));
+    const porMes = {};
+    for (const q of todo) (porMes[q.f.slice(0, 7)] ||= []).push(q.p);
+    const meses = Object.entries(porMes).map(([m, l]) => [m, l.reduce((a, b) => a + b, 0) / l.length, l.length]).filter((m) => m[2] >= 5);
+    const mMin = meses.length >= 3 ? meses.reduce((a, b) => (b[1] < a[1] ? b : a)) : null;
+    const nomMes = (m) => new Date(`${m}-15T00:00:00`).toLocaleDateString(G.locale(), { month: "short", year: "2-digit" });
+    const pc = (r) => `${r > 0 ? "▲" : r < 0 ? "▼" : ""} ${Math.abs(Math.round(r * 100))} %`;
+    const maxMes = meses.length ? Math.max(...meses.map((m) => m[1])) : 1, minMes = meses.length ? Math.min(...meses.map((m) => m[1])) * 0.92 : 0;
+    return `<h4 class="tnd-hist-tit">${t("hp.titulo")}</h4>
+      <div class="chips compactos" role="group" aria-label="${esc(t("hp.rango"))}">${chipsSel([["1m", t("hp.1m")], ["3m", t("hp.3m")], ["1a", t("hp.1a")], ["todo", t("hp.todo")]], H.rango, "data-hp-rango")}</div>
+      <figure class="tnd-grafica">${g}<figcaption>
+        <span><i class="l-linea"></i>${t("hp.mediana")}</span>
+        ${epocas.some((o) => o.e !== "Shop") ? `<span><i class="l-epoca"></i>${t("hp.evento")}</span>` : ""}
+        ${epocas.some((o) => o.e === "Shop") ? `<span><i class="l-epoca oferta"></i>${t("hp.oferta")}</span>` : ""}
+      </figcaption></figure>
+      <div class="tnd-resumen tnd-ficha">
+        <div style="--i:0"><b class="${rev == null ? "" : rev < 0 ? "gana" : rev > 0 ? "pierde" : ""}">${rev == null ? "—" : pc(rev)}</b><small>${t("hp.rev", { f: fechaCorta(primero.f), p: gjn(primero.p) })}</small></div>
+        <div style="--i:1"><b>${gjn(minT.p)}</b><small>${t("hp.min", { f: fechaCorta(minT.f) })}</small></div>
+        <div style="--i:2"><b>${gjn(maxT.p)}</b><small>${t("hp.max", { f: fechaCorta(maxT.f) })}</small></div>
+        <div style="--i:3"><b>${num(todo.length)}</b><small>${t("hp.dias")}</small></div>
+      </div>
+      ${meses.length >= 2 ? `<div class="hp-meses" role="list" aria-label="${esc(t("hp.pormes"))}">${meses.map(([m, p], i) => `<div role="listitem" class="${mMin && m === mMin[0] ? "barato" : ""}" style="--i:${i};--h:${Math.max(8, ((p - minMes) / Math.max(0.01, maxMes - minMes)) * 100).toFixed(0)}%" title="${esc(`${nomMes(m)}: ${gjn(p)}`)}"><i></i><small>${esc(nomMes(m))}</small></div>`).join("")}</div>
+        <p class="pen-nota">${mMin ? t("hp.mesbarato", { m: esc(nomMes(mMin[0])), p: gjn(mMin[1]) }) : t("hp.pormes.nota")}</p>` : ""}
+      <p class="pen-nota">${t("hp.nota")}</p>`;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-hp-rango]");
+    if (!b) return;
+    H.rango = b.dataset.hpRango; G.guardar("precio-rango", H.rango);
+    const cont = b.closest("[data-hp-cont]");
+    if (cont && cont._x) { cont.innerHTML = historiaPrecio(cont._x, cont._v, cont._o); cont.querySelector(`[data-hp-rango="${H.rango}"]`)?.focus(); }
+  });
   async function fichaPrecio(v, cont) {
     const [{ tienda: T }, P] = await Promise.all([cargar(), cargarPrecios()]);
     if (!cont.isConnected) return false;
@@ -269,7 +352,7 @@ export function instalar(G) {
           <div style="--i:2"><b class="${cls}">${t(`tnd.vd.${x.vd || "pocos"}`)}</b><small>${t("tnd.f.vd")}</small></div>
           <div style="--i:3"><b class="${cam == null ? "" : cam < 0 ? "gana" : cam > 0 ? "pierde" : ""}">${cam == null ? "—" : `${cam < 0 ? "▼" : cam > 0 ? "▲" : ""} ${Math.abs(cam)} %`}</b><small>${ant ? t("tnd.f.desde", { f: fechaCorta(ant[0]) }) : t("tnd.f.unescaneo")}</small></div>
         </div>
-        ${graficaPrecio(x)}
+        ${x.s?.length >= 3 ? `<div data-hp-cont></div>` : graficaPrecio(x)}
         <p class="pen-nota">${t("tnd.f.nota", { f: fechaCorta(ult[0]), min: gjn(x.m?.min), max: gjn(x.m?.max) })}</p>
         <div class="lector-acciones"><button class="boton ${vig ? "on" : ""}" data-pvig="${esc(v.id)}"><svg><use href="#i-campana"/></svg><span>${t(vig ? "tnd.f.vigilando" : "tnd.f.vigilar")}</span></button>
           <a class="boton" href="https://trade.gaijin.net/market/1067/${encodeURIComponent(x.hn)}" target="_blank" rel="noopener"><svg><use href="#i-externo"/></svg>${t("tnd.f.vermercado")}</a></div>`;
@@ -282,6 +365,8 @@ export function instalar(G) {
       h += `<p class="pen-nota">${t("tnd.mot.nota")}</p>`;
     }
     cont.innerHTML = h;
+    const hc = cont.querySelector("[data-hp-cont]");
+    if (hc) { hc._x = x; hc._v = v; hc._o = await cargarOfertas(); hc.innerHTML = historiaPrecio(x, v, hc._o); }
     return true;
   }
   document.addEventListener("click", (e) => {

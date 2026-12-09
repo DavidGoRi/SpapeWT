@@ -190,6 +190,11 @@ _V.update({
         "Les valeurs proposées ne sont qu'un exemple (le simulateur rapporte plus que le réaliste, le réaliste plus que l'arcade, et les rangs élevés plus que les bas). Recopiez celles de l'article de l'événement : Gaijin les change à chaque fois.",
         "Die voreingestellten Werte sind nur ein Beispiel (Simulator bringt mehr als Realistisch, Realistisch mehr als Arcade und hohe Ränge mehr als niedrige). Übernimm die Werte aus dem Event-Artikel: Gaijin ändert sie bei jedem Event.",
         "Os valores padrão são só um exemplo (simulador rende mais que realista, realista mais que arcade e ranks altos mais que baixos). Copie os do artigo do evento: a Gaijin muda em cada um."),
+    "Hidden changes": ("Changements cachés", "Versteckte Änderungen", "Mudanças ocultas"), "Not in the notes": ("Absent des notes", "Nicht in den Notizen", "Fora das notas"),
+    "In the notes": ("Dans les notes", "In den Notizen", "Nas notas"), "No notes": ("Sans notes", "Keine Notizen", "Sem notas"), "Armour": ("Blindage", "Panzerung", "Blindagem"),
+    "Engine power": ("Puissance moteur", "Motorleistung", "Potência do motor"), "Durability": ("Résistance", "Widerstand", "Resistência"), "Guns": ("Canons", "Kanonen", "Canhões"),
+    "Price history": ("Historique des prix", "Preisverlauf", "Histórico de preços"), "Everything": ("Tout", "Alles", "Tudo"), "Penetration": ("Pénétration", "Durchschlag", "Penetração"),
+    "shell {n}": ("obus {n}", "Granate {n}", "projétil {n}"), "Reload multiplier": ("Multiplicateur de rechargement", "Nachlade-Multiplikator", "Multiplicador de recarga"),
     "Cambiar a español": ("Passer en espagnol", "Auf Spanisch wechseln", "Mudar para espanhol"), "Read the article": ("Lire l'article", "Artikel lesen", "Ler o artigo"),
     "Read the dev blog": ("Lire le dev blog", "Devblog lesen", "Ler o dev blog"), "Open planner ": ("Ouvrir le planificateur", "Planer öffnen", "Abrir planejador"),
 })
@@ -231,6 +236,7 @@ def preparar(texto):
 
 
 def limpiar(texto, tl, origen):
+    texto = texto.replace("​", "").replace("﻿", "")
     texto = re.sub(r'<span translate="no">(.*?)</span>', r"\1", texto)
     partes = re.split(r"(<[^>]+>)", texto)
     for i in range(0, len(partes), 2):
@@ -287,7 +293,7 @@ def traducir(textos, tl, cache):
     enviar()
     def glosar(r):
         # El glosario también se aplica a lo que ya estaba en la caché (así un arreglo nuevo vale para todo)
-        r = re.sub(r"\s+…", "…", r)
+        r = re.sub(r"\s+…", "…", r.replace("​", "").replace("﻿", ""))
         for pat, sus in GLOSARIO.get(tl, []):
             r = re.sub(pat, sus, r)
         return r
