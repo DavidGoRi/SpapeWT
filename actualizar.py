@@ -865,6 +865,11 @@ def actualizar_vehiculos(forzar=False):
         extras.generar(wpcost, [v["id"] for v in lista])
     except Exception as e:  # noqa: BLE001
         log(f"  ERROR extras: {e}")
+    try:  # rendimiento de los aviones (modelos de vuelo)
+        import aviones
+        aviones.generar([v["id"] for v in lista if v["c"] == "aviacion"])
+    except Exception as e:  # noqa: BLE001
+        log(f"  ERROR aviones: {e}")
     try:
         import mapas
         mapas.generar()
