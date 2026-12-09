@@ -2344,3 +2344,7 @@ button.oc-vcab { cursor: pointer; }
 .bal-mapa-ley i.redondo { border-radius: 50%; }
 .bal-leyenda .bal-p.fuera { opacity: 1; background: var(--superficie); border-color: var(--borde-2); } .bal-leyenda .bal-p.fuera small { color: var(--texto-2); } .bal-leyenda .bal-p:not(.fuera) { box-shadow: 0 0 0 1px var(--c) inset; }
 .bal-golpes b { animation: none; color: color-mix(in srgb, var(--peligro) 60%, var(--texto)); } .bal-mini { color: color-mix(in srgb, var(--c) 60%, var(--texto)); }
+
+/* Categorías del simulador de disparos */
+.bal-cats { margin: 0.1rem 0 0.9rem; }
+.bal-cats .chip { font-weight: 700; }
