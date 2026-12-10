@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Wed, 09 Dec 2026 15:02:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 09:14:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>¡El Hudson Mk.V está disponible con descuento para conmemorar el aniversario de su primer vuelo!</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10376.html</link>
+    <guid isPermaLink="false">spapewt-10376</guid>
+    <pubDate>Thu, 10 Dec 2026 09:14:00 +0000</pubDate>
+    <category>Shop</category>
+    <description>El Lockheed Hudson estadounidense realizó su vuelo inaugural el 10 de diciembre de 1938 y las entregas de aviones de producción a Gran Bretaña comenzaron el 15 de febrero de 1939. Varias docenas de Hudson entraron en servicio en la Royal Air Force incluso antes del inicio de la Segunda Guerra Mundial. A principios de octubre, un Hudson se convirtió en el primer avión que operaba desde bases en el Reino Unido en conseguir una victoria aérea durante la guerra, derribando un avión alemán sobre la península de Jutlandia. Los Hudson proporcionaron cobertura a los aliados en Dunkerque y también fueron utilizados ampliamente por la Real Fuerza Aérea Australiana en el teatro del Pacífico.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/Hudson_4_Anons_a1453f7d63b9675b03926e61f05dfa7c_519x293_255c196b02d3bdc921b29954c1325bbe.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10376-shop-the-hudson-mkv-is-available-at-a-discount-to-mark-the-anniversary-of-its-first-flight-en">War Thunder</source>
+  </item>
   <item>
     <title>¡Submarinos en War Thunder!</title>
     <link>https://davidgori.github.io/SpapeWT/n/10375.html</link>
@@ -397,16 +407,6 @@
     <description>El 11 de noviembre de 1918 finalizó la Primera Guerra Mundial y las fuerzas alemanas se retiraron del territorio polaco. Por primera vez desde la partición de Polonia en 1795, el país proclamó su independencia. Esta fecha se celebra ampliamente como el principal día festivo del país.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_polish_armed_forces_day_8320e73f05e6b44ac0428fbc69b2f869_519x293_239a49de928b6169a08feafd7e086f70.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10325-special-a-decal-trophy-and-lanovskis-p-47m-1-re-thunderbolt-for-polands-national-independence-day-en">War Thunder</source>
-  </item>
-  <item>
-    <title>¡Conozca la actualización principal “ Eagle 's Shadow”!</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10323.html</link>
-    <guid isPermaLink="false">spapewt-10323</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Development</category>
-    <description>Eagle 's Shadow presenta una amplia selección de vehículos. El homónimo de la actualización está inspirado en el nuevo F-15EX, que presenta excelentes opciones de armamento y potentes motores. También está el moderno Leopard 2A8 equipado con Trophy APS y el Fulmar Mk.II de la Segunda Guerra Mundial con 8.000 cartuchos de munición, junto con el Su-15TM equipado con los misiles R-98 recién añadidos.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_eagles_shadow_logo_eng_8d72f6d58d32a5fd0451de98bd541fc0_519x293_cfa676c20a4af2261b12c89e16e65f9a.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en">War Thunder</source>
   </item>
 </channel>
 </rss>

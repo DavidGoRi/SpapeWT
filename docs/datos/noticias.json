@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-10T03:21:20Z",
+ "actualizado": "2026-12-10T09:14:04Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10376,
+   "titulo": "The Hudson Mk.V is Available at a Discount to Mark the Anniversary of its First Flight!",
+   "resumen": "The American Lockheed Hudson made its maiden flight on December 10th 1938, and deliveries of production aircraft to Great Britain began as early as February 15th 1939. Several dozen Hudsons entered service with the Royal Air Force even before the start of the Second World War. In early October, a Hudson became the first aircraft operating from bases in the UK to score an aerial victory during the war, shooting down a German plane over the Jutland Peninsula. Hudsons provided cover for the Allies at Dunkirk and were also used extensively by the Royal Australian Air Force in the Pacific theater.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/Hudson_4_Anons_a1453f7d63b9675b03926e61f05dfa7c_519x293_255c196b02d3bdc921b29954c1325bbe.jpg",
+   "fecha": "2026-12-10",
+   "fecha_texto": "10 December 2026",
+   "url": "https://warthunder.com/en/news/10376-shop-the-hudson-mkv-is-available-at-a-discount-to-mark-the-anniversary-of-its-first-flight-en",
+   "etiqueta": "Shop",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-10T09:14Z",
+   "titulo_es": "¡El Hudson Mk.V está disponible con descuento para conmemorar el aniversario de su primer vuelo!",
+   "resumen_es": "El Lockheed Hudson estadounidense realizó su vuelo inaugural el 10 de diciembre de 1938 y las entregas de aviones de producción a Gran Bretaña comenzaron el 15 de febrero de 1939. Varias docenas de Hudson entraron en servicio en la Royal Air Force incluso antes del inicio de la Segunda Guerra Mundial. A principios de octubre, un Hudson se convirtió en el primer avión que operaba desde bases en el Reino Unido en conseguir una victoria aérea durante la guerra, derribando un avión alemán sobre la península de Jutlandia. Los Hudson proporcionaron cobertura a los aliados en Dunkerque y también fueron utilizados ampliamente por la Real Fuerza Aérea Australiana en el teatro del Pacífico."
+  },
   {
    "id": 10375,
    "titulo": "Submarines in War Thunder!",
@@ -12,7 +27,7 @@
    "url": "https://warthunder.com/en/news/10375-development-submarines-in-war-thunder-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 11,
+   "comentarios": 15,
    "primera_vez": "2026-12-09T15:02Z",
    "titulo_es": "¡Submarinos en War Thunder!",
    "resumen_es": "En la actualización Spectre 35, llega al juego un nuevo tipo de vehículo: ¡submarinos!"
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "Los sueños se hacen realidad: Mistel 2",
    "resumen_es": "A veces suceden cosas que ni siquiera te atreverías a soñar. Conozca el Mistel 2, un avión muy peculiar, con un Fw 190 que literalmente lleva una bomba Ju 88. Debido a esta inusual configuración, se ganó el sobrenombre de “Padre e Hijo”. Al participar en batallas aéreas, también puedes ganar una calcomanía del mismo nombre, una calcomanía de “Niño con una bomba” y un marco de perfil de “Muérdago” (la traducción literal de “ Mistel ”)."
-  },
-  {
-   "id": 10281,
-   "titulo": "The British A-20 is Available with a Discount To celebrate the A-20’s First Flight!",
-   "resumen": "The Douglas A-20 prototype first took to the skies on October 26th 1938. It served as the basis for a wide range of aircraft designed for various roles, including light bombers, attack aircraft, reconnaissance planes, and night fighters. Known by the nickname “Havoc”, the A-20 saw service with the air forces of France, Great Britain, the United States, and the USSR. The USSR received large numbers of the aircraft via the Lend-Lease program.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/A20_2_Anons_40b3c4300b133f073d609c1df065cd90_519x293_bed75249d76fbebf3b5dbab7bf8eb2ff.jpg",
-   "fecha": "2026-10-26",
-   "fecha_texto": "26 October 2026",
-   "url": "https://warthunder.com/en/news/10281-shop-the-british-a-20-is-available-with-a-discount-to-celebrate-the-a-20s-first-flight-en",
-   "etiqueta": "Shop",
-   "fijada": false,
-   "comentarios": 6,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡El A-20 británico está disponible con descuento para celebrar el primer vuelo del A-20!",
-   "resumen_es": "El prototipo Douglas A-20 despegó por primera vez el 26 de octubre de 1938. Sirvió de base para una amplia gama de aviones diseñados para diversas funciones, incluidos bombarderos ligeros, aviones de ataque, aviones de reconocimiento y cazas nocturnos. Conocido con el sobrenombre de “ Havoc ”, el A-20 entró en servicio en las fuerzas aéreas de Francia, Gran Bretaña, Estados Unidos y la URSS. La URSS recibió una gran cantidad de aviones a través del programa Préstamo y Arrendamiento."
   }
  ]
 }
