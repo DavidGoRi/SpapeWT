@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Thu, 10 Dec 2026 09:14:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 11:06:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>¡El AH-64DJP (AT) regresa para el aniversario de la victoria en la competencia del YAH-64!</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10374.html</link>
+    <guid isPermaLink="false">spapewt-10374</guid>
+    <pubDate>Thu, 10 Dec 2026 11:06:00 +0000</pubDate>
+    <category>Shop</category>
+    <description>Tras la cancelación del proyecto Cheyenne, el ejército estadounidense anunció un concurso para desarrollar un helicóptero de ataque avanzado. Dos diseños llegaron a la fase final: el YAH-63 de Bell y el YAH-64 de Hughes. El 10 de diciembre de 1976, el diseño de Hughes fue declarado ganador, siendo un factor clave su superior capacidad de supervivencia en comparación con su competidor. En total se han producido más de 2.700 unidades AH-64, lo que lo convierte en uno de los helicópteros de ataque más utilizados del mundo; Actualmente sirve en los ejércitos de numerosas naciones, incluido Japón.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Helicopter/_thumbs/519x293/ah_64d_lightweight_japan_anons_f705de51d0ff4a607b1e44ea8d8c1e41_519x293_7a4d12aad62050efe66b87fbbc892215.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10374-shop-the-ah-64djp-at-returns-for-the-anniversary-of-the-yah-64s-competition-win-en">War Thunder</source>
+  </item>
   <item>
     <title>¡El Hudson Mk.V está disponible con descuento para conmemorar el aniversario de su primer vuelo!</title>
     <link>https://davidgori.github.io/SpapeWT/n/10376.html</link>
@@ -397,16 +407,6 @@
     <description>Hoy vamos a echar un vistazo más profundo al nuevo renderizador de War Thunder, que cubre luces, sombras y reflejos metálicos.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Infantry/_thumbs/519x293/anons_378_cfc83977765c73e77ee6f01eb1eb6afd_519x293_f005caaa720f8d54ce05f73bdbbbf30f.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10327-development-eagles-shadow-new-rendering-part-2-en">War Thunder</source>
-  </item>
-  <item>
-    <title>¡Un Trophy de calcomanías y el P-47M-1-RE Thunderbolt de Lanovski para el Día de la Independencia Nacional de Polonia!</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10325.html</link>
-    <guid isPermaLink="false">spapewt-10325</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Special</category>
-    <description>El 11 de noviembre de 1918 finalizó la Primera Guerra Mundial y las fuerzas alemanas se retiraron del territorio polaco. Por primera vez desde la partición de Polonia en 1795, el país proclamó su independencia. Esta fecha se celebra ampliamente como el principal día festivo del país.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_polish_armed_forces_day_8320e73f05e6b44ac0428fbc69b2f869_519x293_239a49de928b6169a08feafd7e086f70.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10325-special-a-decal-trophy-and-lanovskis-p-47m-1-re-thunderbolt-for-polands-national-independence-day-en">War Thunder</source>
   </item>
 </channel>
 </rss>

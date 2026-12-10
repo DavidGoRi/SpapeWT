@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-10T09:14:04Z",
+ "actualizado": "2026-12-10T11:06:44Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
   {
@@ -12,10 +12,25 @@
    "url": "https://warthunder.com/en/news/10376-shop-the-hudson-mkv-is-available-at-a-discount-to-mark-the-anniversary-of-its-first-flight-en",
    "etiqueta": "Shop",
    "fijada": false,
-   "comentarios": 0,
+   "comentarios": 3,
    "primera_vez": "2026-12-10T09:14Z",
    "titulo_es": "¡El Hudson Mk.V está disponible con descuento para conmemorar el aniversario de su primer vuelo!",
    "resumen_es": "El Lockheed Hudson estadounidense realizó su vuelo inaugural el 10 de diciembre de 1938 y las entregas de aviones de producción a Gran Bretaña comenzaron el 15 de febrero de 1939. Varias docenas de Hudson entraron en servicio en la Royal Air Force incluso antes del inicio de la Segunda Guerra Mundial. A principios de octubre, un Hudson se convirtió en el primer avión que operaba desde bases en el Reino Unido en conseguir una victoria aérea durante la guerra, derribando un avión alemán sobre la península de Jutlandia. Los Hudson proporcionaron cobertura a los aliados en Dunkerque y también fueron utilizados ampliamente por la Real Fuerza Aérea Australiana en el teatro del Pacífico."
+  },
+  {
+   "id": 10374,
+   "titulo": "The AH-64DJP (AT) Returns for the Anniversary of the YAH-64’s Competition Win!",
+   "resumen": "Following the cancellation of the Cheyenne project, the U.S. Army announced a competition to develop an Advanced Attack Helicopter. Two designs reached the final stage: the YAH-63 from Bell and the YAH-64 from Hughes. On December 10th 1976, the Hughes design was declared the winner, with a key factor being its superior survivability compared to its competitor. In total, more than 2,700 AH-64 units have been produced, making it one of the most widely used attack helicopters in the world; it currently serves in the militaries of numerous nations, including Japan.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Helicopter/_thumbs/519x293/ah_64d_lightweight_japan_anons_f705de51d0ff4a607b1e44ea8d8c1e41_519x293_7a4d12aad62050efe66b87fbbc892215.jpg",
+   "fecha": "2026-12-10",
+   "fecha_texto": "10 December 2026",
+   "url": "https://warthunder.com/en/news/10374-shop-the-ah-64djp-at-returns-for-the-anniversary-of-the-yah-64s-competition-win-en",
+   "etiqueta": "Shop",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-10T11:06Z",
+   "titulo_es": "¡El AH-64DJP (AT) regresa para el aniversario de la victoria en la competencia del YAH-64!",
+   "resumen_es": "Tras la cancelación del proyecto Cheyenne, el ejército estadounidense anunció un concurso para desarrollar un helicóptero de ataque avanzado. Dos diseños llegaron a la fase final: el YAH-63 de Bell y el YAH-64 de Hughes. El 10 de diciembre de 1976, el diseño de Hughes fue declarado ganador, siendo un factor clave su superior capacidad de supervivencia en comparación con su competidor. En total se han producido más de 2.700 unidades AH-64, lo que lo convierte en uno de los helicópteros de ataque más utilizados del mundo; Actualmente sirve en los ejércitos de numerosas naciones, incluido Japón."
   },
   {
    "id": 10375,
@@ -27,7 +42,7 @@
    "url": "https://warthunder.com/en/news/10375-development-submarines-in-war-thunder-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 15,
+   "comentarios": 48,
    "primera_vez": "2026-12-09T15:02Z",
    "titulo_es": "¡Submarinos en War Thunder!",
    "resumen_es": "En la actualización Spectre 35, llega al juego un nuevo tipo de vehículo: ¡submarinos!"
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "Trabajo en progreso: congelar rachas de inicios de sesión diarios",
    "resumen_es": "¿Se perdió uno o dos días durante una larga racha de inicios de sesión? ¡Eso ya no es un problema!"
-  },
-  {
-   "id": 10282,
-   "titulo": "Dreams Come True: Mistel 2",
-   "resumen": "Sometimes, things happen that you wouldn’t even dare to dream of. Meet the Mistel 2, a very peculiar aircraft(s!), featuring a Fw 190 literally carrying a Ju 88 bomb. Due to this unusual configuration, it earned the nickname “Father and Son”. By taking part in Air Battles, you can also earn a decal of the same name, a “Child with a Bomb” decal and a “Mistletoe” (the literal translation of “Mistel”) profile frame!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_fw_190a_8_mistel_637cbd4ae7aa2c3c268e64d1ab4b86f3_519x293_dd5aced44241354a88129ee94e6db85a.jpg",
-   "fecha": "2026-10-26",
-   "fecha_texto": "26 October 2026",
-   "url": "https://warthunder.com/en/news/10282-event-dreams-come-true-mistel-2-en",
-   "etiqueta": "Event",
-   "fijada": false,
-   "comentarios": 48,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Los sueños se hacen realidad: Mistel 2",
-   "resumen_es": "A veces suceden cosas que ni siquiera te atreverías a soñar. Conozca el Mistel 2, un avión muy peculiar, con un Fw 190 que literalmente lleva una bomba Ju 88. Debido a esta inusual configuración, se ganó el sobrenombre de “Padre e Hijo”. Al participar en batallas aéreas, también puedes ganar una calcomanía del mismo nombre, una calcomanía de “Niño con una bomba” y un marco de perfil de “Muérdago” (la traducción literal de “ Mistel ”)."
   }
  ]
 }
