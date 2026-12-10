@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-10T12:05:22Z",
+ "actualizado": "2026-12-10T15:00:46Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10379,
+   "titulo": "New Locations and the Exhibition Center in the Spectre 35 Update!",
+   "resumen": "Today we’re taking a look at Christmas Cologne for Ground Battles, an Exhibition Center, a winter-themed test drive, and Northern Islands for Nuclear Escalation!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Locations/_thumbs/519x293/anonce_christmas_cologne_87ee17ab6d7978bed479c10ed6adbf0e_519x293_4cd9d329183ea006a197d1475829ddad.jpg",
+   "fecha": "2026-12-10",
+   "fecha_texto": "10 December 2026",
+   "url": "https://warthunder.com/en/news/10379-development-new-locations-and-the-exhibition-center-in-the-spectre-35-update-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-10T15:00Z",
+   "titulo_es": "¡Nuevas ubicaciones y el centro de exposiciones en la actualización Spectre 35!",
+   "resumen_es": "¡Hoy vamos a echar un vistazo a la Colonia navideña para batallas terrestres, un centro de exposiciones, una prueba de manejo con temática invernal y las Islas del Norte para la escalada nuclear!"
+  },
   {
    "id": 10377,
    "titulo": "Pre-order: VBCI/T40",
@@ -12,7 +27,7 @@
    "url": "https://warthunder.com/en/news/10377-development-pre-order-vbcit40-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 0,
+   "comentarios": 10,
    "primera_vez": "2026-12-10T12:05Z",
    "titulo_es": "Reserva: VBCI/T40",
    "resumen_es": "Hoy han comenzado los pedidos anticipados de un prototipo del VBCI Mark II IFV, equipado con un cañón de 40 mm y misiles ¡dispara y olvídate!"
@@ -42,7 +57,7 @@
    "url": "https://warthunder.com/en/news/10374-shop-the-ah-64djp-at-returns-for-the-anniversary-of-the-yah-64s-competition-win-en",
    "etiqueta": "Shop",
    "fijada": false,
-   "comentarios": 0,
+   "comentarios": 1,
    "primera_vez": "2026-12-10T11:06Z",
    "titulo_es": "¡El AH-64DJP (AT) regresa para el aniversario de la victoria en la competencia del YAH-64!",
    "resumen_es": "Tras la cancelación del proyecto Cheyenne, el ejército estadounidense anunció un concurso para desarrollar un helicóptero de ataque avanzado. Dos diseños llegaron a la fase final: el YAH-63 de Bell y el YAH-64 de Hughes. El 10 de diciembre de 1976, el diseño de Hughes fue declarado ganador, siendo un factor clave su superior capacidad de supervivencia en comparación con su competidor. En total se han producido más de 2.700 unidades AH-64, lo que lo convierte en uno de los helicópteros de ataque más utilizados del mundo; Actualmente sirve en los ejércitos de numerosas naciones, incluido Japón."
@@ -1051,21 +1066,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "IJN Takao: El arte del crucero pesado",
    "resumen_es": "Los cruceros japoneses de clase Takao a menudo se describen como los barcos mejor equilibrados de este tipo al servicio de la IJN."
-  },
-  {
-   "id": 10286,
-   "titulo": "Spooky Races Return for Halloween!",
-   "resumen": "Autumn is in full swing, and the forces of darkness are holding their contests once again! Go for a wild, wind-swept ride through gloomy locales, soar like a witch through a treacherous, danger-filled gorge, defeat your rivals and don’t forget to let out an eerie laugh!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x291/halloween_378_d96253e95327a19a1dde221f847c3dba_519x291_5399f60970d5c3a84a76ff43ab008952.jpg",
-   "fecha": "2026-10-27",
-   "fecha_texto": "27 October 2026",
-   "url": "https://warthunder.com/en/news/10286-event-spooky-races-return-for-halloween-en",
-   "etiqueta": "Event",
-   "fijada": false,
-   "comentarios": 28,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡Las carreras espeluznantes regresan para Halloween!",
-   "resumen_es": "¡El otoño está en pleno apogeo y las fuerzas de la oscuridad celebran sus competiciones una vez más! ¡Da un paseo salvaje y azotado por el viento a través de lugares sombríos, vuela como una bruja a través de un desfiladero traicionero y lleno de peligros, derrota a tus rivales y no olvides soltar una risa espeluznante!"
   },
   {
    "id": 10283,

@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Thu, 10 Dec 2026 12:05:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 15:00:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>New Locations and the Exhibition Center in the Spectre 35 Update!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10379</link>
+    <guid isPermaLink="false">spapewt-10379</guid>
+    <pubDate>Thu, 10 Dec 2026 15:00:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Today we’re taking a look at Christmas Cologne for Ground Battles, an Exhibition Center, a winter-themed test drive, and Northern Islands for Nuclear Escalation!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Locations/_thumbs/519x293/anonce_christmas_cologne_87ee17ab6d7978bed479c10ed6adbf0e_519x293_4cd9d329183ea006a197d1475829ddad.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10379-development-new-locations-and-the-exhibition-center-in-the-spectre-35-update-en">War Thunder</source>
+  </item>
   <item>
     <title>Pre-order: VBCI/T40</title>
     <link>https://davidgori.github.io/SpapeWT/#noticia/10377</link>
@@ -397,16 +407,6 @@
     <description>In 1945, the Wehrmacht was disbanded, and the Ministry of Defence of the Federal Republic of Germany was established only ten years later, in mid-1955. On November 12th the first recruits took their oath to the new armed forces, which were designated the “Bundeswehr” on January 2nd 1956. Conscription was instituted in 1957, and a year later, the Bundeswehr had 200,000 personnel in its ranks. The first combat vehicles to enter service with the Bundeswehr were the American-made M47 Patton II and M41 Walker Bulldog tanks.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_bundeswehr_day_22_1f178f576c552adcc6334cba6e785c71_519x293_cce34a424dbf680cdef9e8742d1018fe.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10329-shop-special-a-decal-trophy-and-discounts-for-bundeswehr-foundation-day-en">War Thunder</source>
-  </item>
-  <item>
-    <title>A Decal Trophy for Chinese Air Force Day!</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10328</link>
-    <guid isPermaLink="false">spapewt-10328</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Special</category>
-    <description>The People’s Liberation Army Air Force of China celebrates its anniversary on November 11th, the date on which it was officially established in 1949. Today, the Chinese Air Force has a personnel strength of approximately 400,000, with over 2,500 combat-ready aircraft and more than 860 surface-to-air missile launchers.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/dance_of_dragons_anons_4915b88585243650a51a1dea9892f51f_519x293_f32d10967d02e4d1a3dbae2b79e3714b.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10328-special-a-decal-trophy-for-chinese-air-force-day-en">War Thunder</source>
   </item>
 </channel>
 </rss>
