@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-10T11:06:44Z",
+ "actualizado": "2026-12-10T12:05:22Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10377,
+   "titulo": "Pre-order: VBCI/T40",
+   "resumen": "Today, pre-orders for a prototype of the VBCI Mark II IFV have started, equipped with a 40 mm cannon and fire and forget missiles!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_fr_vbci_philoctetes_0936abbc6dd97c72a4ca640e9ab4a5f2_519x293_f49af5607537a5fb5351ab6737e21a59.jpg",
+   "fecha": "2026-12-10",
+   "fecha_texto": "10 December 2026",
+   "url": "https://warthunder.com/en/news/10377-development-pre-order-vbcit40-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-10T12:05Z",
+   "titulo_es": "Reserva: VBCI/T40",
+   "resumen_es": "Hoy han comenzado los pedidos anticipados de un prototipo del VBCI Mark II IFV, equipado con un cañón de 40 mm y misiles ¡dispara y olvídate!"
+  },
   {
    "id": 10376,
    "titulo": "The Hudson Mk.V is Available at a Discount to Mark the Anniversary of its First Flight!",
@@ -42,7 +57,7 @@
    "url": "https://warthunder.com/en/news/10375-development-submarines-in-war-thunder-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 48,
+   "comentarios": 52,
    "primera_vez": "2026-12-09T15:02Z",
    "titulo_es": "¡Submarinos en War Thunder!",
    "resumen_es": "En la actualización Spectre 35, llega al juego un nuevo tipo de vehículo: ¡submarinos!"
@@ -57,7 +72,7 @@
    "url": "https://warthunder.com/en/news/10373-development-nuclear-escalation-coastal-missile-systems-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 14,
+   "comentarios": 19,
    "primera_vez": "2026-12-08T15:06Z",
    "titulo_es": "Escalada nuclear: sistemas de misiles costeros",
    "resumen_es": "Hoy damos la bienvenida a un nuevo participante en las batallas de la Escalada Nuclear: ¡sistemas de misiles antibuque costeros, apoyados por sistemas de misiles tierra-aire!"
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Probando la escalada nuclear en batallas de simuladores!",
    "resumen_es": "¡Llamando a todos los pilotos! Hoy te invitamos a participar en las pruebas del modo Escalada nuclear a gran escala en batallas simuladas."
-  },
-  {
-   "id": 10285,
-   "titulo": "Work-In-Progress: Freezing Daily Login Streaks",
-   "resumen": "Missed a day or two during a long login streak? That’s no longer a problem!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/news_answers_dev_Anons_f14f2f2fd56f93ad1b0c2d9c77d755a2_519x293_fe80feb059fcced39dbd0d929ceaced3.jpg",
-   "fecha": "2026-10-26",
-   "fecha_texto": "26 October 2026",
-   "url": "https://warthunder.com/en/news/10285-development-work-in-progress-freezing-daily-login-streaks-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 11,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Trabajo en progreso: congelar rachas de inicios de sesión diarios",
-   "resumen_es": "¿Se perdió uno o dos días durante una larga racha de inicios de sesión? ¡Eso ya no es un problema!"
   }
  ]
 }

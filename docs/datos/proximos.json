@@ -1,7 +1,31 @@
 {
- "actualizado": "2026-12-09T08:36:01Z",
+ "actualizado": "2026-12-10T12:05:23Z",
  "ultima_actualizacion_mayor": "2026-11-11",
  "vehiculos": [
+  {
+   "clave": "vbcit40",
+   "nombre": "VBCI/T40",
+   "tipo": "Premium (Pre-order) IFV",
+   "nacion": "france",
+   "naciones": null,
+   "rango": 7,
+   "fecha": "2026-12-10",
+   "noticia": 10377,
+   "url": "https://warthunder.com/en/news/10377-development-pre-order-vbcit40-en",
+   "titulo": "Pre-order: VBCI/T40",
+   "resumen": "The VBCI/T40 is a prototype variant of the upgraded VBCI Mk.II wheeled infantry fighting vehicle. This variant is equipped with a T40 remotely operated turret featuring a 40 mm CTA (cased telescoped ammunition) automatic cannon, two Akeron MP anti-tank guided missile launchers, and an advanced fire-control system.",
+   "vistazo": [],
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2026/12_December/VBCI/940x530_fr_vbci_philoctetes_01_e3e7ef121aa886957dc8c5252b049c63.jpg",
+   "miniatura": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_fr_vbci_philoctetes_0936abbc6dd97c72a4ca640e9ab4a5f2_519x293_f49af5607537a5fb5351ab6737e21a59.jpg",
+   "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/fr_vbci_philoctetes_logo_94e28c9f30c48dc180c9f54fa0d734c6.mp4",
+   "en_juego": "fr_vbci_philoctetes",
+   "estado": "en_juego",
+   "titulo_es": "Reserva: VBCI/T40",
+   "resumen_es": "El VBCI/T40 es una variante prototipo del vehículo de combate de infantería con ruedas mejorado VBCI Mk.II. Esta variante está equipada con una torreta T40 operada de forma remota con un cañón automático CTA (munición telescópica con carcasa) de 40 mm, dos lanzadores de misiles guiados antitanque Akeron MP y un avanzado sistema de control de fuego.",
+   "vistazo_es": [],
+   "evento": true,
+   "tipo_es": "IFV Premium (reserva)"
+  },
   {
    "clave": "mig29m2",
    "nombre": "MiG-29M2",

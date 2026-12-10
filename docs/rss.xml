@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Thu, 10 Dec 2026 11:06:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 12:05:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>Reserva: VBCI/T40</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10377.html</link>
+    <guid isPermaLink="false">spapewt-10377</guid>
+    <pubDate>Thu, 10 Dec 2026 12:05:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Hoy han comenzado los pedidos anticipados de un prototipo del VBCI Mark II IFV, equipado con un cañón de 40 mm y misiles ¡dispara y olvídate!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_fr_vbci_philoctetes_0936abbc6dd97c72a4ca640e9ab4a5f2_519x293_f49af5607537a5fb5351ab6737e21a59.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10377-development-pre-order-vbcit40-en">War Thunder</source>
+  </item>
   <item>
     <title>¡El AH-64DJP (AT) regresa para el aniversario de la victoria en la competencia del YAH-64!</title>
     <link>https://davidgori.github.io/SpapeWT/n/10374.html</link>
@@ -397,16 +407,6 @@
     <description>La Fuerza Aérea del Ejército Popular de Liberación de China celebra su aniversario el 11 de noviembre, fecha en la que se estableció oficialmente en 1949. Hoy en día, la Fuerza Aérea China tiene una plantilla de aproximadamente 400.000 personas, con más de 2.500 aviones listos para el combate y más de 860 lanzadores de misiles tierra-aire.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/dance_of_dragons_anons_4915b88585243650a51a1dea9892f51f_519x293_f32d10967d02e4d1a3dbae2b79e3714b.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10328-special-a-decal-trophy-for-chinese-air-force-day-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Sombra del Eagle: ¡Nueva renderizacion! parte 2</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10327.html</link>
-    <guid isPermaLink="false">spapewt-10327</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Development</category>
-    <description>Hoy vamos a echar un vistazo más profundo al nuevo renderizador de War Thunder, que cubre luces, sombras y reflejos metálicos.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Infantry/_thumbs/519x293/anons_378_cfc83977765c73e77ee6f01eb1eb6afd_519x293_f005caaa720f8d54ce05f73bdbbbf30f.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10327-development-eagles-shadow-new-rendering-part-2-en">War Thunder</source>
   </item>
 </channel>
 </rss>
