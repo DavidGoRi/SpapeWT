@@ -2425,8 +2425,11 @@ button.rep-ev:hover { border-color: var(--borde-2); background: var(--superficie
 .simt-otras { margin-bottom: 0; }
 
 /* Selector lista / árbol debajo de las categorías */
-.veh-como { margin: -4px 0 16px; }
-.veh-como button svg { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; }
+.veh-como { display: flex; width: fit-content; margin: -8px 0 20px; }
+.veh-como button svg { width: 17px; height: 17px; }
+/* En el árbol no se aplican el orden ni el número de resultados */
+.vehiculos-layout:has(#veh-lista.en-arbol) .resultados-barra { display: none; }
+@media (max-width: 640px) { .veh-como { width: auto; margin: -8px -14px 16px; border-radius: 0; border-left: 0; border-right: 0; padding-inline: 10px; } .veh-como button { flex: 1; justify-content: center; padding: 8px 12px; font-size: 13px; } }
 /* Árbol como en el juego */
 .ar { --ar-ancho: 152px; --ar-alto: 60px; --ar-hueco: 26px; --ar-tile: #22303c; --ar-tile-2: #2b3c4b; --ar-prem: #3e3520; --ar-prem-2: #4d4126; --ar-esc: #1f3a2c; --ar-evt: #33284a; --ar-linea: #5b7184;
   display: grid; column-gap: 12px; row-gap: var(--ar-hueco); min-width: max-content; padding: 4px 6px 12px; }
