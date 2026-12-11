@@ -138,6 +138,65 @@ def revisar_accesibilidad(pw):
     return problemas
 
 
+# Pulsa los botones de cada apartado (como haría alguien probando) y avisa de errores de JavaScript y de
+# recuadros que se quedan invisibles (la animación de entrada sin activar, como pasó en Simulador)
+VISTAS_CLICS = ["noticias", "proximos", "proximos/previstos", "proximos/tendencias", "vehiculos", "armamento", "lineups", "simulador",
+                "mapas", "guia"] + PESTANAS
+EVITAR_CLICS = ("a[href^=http], a[download], input[type=file], [id*=borrar], [id*=importar], [id*=exportar], [data-accion*=borrar], "
+                "[id*=descargar], [id*=ics], [id*=notif], [id*=avisar], [id*=compartir], [id*=copiar]")
+MARCAR_CLICS = r"""([evitar, max]) => {
+  const vis = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
+  const els = [...document.querySelectorAll('main button, main [role=button], main [data-id], main summary, main .chip')]
+    .filter(el => vis(el) && !el.matches(evitar) && !el.closest(evitar)).slice(0, max);
+  els.forEach((el, i) => el.dataset.prueba = i);
+  return els.length;
+}"""
+INVISIBLES = r"""() => [...document.querySelectorAll('main .revela:not(.visto)')].filter(el => {
+  const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+  return r.width > 0 && r.height > 0 && cs.display !== 'none' && r.top < innerHeight - 80 && r.bottom > 80 && el.closest('section:not([hidden])');
+}).length"""
+
+
+def revisar_clics(pw, max_por_vista=25):
+    problemas = []
+    nav = pw.chromium.launch()
+    pg = nav.new_page(viewport={"width": 1366, "height": 900}, locale="es-ES")
+    pg.add_init_script("localStorage.setItem('wtr-idioma', '\"es\"')")
+    errores = []
+    pg.on("dialog", lambda d: d.dismiss())
+    pg.on("pageerror", lambda e: errores.append(str(e)[:200]))
+    pg.on("console", lambda m: errores.append(m.text[:200]) if m.type == "error" and not any(x in m.text for x in IGNORAR) else None)
+    base = f"http://127.0.0.1:{PUERTO}/"
+    pg.goto(base + "#noticias")
+    pg.wait_for_timeout(2500)
+    for vista in VISTAS_CLICS:
+        pg.evaluate(f"location.hash = '#{vista}'")
+        pg.wait_for_timeout(2500)
+        n = pg.evaluate(INVISIBLES)
+        if n:
+            problemas.append(f"[clics] {vista}: {n} recuadros se quedan invisibles")
+        total = pg.evaluate(MARCAR_CLICS, [EVITAR_CLICS, max_por_vista])
+        for i in range(total):
+            antes = len(errores)
+            desc = pg.evaluate(f"""(() => {{ const e = document.querySelector('[data-prueba="{i}"]'); if (!e) return null;
+              const d = (e.tagName + ' ' + (e.id || '') + ' ' + (e.innerText || '').trim().slice(0, 30)).replace(/\\s+/g, ' '); e.click(); return d; }})()""")
+            if desc is None:
+                continue
+            pg.wait_for_timeout(300)
+            for e in errores[antes:]:
+                problemas.append(f"[clics] {vista} · al pulsar «{desc.strip()}»: {e}")
+            pg.keyboard.press("Escape")
+            if pg.url.split("#")[0] != base:
+                pg.goto(base + "#" + vista)
+                pg.wait_for_timeout(1500)
+            elif not pg.evaluate("location.hash").startswith("#" + vista.split("/")[0]):
+                pg.evaluate(f"location.hash = '#{vista}'")
+                pg.wait_for_timeout(1200)
+                pg.evaluate(MARCAR_CLICS, [EVITAR_CLICS, max_por_vista])
+    nav.close()
+    return list(dict.fromkeys(problemas))
+
+
 def main():
     with open(os.path.join(RAIZ, "auditoria.js"), encoding="utf-8") as f:
         auditoria = f.read().strip().rstrip(";")
@@ -150,8 +209,10 @@ def main():
             problemas += revisar(pw, nombre, tam, auditoria, partidas)
         print("Revisando la accesibilidad (axe-core)…", flush=True)
         problemas += revisar_accesibilidad(pw)
+        print("Pulsando los botones de cada apartado…", flush=True)
+        problemas += revisar_clics(pw)
     srv.shutdown()
-    resumen = "## Revisión de la web\n\n" + ("Sin problemas en móvil ni en escritorio, ni de accesibilidad. ✅\n" if not problemas else
+    resumen = "## Revisión de la web\n\n" + ("Sin problemas en móvil ni en escritorio, ni de accesibilidad, ni al pulsar los botones. ✅\n" if not problemas else
                                              f"{len(problemas)} problemas:\n\n" + "\n".join(f"- {p}" for p in problemas) + "\n")
     print(resumen)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

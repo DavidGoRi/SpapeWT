@@ -18,7 +18,7 @@ permissions:
 jobs:
   revisar:
     runs-on: ubuntu-24.04  # 26.04 todavía no tiene las fuentes que instala Playwright
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
 

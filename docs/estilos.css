@@ -2363,3 +2363,24 @@ button.rep-ev:hover { border-color: var(--borde-2); background: var(--superficie
 .veh-vacio-otras-t:has(+ #veh-vacio-otras[hidden]) { display: none; }
 #veh-vacio-otras { justify-content: center; margin-bottom: 6px; }
 .rejilla-vehiculos.lista .vehiculo-sinfoto { display: none; }
+
+/* Próxima actualización (Novedades › Próximos) */
+.act { padding: 22px; border-radius: 20px; border: 1px solid var(--borde); background: linear-gradient(135deg, var(--acento-suave), transparent 55%), var(--superficie); margin-bottom: 28px; display: grid; gap: 16px; }
+.act-cab { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+.act-cab small { color: var(--acento); font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.act-cab h3 { margin: 4px 0 6px; font-size: clamp(20px, 3vw, 28px); letter-spacing: -.02em; }
+.act-cab .nov-nota { margin: 0; max-width: 70ch; }
+.act-cuenta { flex: none; min-width: 92px; padding: 12px 14px; border-radius: 16px; background: var(--superficie-2); border: 1px solid var(--borde); text-align: center; display: grid; }
+.act-cuenta b { font-size: 34px; line-height: 1; color: var(--acento); font-variant-numeric: tabular-nums; }
+.act-cuenta small { color: var(--texto-3); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.act-est { margin-bottom: 0; }
+.act-est .estadistica { padding: 12px 16px; }
+.act-est .estadistica b { font-size: 24px; }
+.act-tuyo { padding: 14px 16px; border-radius: 14px; background: var(--superficie-2); border: 1px solid var(--borde); }
+.act-tuyo h4 { margin: 0 0 6px; font-size: 15px; }
+.act-tuyo .nov-nota { margin: 0; }
+.act-sub { margin: 10px 0 4px; font-size: 13px; font-weight: 600; color: var(--texto-2); }
+.act .parche-bloque { margin: 0; }
+.act .chips.compactos { margin: 8px 0 4px; }
+@media (max-width: 640px) { .act { padding: 16px; } .act-cuenta { min-width: 70px; } .act-cuenta b { font-size: 26px; } }
+.act .parche-lista { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
