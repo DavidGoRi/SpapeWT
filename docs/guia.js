@@ -12,6 +12,7 @@ export const GUIA = {
     ] },
     { id: "cambios", icono: "i-chispa", titulo: "Novedades de la web", intro: "Lo último que ha cambiado en SpapeWT, de lo más nuevo a lo más antiguo.", items: [
       ["11 dic 2026 · Próxima actualización", "En Novedades › Próximos vehículos, un resumen de la próxima actualización: la cuenta atrás, sus vehículos nuevos por tipo y nación, los BR anunciados que faltan por aplicar y lo que te toca a ti según tu garaje y tus favoritos."],
+      ["11 dic 2026 · Lineup para hoy, estrategia por mapa y precio justo", "En Simulador, la lineup que te conviene hoy con tu garaje y lo que te falta; en cada mapa, tu estrategia según tus repeticiones (por qué lado te va mejor, a qué distancia destruyes); y en los vehículos del mercado, un precio justo con su consejo: comprar, esperar o esperar a la oferta, y un precio objetivo para tu orden de compra."],
       ["9 dic 2026 · Arreglos en Vehículos y Simulador", "Las variantes de otros países (F-35A australiano, MiG-29K indio…) dicen en la tarjeta de qué país son; los vehículos nuevos cuya foto aún no ha publicado el juego lo indican y la foto se busca cada día; si una búsqueda no da nada en la pestaña elegida, te dice en cuáles sí hay; y Simulador vuelve a mostrar las lineups de hoy y de los próximos días."],
       ["9 dic 2026 · Repeticiones, mapas de calor y partida en directo", "En Lo mío › Repeticiones, vuelve a ver tus partidas sobre el mapa real con todos los jugadores y quién destruyó a quién; con ellas se hacen mapas de calor de cada mapa (dónde mueres, dónde destruyes, tus recorridos). En Lo mío › En directo, el mapa, los datos de tu vehículo y los mensajes de combate mientras juegas."],
       ["9 dic 2026 · Aviones y distancias en los mapas", "En Herramientas › Aviones, la potencia según la altura y una tabla cara a cara de hasta tres aviones; en los mapas, la distancia de cada salida a cada zona y una regla para medir."],
@@ -82,7 +83,7 @@ export const GUIA = {
     ] },
     { id: "ficha", icono: "i-tanque", titulo: "Ficha de un vehículo", ir: "#vehiculos", intro: "Se abre al tocar cualquier vehículo. Arriba van los BR y los botones; debajo, los datos y las secciones plegadas.", items: [
       ["Botones", "Ver en la wiki, añadir a favoritos, «Lo tengo» (lo añade a tu garaje), comparar, compartir (con vista previa) e imagen para redes."],
-      ["Mercado y tienda", "En los prémium y los vehículos del mercado: el precio más bajo en trade.gaijin.net, la mediana del mes, si está bien de precio, cuánto ha cambiado desde el escaneo anterior, una gráfica con su evolución (se completa con cada escaneo), los packs de la tienda que lo traen y dónde sale más barato. «Vigilar precio» te avisa si baja."],
+      ["Mercado y tienda", "En los prémium y los vehículos del mercado: el precio más bajo en trade.gaijin.net, la mediana del mes, si está bien de precio, cuánto ha cambiado desde el escaneo anterior, una gráfica con su evolución (se completa con cada escaneo), los packs de la tienda que lo traen y dónde sale más barato. «Precio justo» te dice si conviene comprar ahora o esperar (y a qué precio poner una orden de compra). «Vigilar precio» te avisa si baja."],
       ["Datos", "Precio, investigación, reparación, multiplicadores, tripulación, blindaje, velocidad, motor, potencia por tonelada, giro de torreta, ángulos del cañón y datos de vuelo o de navegación."],
       ["Guía rápida y puesto a su BR", "Puntos fuertes y débiles y una puntuación de 0 a 100 que compara sus datos técnicos con vehículos de su tipo y BR parecido. No es una tasa de victorias ni tiene en cuenta la habilidad."],
       ["Contra quién juegas", "El rango de BR del emparejamiento (±1.0), los rivales por nación y los que te perforan de frente o que tú perforas."],
@@ -115,6 +116,7 @@ export const GUIA = {
       ["Tierra", "La lineup de BR bajo y alto de hoy y de los próximos 7 días (cambian a las 11:00 UTC) con los vehículos de cada equipo. La lista la mantiene la comunidad de WTLineup."],
       ["Aire", "Los brackets de ahora y los siguientes (cambian cada 48 h) con los aviones que entran."],
       ["Tus favoritos", "Marca vehículos favoritos para ver cuándo entran en las próximas rotaciones, con aviso diario y archivo de calendario."],
+      ["Tu lineup para hoy", "Con tu garaje y lo investigado: en cada lineup (o bracket de aire) de hoy, la nación con la que mejor vas, una lineup propuesta (tus 5 mejores de tierra, el mejor avión y el mejor helicóptero) y lo mejor de esa nación que aún no tienes."],
     ] },
     { id: "mapas", icono: "i-mapa", titulo: "Mapas", ir: "#mapas", intro: "Dentro de Lineups y mapas: los mapas con su imagen táctica real.", items: [
       ["Modos", "Solo los modos de las batallas aleatorias normales (Dominación, Conquista y Batalla); los de eventos van aparte, detrás de un botón."],
@@ -134,7 +136,7 @@ export const GUIA = {
     { id: "repe", icono: "i-mapa", titulo: "Lo mío › Repeticiones", ir: "#mio/repe", intro: "Tus partidas vueltas a ver sobre el mapa, con todo lo que pasó.", items: [
       ["Ver una partida", "Elige un .wrpl de la carpeta «Replays» del juego. Sale el mapa real con todos los aviones, barcos y tanques moviéndose (tú en amarillo, aliados en azul, enemigos en rojo), sus rastros y un aspa donde cae cada uno. Dale a reproducir (1×, 4×, 10× o 30×) o arrastra la barra de tiempo."],
       ["Moverse y saber quién es quién", "Arrastra para moverte, rueda del ratón o pellizco para el zoom, y toca una unidad para ver su vehículo. En «Quién destruyó a quién» toca cualquier baja para ir a ese momento; las tuyas salen en verde y tus muertes en amarillo."],
-      ["Mapas de calor", "Cada repetición que abres (o las que eliges en «Analizar varias») se guarda en tu navegador. En Lineups y mapas › Mapas, al abrir ese mapa, elige «Dónde mueres», «Dónde destruyes», «Dónde cae todo el mundo» o «Tus recorridos»."],
+      ["Mapas de calor", "Cada repetición que abres (o las que eliges en «Analizar varias») se guarda en tu navegador. En Lineups y mapas › Mapas, al abrir ese mapa, elige «Dónde mueres», «Dónde destruyes», «Dónde cae todo el mundo», «Tus recorridos» o «Tus salidas». Debajo, «Tu estrategia en este mapa»: bajas, muertes y puntuación media según el lado por el que sales, a qué distancia sueles destruir y tu vehículo con mejor media en ese mapa."],
       ["Privacidad y límites", "Todo se lee en tu navegador: el archivo no se sube a ningún sitio. Usa el lector de código abierto WTACRP (licencia MIT). Los aviones se ven unas 4 veces por segundo; barcos y tanques, cada pocos segundos (entre medias van en línea recta)."],
     ] },
     { id: "directo", icono: "i-radar", titulo: "Lo mío › En directo", ir: "#mio/directo", intro: "La partida que estás jugando, en otra pantalla.", items: [
@@ -186,6 +188,7 @@ export const GUIA = {
     ] },
     { id: "cambios", icono: "i-chispa", titulo: "What's new on the site", intro: "The latest changes to SpapeWT, newest first.", items: [
       ["11 Dec 2026 · Next update", "In What's new › Upcoming vehicles, a summary of the next update: the countdown, its new vehicles by type and nation, the announced BRs still to be applied and what concerns you according to your garage and favourites."],
+      ["11 Dec 2026 · Lineup for today, map strategy and fair price", "In Simulator, the lineup that suits you today with your garage and what you are missing; on each map, your strategy from your replays (which side you do better on, at what distance you destroy); and on market vehicles, a fair price with advice: buy, wait or wait for the sale, plus a target price for your buy order."],
       ["9 Dec 2026 · Fixes in Vehicles and Simulator", "Variants from other countries (Australian F-35A, Indian MiG-29K…) show their country on the card; new vehicles whose photo the game has not published yet say so and the photo is checked every day; if a search finds nothing in the chosen tab, it tells you which tabs do have results; and Simulator shows today's and the coming days' lineups again."],
       ["9 Dec 2026 · Replays, heatmaps and live battle", "In My stuff › Replays, rewatch your battles on the real map with every player and who destroyed whom; they also build heatmaps of each map (where you die, where you destroy, your routes). In My stuff › Live, the map, your vehicle's data and the combat messages while you play."],
       ["9 Dec 2026 · Aircraft and map distances", "In Tools › Aircraft, power by altitude and a head-to-head table of up to three aircraft; on the maps, the distance from each spawn to each zone and a ruler to measure."],
@@ -256,7 +259,7 @@ export const GUIA = {
     ] },
     { id: "ficha", icono: "i-tanque", titulo: "Vehicle page", ir: "#vehiculos", intro: "Opens when you tap any vehicle. BRs and buttons at the top; data and folded sections below.", items: [
       ["Buttons", "Open the wiki, add to favourites, «I own it» (adds it to your garage), compare, share (with a preview) and an image for social media."],
-      ["Market and store", "On premiums and market vehicles: the lowest price on trade.gaijin.net, last month's median, whether it is a good price, how much it changed since the previous scan, a chart of how it evolves (it fills in with every scan), the store packs that include it and where it is cheaper. «Watch price» warns you when it drops."],
+      ["Market and store", "On premiums and market vehicles: the lowest price on trade.gaijin.net, last month's median, whether it is a good price, how much it changed since the previous scan, a chart of how it evolves (it fills in with every scan), the store packs that include it and where it is cheaper. «Watch price» warns you when it drops. «Fair price» tells you whether to buy now or wait (and what price to set for a buy order)."],
       ["Data", "Price, research, repair, multipliers, crew, armour, speed, engine, power-to-weight, turret traverse, gun angles and flight or naval data."],
       ["Quick guide and rank at its BR", "Strengths and weaknesses and a 0–100 score that compares its technical data with vehicles of the same type and a similar BR. It is not a win rate and ignores skill."],
       ["Who you fight", "The matchmaking BR range (±1.0), enemies by nation and the ones that pen you from the front or that you pen."],
@@ -289,6 +292,7 @@ export const GUIA = {
       ["Ground", "Today's low and high BR lineups and the next 7 days (they change at 11:00 UTC) with each team's vehicles. The list is kept by the WTLineup community."],
       ["Air", "The current and upcoming brackets (they change every 48 h) with the aircraft that get in."],
       ["Your favourites", "Mark favourites to see when they appear in the next rotations, with a daily alert and a calendar file."],
+      ["Your lineup for today", "With your garage and what you have researched: in each of today's lineups (or air brackets), the nation you are strongest with, a suggested lineup (your 5 best ground vehicles, the best aircraft and the best helicopter) and the best of that nation you don't have yet."],
     ] },
     { id: "mapas", icono: "i-mapa", titulo: "Maps", ir: "#mapas", intro: "Inside Lineups & maps: the maps with their real tactical image.", items: [
       ["Modes", "Only the modes of normal random battles (Domination, Conquest and Battle); event modes are behind a button."],
@@ -308,7 +312,7 @@ export const GUIA = {
     { id: "repe", icono: "i-mapa", titulo: "My stuff › Replays", ir: "#mio/repe", intro: "Your battles replayed on the map, with everything that happened.", items: [
       ["Watch a battle", "Pick a .wrpl from the game's «Replays» folder. The real map shows every aircraft, ship and tank moving (you in yellow, allies in blue, enemies in red), their trails and a cross where each one falls. Press play (1×, 4×, 10× or 30×) or drag the time bar."],
       ["Moving around and who is who", "Drag to move, mouse wheel or pinch to zoom, and tap a unit to see its vehicle. In «Who destroyed whom» tap any kill to jump to that moment; yours are green and your deaths yellow."],
-      ["Heatmaps", "Every replay you open (or pick in «Analyse several») is saved in your browser. In Lineups & maps › Maps, open that map and choose «Where you die», «Where you destroy», «Where everyone dies» or «Your routes»."],
+      ["Heatmaps", "Every replay you open (or pick in «Analyse several») is saved in your browser. In Lineups & maps › Maps, open that map and choose «Where you die», «Where you destroy», «Where everyone dies» or «Your routes». Below, «Your strategy on this map»: average kills, deaths and score by the side you spawn on, the distance you usually destroy at and your vehicle with the best average there."],
       ["Privacy and limits", "Everything is read in your browser: the file is not uploaded anywhere. It uses the open-source WTACRP reader (MIT licence). Aircraft are sampled about 4 times a second; ships and tanks every few seconds (straight lines in between)."],
     ] },
     { id: "directo", icono: "i-radar", titulo: "My stuff › Live", ir: "#mio/directo", intro: "The battle you are playing, on another screen.", items: [

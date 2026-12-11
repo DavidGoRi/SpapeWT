@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261211a";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261211a";
+import * as SIM from "./simulador.js?v=20261211b";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261211b";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -22,7 +22,7 @@ const LOCALES = { es: "es-ES", en: "en-GB", fr: "fr-FR", de: "de-DE", pt: "pt-BR
 const EXTRA = {};
 async function cargarIdioma(l) {
   if (l === "es" || l === "en" || EXTRA[l]) return;
-  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261211a`)).default;
+  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261211b`)).default;
 }
 let L = IDIOMAS.some(([c]) => c === document.documentElement.lang) ? document.documentElement.lang : "es";
 try { await cargarIdioma(L); } catch (e) { L = "en"; }
@@ -1170,9 +1170,9 @@ function abrirVehiculo(id, conHash = true) {
 }
 /* La ficha completa (armamento, duelo, economía, trayectoria, extras...) y el comparador van en ficha.js */
 let promFicha = null;
-const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261211a").then((m) => m.instalar({ $, $$, Cmp, D, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
+const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261211b").then((m) => m.instalar({ $, $$, Cmp, D, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
 let promCalc = null;
-const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261211a").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
+const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261211b").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
 async function abrirComparador() { (await cargarFicha()).abrirComparador(); }
 document.addEventListener("click", (e) => {
   const m = e.target.closest("[data-veh]");
@@ -1634,6 +1634,7 @@ Sim.pintar = function () {
   });
   if (this.modo === "tierra") this.pintarTierra(); else this.pintarAire();
   this.pintarFavs();
+  this.pintarTuyo();
   revelar($("#vista-simulador"));
 };
 const etiquetaLineup = (l) => (Sim.tierra ? Sim.rangoTierra(l, true) || "…" : "…");
@@ -1666,6 +1667,7 @@ Sim.cargarTierra = async function () {
   }
   if (this.modo === "tierra") { this.pintarTierra(); }
   this.pintarFavs();
+  this.pintarTuyo();
   // Lo repintado tras la carga también tiene que aparecer (si no, se queda con opacidad 0)
   revelar($("#vista-simulador"));
 };
@@ -2983,7 +2985,7 @@ Her.pintarFarm = function (cont) {
 /* Calculadora de eventos y galería de camuflajes (calc.js) */
 Her.pintarEvento = async function (cont) { const C = await cargarCalc(); const p = this.evPedido; this.evPedido = null; await C.evento(cont, p); };
 let promLab = null;
-const cargarLab = () => (promLab ||= import("./lab.js?v=20261211a").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
+const cargarLab = () => (promLab ||= import("./lab.js?v=20261211b").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
 Her.pintarAvi = async function (cont) { await (await cargarLab()).aviones(cont); };
 Her.pintarCamos = async function (cont) { await (await cargarCalc()).camos(cont); };
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-evcalc]"); if (b) Her.evPedido = b.dataset.evcalc; });
@@ -3117,8 +3119,65 @@ async function abrirResumen() {
 const VMapa = { m: null, v: 0, bt: null, ver: "zona", dist: leer("mapa-dist", true), regla: [], calor: null };
 // Partidas tuyas en este mapa (las guarda «Lo mío › Repeticiones»): dónde mueres, dónde destruyes, dónde cae todo el mundo y por dónde vas
 const calorDeMapa = (m) => { const ks = new Set((m.va || []).map((v) => v.k)); return Object.values(leer("calor", {})).filter((c) => ks.has(c.m)); };
+/* Tu estrategia en un mapa: con tus repeticiones de ese mapa, cómo te va según el bando desde el que sales,
+   a qué distancia sueles destruir y con qué vehículo. No se sabe si ganaste (la repetición no lo dice siempre). */
+function estrategiaMapa(m) {
+  const cs = calorDeMapa(m).filter((c) => c.v >= 2 && c.sc != null);
+  const viejas = calorDeMapa(m).length - cs.length;
+  if (!cs.length) return viejas ? `<div class="mapa-estr"><h4>${t("estr.titulo")}</h4><p class="nov-nota">${t("estr.releer", { n: viejas })}</p></div>` : "";
+  const media = (l, k) => l.reduce((s, c) => s + (c[k] || 0), 0) / Math.max(1, l.length);
+  const fila = (l, nombre, cls) => `<tr class="${cls || ""}"><th scope="row">${nombre}</th><td>${l.length}</td><td>${num(Math.round(media(l, "ki") * 10) / 10)}</td><td>${num(Math.round(media(l, "de") * 10) / 10)}</td><td>${num(Math.round(media(l, "sc")))}</td></tr>`;
+  // El número de bando de la repetición no es la salida 1/2 del mapa (cambia con la variante): las salidas se
+  // separan en dos grupos (2-medias desde el par más alejado) y cada grupo se nombra por dónde queda respecto al otro
+  // (norte arriba: z crece hacia el norte)
+  const pts = cs.filter((c) => c.sp);
+  let lado = () => "x";
+  if (pts.length >= 2) {
+    let A = pts[0].sp, B = pts[1].sp, dmax = -1;
+    for (const p of pts) for (const q of pts) { const d = Math.hypot(p.sp[0] - q.sp[0], p.sp[1] - q.sp[1]); if (d > dmax) { dmax = d; A = p.sp; B = q.sp; } }
+    let grA = [], grB = [];
+    for (let it = 0; it < 8; it++) {
+      grA = pts.filter((c) => Math.hypot(c.sp[0] - A[0], c.sp[1] - A[1]) <= Math.hypot(c.sp[0] - B[0], c.sp[1] - B[1]));
+      grB = pts.filter((c) => !grA.includes(c));
+      const cen = (l, d) => (l.length ? [l.reduce((s, c) => s + c.sp[0], 0) / l.length, l.reduce((s, c) => s + c.sp[1], 0) / l.length] : d);
+      A = cen(grA, A); B = cen(grB, B);
+    }
+    const [x0, z0, x1, z1] = m.co;
+    // Si todas salen en el mismo sitio (menos de un 15 % del mapa entre los dos grupos), es una sola salida
+    if (Math.hypot(A[0] - B[0], A[1] - B[1]) < 0.15 * Math.max(x1 - x0, z1 - z0)) lado = (c) => (c.sp ? "u" : "x");
+    else {
+      const dx = A[0] - B[0], dz = A[1] - B[1];
+      const [nA, nB] = Math.abs(dx) >= Math.abs(dz) ? (dx >= 0 ? ["e", "o"] : ["o", "e"]) : (dz >= 0 ? ["n", "s"] : ["s", "n"]);
+      const setA = new Set(grA);
+      lado = (c) => (!c.sp ? "x" : setA.has(c) ? nA : nB);
+    }
+  } else if (pts.length) lado = (c) => (c.sp ? "u" : "x");
+  const grupos = ["n", "s", "e", "o", "u", "x"].map((k) => [k, cs.filter((c) => lado(c) === k)]).filter(([, l]) => l.length);
+  const comparables = grupos.filter(([k, l]) => k !== "x" && l.length >= 2).map(([k, l]) => [k, media(l, "sc")]).sort((a, b) => b[1] - a[1]);
+  let consejo;
+  if (comparables.length >= 2) {
+    const [mk, ms] = comparables[0], [pk, ps] = comparables[comparables.length - 1], dif = (ms - ps) / Math.max(1, ps);
+    consejo = dif >= 0.15 ? t("estr.mejor", { a: t(`estr.dir.${mk}`).toLocaleLowerCase(), b: t(`estr.dir.${pk}`).toLocaleLowerCase(), p: Math.round(dif * 100) }) : t("estr.igual");
+  } else consejo = t("estr.pocas");
+  const dks = cs.flatMap((c) => c.dk || []).sort((a, b) => a - b);
+  const dmed = dks.length ? dks[Math.floor(dks.length / 2)] : null;
+  const vehs = {};
+  for (const c of cs) if (c.vh) (vehs[c.vh] ||= []).push(c);
+  const topV = Object.entries(vehs).filter(([, l]) => l.length >= 2).map(([k, l]) => [k, media(l, "sc"), l.length]).sort((a, b) => b[1] - a[1])[0];
+  const nomV = (k) => D.porId.get(k)?.n || D.porId.get(k.toLowerCase())?.n || k;
+  return `<div class="mapa-estr"><h4>${t("estr.titulo")}</h4>
+    <div class="tabla-cont"><table class="estr-tabla"><thead><tr><th scope="col">${t("estr.bando")}</th><th scope="col">${t("estr.partidas")}</th><th scope="col">${t("estr.bajas")}</th><th scope="col">${t("estr.muertes")}</th><th scope="col">${t("estr.puntos")}</th></tr></thead>
+      <tbody>${grupos.map(([k, l]) => fila(l, t(`estr.dir.${k}`))).join("")}${grupos.length > 1 ? fila(cs, t("estr.total"), "total") : ""}</tbody></table></div>
+    <ul class="estr-lista"><li>${consejo}</li>
+      ${dmed != null ? `<li>${t("estr.dist", { d: txtDist(dmed), n: dks.length })}</li>` : ""}
+      ${topV ? `<li>${t("estr.veh", { v: esc(nomV(topV[0])), n: topV[2], p: num(Math.round(topV[1])) })}</li>` : ""}
+      ${cs.some((c) => c.mu?.length) ? `<li>${t("estr.mueres")} <button class="enlace" data-mapa-calor="mu">${t("mapa.calor.mu")}</button> · <button class="enlace" data-mapa-calor="sp">${t("mapa.calor.sp")}</button></li>` : ""}</ul>
+    <p class="pen-nota">${t("estr.nota")}${viejas ? " " + t("estr.releer", { n: viejas }) : ""}</p></div>`;
+}
 function capaCalor(m, cs, tipo, P, esc1) {
   const [x0, z0, x1, z1] = m.co, lado = Math.max(x1 - x0, z1 - z0) / 70, celdas = new Map();
+  // Tus puntos de salida, del color de cada bando
+  if (tipo === "sp") return `<g class="calor-sp">${cs.filter((c) => c.sp).map((c) => { const [px, pz] = P(...c.sp); return `<circle cx="${px}" cy="${pz}" r="${esc1 * 1.4}"/>`; }).join("")}</g>`;
   if (tipo === "tr") {
     return `<g class="calor-tr">${cs.map((c) => (c.tr.length > 1 ? `<polyline points="${c.tr.map((p) => P(...p).join(",")).join(" ")}" style="stroke-width:${esc1 * 0.25}"/>` : "")).join("")}</g>`;
   }
@@ -3284,7 +3343,8 @@ function pintarMapa(conHash) {
         ${inf && inf[1] ? `<p class="mapa-desc ${inf[0] ? "" : "evento"}"><b>${esc(nom(v))}:</b> ${esc(L === "es" ? inf[1] : inf[2])}</p>` : ""}`;
     })() : ""}
     <div class="mapa-ctrl">${bts.length ? `<div class="segmentos mini" id="mapa-bt"></div>` : ""}${m.co && (g?.a || g) ? `<div class="segmentos mini" id="mapa-ver"></div>` : ""}${g?.c.length && m.co ? `<button class="chip ${VMapa.dist ? "activo" : ""}" data-mapa-dist aria-pressed="${VMapa.dist}">${t("mapa.dist")}</button>` : ""}</div>
-    ${m.tex && m.co ? (() => { const n = calorDeMapa(m).length; return n ? `<div class="mapa-ctrl mapa-calor-ctrl"><span class="mapa-ayuda">${t("mapa.calor", { n: num(n) })}</span><div class="chips compactos">${chipsSel([["", t("mapa.calor.no")], ["mu", t("mapa.calor.mu")], ["ba", t("mapa.calor.ba")], ["to", t("mapa.calor.to")], ["tr", t("mapa.calor.tr")]], VMapa.calor || "", "data-mapa-calor")}</div></div>` : ""; })() : ""}
+    ${m.tex && m.co ? (() => { const n = calorDeMapa(m).length; return n ? `<div class="mapa-ctrl mapa-calor-ctrl"><span class="mapa-ayuda">${t("mapa.calor", { n: num(n) })}</span><div class="chips compactos">${chipsSel([["", t("mapa.calor.no")], ["mu", t("mapa.calor.mu")], ["ba", t("mapa.calor.ba")], ["to", t("mapa.calor.to")], ["tr", t("mapa.calor.tr")], ...(calorDeMapa(m).some((c) => c.sp) ? [["sp", t("mapa.calor.sp")]] : [])], VMapa.calor || "", "data-mapa-calor")}</div></div>` : ""; })() : ""}
+    ${m.tex && m.co ? estrategiaMapa(m) : ""}
     ${m.tex && m.co ? `<p class="mapa-ayuda mapa-regla-ayuda"><span>${t("mapa.regla")}</span><button class="enlace" data-mapa-borrar hidden>${t("mapa.reglaq")}</button></p>` : ""}
     <div class="mapa-vista">${m.tex && m.co ? planoSvg(m, g) : m.tex ? `<img class="mapa-sola" src="${imgMapa(m.tex)}" alt="">` : `<div class="vacio"><p>${t("mapa.sinimg")}</p></div>`}</div>
     ${g ? `<div class="mapa-leyenda"><span class="ley-cap">${t("mapa.captura", { n: g.c.length })}</span>${g.s1.length || g.o1?.length ? `<span class="ley-eq1">${t("mapa.eq1")}</span>` : ""}${g.s2.length || g.o2?.length ? `<span class="ley-eq2">${t("mapa.eq2")}</span>` : ""}${g.a ? `<span class="ley-zona">${t("mapa.limite")}</span>` : ""}${g.o1?.length || g.o2?.length ? `<span class="ley-obj">${t("mapa.objetivos")}</span>` : ""}</div>` : ""}
@@ -3363,6 +3423,51 @@ Sim.ranurasFavoritos = function () {
     }
   }
   return { favs, out: out.sort((x, y) => x.desde - y.desde) };
+};
+/* Tu lineup para hoy: con tu garaje (y lo investigado), la nación con la que mejor vas en cada lineup o bracket de hoy,
+   una lineup propuesta (hasta 5 de tierra, el mejor avión y el mejor helicóptero) y lo mejor que te falta */
+Sim.pintarTuyo = async function () {
+  const cont = $("#sim-tuyo");
+  if (!cont) return;
+  const tengo = D.vehiculos.filter((v) => investigado(v.id));
+  if (!tengo.length) { cont.innerHTML = `<div class="sim-tuyo"><h3 class="seccion-titulo">${t("simt.titulo")}</h3><p class="nov-nota">${t("simt.sin")} <a href="#mio/garaje">${t("act.irgaraje")}</a></p></div>`; return; }
+  if (this.modo === "tierra" && !this.tierra) { cont.innerHTML = ""; return; }
+  await Rank.calcularTodos();
+  const pt = (v) => v._pt ?? 0;
+  const chipV = (v, extra) => `<button class="chip" data-veh="${esc(v.id)}">${bandera(v.p)}${esc(v.n)}${extra ? ` <span class="n">${extra}</span>` : ""}</button>`;
+  const bloque = (titulo, cand) => {
+    // cand: vehículos que entran (con su BR para mostrar). Se elige la nación con mejor suma de sus 5 mejores de tierra/avión
+    const porNac = new Map();
+    for (const x of cand) (porNac.get(x.v.p) || porNac.set(x.v.p, []).get(x.v.p)).push(x);
+    const opciones = [...porNac.entries()].map(([p, l]) => {
+      const mias = l.filter((x) => investigado(x.v.id)).sort((a, b) => pt(b.v) - pt(a.v));
+      const base = mias.filter((x) => this.modo === "aire" || x.v.c === "tierra").slice(0, 5);
+      const avion = this.modo === "tierra" ? mias.find((x) => x.v.c === "aviacion") : null;
+      const heli = this.modo === "tierra" ? mias.find((x) => x.v.c === "helicopteros") : null;
+      const faltan = l.filter((x) => !investigado(x.v.id) && (this.modo === "aire" || x.v.c === "tierra") && !x.v.oc).sort((a, b) => pt(b.v) - pt(a.v)).slice(0, 3);
+      const nota = base.reduce((s, x) => s + pt(x.v), 0) + (avion ? pt(avion.v) * 0.5 : 0) + (heli ? pt(heli.v) * 0.3 : 0);
+      return { p, mias, base, avion, heli, faltan, nota };
+    }).filter((o) => o.mias.length).sort((a, b) => b.nota - a.nota || b.mias.length - a.mias.length);
+    if (!opciones.length) return `<div class="simt-bloque"><h4>${titulo}</h4><p class="nov-nota">${t("simt.nada")}</p></div>`;
+    const o = opciones[0];
+    return `<div class="simt-bloque"><h4>${titulo}</h4>
+      <p class="simt-nac">${bandera(o.p)}<b>${esc(nacion(o.p))}</b> <span>${t("simt.tienes", { n: o.mias.length })}</span></p>
+      <div class="chips compactos">${[...o.base, o.avion, o.heli].filter(Boolean).map((x) => chipV(x.v, brTxt(x.br))).join("")}</div>
+      ${o.faltan.length ? `<p class="simt-falta">${t("simt.faltan")}</p><div class="chips compactos">${o.faltan.map((x) => chipV(x.v, brTxt(x.br))).join("")}</div>` : ""}
+      ${opciones.length > 1 ? `<p class="simt-otras">${t("simt.otras")} ${opciones.slice(1, 4).map((x) => `${bandera(x.p)}${esc(nacion(x.p))} (${x.mias.length})`).join(" · ")}</p>` : ""}</div>`;
+  };
+  let html = "";
+  if (this.modo === "tierra") {
+    const ahora = SIM.rotacionTierra(Date.now(), 1)[0];
+    html = [["baja", ahora.baja], ["alta", ahora.alta]].map(([k, l]) => bloque(`${t(k === "baja" ? "sim.bajaahora" : "sim.altaahora")} · BR ${esc(this.rangoTierra(l, true))}`,
+      this.tierra[l].filter((m) => m.v).map((m) => ({ v: m.v, br: Lu.brEn(m.v, "tierra_sb", 2) })))).join("");
+  } else {
+    const tabla = SIM.TABLAS_AIRE[SIM.rotacionAire()[0].tabla];
+    // Solo los brackets en los que tienes algún avión, del que más tienes al que menos (máximo 3)
+    const conMios = tabla.map(([a, b]) => [a, b, avionesEnBracket(a, b)]).map(([a, b, l]) => [a, b, l, l.filter((v) => investigado(v.id)).length]).filter((x) => x[3]).sort((x, y) => y[3] - x[3]).slice(0, 3);
+    html = conMios.map(([a, b, l]) => bloque(`${t("sim.bracket")} ${brTxt(a)}–${brTxt(b)}`, l.map((v) => ({ v, br: v.br[2] })))).join("") || `<p class="nov-nota">${t("simt.nada")}</p>`;
+  }
+  cont.innerHTML = `<div class="sim-tuyo"><h3 class="seccion-titulo">${t("simt.titulo")}</h3><div class="simt-rejilla">${html}</div><p class="pen-nota">${t("simt.nota")}</p></div>`;
 };
 Sim.pintarFavs = function () {
   const cont = $("#sim-favs");
@@ -3662,7 +3767,7 @@ document.addEventListener("click", (e) => { const h = e.target.closest(".pleg > 
 document.addEventListener("keydown", (e) => { const h = e.target.closest?.(".pleg > .seccion-titulo"); if (h && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); alternarPleg(h); } });
 /* Visor de repeticiones y panel en directo (repes.js + lector wtacrp/): solo se descargan al abrir su pestaña */
 let promRepes = null;
-const cargarRepes = () => (promRepes ||= import("./repes.js?v=20261211a").then((m) => m.instalar({ $, D, Garaje, aviso, cargarMapas, esc, guardar, leer, locale, num, t, get L() { return L; } })));
+const cargarRepes = () => (promRepes ||= import("./repes.js?v=20261211b").then((m) => m.instalar({ $, D, Garaje, aviso, cargarMapas, esc, guardar, leer, locale, num, t, get L() { return L; } })));
 Her.pintarRepe = async (cont) => (await cargarRepes()).pintarRepe(cont);
 Her.pintarDirecto = async (cont) => (await cargarRepes()).pintarDirecto(cont);
 /* «Lo mío» va en mio.js y se descarga la primera vez que hace falta */
@@ -3682,8 +3787,8 @@ const cargarPrecios = () => (promPrecios ||= cargarJSON("datos/mercado_precios.j
   }
   return P;
 }));
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261211a").then((m) => m.instalar({ D, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261211a").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261211b").then((m) => m.instalar({ D, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261211b").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -3691,7 +3796,7 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261211a")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261211b")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }

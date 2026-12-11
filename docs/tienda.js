@@ -334,6 +334,57 @@ export function instalar(G) {
     const cont = b.closest("[data-hp-cont]");
     if (cont && cont._x) { cont.innerHTML = historiaPrecio(cont._x, cont._v, cont._o); cont.querySelector(`[data-hp-rango="${H.rango}"]`)?.focus(); }
   });
+  /* ------------------------------------------------- Precio justo: ¿compro ahora o espero?
+     Con lo que se sabe de cada vehículo: el precio más bajo de ahora, lo que se ha pagado el último mes (mediana,
+     mínimo y máximo), la tendencia de la última semana, la mejor orden de compra y sus ofertas en la tienda.
+     Si ya hay historial diario (escaneos con gráfico), también en qué lugar queda el precio frente a los últimos 3 meses. */
+  function precioJusto(x, v, O) {
+    const ult = x.h[x.h.length - 1], precio = ult[1], compra = ult[3], m = x.m || {};
+    if (!precio || !m.med || (m.pts || 0) < 10) return null;
+    const r = precio / m.med - 1, tend = m.med7 ? m.med7 / m.med - 1 : 0;
+    const obj = Math.round(Math.min(m.min + (m.med - m.min) * 0.4, precio * 0.97) * 100) / 100;
+    const motivos = [];
+    let consejo;
+    if (r <= -0.08) consejo = tend <= -0.05 ? "bajando" : "comprar";
+    else if (r >= 0.1) consejo = "esperar";
+    else consejo = "normal";
+    motivos.push(t(r < 0 ? "pj.m.bajo" : "pj.m.alto", { p: Math.abs(Math.round(r * 100)), m: gjn(m.med) }));
+    if (Math.abs(tend) >= 0.05) motivos.push(t(tend < 0 ? "pj.m.baja7" : "pj.m.sube7", { p: Math.abs(Math.round(tend * 100)) }));
+    // Historial diario: cuántos días de los últimos 3 meses se vendió más barato que ahora
+    const s = (x.s || []).filter((q) => q[1] > 0);
+    if (s.length >= 30) {
+      const lim = new Date(Date.parse(s[s.length - 1][0]) - 92 * 864e5).toISOString().slice(0, 10);
+      const ult3 = s.filter((q) => q[0] >= lim);
+      const mas = ult3.filter((q) => q[1] < precio).length;
+      motivos.push(t("pj.m.dias", { n: mas, d: ult3.length }));
+    }
+    // Ofertas o eventos de la tienda ahora o pronto: suelen traer más vendedores
+    const hoy = new Date().toISOString().slice(0, 10);
+    const of = (O?.v?.[v.id] || []).map((id) => O.o?.[id]).filter((o) => o?.f && o.f >= hoy).sort((a, b) => (a.i || "").localeCompare(b.i || ""))[0];
+    if (of) {
+      motivos.push(t(of.i && of.i > hoy ? "pj.m.ofertaprox" : "pj.m.oferta", { f: fechaCorta(of.i > hoy ? of.i : of.f), e: esc((G.L === "es" && of.te) || of.t || "") }));
+      if (consejo === "normal" || consejo === "esperar") consejo = "esperaroferta";
+    }
+    if (compra) motivos.push(t("pj.m.venta", { c: gjn(compra), p: Math.round((1 - compra / precio) * 100) }));
+    return { consejo, obj, lo: m.min, hi: m.max, med: m.med, precio, pos: m.max > m.min ? Math.min(1, Math.max(0, (precio - m.min) / (m.max - m.min))) : 0.5, motivos };
+  }
+  function bloquePrecioJusto(x, v, O) {
+    const j = precioJusto(x, v, O);
+    if (!j) return `<p class="pen-nota">${t("pj.pocos")}</p>`;
+    const cls = { comprar: "gana", bajando: "gana", esperar: "pierde", esperaroferta: "pierde", normal: "" }[j.consejo];
+    const pc = (p) => `${(p * 100).toFixed(1)}%`;
+    const pmed = j.hi > j.lo ? (j.med - j.lo) / (j.hi - j.lo) : 0.5;
+    return `<div class="pj">
+      <div class="pj-cab"><small>${t("pj.titulo")}</small><b class="${cls}">${t(`pj.c.${j.consejo}`)}</b></div>
+      <div class="pj-barra" role="img" aria-label="${esc(t("pj.barra", { a: gjn(j.lo), b: gjn(j.hi), p: gjn(j.precio) }))}">
+        <span class="pj-pista"></span><i class="pj-med" style="left:${pc(pmed)}"></i><i class="pj-ahora ${cls}" style="left:${pc(j.pos)}"></i>
+      </div>
+      <div class="pj-ejes"><span>${gjn(j.lo)}</span><span>${t("pj.mediana", { m: gjn(j.med) })}</span><span>${gjn(j.hi)}</span></div>
+      <ul class="pj-motivos">${j.motivos.map((m) => `<li>${m}</li>`).join("")}</ul>
+      <p class="pj-obj">${t("pj.obj", { p: gjn(j.obj) })}</p>
+      <p class="pen-nota">${t("pj.nota")}</p>
+    </div>`;
+  }
   async function fichaPrecio(v, cont) {
     const [{ tienda: T }, P] = await Promise.all([cargar(), cargarPrecios()]);
     if (!cont.isConnected) return false;
@@ -352,6 +403,7 @@ export function instalar(G) {
           <div style="--i:2"><b class="${cls}">${t(`tnd.vd.${x.vd || "pocos"}`)}</b><small>${t("tnd.f.vd")}</small></div>
           <div style="--i:3"><b class="${cam == null ? "" : cam < 0 ? "gana" : cam > 0 ? "pierde" : ""}">${cam == null ? "—" : `${cam < 0 ? "▼" : cam > 0 ? "▲" : ""} ${Math.abs(cam)} %`}</b><small>${ant ? t("tnd.f.desde", { f: fechaCorta(ant[0]) }) : t("tnd.f.unescaneo")}</small></div>
         </div>
+        <div data-pj-cont></div>
         ${x.s?.length >= 3 ? `<div data-hp-cont></div>` : graficaPrecio(x)}
         <p class="pen-nota">${t("tnd.f.nota", { f: fechaCorta(ult[0]), min: gjn(x.m?.min), max: gjn(x.m?.max) })}</p>
         <div class="lector-acciones"><button class="boton ${vig ? "on" : ""}" data-pvig="${esc(v.id)}"><svg><use href="#i-campana"/></svg><span>${t(vig ? "tnd.f.vigilando" : "tnd.f.vigilar")}</span></button>
@@ -365,6 +417,8 @@ export function instalar(G) {
       h += `<p class="pen-nota">${t("tnd.mot.nota")}</p>`;
     }
     cont.innerHTML = h;
+    const pjc = cont.querySelector("[data-pj-cont]");
+    if (pjc) pjc.innerHTML = bloquePrecioJusto(x, v, await cargarOfertas());
     const hc = cont.querySelector("[data-hp-cont]");
     if (hc) { hc._x = x; hc._v = v; hc._o = await cargarOfertas(); hc.innerHTML = historiaPrecio(x, v, hc._o); }
     return true;

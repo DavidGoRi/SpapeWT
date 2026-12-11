@@ -56,24 +56,37 @@ async function analizar(m) {
     };
     if (x.mio) x.jug = yoNom;
     if (u.entityId) porEnt.set(u.entityId, x);
+    // Tierra y naval: los eventos las nombran «uid-N» con su groundUid (entityId viene vacío)
+    if (u.groundUid != null && !porEnt.has(`uid-${u.groundUid}`)) porEnt.set(`uid-${u.groundUid}`, x);
     return x;
   });
   const fin = Math.max(Number(m.meta.matchResults?.matchSeconds) || 0, ...units.map((u) => u.t0 + (u.n - 1) / u.hz));
   const ini = Math.max(0, Math.min(...units.map((u) => u.t0)));
+  const yoUs = units.filter((x) => x.mio);
   const bajas = m.events.filter((e) => e.kind === "kill").map((e) => {
     const v = porEnt.get(e.victimEntityId), k = porEnt.get(e.entityId);
     const p = (v && (posicion(v, e.t) || ultima(v, e.t))) || (Number.isFinite(e.x) ? [e.x, e.y] : null);
     const mia = !e.noKiller && ((k && k.mio) || (!!yoNom && e.actor === yoNom));
     const muero = (v && v.mio) || (!!yoNom && e.target === yoNom);
-    return { t: e.t, p, kp: k ? posicion(k, e.t) : null, quien: e.actor || nomVeh(e.actorVehicle), vq: e.actorVehicle, a: e.target || nomVeh(e.targetVehicle), va: e.targetVehicle,
+    // Si el registro no dice qué unidad disparó pero la baja es tuya, cuenta tu posición en ese momento
+    const kp = (k && posicion(k, e.t)) || (mia ? yoUs.map((u) => posicion(u, e.t)).find(Boolean) || null : null);
+    return { t: e.t, p, kp, quien: e.actor || nomVeh(e.actorVehicle), vq: e.actorVehicle, a: e.target || nomVeh(e.targetVehicle), va: e.targetVehicle,
       arma: e.weapon || "", sin: !!e.noKiller, mia, muero, ladoV: v ? v.lado : "n" };
   });
   // Lo que se guarda para el mapa de calor (posiciones redondeadas a metros)
   const r = (p) => [Math.round(p[0]), Math.round(p[1])];
   const tr = [];
   for (const u of units.filter((x) => x.mio)) for (let tt = u.t0; tt <= u.t0 + (u.n - 1) / u.hz; tt += 8) { const p = posicion(u, tt); if (p) tr.push(r(p)); }
+  // Para la estrategia por mapa (v 2): bando, punto de salida, resultado propio y distancia de tus bajas
+  const res = (m.meta.matchResults?.raw?.player || []).find((p) => String(p.userId) === yoId) || null;
+  const mias = units.filter((x) => x.mio).sort((a, b) => a.t0 - b.t0);
+  const sp = mias.length ? posicion(mias[0], mias[0].t0) : null;
+  const dk = bajas.filter((b) => b.mia && b.p && b.kp).map((b) => Math.round(Math.hypot(b.p[0] - b.kp[0], b.p[1] - b.kp[1])));
   const calor = { k: `${yoId}-${h.startTime || 0}`, m: bt, t: h.startTime || 0,
-    mu: bajas.filter((b) => b.muero && b.p).map((b) => r(b.p)), ba: bajas.filter((b) => b.mia && b.p).map((b) => r(b.p)), to: bajas.filter((b) => b.p).map((b) => r(b.p)), tr };
+    mu: bajas.filter((b) => b.muero && b.p).map((b) => r(b.p)), ba: bajas.filter((b) => b.mia && b.p).map((b) => r(b.p)), to: bajas.filter((b) => b.p).map((b) => r(b.p)), tr,
+    v: 2, eq: res?.team ?? null, sp: sp ? r(sp) : null, dk, vh: mias[0]?.veh || "",
+    ki: res ? (res.kills || 0) + (res.groundKills || 0) + (res.navalKills || 0) : null, de: res ? res.deaths || 0 : null, sc: res ? res.score || 0 : null, as: res ? res.assists || 0 : null,
+    dur: Math.round(Number(m.meta.matchResults?.matchSeconds) || 0) };
   return { mapa, bt, h, yoNom, units, bajas, ini, fin, calor, aire: units.some((u) => u.aire && !u.fijo) };
 }
 function guardarCalor(lista) {
@@ -283,7 +296,8 @@ function textoCalor() {
 }
 async function cargarVarias(files, cont) {
   const est = cont.querySelector(".rep-estado");
-  const C = leer("calor", {}), hechas = new Set(Object.keys(C));
+  // Las partidas ya leídas se vuelven a guardar si son de antes de la estrategia por mapa (sin «v»)
+  const C = leer("calor", {}), hechas = new Set(Object.keys(C).filter((k) => C[k].v >= 2));
   const lista = []; let mal = 0, i = 0;
   for (const f of files) {
     i++;
