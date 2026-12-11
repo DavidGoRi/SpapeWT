@@ -788,6 +788,127 @@ document.addEventListener("click", (e) => {
   } else return;
   Her.mostrar().then(() => { if (k === "dato" || k === "resp" || k === "sig" || k === "carta") $("#mio-cont .cartas-marcador")?.scrollIntoView({ behavior: "smooth", block: "start" }); });
 });
+/* ---------------------------------------------------------------------- */
+/* ¿Más alto o más bajo?: adivina si el dato del segundo vehículo es mayor  */
+/* o menor que el del primero; encadena aciertos. Reto diario: BR, 10 pasos */
+/* ---------------------------------------------------------------------- */
+const MAYOR_N = 10;
+const DATOS_MAYOR = {
+  br: { et: "cart.br", val: (v) => v.br[1], fmt: (x) => brTxt(x), cats: ["tierra", "aviacion", "helicopteros", "flota", "costera"] },
+  vmax: { et: "rank.vmax", val: (v) => Rank.datos.get(v.id)?.vmax, fmt: (x) => `${num(Math.round(x))} km/h`, cats: ["tierra", "aviacion"] },
+  pen: { et: "rank.pen", val: (v) => Rank.datos.get(v.id)?.pen, fmt: (x) => `${num(x)} mm`, cats: ["tierra"] },
+  rep: { et: "mayor.rep", val: (v) => v.rep?.[1] || null, fmt: (x) => `${num(x)} SL`, cats: ["tierra", "aviacion", "helicopteros", "flota", "costera"] },
+};
+const Mayor = { modo: "libre", dato: leer("mayor-dato", "br"), a: null, b: null, resp: null, racha: 0, rec: leer("mayor-rec", {}), dia: null };
+const mazoMayor = (dato) => { const D0 = DATOS_MAYOR[dato]; return D.vehiculos.filter((v) => D0.cats.includes(v.c) && !v.oc && v.fo !== 0 && !v.id.endsWith("_sm") && D0.val(v) != null).sort((a, b) => (a.id < b.id ? -1 : 1)); };
+/* El siguiente: otro nombre, otro valor y no demasiado lejos (si no, es demasiado fácil) */
+function siguienteMayor(dato, a, mazo, r, evitar = []) {
+  const D0 = DATOS_MAYOR[dato], x = D0.val(a);
+  // Mismo tipo de vehículo (no se compara un tanque con un avión) y sin repetir los últimos
+  mazo = mazo.filter((v) => v.c === a.c && !evitar.includes(v.id));
+  const cerca = (v) => { const y = D0.val(v); if (y === x || v.n === a.n) return false; return dato === "br" ? Math.abs(y - x) <= 2.01 : y >= x * 0.5 && y <= x * 2; };
+  let pool = mazo.filter(cerca);
+  if (pool.length < 5) pool = mazo.filter((v) => D0.val(v) !== x && v.n !== a.n);
+  return pool[Math.floor(r() * pool.length)];
+}
+function retoMayor(fecha) {
+  const r = azar(`spapewt-mayor-${fecha}`), mazo = mazoMayor("br");
+  const l = [mazo[Math.floor(r() * mazo.length)]];
+  while (l.length < MAYOR_N + 1) l.push(siguienteMayor("br", l[l.length - 1], mazo, r, l.map((v) => v.id)));
+  return l.map((v) => v.id);
+}
+function nuevaMayor() {
+  const M = Mayor, mazo = mazoMayor(M.dato);
+  M.a = mazo[Math.floor(Math.random() * mazo.length)].id;
+  M.b = siguienteMayor(M.dato, D.porId.get(M.a), mazo, Math.random).id;
+  M.resp = null; M.racha = 0;
+}
+const textoMayor = (e) => `SpapeWT · ${t("mayor.titulo")} ${e.fecha}\n${e.resp.map((x) => (x ? "🟩" : "🟥")).join("")}${e.resp.length < MAYOR_N && e.resp.every(Boolean) ? "" : ""} ${e.resp.filter(Boolean).length}/${MAYOR_N}\n${location.origin}${location.pathname}#mio/mayor`;
+function htmlMayor(v, D0, { valor = true, estado = "", botones = "" } = {}) {
+  return `<div class="mayor-v ${estado}">
+    <div class="mayor-img">${silueta(v.c)}<img src="${imgVehiculo(v.id, true)}" alt="" loading="lazy"></div>
+    <p class="mayor-nom">${bandera(v.p)}<b>${esc(v.n)}</b></p>
+    <p class="mayor-tipo">${esc(tipo(v.st[0] || ""))} · ${esc(nacion(v.p))}</p>
+    <p class="mayor-et">${t(D0.et)}</p>
+    ${valor ? `<p class="mayor-valor">${D0.fmt(D0.val(v))}</p>` : `<p class="mayor-valor oculto">?</p>`}
+    ${botones}</div>`;
+}
+Her.pintarMayor = async function (cont) {
+  const M = Mayor;
+  await Rank.preparar();
+  const cab = `<p class="nov-nota">${t("mayor.sub")}</p>
+    <div class="chips quiz-modo">${chipsSel([["libre", t("quiz.libre")], ["diario", t("quiz.diario")]], M.modo, 'data-mayor="modo" data-mv')}</div>`;
+  const botones = `<div class="mayor-bot"><button class="boton primario" data-mayor="resp" data-mv="1"><span aria-hidden="true">▲</span>${t("mayor.alto")}</button><button class="boton primario" data-mayor="resp" data-mv="-1"><span aria-hidden="true">▼</span>${t("mayor.bajo")}</button></div>`;
+  if (M.modo === "diario") {
+    const fecha = hoyUTC(), ids = retoMayor(fecha), D0 = DATOS_MAYOR.br;
+    let e = leer("mayor-dia", null);
+    if (!e || e.fecha !== fecha) e = { fecha, resp: [] };
+    const fin = e.resp.length >= MAYOR_N || e.resp.includes(false);
+    const i = e.resp.length, ok = e.resp.filter(Boolean).length;
+    const puntos = `<p class="cartas-puntos">${Array.from({ length: MAYOR_N }, (_, k) => `<i class="${e.resp[k] === true ? "bien" : e.resp[k] === false ? "mal" : ""}"></i>`).join("")}</p>`;
+    if (fin && M.dia == null) {
+      cont.innerHTML = `${cab}<div class="cartas-fin ${ok === MAYOR_N ? "gana" : ""}"><h3>${t("mayor.diafin", { n: ok, t: MAYOR_N })}</h3>${puntos}
+        <p class="nov-nota">${t("mayor.diahecho")} <span data-hasta="${Date.parse(fecha) + 86400000}">${cuentaAtras(Date.parse(fecha) + 86400000)}</span></p>
+        <div class="lector-acciones"><button class="boton primario" data-mayor="compartir"><svg><use href="#i-compartir"/></svg>${t("quiz.compartir")}</button><button class="boton" data-mayor="modo" data-mv="libre">${t("quiz.seguir")}</button></div></div>`;
+      return;
+    }
+    // M.dia = índice de la pareja que se está viendo resuelta (tras responder)
+    const k = M.dia != null ? M.dia : i;
+    const a = D.porId.get(ids[k]), b = D.porId.get(ids[k + 1]), resuelta = M.dia != null;
+    const acierto = resuelta ? e.resp[k] : null;
+    cont.innerHTML = `${cab}<p class="dia-nota">${t("mayor.dianota", { t: MAYOR_N })}</p>
+      <div class="cartas-marcador"><span>${t("mayor.aciertos")} <b>${ok}</b></span><span class="cartas-ronda">${t("cart.ronda", { n: k + 1, t: MAYOR_N })}</span><span></span></div>${puntos}
+      ${resuelta ? `<p class="cartas-msg ${acierto ? "bien" : "mal"}">${t(acierto ? "mayor.bien" : "mayor.mal")}</p>` : `<p class="cartas-msg">${t("mayor.preg", { a: esc(b.n), b: esc(a.n), d: t(D0.et) })}</p>`}
+      <div class="mayor-mesa">${htmlMayor(a, D0)}<span class="cartas-vs">VS</span>${htmlMayor(b, D0, { valor: resuelta, estado: resuelta ? (acierto ? "bien" : "mal") : "", botones: resuelta ? "" : botones })}</div>
+      ${resuelta ? `<div class="lector-acciones quiz-sig"><button class="boton primario" data-mayor="dsig"><svg><use href="#i-flecha"/></svg>${acierto && k + 1 < MAYOR_N ? t("quiz.siguiente") : t("cart.verfin")}</button></div>` : ""}`;
+    return;
+  }
+  const D0 = DATOS_MAYOR[M.dato] || DATOS_MAYOR.br;
+  if (!M.a || !D.porId.get(M.a) || D0.val(D.porId.get(M.a)) == null) nuevaMayor();
+  const a = D.porId.get(M.a), b = D.porId.get(M.b), res = M.resp;
+  const rec = M.rec[M.dato] || 0;
+  cont.innerHTML = `${cab}
+    <div class="chips">${chipsSel(Object.entries(DATOS_MAYOR).map(([k, x]) => [k, t(x.et)]), M.dato, 'data-mayor="dato" data-mv')}</div>
+    <div class="inv-totales quiz-tot"><div><small>${t("quiz.racha")}</small><b class="${M.racha >= 5 ? "fuego" : ""}">${M.racha}</b></div><div><small>${t("quiz.record")}</small><b>${rec}</b></div></div>
+    ${res == null ? `<p class="cartas-msg">${t("mayor.preg", { a: esc(b.n), b: esc(a.n), d: t(D0.et) })}</p>` : `<p class="cartas-msg ${res ? "bien" : "mal"}">${t(res ? "mayor.bien" : M.ult ? "mayor.malracha" : "mayor.mal", { n: M.ult || 0 })}</p>`}
+    <div class="mayor-mesa">${htmlMayor(a, D0)}<span class="cartas-vs">VS</span>${htmlMayor(b, D0, { valor: res != null, estado: res == null ? "" : res ? "bien" : "mal", botones: res == null ? botones : "" })}</div>
+    ${res != null ? `<div class="lector-acciones quiz-sig"><button class="boton primario" data-mayor="sig"><svg><use href="#i-flecha"/></svg>${res ? t("quiz.siguiente") : t("mayor.otra")}</button><button class="boton" data-veh="${esc(b.id)}">${t("quiz.ficha")}</button></div>` : ""}
+    <p class="pen-nota">${t("mayor.nota")}</p>`;
+};
+document.addEventListener("click", (e) => {
+  const bt = e.target.closest("[data-mayor]");
+  if (!bt) return;
+  const M = Mayor, k = bt.dataset.mayor, val = bt.dataset.mv;
+  if (k === "modo") { M.modo = val; M.dia = null; }
+  else if (k === "dato") { M.dato = val; guardar("mayor-dato", val); M.a = null; }
+  else if (k === "resp") {
+    const dir = Number(val);
+    if (M.modo === "diario") {
+      const fecha = hoyUTC(), ids = retoMayor(fecha), D0 = DATOS_MAYOR.br;
+      let ed = leer("mayor-dia", null); if (!ed || ed.fecha !== fecha) ed = { fecha, resp: [] };
+      const i = ed.resp.length; if (i >= MAYOR_N || ed.resp.includes(false)) return;
+      const x = D0.val(D.porId.get(ids[i])), y = D0.val(D.porId.get(ids[i + 1]));
+      ed.resp.push(dir > 0 ? y > x : y < x); guardar("mayor-dia", ed); M.dia = i;
+    } else {
+      if (M.resp != null) return;
+      const D0 = DATOS_MAYOR[M.dato], x = D0.val(D.porId.get(M.a)), y = D0.val(D.porId.get(M.b));
+      M.resp = dir > 0 ? y > x : y < x;
+      if (M.resp) { M.racha++; if (M.racha > (M.rec[M.dato] || 0)) { M.rec[M.dato] = M.racha; guardar("mayor-rec", M.rec); if (M.racha >= 5) aviso(t("quiz.nuevorecord", { n: M.racha }), { icono: "i-estrella", ms: 2200 }); } }
+      else { M.ult = M.racha; M.racha = 0; }
+    }
+  } else if (k === "sig") {
+    if (M.resp) { M.hist = [...(M.hist || []), M.a].slice(-12); M.a = M.b; M.b = siguienteMayor(M.dato, D.porId.get(M.a), mazoMayor(M.dato), Math.random, M.hist).id; M.resp = null; }
+    else { const r = M.racha; nuevaMayor(); M.racha = r; }
+  } else if (k === "dsig") M.dia = null;
+  else if (k === "compartir") {
+    const ed = leer("mayor-dia", null); if (!ed) return;
+    const txt = textoMayor(ed);
+    if (navigator.share) navigator.share({ text: txt }).catch(() => {});
+    else navigator.clipboard.writeText(txt).then(() => aviso(t("quiz.copiado"), { icono: "i-copiar", ms: 2200 }), () => prompt(t("comp.copia"), txt));
+    return;
+  } else return;
+  Her.mostrar();
+});
 Her.pintarQuiz = function (cont) {
   const Q = Quiz;
   const cabecera = `<p class="nov-nota">${t("quiz.sub")}</p><div class="chips quiz-modo">${[["diario", t("quiz.diario")], ["libre", t("quiz.libre")], ["escribir", t("quiz.escribir")]].map(([k, x], i) => `<button class="chip ${Q.modo === k ? "activo" : ""}" style="--i:${i}" data-quiz="modo" data-qv="${k}">${k === "diario" && estadoDiario().resp.length < DIARIO_N ? `<i class="dia-nuevo"></i>` : ""}${x}</button>`).join("")}</div>`;

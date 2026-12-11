@@ -12,6 +12,7 @@ export const GUIA = {
     ] },
     { id: "cambios", icono: "i-chispa", titulo: "Novedades de la web", intro: "Lo último que ha cambiado en SpapeWT, de lo más nuevo a lo más antiguo.", items: [
       ["11 dic 2026 · Próxima actualización", "En Novedades › Próximos vehículos, un resumen de la próxima actualización: la cuenta atrás, sus vehículos nuevos por tipo y nación, los BR anunciados que faltan por aplicar y lo que te toca a ti según tu garaje y tus favoritos."],
+      ["11 dic 2026 · Progreso en el árbol y Más o menos", "En el árbol, lo que no tienes sale apagado, puedes marcar tu progreso pulsando los vehículos y, al pasar el ratón, ves su tarjeta como en el hangar. Y en Lo mío, un minijuego nuevo: ¿más alto o más bajo?"],
       ["11 dic 2026 · Árbol como en el juego y duelo de cartas", "En Vehículos, debajo de las categorías, el árbol de cada nación como en el hangar del juego. Y en Lo mío › Cartas, un duelo de cartas con vehículos reales contra la máquina, con partida libre y duelo diario."],
       ["11 dic 2026 · Fuerza por nación, parecidos y tarjeta del garaje", "En Herramientas › Naciones, el mapa por BR tiene el modo «Fuerza»; cada ficha propone el vehículo más parecido de otras naciones; y en Mi garaje, una tarjeta en imagen para compartir."],
       ["11 dic 2026 · Lineup para hoy, estrategia por mapa y precio justo", "En Simulador, la lineup que te conviene hoy con tu garaje y lo que te falta; en cada mapa, tu estrategia según tus repeticiones (por qué lado te va mejor, a qué distancia destruyes); y en los vehículos del mercado, un precio justo con su consejo: comprar, esperar o esperar a la oferta, y un precio objetivo para tu orden de compra."],
@@ -78,7 +79,7 @@ export const GUIA = {
     ] },
     { id: "vehiculos", icono: "i-tanque", titulo: "Vehículos", ir: "#vehiculos", intro: "Los ~3000 vehículos del juego con sus BR en AB, RB y SB.", items: [
       ["Filtros", "A la izquierda (en el móvil, en el botón de filtros): nación, BR, rango, tipo, cómo se consigue (árbol, prémium, escuadrón, evento), características, recientes, favoritos y subárboles."],
-      ["Ordenar y vistas", "Se puede ordenar por BR, nombre, rentabilidad o puntuación, y ver en tarjetas o en lista. Debajo de las categorías, «Árbol como en el juego» muestra el árbol de cada nación como en el hangar: columnas con flechas por rango, carpetas que se abren al pulsarlas, los prémium y de evento aparte a la derecha y una ✓ en lo que tienes."],
+      ["Ordenar y vistas", "Se puede ordenar por BR, nombre, rentabilidad o puntuación, y ver en tarjetas o en lista. Debajo de las categorías, «Árbol como en el juego» muestra el árbol de cada nación como en el hangar: columnas con flechas por rango, carpetas que se abren al pulsarlas, los prémium y de evento aparte a la derecha y una ✓ en lo que tienes. Lo que no tienes sale apagado, como en el hangar; «Marcar progreso» te deja marcar lo investigado pulsando cada vehículo, con cuánto llevas, el RP que te falta y cuántos hacen falta para abrir cada rango. Al pasar el ratón (o con pulsación larga en el móvil) sale su tarjeta: BR, precio, reparación, tripulación y puntos fuertes y débiles."],
       ["Comparador", "«Comparar» en una ficha añade el vehículo (hasta 3) y abre la comparación lado a lado, que se puede compartir o descargar como imagen."],
       ["Compartir una búsqueda", "El botón de compartir de la lista copia un enlace con los filtros que tienes puestos."],
       ["Buscar por munición o arma", "Escribe «APFSDS», «Hellfire», «Sidewinder»… para ver los vehículos que la llevan."],
@@ -156,12 +157,13 @@ export const GUIA = {
       ["¿Qué investigo ahora?", "Del tipo de vehículo con el que mejor K/D tienes y de tus naciones más jugadas, los vehículos del árbol que aún no tienes, cerca de tu BR."],
       ["Límites", "La repetición no dice si ganaste o perdiste. Si sacaste varios vehículos en una partida, sus cifras se reparten a partes iguales. Las partidas importadas antes de una versión nueva pueden necesitar volver a importarse para ver los datos nuevos."],
     ] },
-    { id: "medallas", icono: "i-estrella", titulo: "Lo mío › Medallas, Adivina y Cartas", ir: "#mio/med", intro: "Las condecoraciones del juego y dos minijuegos.", items: [
+    { id: "medallas", icono: "i-estrella", titulo: "Lo mío › Medallas y minijuegos", ir: "#mio/med", intro: "Las condecoraciones del juego y tres minijuegos: Adivina, Cartas y Más o menos.", items: [
       ["Medallas", "Las medallas del juego con su imagen, por nación, lo que hay que hacer en AB/RB/SB y una casilla para marcar las que tienes."],
       ["Reto diario", "En Adivina: 5 vehículos al día, iguales para todo el mundo (cambian a las 00:00 UTC), con racha de días y resultado para compartir con cuadritos."],
       ["Modo libre", "Adivina sin límite en fácil, normal (BR parecido) o silueta, con racha y récord."],
       ["Modo Escribir", "Como el libre, con las mismas categorías y dificultades, pero sin opciones: escribes tú el nombre. Da igual mayúsculas, tildes, espacios y guiones, vale el nombre sin el paréntesis («T-34») y el modelo base («F-14» para el F-14D: en la silueta las variantes no se distinguen), y se perdona una errata (no en las cifras: «Leopard 2A5» no vale para el 2A6). «Me rindo» enseña la respuesta. Tiene su propio récord. El reto diario también se puede jugar escribiendo («Escribiendo»), con su propia racha de días."],
       ["Duelo de cartas", "En Cartas: 5 cartas de vehículos reales para ti y 5 para la máquina, de BR parecido. En las rondas 1, 3 y 5 eliges carta y dato (BR, penetración, blindaje, velocidad, potencia, giro, puntuación…); en la 2 y la 4 saca primero la máquina y tú respondes. Hay partida libre con racha y récord, y un duelo diario igual para todos con resultado para compartir."],
+      ["Más o menos", "¿El BR, la velocidad, la penetración o la reparación del segundo vehículo es más alta o más baja que la del primero? Encadena aciertos para subir la racha (con récord por dato). El reto diario son 10 preguntas de BR iguales para todos, que acaban al primer fallo."],
     ] },
     { id: "herramientas", icono: "i-herramienta", titulo: "Herramientas", ir: "#herramientas", intro: "Calculadoras para planificar.", items: [
       ["Planificador", "Añade los vehículos a los que quieres llegar y suma el RP, los SL y las batallas que faltan por el árbol, con los requisitos de cada rango."],
@@ -191,6 +193,7 @@ export const GUIA = {
     ] },
     { id: "cambios", icono: "i-chispa", titulo: "What's new on the site", intro: "The latest changes to SpapeWT, newest first.", items: [
       ["11 Dec 2026 · Next update", "In What's new › Upcoming vehicles, a summary of the next update: the countdown, its new vehicles by type and nation, the announced BRs still to be applied and what concerns you according to your garage and favourites."],
+      ["11 Dec 2026 · Tree progress and Higher or lower", "In the tree, what you don't have is dimmed, you can mark your progress by tapping vehicles and, on hover, you see its card as in the hangar. And in My stuff, a new mini game: higher or lower?"],
       ["11 Dec 2026 · Tree like in the game and card duel", "In Vehicles, below the categories, each nation's tree as in the game's hangar. And in My stuff › Cards, a card duel with real vehicles against the machine, with a free game and a daily duel."],
       ["11 Dec 2026 · Nation strength, similar vehicles and garage card", "In Tools › Nations, the BR map has a «Strength» mode; each vehicle page suggests the most similar vehicle from other nations; and in My garage, an image card to share."],
       ["11 Dec 2026 · Lineup for today, map strategy and fair price", "In Simulator, the lineup that suits you today with your garage and what you are missing; on each map, your strategy from your replays (which side you do better on, at what distance you destroy); and on market vehicles, a fair price with advice: buy, wait or wait for the sale, plus a target price for your buy order."],
@@ -257,7 +260,7 @@ export const GUIA = {
     ] },
     { id: "vehiculos", icono: "i-tanque", titulo: "Vehicles", ir: "#vehiculos", intro: "The ~3000 vehicles in the game with their AB, RB and SB BRs.", items: [
       ["Filters", "On the left (on phones, behind the filters button): nation, BR, rank, type, how to get it (tree, premium, squadron, event), features, recent, favourites and sub-trees."],
-      ["Sort and views", "Sort by BR, name, profitability or score, and view as cards or a list. Below the categories, «Tree like in the game» shows each nation's tree as in the hangar: columns with arrows by rank, folders that open when tapped, premium and event vehicles apart on the right and a ✓ on what you have."],
+      ["Sort and views", "Sort by BR, name, profitability or score, and view as cards or a list. Below the categories, «Tree like in the game» shows each nation's tree as in the hangar: columns with arrows by rank, folders that open when tapped, premium and event vehicles apart on the right and a ✓ on what you have. What you don't have is dimmed, as in the hangar; «Mark progress» lets you mark what you have researched by tapping each vehicle, with how far you are, the RP you still need and how many you need to unlock each rank. Hovering (or a long press on mobile) shows its card: BR, price, repair, crew and strengths and weaknesses."],
       ["Comparison", "«Compare» on a vehicle page adds it (up to 3) and opens a side-by-side comparison you can share or download as an image."],
       ["Share a search", "The share button on the list copies a link with your current filters."],
       ["Search by ammo or weapon", "Type «APFSDS», «Hellfire», «Sidewinder»… to see the vehicles that carry it."],
@@ -335,12 +338,13 @@ export const GUIA = {
       ["What should I research next?", "From the vehicle type with your best K/D and your most played nations, the tree vehicles you don't have yet, near your BR."],
       ["Limits", "Replays don't say whether you won or lost. If you used several vehicles in one battle, their numbers are split equally. Battles imported before a new version may need to be imported again to show new data."],
     ] },
-    { id: "medallas", icono: "i-estrella", titulo: "My stuff › Medals, Guess and Cards", ir: "#mio/med", intro: "The game's decorations and two mini games.", items: [
+    { id: "medallas", icono: "i-estrella", titulo: "My stuff › Medals and mini games", ir: "#mio/med", intro: "The game's decorations and three mini games: Guess, Cards and Higher or lower.", items: [
       ["Medals", "The game's medals with their image, by nation, what you need to do in AB/RB/SB and a box to tick the ones you have."],
       ["Daily challenge", "In Guess: 5 vehicles a day, the same for everyone (they change at 00:00 UTC), with a day streak and a result to share with squares."],
       ["Free mode", "Guess without limit in easy, normal (similar BR) or silhouette, with a streak and a record."],
       ["Type it mode", "Like free mode, with the same categories and difficulties, but with no options: you type the name. Case, accents, spaces and hyphens don't matter, the name without the brackets (\"T-34\") and the base model (\"F-14\" for the F-14D: variants can't be told apart in silhouette) are accepted, and one typo is forgiven (not in the numbers: \"Leopard 2A5\" is wrong for the 2A6). \"Give up\" shows the answer. It has its own record. The daily challenge can also be played by typing («Typing»), with its own day streak."],
       ["Card duel", "In Cards: 5 cards of real vehicles for you and 5 for the machine, at a similar BR. In rounds 1, 3 and 5 you pick the card and the stat (BR, penetration, armour, speed, power, turn time, score…); in rounds 2 and 4 the machine leads and you answer. There is a free game with a streak and a record, and a daily duel that is the same for everyone with a result to share."],
+      ["Higher or lower", "Is the second vehicle's BR, speed, penetration or repair cost higher or lower than the first one's? Chain correct answers to raise your streak (with a record per stat). The daily challenge is 10 BR questions, the same for everyone, that end at the first mistake."],
     ] },
     { id: "herramientas", icono: "i-herramienta", titulo: "Tools", ir: "#herramientas", intro: "Calculators to plan ahead.", items: [
       ["Planner", "Add the vehicles you want to reach and it adds up the RP, SL and battles left through the tree, with each rank's requirements."],
