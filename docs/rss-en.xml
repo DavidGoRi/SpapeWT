@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Thu, 10 Dec 2026 15:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 10:14:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>Work-In-Progress: Infantry Confrontation</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10380</link>
+    <guid isPermaLink="false">spapewt-10380</guid>
+    <pubDate>Fri, 11 Dec 2026 10:14:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Soldiers! We’re actively working on another infantry game mode called Confrontation, and we will be ready to present it to you fully and in much greater detail very soon, closer to the start of the fourth stage of the closed beta test. Today however, we’d like to pull back the curtain a little and share the general features of the mode.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Infantry/_thumbs/519x293/378_infantry_confrontation_6e48b08b5e00bd1d36da99edfb0941bf_519x293_54f781ee43afe2435aadd870ed0754bf.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10380-development-work-in-progress-infantry-confrontation-en">War Thunder</source>
+  </item>
   <item>
     <title>New Locations and the Exhibition Center in the Spectre 35 Update!</title>
     <link>https://davidgori.github.io/SpapeWT/#noticia/10379</link>
@@ -397,16 +407,6 @@
     <description>Hey all, we’re back with a new set of historical decals! It’ll be hard to match the ominous energy of the October set, but we hope you like the selection prepared for November all the same. We’re quite big fans of the StuG emblem here, and the badge of Émile Bertin as well. We opted to use the version of the badge that did not have the ships name present, so it would also be suitable to use as a general marking on other French vehicles.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/Halifax_4k_Anons_f6f8a77cd8862f41fbe693528b74e200_519x293_1599b1e4344146dd29076f6bfdacd4dc.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10330-decals-monthly-decals-for-november-en">War Thunder</source>
-  </item>
-  <item>
-    <title>A Decal Trophy and Discounts for Bundeswehr Foundation Day!</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10329</link>
-    <guid isPermaLink="false">spapewt-10329</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Shop</category>
-    <description>In 1945, the Wehrmacht was disbanded, and the Ministry of Defence of the Federal Republic of Germany was established only ten years later, in mid-1955. On November 12th the first recruits took their oath to the new armed forces, which were designated the “Bundeswehr” on January 2nd 1956. Conscription was instituted in 1957, and a year later, the Bundeswehr had 200,000 personnel in its ranks. The first combat vehicles to enter service with the Bundeswehr were the American-made M47 Patton II and M41 Walker Bulldog tanks.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_bundeswehr_day_22_1f178f576c552adcc6334cba6e785c71_519x293_cce34a424dbf680cdef9e8742d1018fe.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10329-shop-special-a-decal-trophy-and-discounts-for-bundeswehr-foundation-day-en">War Thunder</source>
   </item>
 </channel>
 </rss>

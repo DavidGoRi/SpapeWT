@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-11T09:40:32Z",
+ "actualizado": "2026-12-11T10:14:22Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10380,
+   "titulo": "Work-In-Progress: Infantry Confrontation",
+   "resumen": "Soldiers! We’re actively working on another infantry game mode called Confrontation, and we will be ready to present it to you fully and in much greater detail very soon, closer to the start of the fourth stage of the closed beta test. Today however, we’d like to pull back the curtain a little and share the general features of the mode.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Infantry/_thumbs/519x293/378_infantry_confrontation_6e48b08b5e00bd1d36da99edfb0941bf_519x293_54f781ee43afe2435aadd870ed0754bf.jpg",
+   "fecha": "2026-12-11",
+   "fecha_texto": "11 December 2026",
+   "url": "https://warthunder.com/en/news/10380-development-work-in-progress-infantry-confrontation-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-11T10:14Z",
+   "titulo_es": "Trabajo en progreso: enfrentamiento de infantería",
+   "resumen_es": "¡Soldados! Estamos trabajando activamente en otro modo de juego de infantería llamado Confrontación, y estaremos listos para presentárselo completamente y con mucho mayor detalle muy pronto, más cerca del inicio de la cuarta etapa de la prueba beta cerrada. Sin embargo, hoy nos gustaría abrir un poco el telón y compartir las características generales del modo."
+  },
   {
    "id": 10379,
    "titulo": "New Locations and the Exhibition Center in the Spectre 35 Update!",
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "IJN Takao: El arte del crucero pesado",
    "resumen_es": "Los cruceros japoneses de clase Takao a menudo se describen como los barcos mejor equilibrados de este tipo al servicio de la IJN."
-  },
-  {
-   "id": 10283,
-   "titulo": "Testing Nuclear Escalation in Simulator Battles!",
-   "resumen": "Calling all pilots! Today we’re inviting you to take part in testing of the large-scale Nuclear Escalation mode in Simulator Battles.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/ne_sim_1_378_f11c8aa2e4bddb6d969a1a41fd1231da_519x293_f279c8a72b27400ad5459a9a3c326d1a.jpg",
-   "fecha": "2026-10-27",
-   "fecha_texto": "27 October 2026",
-   "url": "https://warthunder.com/en/news/10283-event-testing-nuclear-escalation-in-simulator-battles-en",
-   "etiqueta": "Event",
-   "fijada": false,
-   "comentarios": 29,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡Probando la escalada nuclear en batallas de simuladores!",
-   "resumen_es": "¡Llamando a todos los pilotos! Hoy te invitamos a participar en las pruebas del modo Escalada nuclear a gran escala en batallas simuladas."
   }
  ]
 }
