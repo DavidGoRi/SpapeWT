@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Fri, 11 Dec 2026 10:14:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 14:02:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>MMPM: Missile Payload</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10381</link>
+    <guid isPermaLink="false">spapewt-10381</guid>
+    <pubDate>Fri, 11 Dec 2026 14:02:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Today we’re taking a look at Japan’s new top-tier ATGM carrier, the MMPM, which features good missiles effective against armored vehicles and helicopters.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/MMPM_13_Anons_26660cf420d123929fdcbe31aacf5fe9_519x293_a9bf49dd318b4da2f67f098d439b3de9.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10381-development-mmpm-missile-payload-en">War Thunder</source>
+  </item>
   <item>
     <title>Work-In-Progress: Infantry Confrontation</title>
     <link>https://davidgori.github.io/SpapeWT/#noticia/10380</link>
@@ -397,16 +407,6 @@
     <description>After nine days of intense battles across Air, Ground and Mixed, the WTCS Pro League 2026 Grand Finals have come to an end. Eight teams entered the final showdown with €15,000 in prize money on the line, and only one could claim the title of Grand Master Champion 2026.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_THUMBNAIL_a653a7174cfa2f25fd743824fb43ed57_519x293_3d49da9b55e25ba4ab8a9504361ce6ab.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10331-esports-avres-crowned-2026-wtcs-champions-the-grand-finals-are-over-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Monthly Decals for November!</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10330</link>
-    <guid isPermaLink="false">spapewt-10330</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Decals</category>
-    <description>Hey all, we’re back with a new set of historical decals! It’ll be hard to match the ominous energy of the October set, but we hope you like the selection prepared for November all the same. We’re quite big fans of the StuG emblem here, and the badge of Émile Bertin as well. We opted to use the version of the badge that did not have the ships name present, so it would also be suitable to use as a general marking on other French vehicles.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/Halifax_4k_Anons_f6f8a77cd8862f41fbe693528b74e200_519x293_1599b1e4344146dd29076f6bfdacd4dc.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10330-decals-monthly-decals-for-november-en">War Thunder</source>
   </item>
 </channel>
 </rss>

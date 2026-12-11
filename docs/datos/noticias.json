@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-11T10:14:22Z",
+ "actualizado": "2026-12-11T14:02:33Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10381,
+   "titulo": "MMPM: Missile Payload",
+   "resumen": "Today we’re taking a look at Japan’s new top-tier ATGM carrier, the MMPM, which features good missiles effective against armored vehicles and helicopters.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/MMPM_13_Anons_26660cf420d123929fdcbe31aacf5fe9_519x293_a9bf49dd318b4da2f67f098d439b3de9.jpg",
+   "fecha": "2026-12-11",
+   "fecha_texto": "11 December 2026",
+   "url": "https://warthunder.com/en/news/10381-development-mmpm-missile-payload-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-11T14:02Z",
+   "titulo_es": "MMPM: carga útil del misil",
+   "resumen_es": "Hoy echamos un vistazo al nuevo portaaviones ATGM de primer nivel de Japón, el MMPM, que cuenta con buenos misiles eficaces contra vehículos blindados y helicópteros."
+  },
   {
    "id": 10380,
    "titulo": "Work-In-Progress: Infantry Confrontation",
@@ -12,7 +27,7 @@
    "url": "https://warthunder.com/en/news/10380-development-work-in-progress-infantry-confrontation-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 0,
+   "comentarios": 25,
    "primera_vez": "2026-12-11T10:14Z",
    "titulo_es": "Trabajo en progreso: enfrentamiento de infantería",
    "resumen_es": "¡Soldados! Estamos trabajando activamente en otro modo de juego de infantería llamado Confrontación, y estaremos listos para presentárselo completamente y con mucho mayor detalle muy pronto, más cerca del inicio de la cuarta etapa de la prueba beta cerrada. Sin embargo, hoy nos gustaría abrir un poco el telón y compartir las características generales del modo."
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Descuentos en la tienda Gaijin por el 14º aniversario de War Thunder!",
    "resumen_es": "Las celebraciones del cumpleaños del juego comenzarán muy pronto, pero mientras tanto, estamos lanzando la segunda ronda de nuestra venta principal. Esta vez, encontrarás descuentos en una amplia gama de paquetes de vehículos en la Tienda Gaijin. ¿Cuál te llama la atención?"
-  },
-  {
-   "id": 10284,
-   "titulo": "IJN Takao: The Art of the Heavy Cruiser",
-   "resumen": "Japanese Takao-class cruisers are often described as the most well-balanced ships of this type in the service of the IJN.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_cruiser_takao_13b812171dc44aad1463e41fc55b8594_519x293_192d941ef0e72d997389072b5bbcee1c.jpg",
-   "fecha": "2026-10-28",
-   "fecha_texto": "28 October 2026",
-   "url": "https://warthunder.com/en/news/10284-development-ijn-takao-the-art-of-the-heavy-cruiser-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 25,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "IJN Takao: El arte del crucero pesado",
-   "resumen_es": "Los cruceros japoneses de clase Takao a menudo se describen como los barcos mejor equilibrados de este tipo al servicio de la IJN."
   }
  ]
 }

@@ -1,7 +1,43 @@
 {
- "actualizado": "2026-12-10T12:05:23Z",
+ "actualizado": "2026-12-11T14:02:34Z",
  "ultima_actualizacion_mayor": "2026-11-11",
  "vehiculos": [
+  {
+   "clave": "mmpm",
+   "nombre": "MMPM",
+   "tipo": "ATGM Carrier",
+   "nacion": "japan",
+   "naciones": null,
+   "rango": 7,
+   "fecha": "2026-12-11",
+   "noticia": 10381,
+   "url": "https://warthunder.com/en/news/10381-development-mmpm-missile-payload-en",
+   "titulo": "MMPM: Missile Payload",
+   "resumen": "In the back of this army jeep are 6 ready-to-fire fire-and-forget anti-tank missiles, each equipped with a tandem warhead. Let’s take a closer look!",
+   "vistazo": [
+    "6 MPM-MR missiles for use against armored vehicles and helicopters",
+    "Speeds of up to 125 km/h",
+    "Radar",
+    "Cannot fire on the move",
+    "No armor"
+   ],
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2026/12_December/MMPM/MMPM_13_940_ac627bf69155418576861149018ba33f.jpg",
+   "miniatura": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/MMPM_13_Anons_26660cf420d123929fdcbe31aacf5fe9_519x293_a9bf49dd318b4da2f67f098d439b3de9.jpg",
+   "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/mmpm_1e3f119eec420569b1b5814d1987aed8.mp4",
+   "en_juego": "jp_mmpm",
+   "estado": "en_juego",
+   "titulo_es": "MMPM: carga útil del misil",
+   "resumen_es": "En la parte trasera de este jeep militar hay 6 misiles antitanque listos para disparar y olvidar, cada uno equipado con una ojiva tándem. ¡Echemos un vistazo más de cerca!",
+   "vistazo_es": [
+    "6 misiles MPM-MR para uso contra vehículos blindados y helicópteros",
+    "Velocidades de hasta 125 km/h",
+    "Radar",
+    "No se puede disparar en movimiento",
+    "Sin armadura"
+   ],
+   "evento": false,
+   "tipo_es": "Carrier ATGM"
+  },
   {
    "clave": "vbcit40",
    "nombre": "VBCI/T40",

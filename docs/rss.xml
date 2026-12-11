@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Fri, 11 Dec 2026 10:14:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 14:02:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>MMPM: carga útil del misil</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10381.html</link>
+    <guid isPermaLink="false">spapewt-10381</guid>
+    <pubDate>Fri, 11 Dec 2026 14:02:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Hoy echamos un vistazo al nuevo portaaviones ATGM de primer nivel de Japón, el MMPM, que cuenta con buenos misiles eficaces contra vehículos blindados y helicópteros.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/MMPM_13_Anons_26660cf420d123929fdcbe31aacf5fe9_519x293_a9bf49dd318b4da2f67f098d439b3de9.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10381-development-mmpm-missile-payload-en">War Thunder</source>
+  </item>
   <item>
     <title>Trabajo en progreso: enfrentamiento de infantería</title>
     <link>https://davidgori.github.io/SpapeWT/n/10380.html</link>
@@ -397,16 +407,6 @@
     <description>Después de nueve días de intensas batallas aéreas, terrestres y mixtas, la Gran Final de la WTCS Pro League 2026 ha llegado a su fin. Ocho equipos llegaron al enfrentamiento final con 15.000 € en premios en juego, y solo uno pudo reclamar el título de Campeón Gran Maestro 2026.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_THUMBNAIL_a653a7174cfa2f25fd743824fb43ed57_519x293_3d49da9b55e25ba4ab8a9504361ce6ab.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10331-esports-avres-crowned-2026-wtcs-champions-the-grand-finals-are-over-en">War Thunder</source>
-  </item>
-  <item>
-    <title>¡Calcomanías mensuales para noviembre!</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10330.html</link>
-    <guid isPermaLink="false">spapewt-10330</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Decals</category>
-    <description>Hola a todos, ¡volvemos con un nuevo conjunto de calcomanías históricas! Será difícil igualar la siniestra energía del set de octubre, pero esperamos que te guste de todos modos la selección preparada para noviembre. Aquí somos grandes admiradores del emblema de StuG y también de la insignia de Émile Bertin. Optamos por utilizar la versión de la insignia que no tenía el nombre del barco presente, por lo que también sería adecuada para usarla como marca general en otros vehículos franceses.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/Halifax_4k_Anons_f6f8a77cd8862f41fbe693528b74e200_519x293_1599b1e4344146dd29076f6bfdacd4dc.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10330-decals-monthly-decals-for-november-en">War Thunder</source>
   </item>
 </channel>
 </rss>
