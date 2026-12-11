@@ -130,6 +130,7 @@ Her.pintarGaraje = function (cont) {
   for (const v of mios) (nac[v.p] ||= []).push(v);
   cont.innerHTML = `<p class="nov-nota">${t("gar.sub")}</p>${htmlAlertasGaraje()}
     <div class="inv-totales gar-tot"><div><small>${t("gar.total")}</small><b>${num(mios.length)}</b><span>${t("gar.vehs")}</span></div>${porCat.slice(0, 2).map(([, et, n]) => `<div><small>${et}</small><b>${num(n)}</b></div>`).join("")}</div>
+    ${mios.length ? `<div class="lector-acciones"><button class="boton" data-imagen="garaje"><svg><use href="#i-descargar"/></svg><span>${t("gimg.boton")}</span></button></div>` : ""}
     <h3 class="seccion-titulo">${t("gar.importar")}</h3>
     <div class="gar-imp">
       <p>${t("gar.como")}</p>

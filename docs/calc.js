@@ -132,7 +132,7 @@ async function evento(cont, pedido) {
 /* ---------------------------------------------------------------------- */
 /* Mapa nación × BR: cuántos vehículos hay y los huecos de tu garaje       */
 /* ---------------------------------------------------------------------- */
-const Mapa = { cat: "tierra", modo: 1, mios: false, celda: null };
+const Mapa = { cat: "tierra", modo: 1, mios: false, celda: null, ver: "n" };
 function mapa(cont, cat) {
   if (cat) Mapa.cat = cat;
   const m = Mapa.modo;
@@ -145,6 +145,14 @@ function mapa(cont, cat) {
   const tengo = (v) => investigado(v.id);
   const hayMios = vs.some(tengo);
   const maxN = Math.max(1, ...[...celdas.values()].map((l) => (Mapa.mios ? l.filter(tengo).length : l.length)));
+  // Fuerza: media de la puntuación de la web de los 3 mejores de la casilla (con «Solo los míos», de los tuyos)
+  const hayPt = vs.some((v) => v._pt != null);
+  const fuerza = hayPt && Mapa.ver === "pt";
+  const ptCelda = (l) => { const x = l.filter((v) => v._pt != null && (!Mapa.mios || tengo(v))).map((v) => v._pt).sort((a, b) => b - a).slice(0, 3); return x.length ? Math.round(x.reduce((s, y) => s + y, 0) / x.length) : null; };
+  const PT = new Map(fuerza ? [...celdas.entries()].map(([k, l]) => [k, ptCelda(l)]) : []);
+  const ptVals = [...PT.values()].filter((x) => x != null), ptMin = Math.min(...ptVals), ptMax = Math.max(...ptVals);
+  const mejorCol = new Map();
+  if (fuerza) for (const b of bandas) { let mk = null, mv = -1; for (const p of paises) { const x = PT.get(`${p}|${b}`); if (x != null && x > mv) { mv = x; mk = p; } } if (mk) mejorCol.set(b, mk); }
   const tipoDe = (v) => (v.st && v.st[0]) || "";
   const domina = (l) => { const c = {}; for (const v of l) c[tipoDe(v)] = (c[tipoDe(v)] || 0) + 1; return Object.entries(c).sort((a, b) => b[1] - a[1])[0]?.[0] || ""; };
   const etq = (b) => `${brTxt(b)}–${brTxt(b + 0.7)}`;
@@ -160,8 +168,9 @@ function mapa(cont, cat) {
   huecos.sort((a, b) => b.n - a.n || a.b - b.b);
   const sel = Mapa.celda && celdas.get(Mapa.celda);
   cont.innerHTML = `<h3 class="seccion-titulo">${t("mbr.titulo")}</h3>
-    <p class="nov-nota">${t("mbr.sub")}</p>
+    <p class="nov-nota">${t(fuerza ? "mbr.sub.pt" : "mbr.sub")}</p>
     <div class="chips">${chipsSel(CATS_HER.map(([k, x]) => [k, t(x)]), Mapa.cat, "data-mbr-cat")}</div>
+    ${hayPt ? `<div class="chips compactos">${chipsSel([["n", t("mbr.ver.n")], ["pt", t("mbr.ver.pt")]], fuerza ? "pt" : "n", "data-mbr-ver")}</div>` : ""}
     <div class="chips compactos">${chipsSel(MODOS.map((x, i) => [i, x]), m, "data-mbr-modo")}</div>
     <div class="chips compactos">${chipsSel([["0", t("gc.todosveh")], ["1", t("mbr.mios")]], Mapa.mios ? "1" : "0", "data-mbr-mios")}</div>
     ${Mapa.mios && !hayMios ? `<p class="ev-aviso"><svg><use href="#i-estrella"/></svg>${t("mbr.sinmios")} <a class="enlace" href="#mio/garaje">${t("mbr.importar")}</a></p>` : ""}
@@ -171,27 +180,34 @@ function mapa(cont, cat) {
         const k = `${p}|${b}`, l = celdas.get(k) || [];
         const n = Mapa.mios ? l.filter(tengo).length : l.length;
         if (!l.length) return `<td class="vacia"></td>`;
+        if (fuerza) {
+          const x = PT.get(k);
+          if (x == null) return `<td><button class="mbr-c hueco ${Mapa.celda === k ? "activa" : ""}" style="--p:0" data-mbr-celda="${esc(k)}" aria-label="${esc(`${nacion(p)} · BR ${etq(b)}: —`)}">·</button></td>`;
+          const q = ptMax > ptMin ? (x - ptMin) / (ptMax - ptMin) : 1;
+          return `<td><button class="mbr-c ${mejorCol.get(b) === p ? "fuerte" : ""} ${Mapa.celda === k ? "activa" : ""}" style="--p:${q.toFixed(2)}" data-mbr-celda="${esc(k)}" aria-label="${esc(`${nacion(p)} · BR ${etq(b)}: ${x} ${t("rank.pts")}${mejorCol.get(b) === p ? ` · ${t("mbr.mejor")}` : ""}`)}">${x}</button></td>`;
+        }
         const hueco = Mapa.mios && !n;
         const d = domina(l);
         return `<td><button class="mbr-c ${hueco ? "hueco" : ""} ${n / maxN >= 0.5 ? "fuerte" : ""} ${Mapa.celda === k ? "activa" : ""}" style="--p:${(n / maxN).toFixed(2)}" data-mbr-celda="${esc(k)}" aria-label="${esc(`${nacion(p)} · BR ${etq(b)}: ${n} · ${tipo(d)}`)}">${n || "·"}</button></td>`;
       }).join("")}</tr>`).join("")}</tbody></table></div>
-    <p class="pen-nota">${t("mbr.nota", { m: MODOS[m] })}</p>
+    <p class="pen-nota">${t(fuerza ? "mbr.nota.pt" : "mbr.nota", { m: MODOS[m] })}</p>
     ${sel ? (() => {
       const [p, b] = Mapa.celda.split("|");
       const tipos = {};
       for (const v of sel) (tipos[tipoDe(v)] ||= []).push(v);
       return `<div class="mbr-detalle"><h4>${bandera(p)}${esc(nacion(p))} · BR ${etq(Number(b))} <small>${t("mbr.nveh", { n: sel.length })}</small></h4>
         ${Object.entries(tipos).sort((a, c) => c[1].length - a[1].length).map(([tp, l]) => `<p class="mbr-tipo"><b>${esc(tipo(tp))}</b> <small>${l.length}${hayMios ? ` · ${t("mbr.tienes", { n: l.filter(tengo).length })}` : ""}</small></p>
-          <div class="mini-lista">${l.sort((a, c) => a.br[m] - c.br[m]).map((v, i) => `<button class="mini ${tengo(v) ? "mio" : ""}" style="--i:${i}" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span>${esc(v.n)} <small>BR ${brTxt(v.br[m])}${tengo(v) ? " · ✓" : ""}</small></span></button>`).join("")}</div>`).join("")}
+          <div class="mini-lista">${l.sort((a, c) => (fuerza ? (c._pt ?? -1) - (a._pt ?? -1) : 0) || a.br[m] - c.br[m]).map((v, i) => `<button class="mini ${tengo(v) ? "mio" : ""}" style="--i:${i}" data-veh="${esc(v.id)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span>${esc(v.n)} <small>BR ${brTxt(v.br[m])}${fuerza && v._pt != null ? ` · ${v._pt} ${t("rank.pts")}` : ""}${tengo(v) ? " · ✓" : ""}</small></span></button>`).join("")}</div>`).join("")}
       </div>`;
     })() : ""}
     ${hayMios ? `<h3 class="seccion-titulo">${t("mbr.huecos")}</h3>
       ${huecos.length ? `<ul class="mbr-huecos">${huecos.slice(0, 14).map((h, i) => `<li style="--i:${i}"><button class="enlace" data-mbr-celda="${esc(`${h.p}|${h.b}`)}">${bandera(h.p)}${esc(nacion(h.p))} · BR ${etq(h.b)}</button> <span>${t("mbr.notienes", { t: h.faltan.map((x) => esc(tipo(x))).join(", ") })}</span></li>`).join("")}</ul>` : `<p class="nov-nota">${t("mbr.sinhuecos")}</p>`}
       <p class="pen-nota">${t("mbr.huecos.nota")}</p>` : ""}`;
   cont.onclick = (e) => {
-    const b = e.target.closest("[data-mbr-cat], [data-mbr-modo], [data-mbr-mios], [data-mbr-celda]");
+    const b = e.target.closest("[data-mbr-cat], [data-mbr-modo], [data-mbr-mios], [data-mbr-celda], [data-mbr-ver]");
     if (!b) return;
-    if (b.dataset.mbrCat) { Mapa.cat = b.dataset.mbrCat; Mapa.celda = null; }
+    if (b.dataset.mbrVer) Mapa.ver = b.dataset.mbrVer;
+    else if (b.dataset.mbrCat) { Mapa.cat = b.dataset.mbrCat; Mapa.celda = null; }
     else if (b.dataset.mbrModo) Mapa.modo = Number(b.dataset.mbrModo);
     else if (b.dataset.mbrMios) Mapa.mios = b.dataset.mbrMios === "1";
     else Mapa.celda = Mapa.celda === b.dataset.mbrCelda ? null : b.dataset.mbrCelda;
