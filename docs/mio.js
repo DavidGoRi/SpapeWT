@@ -619,6 +619,175 @@ function pintarDiario(cont, cabecera0) {
     <p class="pen-nota">${t(Quiz.dEsc ? "quiz.dianota3" : "quiz.dianota2")}</p>`;
   if (Quiz.dEsc && !respondida && matchMedia("(pointer: fine)").matches) $(".quiz-escribir input", cont)?.focus({ preventScroll: true });
 }
+/* ---------------------------------------------------------------------- */
+/* Duelo de cartas: 5 cartas cada uno, gana el dato mejor. En las rondas    */
+/* 1, 3 y 5 eliges tú carta y dato; en la 2 y la 4 la máquina saca primero  */
+/* ---------------------------------------------------------------------- */
+const CARTAS_N = 5;
+const kmh = (x) => `${num(Math.round(x))} km/h`;
+const DATOS_CARTA = {
+  tierra: [["br", "cart.br", 1, (x) => brTxt(x)], ["pen", "rank.pen", 1, (x) => `${num(x)} mm`], ["arm", "rank.arm", 1, (x) => `${num(x)} mm`], ["vmax", "rank.vmax", 1, kmh], ["pw", "rank.pw", 1, (x) => `${num(Math.round(x * 10) / 10)} hp/t`], ["pt", "cart.pt", 1, (x) => `${x}`]],
+  aviacion: [["br", "cart.br", 1, (x) => brTxt(x)], ["vmax", "rank.vmax", 1, kmh], ["trepa", "rank.trepa", 1, (x) => `${num(x)} m/s`], ["giro", "rank.giro", -1, (x) => `${num(x)} s`], ["pt", "cart.pt", 1, (x) => `${x}`]],
+};
+const Cartas = { modo: "libre", cat: leer("cartas-cat", "tierra"), p: null, pd: null, sel: null, st: leer("cartas-stats", { jugadas: 0, ganadas: 0, racha: 0, max: 0 }) };
+const valorCarta = (v, k) => (k === "br" ? v.br[1] : k === "pt" ? v._pt : Rank.datos.get(v.id)?.[k]) ?? null;
+function mazoCartas(cat) {
+  const ks = DATOS_CARTA[cat].map(([k]) => k);
+  return D.vehiculos.filter((v) => v.c === cat && !v.oc && v.fo !== 0 && !v.id.endsWith("_sm") && v.br[1] != null && ks.every((k) => valorCarta(v, k) != null)).sort((a, b) => (a.id < b.id ? -1 : 1));
+}
+/* Reparte 10 cartas de BR parecido (±1.0 alrededor de uno al azar) para que cuenten todos los datos */
+function repartirCartas(cat, r) {
+  const mazo = mazoCartas(cat);
+  const centro = mazo[Math.floor(r() * mazo.length)].br[1];
+  let pool = mazo.filter((v) => Math.abs(v.br[1] - centro) <= 1.01);
+  if (pool.length < 14) pool = mazo.filter((v) => Math.abs(v.br[1] - centro) <= 2.01);
+  const elegidas = [];
+  while (elegidas.length < CARTAS_N * 2 && pool.length) { const v = pool.splice(Math.floor(r() * pool.length), 1)[0]; if (!elegidas.some((x) => x.n === v.n)) elegidas.push(v); }
+  const brs = elegidas.map((v) => v.br[1]);
+  return { cat, yo: elegidas.slice(0, CARTAS_N).map((v) => v.id), maq: elegidas.slice(CARTAS_N).map((v) => v.id), rondas: [], r, mesa: [Math.min(...brs), Math.max(...brs)], mazo };
+}
+/* Percentil del dato de una carta en el mazo (para que la máquina elija su mejor baza) */
+function fuerzaDato(P, v, k, dir) {
+  const x = valorCarta(v, k), vals = P.mazo.map((y) => valorCarta(y, k));
+  const peores = vals.filter((y) => (dir > 0 ? y < x : y > x)).length;
+  return peores / Math.max(1, vals.length - 1);
+}
+function jugadaMaquina(P) {
+  // Sale primero: su carta y su dato con mejor percentil
+  let mejor = null;
+  for (const id of P.maq) { const v = D.porId.get(id); for (const [k, , dir] of DATOS_CARTA[P.cat]) { const f = fuerzaDato(P, v, k, dir); if (!mejor || f > mejor.f) mejor = { id, k, f }; } }
+  return mejor;
+}
+const ganaRonda = (P, yoId, maqId, k) => {
+  const dir = DATOS_CARTA[P.cat].find((d) => d[0] === k)[2];
+  const a = valorCarta(D.porId.get(yoId), k), b = valorCarta(D.porId.get(maqId), k);
+  return a === b ? 0 : (a > b) === (dir > 0) ? 1 : -1;
+};
+function jugarRonda(P, yoId, maqId, k) {
+  P.yo = P.yo.filter((x) => x !== yoId); P.maq = P.maq.filter((x) => x !== maqId);
+  P.rondas.push({ yo: yoId, maq: maqId, k, res: ganaRonda(P, yoId, maqId, k) });
+  P.pend = null; Cartas.sel = null;
+  // El diario guarda cada ronda: si sales y vuelves (o recargas) sigue donde estabas, no vuelve a empezar
+  if (P.diario) guardar("cartas-dia-p", { fecha: P.fecha, rondas: P.rondas.map(({ yo, maq, k }) => ({ yo, maq, k })) });
+  if (P.rondas.length === CARTAS_N) terminarCartas(P);
+}
+const marcadorCartas = (P) => [P.rondas.filter((x) => x.res > 0).length, P.rondas.filter((x) => x.res < 0).length];
+function terminarCartas(P) {
+  const [a, b] = marcadorCartas(P), S = Cartas.st;
+  if (P.diario) { guardar("cartas-dia", { fecha: P.fecha, rondas: P.rondas.map((x) => x.res), a, b }); return; }
+  S.jugadas++;
+  if (a > b) { S.ganadas++; S.racha++; S.max = Math.max(S.max, S.racha); if (S.racha >= 3 && S.racha === S.max) aviso(t("quiz.nuevorecord", { n: S.racha }), { icono: "i-estrella", ms: 2200 }); }
+  else if (a < b) S.racha = 0;
+  guardar("cartas-stats", S);
+}
+function nuevaPartidaCartas() {
+  const C = Cartas;
+  if (C.modo === "diario") {
+    const fecha = hoyUTC(), r = azar(`spapewt-cartas-${fecha}`);
+    const cat = r() < 0.5 ? "tierra" : "aviacion";
+    const P = C.pd = { ...repartirCartas(cat, r), diario: true, fecha };
+    const g = leer("cartas-dia-p", null);
+    if (g && g.fecha === fecha) for (const x of g.rondas) {
+      if (P.rondas.length % 2 === 0) P.r(); // la máquina eligió carta al azar en esa ronda: mismo orden
+      if (!P.yo.includes(x.yo) || !P.maq.includes(x.maq)) break;
+      P.rondas.push({ ...x, res: ganaRonda(P, x.yo, x.maq, x.k) }); P.yo = P.yo.filter((y) => y !== x.yo); P.maq = P.maq.filter((y) => y !== x.maq);
+    }
+  } else C.p = repartirCartas(C.cat, Math.random);
+  C.sel = null;
+}
+const textoCartas = (e) => `SpapeWT · ${t("cart.titulo")} ${e.fecha}\n${e.rondas.map((x) => (x > 0 ? "🟩" : x < 0 ? "🟥" : "⬜")).join("")} ${e.a}–${e.b}\n${location.origin}${location.pathname}#mio/cartas`;
+function htmlCarta(v, P, { k = null, elegir = false, accion = "", estado = "", oculta = false } = {}) {
+  if (oculta) return `<div class="carta dorso"><span>SpapeWT</span></div>`;
+  return `<div class="carta ${estado}" data-o="${v.o}">
+    <div class="carta-img">${silueta(v.c)}<img src="${imgVehiculo(v.id, true)}" alt="" loading="lazy"></div>
+    <div class="carta-nom">${bandera(v.p)}<b>${esc(v.n)}</b></div>
+    <div class="carta-datos">${DATOS_CARTA[P.cat].map(([kk, et, , fmt]) => {
+      const x = valorCarta(v, kk), on = kk === k;
+      return elegir ? `<button class="carta-dato" data-cart="dato" data-cv="${kk}"><span>${t(et)}</span><b>${fmt(x)}</b></button>`
+        : `<div class="carta-dato ${on ? "on" : ""}"><span>${t(et)}</span><b>${fmt(x)}</b></div>`;
+    }).join("")}</div>
+    ${accion}</div>`;
+}
+Her.pintarCartas = async function (cont) {
+  const C = Cartas;
+  await Rank.calcularTodos();
+  const cab = `<p class="nov-nota">${t("cart.sub")}</p>
+    <div class="chips quiz-modo">${chipsSel([["libre", t("quiz.libre")], ["diario", t("cart.diario")]], C.modo, 'data-cart="modo" data-cv')}</div>`;
+  if (C.modo === "diario") {
+    const e = leer("cartas-dia", null);
+    if (e && e.fecha === hoyUTC() && !C.pd?.ver) {
+      cont.innerHTML = `${cab}<div class="cartas-fin ${e.a > e.b ? "gana" : e.a < e.b ? "pierde" : ""}"><h3>${t(e.a > e.b ? "cart.ganas" : e.a < e.b ? "cart.pierdes" : "cart.empate")}</h3>
+        <p class="cartas-marca"><b>${e.a}</b> – <b>${e.b}</b></p><p class="cartas-puntos">${e.rondas.map((x) => `<i class="${x > 0 ? "bien" : x < 0 ? "mal" : ""}"></i>`).join("")}</p>
+        <p class="nov-nota">${t("cart.diahecho")} <span data-hasta="${Date.parse(hoyUTC()) + 86400000}">${cuentaAtras(Date.parse(hoyUTC()) + 86400000)}</span></p>
+        <div class="lector-acciones"><button class="boton primario" data-cart="compartir"><svg><use href="#i-compartir"/></svg>${t("quiz.compartir")}</button><button class="boton" data-cart="modo" data-cv="libre">${t("quiz.seguir")}</button></div></div>`;
+      return;
+    }
+    if (!C.pd || C.pd.fecha !== hoyUTC()) nuevaPartidaCartas();
+  } else {
+    if (!C.p || C.p.cat !== C.cat) nuevaPartidaCartas();
+  }
+  const P = C.modo === "diario" ? C.pd : C.p, [a, b] = marcadorCartas(P), n = P.rondas.length, S = C.st;
+  const top = `${cab}
+    ${C.modo === "libre" ? `<div class="chips">${chipsSel([["tierra", t("cat.tierra")], ["aviacion", t("cat.aviacion")]], C.cat, 'data-cart="cat" data-cv')}</div>
+      <div class="inv-totales quiz-tot"><div><small>${t("quiz.racha")}</small><b class="${S.racha >= 3 ? "fuego" : ""}">${S.racha}</b></div><div><small>${t("quiz.record")}</small><b>${S.max}</b></div><div><small>${t("cart.ganadas")}</small><b>${S.ganadas}/${S.jugadas}</b></div></div>` : `<p class="dia-nota">${t("cart.dianota", { c: t(`cat.${P.cat}`) })}</p>`}
+    <div class="cartas-marcador"><span>${t("cart.tu")} <b>${a}</b></span><span class="cartas-ronda">${n < CARTAS_N ? t("cart.ronda", { n: n + 1, t: CARTAS_N }) : t("cart.final")} · BR ${brTxt(P.mesa[0])}–${brTxt(P.mesa[1])}</span><span><b>${b}</b> ${t("cart.maquina")}</span></div>
+    <p class="cartas-puntos">${Array.from({ length: CARTAS_N }, (_, i) => { const x = P.rondas[i]; return `<i class="${!x ? "" : x.res > 0 ? "bien" : x.res < 0 ? "mal" : "igual"}"></i>`; }).join("")}</p>`;
+  const ult = P.ver ? P.rondas[P.rondas.length - 1] : null;
+  if (ult) {
+    // Resultado de la ronda: las dos cartas con el dato resaltado
+    const yo = D.porId.get(ult.yo), mq = D.porId.get(ult.maq);
+    const fin = P.rondas.length === CARTAS_N;
+    cont.innerHTML = `${top}<p class="cartas-msg ${ult.res > 0 ? "bien" : ult.res < 0 ? "mal" : ""}">${t(ult.res > 0 ? "cart.r.gana" : ult.res < 0 ? "cart.r.pierde" : "cart.r.empate", { d: t(DATOS_CARTA[P.cat].find((d) => d[0] === ult.k)[1]) })}</p>
+      <div class="cartas-mesa">${htmlCarta(yo, P, { k: ult.k, estado: ult.res > 0 ? "gana" : ult.res < 0 ? "pierde" : "" })}<span class="cartas-vs">VS</span>${htmlCarta(mq, P, { k: ult.k, estado: ult.res < 0 ? "gana" : ult.res > 0 ? "pierde" : "" })}</div>
+      <div class="lector-acciones quiz-sig"><button class="boton primario" data-cart="sig"><svg><use href="#i-flecha"/></svg>${fin ? t("cart.verfin") : t("quiz.siguiente")}</button></div>`;
+    return;
+  }
+  if (n === CARTAS_N) {
+    cont.innerHTML = `${top}<div class="cartas-fin ${a > b ? "gana" : a < b ? "pierde" : ""}"><h3>${t(a > b ? "cart.ganas" : a < b ? "cart.pierdes" : "cart.empate")}</h3><p class="cartas-marca"><b>${a}</b> – <b>${b}</b></p>
+      <div class="lector-acciones">${P.diario ? `<button class="boton primario" data-cart="compartir"><svg><use href="#i-compartir"/></svg>${t("quiz.compartir")}</button>` : `<button class="boton primario" data-cart="otra"><svg><use href="#i-flecha"/></svg>${t("cart.otra")}</button>`}</div></div>`;
+    return;
+  }
+  const saleMaquina = n % 2 === 1;
+  if (saleMaquina && !P.pend) P.pend = jugadaMaquina(P);
+  const mano = (fn) => `<div class="cartas-mano">${P.yo.map((id, i) => `<div class="cartas-hueco" style="--i:${i}">${fn(D.porId.get(id), i)}</div>`).join("")}</div>`;
+  if (saleMaquina) {
+    const mq = D.porId.get(P.pend.id), et = t(DATOS_CARTA[P.cat].find((d) => d[0] === P.pend.k)[1]);
+    cont.innerHTML = `${top}<p class="cartas-msg">${t("cart.salemaq", { v: esc(mq.n), d: et })}</p>
+      <div class="cartas-mesa una">${htmlCarta(mq, P, { k: P.pend.k })}</div>
+      <p class="cartas-msg cartas-resp">${t("cart.responde", { d: et })}</p>
+      ${mano((v) => htmlCarta(v, P, { k: P.pend.k, accion: `<button class="boton primario carta-jugar" data-cart="resp" data-cv="${esc(v.id)}">${t("cart.jugar")}</button>` }))}`;
+    return;
+  }
+  const sel = C.sel && P.yo.includes(C.sel) ? D.porId.get(C.sel) : null;
+  cont.innerHTML = `${top}<p class="cartas-msg">${t(sel ? "cart.elegirdato" : "cart.elegircarta")}</p>
+    ${sel ? `<div class="cartas-mesa una">${htmlCarta(sel, P, { elegir: true })}<span class="cartas-vs">VS</span>${htmlCarta(null, P, { oculta: true })}</div>` : ""}
+    ${mano((v) => `<button class="cartas-elige ${C.sel === v.id ? "activa" : ""}" data-cart="carta" data-cv="${esc(v.id)}" aria-pressed="${C.sel === v.id}">${htmlCarta(v, P)}</button>`)}
+    <p class="pen-nota">${t("cart.nota")}</p>`;
+};
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-cart]");
+  if (!b) return;
+  const C = Cartas, P = C.modo === "diario" ? C.pd : C.p, k = b.dataset.cart, val = b.dataset.cv;
+  if (k === "modo") { C.modo = val; C.sel = null; }
+  else if (k === "cat") { C.cat = val; guardar("cartas-cat", val); C.p = null; }
+  else if (k === "otra") C.p = null;
+  else if (k === "carta") C.sel = C.sel === val ? null : val;
+  else if (k === "dato" && P && C.sel) {
+    // La máquina responde con una carta al azar de su mano (en el diario, la misma para todos)
+    const maqId = P.maq[Math.floor(P.r() * P.maq.length)];
+    jugarRonda(P, C.sel, maqId, val); P.ver = true;
+  } else if (k === "resp" && P?.pend) { jugarRonda(P, val, P.pend.id, P.pend.k); P.ver = true; }
+  else if (k === "sig" && P) P.ver = false;
+  else if (k === "compartir") {
+    const ed = leer("cartas-dia", null);
+    if (!ed) return;
+    const txt = textoCartas(ed);
+    if (navigator.share) navigator.share({ text: txt }).catch(() => {});
+    else navigator.clipboard.writeText(txt).then(() => aviso(t("quiz.copiado"), { icono: "i-copiar", ms: 2200 }), () => prompt(t("comp.copia"), txt));
+    return;
+  } else return;
+  Her.mostrar().then(() => { if (k === "dato" || k === "resp" || k === "sig" || k === "carta") $("#mio-cont .cartas-marcador")?.scrollIntoView({ behavior: "smooth", block: "start" }); });
+});
 Her.pintarQuiz = function (cont) {
   const Q = Quiz;
   const cabecera = `<p class="nov-nota">${t("quiz.sub")}</p><div class="chips quiz-modo">${[["diario", t("quiz.diario")], ["libre", t("quiz.libre")], ["escribir", t("quiz.escribir")]].map(([k, x], i) => `<button class="chip ${Q.modo === k ? "activo" : ""}" style="--i:${i}" data-quiz="modo" data-qv="${k}">${k === "diario" && estadoDiario().resp.length < DIARIO_N ? `<i class="dia-nuevo"></i>` : ""}${x}</button>`).join("")}</div>`;

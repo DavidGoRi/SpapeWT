@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261211c";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261211c";
+import * as SIM from "./simulador.js?v=20261211d";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261211d";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -22,7 +22,7 @@ const LOCALES = { es: "es-ES", en: "en-GB", fr: "fr-FR", de: "de-DE", pt: "pt-BR
 const EXTRA = {};
 async function cargarIdioma(l) {
   if (l === "es" || l === "en" || EXTRA[l]) return;
-  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261211c`)).default;
+  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261211d`)).default;
 }
 let L = IDIOMAS.some(([c]) => c === document.documentElement.lang) ? document.documentElement.lang : "es";
 try { await cargarIdioma(L); } catch (e) { L = "en"; }
@@ -765,8 +765,15 @@ Veh.pintarSegmentos = function () {
     f.cat = v; f.tipos = []; this.pintarFiltros(); this.aplicar();
   });
   segmentos($("#f-modo"), MODOS_BR.map((m, i) => [i, m]), f.modo, (v) => { f.modo = Number(v); this.aplicar(); });
+  // Debajo de las categorías: ver la lista o el árbol como en el juego
+  segmentos($("#veh-como"), [["lista", `<svg><use href="#i-rejilla"/></svg>${t("arbol.verlista")}`], ["arbol", `<svg><use href="#i-arbol"/></svg>${t("arbol.verarbol")}`]], f.vista === "arbol" ? "arbol" : "lista", (v) => {
+    if (v === "arbol") { f.vista = "arbol"; if (f.cat === "todas") { f.cat = "tierra"; f.tipos = []; this.pintarSegmentos(); this.pintarFiltros(); } }
+    else f.vista = leer("vista-lista", "rejilla");
+    $("#veh-lista").classList.toggle("lista", f.vista === "lista"); $("#veh-lista").classList.toggle("en-arbol", f.vista === "arbol");
+    this.pintarSegmentos(); this.aplicar(true);
+  });
   segmentos($("#veh-vista"), [["rejilla", '<svg><use href="#i-rejilla"/></svg>', null, t("veh.v.rejilla")], ["lista", '<svg><use href="#i-lista"/></svg>', null, t("veh.v.lista")], ["arbol", '<svg><use href="#i-arbol"/></svg>', null, t("veh.v.arbol")]], f.vista, (v) => {
-    f.vista = v; $("#veh-lista").classList.toggle("lista", v === "lista"); $("#veh-lista").classList.toggle("en-arbol", v === "arbol"); this.aplicar(true);
+    f.vista = v; if (v !== "arbol") guardar("vista-lista", v); $("#veh-lista").classList.toggle("lista", v === "lista"); $("#veh-lista").classList.toggle("en-arbol", v === "arbol"); this.pintarSegmentos(); this.aplicar(true);
   });
 };
 
@@ -1221,9 +1228,9 @@ async function pintarOtrasNaciones(v) {
 }
 /* La ficha completa (armamento, duelo, economía, trayectoria, extras...) y el comparador van en ficha.js */
 let promFicha = null;
-const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261211c").then((m) => m.instalar({ $, $$, Cmp, D, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
+const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261211d").then((m) => m.instalar({ $, $$, Cmp, D, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
 let promCalc = null;
-const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261211c").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
+const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261211d").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
 async function abrirComparador() { (await cargarFicha()).abrirComparador(); }
 document.addEventListener("click", (e) => {
   const m = e.target.closest("[data-veh]");
@@ -2070,26 +2077,85 @@ function pintarArbol() {
   cont.classList.add("en-arbol"); cont.classList.remove("lista");
   $("#veh-vacio").hidden = true;
   const selNac = PAISES.map((p) => `<button class="chip ${p === nac ? "activo" : ""}" data-arbolnac="${p}">${bandera(p)}${esc(nacion(p))}</button>`).join("");
-  if (!vs.length) { cont.innerHTML = `<div class="arbol-cab"><div class="chips compactos arbol-naciones">${selNac}</div></div><div class="vacio"><p>${t("sim.vacio")}</p></div>`; return; }
-  const cols = [...new Set(vs.map((v) => v.col))].sort((a, b) => a - b);
+  const selModo = MODOS_BR.map((x, i) => `<button class="chip ${i === m ? "activo" : ""}" data-arbolmodo="${i}">BR ${x}</button>`).join("");
+  const cab = `<div class="arbol-cab"><div class="chips compactos arbol-naciones">${selNac}</div><div class="chips compactos">${selModo}</div><p class="arbol-nota">${t("arbol.nota", { m: MODOS_BR[m] })}</p></div>`;
+  if (!vs.length) { cont.innerHTML = `${cab}<div class="vacio"><p>${t("sim.vacio")}</p></div>`; return; }
+  // Como en el juego: a la izquierda el árbol de investigación (columnas con flechas y carpetas), a la derecha
+  // los prémium, de escuadrón y de evento en dos columnas por rango
+  const delArbol = vs.filter((v) => v.o === "arbol"), fuera = vs.filter((v) => v.o !== "arbol");
+  const cols = [...new Set(delArbol.map((v) => v.col))].sort((a, b) => a - b);
   const rangos = [...new Set(vs.map((v) => v.r))].sort((a, b) => a - b);
-  // Las columnas de premium/evento van al final, como en el juego
-  const esPrem = (c) => vs.filter((v) => v.col === c).every((v) => v.o !== "arbol");
-  const orden = [...cols.filter((c) => !esPrem(c)), ...cols.filter(esPrem)];
-  const celda = (c, r) => {
-    const lista = vs.filter((v) => v.col === c && v.r === r).sort((a, b) => a.ord - b.ord);
-    const grupos = [];
-    for (const v of lista) {
-      const ult = grupos[grupos.length - 1];
-      if (v.g && ult && ult.g === v.g) ult.vs.push(v); else grupos.push({ g: v.g, vs: [v] });
+  const nodos = {}; // nodos[col][rango] = [{ g, vs }]
+  for (const c of cols) {
+    nodos[c] = {};
+    for (const r of rangos) {
+      const grupos = [];
+      for (const v of delArbol.filter((x) => x.col === c && x.r === r).sort((a, b) => a.ord - b.ord)) {
+        const ult = grupos[grupos.length - 1];
+        if (v.g && ult && ult.g === v.g) ult.vs.push(v); else grupos.push({ g: v.g, vs: [v] });
+      }
+      nodos[c][r] = grupos;
     }
-    return grupos.map((gr) => `<div class="arbol-grupo ${gr.vs.length > 1 ? "carpeta" : ""}">${gr.vs.map((v) => `<button class="arbol-v" data-veh="${esc(v.id)}" data-o="${v.o}" title="${esc(v.f)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span>${esc(v.n)}</span><b>${brTxt(v.br[m])}</b></button>`).join("")}</div>`).join("");
+  }
+  const premDe = (r) => fuera.filter((v) => v.r === r).sort((a, b) => (a.br[m] ?? 0) - (b.br[m] ?? 0) || a.ord - b.ord);
+  const nP = fuera.length ? 2 : 0, nC = cols.length;
+  // Filas: 1 de títulos y, por rango, una fina con su nombre y tantas como el máximo de vehículos en una columna
+  const filas = ["auto"], inicio = {};
+  for (const r of rangos) {
+    filas.push("30px"); inicio[r] = filas.length + 1;
+    const n = Math.max(1, ...cols.map((c) => nodos[c][r].length), Math.ceil(premDe(r).length / 2));
+    for (let k = 0; k < n; k++) filas.push("var(--ar-alto)");
+  }
+  const colP = nC + 2; // columna 1 + nC del árbol, una de separación y las dos de prémium
+  const brDe = (l) => { const b = l.map((v) => v.br[m]).filter((x) => x != null); if (!b.length) return ""; const a = Math.min(...b), z = Math.max(...b); return a === z ? brTxt(a) : `${brTxt(a)}–${brTxt(z)}`; };
+  // Nombre de la carpeta a partir de su clave (p-38_group → P-38, p-51_early_group → P-51 early)
+  const nombreCarpeta = (g, l) => {
+    const pal = String(g).replace(/_group$/i, "").split("_").map((w) => (w.toLowerCase() === "ealy" ? "early" : w));
+    return /\d/.test(pal[0]) || pal[0].length <= 5 ? [pal[0].toUpperCase(), ...pal.slice(1)].join(" ") : l[0].n;
   };
-  cont.innerHTML = `<div class="arbol-cab"><div class="chips compactos arbol-naciones">${selNac}</div><p class="arbol-nota">${t("arbol.nota", { m: MODOS_BR[m] })}</p></div>
-    <div class="arbol-scroll"><div class="arbol" style="--cols:${orden.length}">
-      ${rangos.map((r, k) => `<div class="arbol-rango" style="--i:${k}"><span>${ROMANOS[r]}</span></div>${orden.map((c) => `<div class="arbol-celda ${esPrem(c) ? "prem" : ""}" style="--i:${k}">${celda(c, r)}</div>`).join("")}`).join("")}
-    </div></div>`;
+  const tarjeta = (v, extra = "") => `<button class="ar-t ${extra}" data-veh="${esc(v.id)}" data-o="${v.o}" title="${esc(v.f || v.n)}"><img src="${imgVehiculo(v.id)}" alt="" loading="lazy"><span class="ar-n">${esc(v.n)}</span><b class="ar-br">${brTxt(v.br[m])}</b>${investigado(v.id) ? `<i class="ar-mio" title="${esc(t("arbol.tuyo"))}">✓</i>` : ""}</button>`;
+  const piezas = [];
+  piezas.push(`<div class="ar-titulo" style="grid-row:1;grid-column:2/${nC + 2}">${t("arbol.investigables")}</div>`);
+  if (nP) piezas.push(`<div class="ar-titulo" style="grid-row:1;grid-column:${colP + 1}/${colP + 3}">${t("arbol.premium")}</div>`);
+  if (nP) piezas.push(`<div class="ar-sep" style="grid-row:2/${filas.length + 1};grid-column:${colP}"></div>`);
+  for (const r of rangos) {
+    const fr = inicio[r] - 1;
+    piezas.push(`<div class="ar-rango" style="grid-row:${fr};grid-column:1/${nC + 2}"><span>${t("d.rango")} ${ROMANOS[r]}</span></div>`);
+    if (nP) piezas.push(`<div class="ar-rango" style="grid-row:${fr};grid-column:${colP + 1}/${colP + 3}"></div>`);
+    premDe(r).forEach((v, k) => piezas.push(`<div class="ar-celda" style="grid-row:${inicio[r] + Math.floor(k / 2)};grid-column:${colP + 1 + (k % 2)}">${tarjeta(v)}</div>`));
+  }
+  cols.forEach((c, ci) => {
+    const gc = ci + 2;
+    // Posición de cada nodo y flechas entre los seguidos de la misma columna (las largas cruzan rangos)
+    const lista = [];
+    for (const r of rangos) nodos[c][r].forEach((n, k) => lista.push({ ...n, fila: inicio[r] + k }));
+    lista.forEach((n, k) => {
+      const sig = lista[k + 1];
+      const flecha = sig && sig.fila === n.fila + 1 ? "con-flecha" : "";
+      const html = n.vs.length > 1
+        ? `<div class="ar-carpeta"><button class="ar-t carpeta" data-arcarpeta aria-expanded="false" title="${esc(n.vs.map((v) => v.n).join(" · "))}"><img src="${imgVehiculo(n.vs[0].id)}" alt="" loading="lazy"><span class="ar-n">${esc(nombreCarpeta(n.g, n.vs))}</span><b class="ar-br">${brDe(n.vs)}</b><i class="ar-num">${n.vs.length}</i>${n.vs.some((v) => investigado(v.id)) ? `<i class="ar-mio">✓</i>` : ""}</button>
+            <div class="ar-abierta" hidden>${n.vs.map((v) => tarjeta(v)).join("")}</div></div>`
+        : tarjeta(n.vs[0]);
+      piezas.push(`<div class="ar-celda ${flecha}" style="grid-row:${n.fila};grid-column:${gc}">${html}</div>`);
+      if (sig && sig.fila > n.fila + 1) for (let fl = n.fila + 1; fl < sig.fila; fl++) piezas.push(`<div class="ar-paso ${fl === sig.fila - 1 ? "fin" : ""}" style="grid-row:${fl};grid-column:${gc}"></div>`);
+    });
+  });
+  cont.innerHTML = `${cab}<div class="arbol-scroll"><div class="ar" style="grid-template-columns:0 repeat(${nC}, var(--ar-ancho))${nP ? " 14px repeat(2, var(--ar-ancho))" : ""};grid-template-rows:${filas.join(" ")}">${piezas.join("")}</div></div>`;
+  $$(".ar-t img", cont).forEach((im) => { if (im.complete) im.classList.add("cargada"); else im.addEventListener("load", () => im.classList.add("cargada"), { once: true }); });
 }
+// Carpetas del árbol: se abren al pulsarlas (y se cierran al pulsar fuera)
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-arcarpeta]");
+  for (const x of $$(".ar-carpeta.abierta")) if (!b || !x.contains(b)) { x.classList.remove("abierta"); $(".ar-abierta", x).hidden = true; $("[data-arcarpeta]", x).setAttribute("aria-expanded", "false"); }
+  if (!b) return;
+  const c = b.closest(".ar-carpeta"), abrir = !c.classList.contains("abierta");
+  c.classList.toggle("abierta", abrir); $(".ar-abierta", c).hidden = !abrir; b.setAttribute("aria-expanded", String(abrir));
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-arbolmodo]");
+  if (!b) return;
+  Veh.f.modo = Number(b.dataset.arbolmodo); Veh.pintarSegmentos(); pintarArbol();
+});
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-arbolnac]");
   if (!b) return;
@@ -2971,7 +3037,7 @@ const Her = { seg: "plan", montado: false, plan: leer("plan", []), farm: { cat: 
 const SEG_HER = ["plan", "evento", "nac", "avi", "farm", "esc", "pr", "datos"];
 const SEG_TIENDA = ["ofertas", "baratos", "esperar", "mercado", "ge", "camos"];
 Her.segTienda = "ofertas";
-const SEG_MIO = ["garaje", "stats", "repe", "directo", "med", "quiz"];
+const SEG_MIO = ["garaje", "stats", "repe", "directo", "med", "quiz", "cartas"];
 Her.segMio = "garaje";
 const enMio = (seg) => vistaActual === "mio" && Her.segMio === seg;
 Her.iniciar = function () {
@@ -3003,7 +3069,7 @@ Her.mostrar = async function () {
     revelar(cont);
     return;
   }
-  const f = { plan: this.pintarPlan, evento: this.pintarEvento, avi: this.pintarAvi, camos: this.pintarCamos, nac: this.pintarNaciones, farm: this.pintarFarm, esc: this.pintarEsc, ge: this.pintarGe, pr: this.pintarPr, datos: this.pintarDatos, mapas: this.pintarMapas, garaje: this.pintarGaraje, stats: this.pintarStats, repe: this.pintarRepe, directo: this.pintarDirecto, med: this.pintarMedallas, quiz: this.pintarQuiz }[sel];
+  const f = { plan: this.pintarPlan, evento: this.pintarEvento, avi: this.pintarAvi, camos: this.pintarCamos, nac: this.pintarNaciones, farm: this.pintarFarm, esc: this.pintarEsc, ge: this.pintarGe, pr: this.pintarPr, datos: this.pintarDatos, mapas: this.pintarMapas, garaje: this.pintarGaraje, stats: this.pintarStats, repe: this.pintarRepe, directo: this.pintarDirecto, med: this.pintarMedallas, quiz: this.pintarQuiz, cartas: this.pintarCartas }[sel];
   await f.call(this, cont);
   if (mio) plegarSecciones(cont, sel, { garaje: [t("ag.titulo"), t("gar.importar"), t("gar.tus")], stats: [t("mst.anadir")] }[sel]);
   revelar(cont);
@@ -3088,7 +3154,7 @@ Her.pintarFarm = function (cont) {
 /* Calculadora de eventos y galería de camuflajes (calc.js) */
 Her.pintarEvento = async function (cont) { const C = await cargarCalc(); const p = this.evPedido; this.evPedido = null; await C.evento(cont, p); };
 let promLab = null;
-const cargarLab = () => (promLab ||= import("./lab.js?v=20261211c").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
+const cargarLab = () => (promLab ||= import("./lab.js?v=20261211d").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
 Her.pintarAvi = async function (cont) { await (await cargarLab()).aviones(cont); };
 Her.pintarCamos = async function (cont) { await (await cargarCalc()).camos(cont); };
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-evcalc]"); if (b) Her.evPedido = b.dataset.evcalc; });
@@ -3870,7 +3936,7 @@ document.addEventListener("click", (e) => { const h = e.target.closest(".pleg > 
 document.addEventListener("keydown", (e) => { const h = e.target.closest?.(".pleg > .seccion-titulo"); if (h && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); alternarPleg(h); } });
 /* Visor de repeticiones y panel en directo (repes.js + lector wtacrp/): solo se descargan al abrir su pestaña */
 let promRepes = null;
-const cargarRepes = () => (promRepes ||= import("./repes.js?v=20261211c").then((m) => m.instalar({ $, D, Garaje, aviso, cargarMapas, esc, guardar, leer, locale, num, t, get L() { return L; } })));
+const cargarRepes = () => (promRepes ||= import("./repes.js?v=20261211d").then((m) => m.instalar({ $, D, Garaje, aviso, cargarMapas, esc, guardar, leer, locale, num, t, get L() { return L; } })));
 Her.pintarRepe = async (cont) => (await cargarRepes()).pintarRepe(cont);
 Her.pintarDirecto = async (cont) => (await cargarRepes()).pintarDirecto(cont);
 /* «Lo mío» va en mio.js y se descarga la primera vez que hace falta */
@@ -3890,8 +3956,8 @@ const cargarPrecios = () => (promPrecios ||= cargarJSON("datos/mercado_precios.j
   }
   return P;
 }));
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261211c").then((m) => m.instalar({ D, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261211c").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261211d").then((m) => m.instalar({ D, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261211d").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -3899,7 +3965,7 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261211c")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261211d")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }
