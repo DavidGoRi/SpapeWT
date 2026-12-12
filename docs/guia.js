@@ -12,7 +12,7 @@ export const GUIA = {
     ] },
     { id: "cambios", icono: "i-chispa", titulo: "Novedades de la web", intro: "Lo último que ha cambiado en SpapeWT, de lo más nuevo a lo más antiguo.", items: [
       ["11 dic 2026 · Próxima actualización", "En Novedades › Próximos vehículos, un resumen de la próxima actualización: la cuenta atrás, sus vehículos nuevos por tipo y nación, los BR anunciados que faltan por aplicar y lo que te toca a ti según tu garaje y tus favoritos."],
-      ["12 dic 2026 · Todas las noticias", "Al bajar en Noticias se siguen cargando las anteriores, hasta la primera de la web oficial. Se están recuperando poco a poco, así que en unas horas estarán todas."],
+      ["12 dic 2026 · Todas las noticias", "Al bajar en Noticias se siguen cargando las anteriores, hasta la primera de la web oficial. Se están recuperando todavía; si al final ves el aviso, vuelve en un rato."],
       ["11 dic 2026 · Progreso en el árbol y Más o menos", "En el árbol, lo que no tienes sale apagado, puedes marcar tu progreso pulsando los vehículos y, al pasar el ratón, ves su tarjeta como en el hangar. Y en Lo mío, un minijuego nuevo: ¿más alto o más bajo?"],
       ["11 dic 2026 · Árbol como en el juego y duelo de cartas", "En Vehículos, debajo de las categorías, el árbol de cada nación como en el hangar del juego. Y en Lo mío › Cartas, un duelo de cartas con vehículos reales contra la máquina, con partida libre y duelo diario."],
       ["11 dic 2026 · Fuerza por nación, parecidos y tarjeta del garaje", "En Herramientas › Naciones, el mapa por BR tiene el modo «Fuerza»; cada ficha propone el vehículo más parecido de otras naciones; y en Mi garaje, una tarjeta en imagen para compartir."],
@@ -195,7 +195,7 @@ export const GUIA = {
     ] },
     { id: "cambios", icono: "i-chispa", titulo: "What's new on the site", intro: "The latest changes to SpapeWT, newest first.", items: [
       ["11 Dec 2026 · Next update", "In What's new › Upcoming vehicles, a summary of the next update: the countdown, its new vehicles by type and nation, the announced BRs still to be applied and what concerns you according to your garage and favourites."],
-      ["12 Dec 2026 · All the news", "Scrolling down in News keeps loading older items, back to the first one on the official site. They are being recovered little by little, so in a few hours they will all be there."],
+      ["12 Dec 2026 · All the news", "Scrolling down in News keeps loading older items, back to the first one on the official site. They are still being recovered; if you see the notice at the end, come back in a while."],
       ["11 Dec 2026 · Tree progress and Higher or lower", "In the tree, what you don't have is dimmed, you can mark your progress by tapping vehicles and, on hover, you see its card as in the hangar. And in My stuff, a new mini game: higher or lower?"],
       ["11 Dec 2026 · Tree like in the game and card duel", "In Vehicles, below the categories, each nation's tree as in the game's hangar. And in My stuff › Cards, a card duel with real vehicles against the machine, with a free game and a daily duel."],
       ["11 Dec 2026 · Nation strength, similar vehicles and garage card", "In Tools › Nations, the BR map has a «Strength» mode; each vehicle page suggests the most similar vehicle from other nations; and in My garage, an image card to share."],

@@ -389,8 +389,8 @@ def actualizar_noticias(paginas):
 # --------------------------------------------------------------------------- #
 ARCHIVO = os.path.join(DATOS, "noticias-archivo")
 ARCHIVO_DESDE = ""             # hasta dónde se recuperan las antiguas ("" = todas, hasta la primera de la web)
-ARCHIVO_PAGINAS = 10           # páginas antiguas que se leen en cada ejecución (hasta completar)
-ARCHIVO_TRADUCIR = 150         # títulos y resúmenes traducidos por ejecución
+ARCHIVO_PAGINAS = 80           # páginas antiguas que se leen en cada ejecución (hasta completar)
+ARCHIVO_TRADUCIR = 600         # títulos y resúmenes traducidos por ejecución
 CAMPOS_ARCHIVO = ("id", "titulo", "resumen", "imagen", "fecha", "fecha_texto", "url", "etiqueta", "titulo_es", "resumen_es")
 
 
@@ -436,7 +436,7 @@ def archivar_noticias(noticias, anteriores, paginas):
             if ARCHIVO_DESDE and min((n["fecha"] or "9") for n in lote) < ARCHIVO_DESDE:
                 ind["completo"] = True
                 break
-            time.sleep(1.0)
+            time.sleep(0.6)
         ind["pagina"] = p
     # 3) Título y resumen en español (el artículo completo no se descarga: se enlaza el original)
     faltan = sorted((n for n in todas.values() if not n.get("titulo_es")), key=lambda n: n["fecha"], reverse=True)[:ARCHIVO_TRADUCIR]
