@@ -12,6 +12,7 @@ export const GUIA = {
     ] },
     { id: "cambios", icono: "i-chispa", titulo: "Novedades de la web", intro: "Lo último que ha cambiado en SpapeWT, de lo más nuevo a lo más antiguo.", items: [
       ["11 dic 2026 · Próxima actualización", "En Novedades › Próximos vehículos, un resumen de la próxima actualización: la cuenta atrás, sus vehículos nuevos por tipo y nación, los BR anunciados que faltan por aplicar y lo que te toca a ti según tu garaje y tus favoritos."],
+      ["12 dic 2026 · Todas las noticias", "Al bajar en Noticias se siguen cargando las anteriores, hasta la primera de la web oficial. Se están recuperando poco a poco, así que en unas horas estarán todas."],
       ["11 dic 2026 · Progreso en el árbol y Más o menos", "En el árbol, lo que no tienes sale apagado, puedes marcar tu progreso pulsando los vehículos y, al pasar el ratón, ves su tarjeta como en el hangar. Y en Lo mío, un minijuego nuevo: ¿más alto o más bajo?"],
       ["11 dic 2026 · Árbol como en el juego y duelo de cartas", "En Vehículos, debajo de las categorías, el árbol de cada nación como en el hangar del juego. Y en Lo mío › Cartas, un duelo de cartas con vehículos reales contra la máquina, con partida libre y duelo diario."],
       ["11 dic 2026 · Fuerza por nación, parecidos y tarjeta del garaje", "En Herramientas › Naciones, el mapa por BR tiene el modo «Fuerza»; cada ficha propone el vehículo más parecido de otras naciones; y en Mi garaje, una tarjeta en imagen para compartir."],
@@ -63,7 +64,8 @@ export const GUIA = {
     ] },
     { id: "noticias", icono: "i-noticias", titulo: "Noticias", ir: "#noticias", intro: "Las noticias oficiales de warthunder.com, traducidas al español automáticamente.", items: [
       ["Leer", "Toca una noticia para leer el artículo completo dentro de la web. «Ver original» abre la versión en inglés. La traducción es automática y puede tener fallos."],
-      ["Filtrar y buscar", "Los botones de categoría (Desarrollo, Eventos…) y el buscador filtran la lista."],
+      ["Filtrar y buscar", "Los botones de categoría (Desarrollo, Eventos…) y el buscador filtran la lista. El buscador también mira en las noticias antiguas."],
+      ["Noticias antiguas", "Al bajar se van cargando las anteriores, hasta la primera que hay en la web oficial. De las antiguas se ve el título y el resumen traducidos; el artículo completo se abre en warthunder.com."],
       ["Resumen de la semana", "Un resumen con las noticias, los eventos que terminan, las ofertas, los cambios de BR, los vehículos nuevos y los BR previstos."],
       ["RSS", "El botón RSS da el feed de noticias para leerlas en tu lector de RSS (en español o en inglés según el idioma de la web)."],
       ["Compartir", "Al compartir una noticia, en Discord, WhatsApp o Telegram sale su imagen y su título."],
@@ -193,6 +195,7 @@ export const GUIA = {
     ] },
     { id: "cambios", icono: "i-chispa", titulo: "What's new on the site", intro: "The latest changes to SpapeWT, newest first.", items: [
       ["11 Dec 2026 · Next update", "In What's new › Upcoming vehicles, a summary of the next update: the countdown, its new vehicles by type and nation, the announced BRs still to be applied and what concerns you according to your garage and favourites."],
+      ["12 Dec 2026 · All the news", "Scrolling down in News keeps loading older items, back to the first one on the official site. They are being recovered little by little, so in a few hours they will all be there."],
       ["11 Dec 2026 · Tree progress and Higher or lower", "In the tree, what you don't have is dimmed, you can mark your progress by tapping vehicles and, on hover, you see its card as in the hangar. And in My stuff, a new mini game: higher or lower?"],
       ["11 Dec 2026 · Tree like in the game and card duel", "In Vehicles, below the categories, each nation's tree as in the game's hangar. And in My stuff › Cards, a card duel with real vehicles against the machine, with a free game and a daily duel."],
       ["11 Dec 2026 · Nation strength, similar vehicles and garage card", "In Tools › Nations, the BR map has a «Strength» mode; each vehicle page suggests the most similar vehicle from other nations; and in My garage, an image card to share."],
@@ -244,7 +247,8 @@ export const GUIA = {
     ] },
     { id: "noticias", icono: "i-noticias", titulo: "News", ir: "#noticias", intro: "The official news from warthunder.com.", items: [
       ["Read", "Tap a news item to read the full article inside the site. «View original» opens it on warthunder.com."],
-      ["Filter and search", "The category buttons (Development, Events…) and the search box filter the list."],
+      ["Filter and search", "The category buttons (Development, Events…) and the search box filter the list. The search box also looks in older news."],
+      ["Older news", "As you scroll down, older news keeps loading, back to the first one on the official site. Old items show the title and summary; the full article opens on warthunder.com."],
       ["Weekly summary", "A summary with the news, events ending, sales, BR changes, new vehicles and planned BRs."],
       ["RSS", "The RSS button gives the news feed for your RSS reader."],
       ["Share", "When you share a news item, Discord, WhatsApp or Telegram show its image and title."],

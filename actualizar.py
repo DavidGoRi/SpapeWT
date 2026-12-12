@@ -359,8 +359,13 @@ def actualizar_noticias(paginas):
                 if e and e != n["etiqueta"] and n["etiqueta"] == "News":
                     n["etiqueta"] = e
         n["primera_vez"] = anteriores.get(n["id"], {}).get("primera_vez") or dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")
-    # Borra artículos viejos que ya no están en el listado (deja los 150 últimos)
-    conservar = {str(n["id"]) for n in noticias}
+    try:
+        archivadas = archivar_noticias(noticias, anteriores, paginas)
+    except Exception as e:  # noqa: BLE001
+        log(f"  ERROR archivo de noticias: {e}")
+        archivadas = set()
+    # Borra artículos viejos que ya no están en el listado ni en el archivo (deja los 150 últimos)
+    conservar = {str(n["id"]) for n in noticias} | {str(i) for i in archivadas}
     for f in os.listdir(ARTICULOS):
         if f.endswith(".json") and f[:-5] not in conservar:
             try:
@@ -377,6 +382,87 @@ def actualizar_noticias(paginas):
     }, max_horas=6, comparar=sin_comentarios)
     log(f"  {len(noticias)} noticias ({nuevas} artículos nuevos descargados)")
     return noticias
+
+
+# --------------------------------------------------------------------------- #
+# Archivo de noticias antiguas                                                #
+# --------------------------------------------------------------------------- #
+ARCHIVO = os.path.join(DATOS, "noticias-archivo")
+ARCHIVO_DESDE = ""             # hasta dónde se recuperan las antiguas ("" = todas, hasta la primera de la web)
+ARCHIVO_PAGINAS = 10           # páginas antiguas que se leen en cada ejecución (hasta completar)
+ARCHIVO_TRADUCIR = 150         # títulos y resúmenes traducidos por ejecución
+CAMPOS_ARCHIVO = ("id", "titulo", "resumen", "imagen", "fecha", "fecha_texto", "url", "etiqueta", "titulo_es", "resumen_es")
+
+
+def archivar_noticias(noticias, anteriores, paginas):
+    """Las noticias que salen de noticias.json (que solo tiene las primeras páginas) se guardan en
+    noticias-archivo/<año>.json para que la web las siga mostrando al bajar. Además, en cada ejecución
+    se leen unas pocas páginas antiguas más hasta llegar a ARCHIVO_DESDE (sin pedirlas todas de golpe)."""
+    os.makedirs(ARCHIVO, exist_ok=True)
+    ruta_ind = os.path.join(ARCHIVO, "indice.json")
+    ind = leer_json(ruta_ind, {}) or {}
+    todas = {}
+    for f in os.listdir(ARCHIVO):
+        if re.fullmatch(r"\d{4}\.json", f):
+            for n in (leer_json(os.path.join(ARCHIVO, f), {}) or {}).get("noticias", []):
+                todas[n["id"]] = n
+    actuales = {n["id"] for n in noticias}
+    limpiar_n = lambda n: {k: n[k] for k in CAMPOS_ARCHIVO if n.get(k) not in (None, "")}
+    # 1) Las que ya no están en las primeras páginas
+    for i, n in anteriores.items():
+        if i not in actuales and i not in todas and n.get("fecha") and n["fecha"] >= ARCHIVO_DESDE:
+            todas[i] = limpiar_n(n)
+    # 2) Páginas antiguas, poco a poco
+    if not ind.get("completo"):
+        p = max(int(ind.get("pagina") or 0), paginas + 1)
+        for _ in range(ARCHIVO_PAGINAS):
+            url = f"{WEB}/en/news/page/{p}"
+            try:
+                lote = leer_listado(url)
+            except Exception as e:  # noqa: BLE001
+                log(f"  archivo, página {p}: {e}")
+                break
+            if not lote:
+                ind["completo"] = True
+                break
+            if not any(n["id"] not in todas and n["id"] not in actuales for n in lote) and p > paginas + 3 and all(n["id"] in todas for n in lote):
+                ind["completo"] = True  # página repetida: la web devuelve la última otra vez
+                break
+            for n in lote:
+                if n["id"] not in actuales and n["fecha"] and n["fecha"] >= ARCHIVO_DESDE:
+                    viejo = todas.get(n["id"], {})
+                    todas[n["id"]] = {**limpiar_n(n), **{k: viejo[k] for k in ("titulo_es", "resumen_es") if viejo.get(k)}}
+            p += 1
+            if ARCHIVO_DESDE and min((n["fecha"] or "9") for n in lote) < ARCHIVO_DESDE:
+                ind["completo"] = True
+                break
+            time.sleep(1.0)
+        ind["pagina"] = p
+    # 3) Título y resumen en español (el artículo completo no se descarga: se enlaza el original)
+    faltan = sorted((n for n in todas.values() if not n.get("titulo_es")), key=lambda n: n["fecha"], reverse=True)[:ARCHIVO_TRADUCIR]
+    for k in range(0, len(faltan), 10):
+        lote = faltan[k:k + 10]
+        try:
+            sal = traducir_textos_seguro([x for n in lote for x in (n["titulo"], n.get("resumen") or "")])
+        except Exception as e:  # noqa: BLE001
+            log(f"  archivo, traducción: {e}")
+            break
+        for j, n in enumerate(lote):
+            if sal[2 * j]:
+                n["titulo_es"] = sal[2 * j]
+                if sal[2 * j + 1]:
+                    n["resumen_es"] = sal[2 * j + 1]
+    # 4) Un archivo por año (la web los pide de uno en uno, del más reciente al más antiguo)
+    anios = {}
+    for n in todas.values():
+        anios.setdefault(n["fecha"][:4], []).append(n)
+    for a, l in anios.items():
+        l.sort(key=lambda n: (n["fecha"], n["id"]), reverse=True)
+        guardar_si_cambia(os.path.join(ARCHIVO, f"{a}.json"), {"noticias": l})
+    ind.update({"desde": ARCHIVO_DESDE, "anios": [{"anio": int(a), "n": len(anios[a])} for a in sorted(anios, reverse=True)]})
+    guardar_si_cambia(ruta_ind, ind, ignorar=())
+    log(f"  archivo: {len(todas)} noticias antiguas" + ("" if ind.get("completo") else f" (sigue en la página {ind.get('pagina')})"))
+    return set(todas)
 
 
 def traducir_noticias(noticias, limite=45):

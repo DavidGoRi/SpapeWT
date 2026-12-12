@@ -2581,3 +2581,8 @@ button.carta-dato:hover, button.carta-dato:focus-visible { border-color: var(--a
 .mayor-bot { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
 .mayor-bot .boton span { margin-right: 6px; }
 @media (max-width: 640px) { .mayor-mesa { gap: 6px; } .mayor-v { padding: 10px 8px; } .mayor-img { height: 80px; } .mayor-img img { max-height: 78px; } .mayor-nom { font-size: 13px; } .mayor-valor { font-size: 22px; } .mayor-bot { flex-direction: column; width: 100%; } .mayor-bot .boton { justify-content: center; } }
+
+/* Noticias antiguas al bajar */
+.noticias-fin { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; margin: 18px 0 4px; color: var(--texto-3); font-size: 14px; text-align: center; }
+.noticias-fin .girando { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--borde-2); border-top-color: var(--acento); animation: girar .8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
