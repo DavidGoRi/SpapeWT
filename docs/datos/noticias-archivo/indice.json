@@ -51,5 +51,18 @@
    "n": 17
   }
  ],
- "completo": true
+ "completo": true,
+ "etiquetas": {
+  "Video": 1411,
+  "Development": 1295,
+  "News": 1136,
+  "Shop": 338,
+  "Special": 338,
+  "Event": 292,
+  "Esports": 54,
+  "Market": 37,
+  "Fair Play": 27,
+  "Community": 6,
+  "Update": 4
+ }
 }

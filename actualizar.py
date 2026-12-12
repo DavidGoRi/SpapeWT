@@ -459,7 +459,11 @@ def archivar_noticias(noticias, anteriores, paginas):
     for a, l in anios.items():
         l.sort(key=lambda n: (n["fecha"], n["id"]), reverse=True)
         guardar_si_cambia(os.path.join(ARCHIVO, f"{a}.json"), {"noticias": l})
-    ind.update({"desde": ARCHIVO_DESDE, "anios": [{"anio": int(a), "n": len(anios[a])} for a in sorted(anios, reverse=True)]})
+    etiquetas = {}
+    for n in todas.values():
+        etiquetas[n.get("etiqueta") or "News"] = etiquetas.get(n.get("etiqueta") or "News", 0) + 1
+    ind.update({"desde": ARCHIVO_DESDE, "anios": [{"anio": int(a), "n": len(anios[a])} for a in sorted(anios, reverse=True)],
+                "etiquetas": dict(sorted(etiquetas.items(), key=lambda x: -x[1]))})
     guardar_si_cambia(ruta_ind, ind, ignorar=())
     log(f"  archivo: {len(todas)} noticias antiguas" + ("" if ind.get("completo") else f" (sigue en la página {ind.get('pagina')})"))
     return set(todas)

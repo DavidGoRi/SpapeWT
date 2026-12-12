@@ -2038,8 +2038,9 @@ img.sin-img{object-fit:contain;padding:6%}
    y al final de la página hay hueco para él */
 .pie { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 #kofi-float .kofi-t { transition: max-width .25s var(--curva), opacity .2s; max-width: 140px; overflow: hidden; white-space: nowrap; display: inline-block; }
-#kofi-float.mini { padding: 10px !important; gap: 0 !important; opacity: .85; }
-#kofi-float.mini .kofi-t { max-width: 0; opacity: 0; }
+#kofi-float.mini { width: 44px; height: 44px; padding: 0 !important; gap: 0 !important; justify-content: center; overflow: hidden; font-size: 0 !important; opacity: .9; }
+#kofi-float.mini > span[aria-hidden] { font-size: 20px; line-height: 1; }
+#kofi-float.mini .kofi-t { max-width: 0; opacity: 0; display: none; }
 #kofi-float.mini:hover, #kofi-float.mini:focus-visible { opacity: 1; }
 body:has(#modal[open]) #kofi-float { display: none !important; }
 @media (prefers-reduced-motion: reduce) { #kofi-float .kofi-t { transition: none; } }
