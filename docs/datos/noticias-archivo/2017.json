@@ -6416,7 +6416,9 @@
    "fecha": "2017-01-24",
    "fecha_texto": "24 January 2017",
    "url": "https://warthunder.com/en/news/4468-a-new-japanese-premium-tank-the-chi-nu-ii-is-now-available-for-purchase-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Un nuevo tanque premium japonés, el Chi-Nu II, ya está disponible para su compra.",
+   "resumen_es": "Las pruebas de las fuerzas terrestres japonesas están en marcha y hoy estamos desbloqueando vehículos terrestres japoneses de rango 3, ahora están disponibles para investigación y compra, también presentamos un nuevo tanque premium japonés, el Chi-Nu II con un cañón Tipo 5."
   },
   {
    "id": 4467,
@@ -6426,7 +6428,9 @@
    "fecha": "2017-01-24",
    "fecha_texto": "24 January 2017",
    "url": "https://warthunder.com/en/news/4467-esport-best-tournament-players-january-21st-and-22nd-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Mejores jugadores del Torneo 21 y 22 de enero",
+   "resumen_es": "Cada fin de semana, los jugadores de War Thunder compiten por los primeros lugares en los torneos de blitz en el sitio web de TSS. ¡Conozcamos a los nuevos ganadores!"
   },
   {
    "id": 4465,
@@ -6436,7 +6440,9 @@
    "fecha": "2017-01-20",
    "fecha_texto": "20 January 2017",
    "url": "https://warthunder.com/en/news/4465-video-thunder-show-chain-reaction-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show: Reacción en cadena",
+   "resumen_es": "¡Bienvenido a Thunder Show, un proyecto semanal del cual puedes ser parte! ¡Nuevos episodios todos los viernes!"
   },
   {
    "id": 4464,
@@ -6446,7 +6452,9 @@
    "fecha": "2017-01-20",
    "fecha_texto": "20 January 2017",
    "url": "https://warthunder.com/en/news/4464-event-airfield-assault-and-defense-stalingrad-enduring-confrontation-english-channel-en",
-   "etiqueta": "Event"
+   "etiqueta": "Event",
+   "titulo_es": "\"Asalto al aeródromo\" y \"defensa\" Stalingrado, enfrentamiento duradero \"Canal de la Mancha\"",
+   "resumen_es": "¡Este fin de semana tendremos el evento de aviones \"Airfield Assault\" y el evento de tanques \"Defense\" Stalingard!"
   },
   {
    "id": 4463,
@@ -6456,7 +6464,9 @@
    "fecha": "2017-01-19",
    "fecha_texto": "19 January 2017",
    "url": "https://warthunder.com/en/news/4463-development-we-answer-your-questions-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Respondemos a tus preguntas",
+   "resumen_es": "Bienvenido a la nueva sección de preguntas y respuestas de los desarrolladores, en la que publicaremos nuestros planes de desarrollo más interesantes y explicaciones sobre cómo funcionan las mecánicas del juego. De forma sencilla y concisa."
   },
   {
    "id": 4462,
@@ -6466,7 +6476,9 @@
    "fecha": "2017-01-19",
    "fecha_texto": "19 January 2017",
    "url": "https://warthunder.com/en/news/4462-video-the-shooting-range-ep-28-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro Ep. 28",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y aspirantes a capitanes de War Thunder."
   },
   {
    "id": 4461,
@@ -6476,7 +6488,9 @@
    "fecha": "2017-01-19",
    "fecha_texto": "19 January 2017",
    "url": "https://warthunder.com/en/news/4461-esports-weekend-tournaments-january-21st-22nd-en",
-   "etiqueta": "Esports"
+   "etiqueta": "Esports",
+   "titulo_es": "Torneos de fin de semana, 21 y 22 de enero",
+   "resumen_es": "¡Te presentamos nuevos torneos en https://tss.warthunder.com/!"
   },
   {
    "id": 4445,
@@ -6486,7 +6500,9 @@
    "fecha": "2017-01-19",
    "fecha_texto": "19 January 2017",
    "url": "https://warthunder.com/en/news/4445-profile-me-410-heavy-fighters-a-1-and-b-1-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Yo 410 cazas pesados ​​(A-1 y B-1)",
+   "resumen_es": "Diseñados con expectativas ambiciosas frustradas por la realidad y que sufrieron años de rediseño, los diseños altamente innovadores de cazabombarderos del Me 410 pudieron cumplir y fueron, a pesar de todos los defectos, una plataforma aérea versátil y formidable."
   },
   {
    "id": 4460,
@@ -6496,7 +6512,9 @@
    "fecha": "2017-01-18",
    "fecha_texto": "18 January 2017",
    "url": "https://warthunder.com/en/news/4460-video-videos-of-the-week-18-01-2017-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Vídeos de la semana (18.01.2017)",
+   "resumen_es": "¡Pilotos, petroleros y capitanes! Es hora de nuestro resumen regular de las creaciones de Youtube de ustedes, la comunidad de War Thunder. ¡Disfruta viendo!"
   },
   {
    "id": 4459,
@@ -6506,7 +6524,9 @@
    "fecha": "2017-01-18",
    "fecha_texto": "18 January 2017",
    "url": "https://warthunder.com/en/news/4459-profile-stb-1-steel-ninja-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "STB-1: Ninja de acero",
+   "resumen_es": "El STB-1 es el prototipo del tanque de batalla principal Tipo 74, diseñado y probado en Japón en 1969. Para su época, este tanque era un vehículo tecnológicamente muy avanzado. El STB-1 se introdujo en War Thunder con la actualización 1.65 “Way of the Samurai”."
   },
   {
    "id": 4458,
@@ -6516,7 +6536,9 @@
    "fecha": "2017-01-18",
    "fecha_texto": "18 January 2017",
    "url": "https://warthunder.com/en/news/4458-news-make-your-vehicle-more-authentic-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Haz que tu vehículo sea más auténtico",
+   "resumen_es": "A partir de ahora, desbloquearemos regularmente varias calcomanías nuevas para desbloquear o comprar, ¡pero solo estarán disponibles por un período de tiempo limitado!"
   },
   {
    "id": 4457,
@@ -6526,7 +6548,9 @@
    "fecha": "2017-01-17",
    "fecha_texto": "17 January 2017",
    "url": "https://warthunder.com/en/news/4457-esports-best-tournament-players-january-14th-and-15th-en",
-   "etiqueta": "Esports"
+   "etiqueta": "Esports",
+   "titulo_es": "Mejores jugadores del Torneo 14 y 15 de enero",
+   "resumen_es": "Durante los últimos seis meses, hemos estado organizando torneos en el portal TSS cada fin de semana. ¡Ha llegado el momento de presentaros a los héroes de estos torneos de War Thunder!"
   },
   {
    "id": 4456,
@@ -6536,7 +6560,9 @@
    "fecha": "2017-01-16",
    "fecha_texto": "16 January 2017",
    "url": "https://warthunder.com/en/news/4456-war-thunder-winter-holiday-summary-with-survey-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Resumen de las vacaciones de invierno de War Thunder (con encuesta)",
+   "resumen_es": "Las vacaciones de invierno han llegado a su fin. Una vez finalizados los eventos de año nuevo, algunos de ustedes ya habrán notado vehículos únicos como el LVT ZiS-2, el Type 62, Ki-21 hei y el Me 262A-2a Sturmvogel en su hangar."
   },
   {
    "id": 4449,
@@ -6546,7 +6572,9 @@
    "fecha": "2017-01-15",
    "fecha_texto": "15 January 2017",
    "url": "https://warthunder.com/en/news/4449-wiki-article-wiki-ordnance-section-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Sección de artillería Wiki",
+   "resumen_es": "Hoy nos gustaría compartir con ustedes la última categoría del equipo Wiki: Municiones. Lleno de información detallada que muchos jugadores suelen preguntar, como \"¿qué es una ronda de práctica\" o \"¿qué cinturón de municiones es mejor para mi situación?\"."
   },
   {
    "id": 4442,
@@ -6556,7 +6584,9 @@
    "fecha": "2017-01-14",
    "fecha_texto": "14 January 2017",
    "url": "https://warthunder.com/en/news/4442-profile-sbd-3-dauntless-slow-but-deadly-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "SBD-3 Dauntless: lento pero mortal",
+   "resumen_es": "El SBD Dauntless fue acreditado como “el arma aérea más destructiva del arsenal de la Armada de los EE. UU.”, arrancando el corazón a la Armada Imperial Japonesa en la Batalla de Midway."
   },
   {
    "id": 4455,
@@ -6566,7 +6596,9 @@
    "fecha": "2017-01-13",
    "fecha_texto": "13 January 2017",
    "url": "https://warthunder.com/en/news/4455-video-thunder-show-tank-climbers-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show: escaladores de tanques",
+   "resumen_es": "¡Es hora de tu episodio semanal del Thunder Show! Disfruta de nuestra selección de vídeos comunitarios épicos y divertidos de la semana."
   },
   {
    "id": 4454,
@@ -6576,7 +6608,9 @@
    "fecha": "2017-01-13",
    "fecha_texto": "13 January 2017",
    "url": "https://warthunder.com/en/news/4454-esport-weekend-tournaments-january-14th-15th-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Torneos de fin de semana, 14 y 15 de enero",
+   "resumen_es": "¡Los torneos de fin de semana regresan en 2017 en https://tss.warthunder.com/!"
   },
   {
    "id": 4450,
@@ -6586,7 +6620,9 @@
    "fecha": "2017-01-13",
    "fecha_texto": "13 January 2017",
    "url": "https://warthunder.com/en/news/4450-development-project-122bis-sub-chaser-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Sub-cazador del Proyecto 122bis",
+   "resumen_es": "Nos complace presentar otro barco de gran impacto que aparecerá muy pronto en la prueba beta cerrada de guerra naval de War Thunder: ¡el Proyecto 122bis!"
   },
   {
    "id": 4451,
@@ -6596,7 +6632,9 @@
    "fecha": "2017-01-12",
    "fecha_texto": "12 January 2017",
    "url": "https://warthunder.com/en/news/4451-video-the-shooting-range-ep-27-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro Ep. 27",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y aspirantes a capitanes de War Thunder."
   },
   {
    "id": 4448,
@@ -6606,7 +6644,9 @@
    "fecha": "2017-01-12",
    "fecha_texto": "12 January 2017",
    "url": "https://warthunder.com/en/news/4448-development-ki-100-ii-the-last-of-the-ki-61-family-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Ki-100-II: el último de la familia Ki-61",
+   "resumen_es": "Hoy nos gustaría hablaros de una de las novedades de la reciente actualización 1.65 “Way Of The Samurai”: el caza japonés Ki-100-II."
   },
   {
    "id": 4444,
@@ -6616,7 +6656,9 @@
    "fecha": "2017-01-07",
    "fecha_texto": "7 January 2017",
    "url": "https://warthunder.com/en/news/4444-development-big-boat-the-mz1-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Barco grande: el MZ1",
+   "resumen_es": "Nos complace presentar un barco de gran impacto que aparecerá muy pronto en la prueba beta cerrada de guerra naval de War Thunder: el multipropósito alemán MZ1."
   },
   {
    "id": 4443,
@@ -6626,7 +6668,9 @@
    "fecha": "2017-01-06",
    "fecha_texto": "6 January 2017",
    "url": "https://warthunder.com/en/news/4443-competitions-war-thunder-competitions-december-winners-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Concursos de War Thunder: ganadores de diciembre",
+   "resumen_es": "Después de revisar las entradas de nuestras competencias comunitarias del mes pasado, ahora estamos felices de anunciar los ganadores que compartirán un fondo de premios total de 10 500 Águilas de oro. ¿Interesado en unirse usted mismo? ¡Descubre más aquí!"
   },
   {
    "id": 4441,
@@ -6636,7 +6680,9 @@
    "fecha": "2017-01-06",
    "fecha_texto": "6 January 2017",
    "url": "https://warthunder.com/en/news/4441-video-thunder-show-murphy-s-law-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Espectáculo de truenos: la ley de Murphy",
+   "resumen_es": "¡Es hora de tu episodio semanal del Thunder Show! Disfruta de nuestra selección de vídeos comunitarios épicos y divertidos de la semana y no lo olvides: si quieres enviar tu propio vídeo, ¡mira cómo a continuación!"
   },
   {
    "id": 4440,
@@ -6646,7 +6692,9 @@
    "fecha": "2017-01-05",
    "fecha_texto": "5 January 2017",
    "url": "https://warthunder.com/en/news/4440-video-the-shooting-range-ep-26-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro Ep. 26",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y aspirantes a capitanes de War Thunder."
   }
  ]
 }
