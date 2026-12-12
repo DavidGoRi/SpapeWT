@@ -2571,6 +2571,16 @@
    "etiqueta": "Video"
   },
   {
+   "id": 6228,
+   "titulo": "Thunder Show: Teaching respect",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/165_520x357_7b8ddf9476f933c08410a2c71701bfb0.jpg",
+   "fecha": "2019-05-31",
+   "fecha_texto": "31 May 2019",
+   "url": "https://warthunder.com/en/news/6228-video-thunder-show-teaching-respect-en",
+   "etiqueta": "Video"
+  },
+  {
    "id": 6227,
    "titulo": "How can you get premium vehicles? Warbonds!",
    "resumen": "We present to you an assortment of Warbond shop items for June. Fulfill Battle Tasks, earn warbonds, improve your shop level and unlock rewards!",
@@ -2579,6 +2589,1916 @@
    "fecha_texto": "31 May 2019",
    "url": "https://warthunder.com/en/news/6227-news-how-can-you-get-premium-vehicles-warbonds-en",
    "etiqueta": "News"
+  },
+  {
+   "id": 6226,
+   "titulo": "New authentic decals (31.05-19.06)",
+   "resumen": "Make your vehicle more authentic! We regularly introduce new decals that you can unlock and/or purchase.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! 2018/12 December/JetPacks/_thumbs/520x/1_6f18b7_520_682409cc50ad50c8f789351c3347ccee.jpg",
+   "fecha": "2019-05-31",
+   "fecha_texto": "31 May 2019",
+   "url": "https://warthunder.com/en/news/6226-decals-new-authentic-decals-31-05-19-06-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6223,
+   "titulo": "The Japanese “Cobra” available for purchase!",
+   "resumen": "The Japanese AH-1S attack helicopter is now available for purchase in a pack and included in a special discounted bundle.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ah_1s_520h357_1174ff658afeec30c875aa84ed6fa8c8.jpg",
+   "fecha": "2019-05-29",
+   "fecha_texto": "29 May 2019",
+   "url": "https://warthunder.com/en/news/6223-shop-the-japanese-cobra-available-for-purchase-en",
+   "etiqueta": "Shop"
+  },
+  {
+   "id": 6221,
+   "titulo": "Meet update 1.89 “Imperial Navy\" - Survey added!",
+   "resumen": "Imperial Japanese Navy, new naval vessels, ground vehicles, aircraft and helicopters, two new locations, updated clouds plus numerous fixes and updates for existing machines and game mechanics. This and much more awaits you in update 1.89 \"Imperial Navy\"!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/1_89_anons_main_ad5d2b6bb61b4d73b02622f45f09c0a9.jpg",
+   "fecha": "2019-05-29",
+   "fecha_texto": "29 May 2019",
+   "url": "https://warthunder.com/en/news/6221-meet-update-1-89-imperial-navy-survey-added-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6219,
+   "titulo": "Become a Tester of the Japanese Fleet!",
+   "resumen": "The great “Imperial Navy” has arrived, and now, one of the leading seafaring nations will unlock its full potential after the best of you have tested its capabilities, with beta test access being granted to worthy Testers!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/1_89ts_en_520h357_e331183e143c0f8734aa886fd2f022f5.jpg",
+   "fecha": "2019-05-29",
+   "fecha_texto": "29 May 2019",
+   "url": "https://warthunder.com/en/news/6219-news-become-a-tester-of-the-japanese-fleet-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6218,
+   "titulo": "Type 16 MCV: Elite Marksman",
+   "resumen": "The Type 16 MCV is a modern Japanese wheeled tank destroyer, developed in the early 2000s for rapid deployment in the event of an outbreak of hostilities. Coming soon to War Thunder with update 1.89!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_type_16_0832929611c479792be0f15506d49ef9.jpg",
+   "fecha": "2019-05-27",
+   "fecha_texto": "27 May 2019",
+   "url": "https://warthunder.com/en/news/6218-development-type-16-mcv-elite-marksman-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6217,
+   "titulo": "The T1 Type Motor Torpedo Boat: The Early Stages",
+   "resumen": "The T1 Type Motor Torpedo Boat is a standard representative of the mosquito fleet, possessing all the defensive and offensive capabilities that one might expect of her tier.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_type_t1_1941_34170016516c543b7b4ba8879ed83043.jpg",
+   "fecha": "2019-05-27",
+   "fecha_texto": "27 May 2019",
+   "url": "https://warthunder.com/en/news/6217-development-the-t1-type-motor-torpedo-boat-the-early-stages-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6216,
+   "titulo": "The Shooting Range #149",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ENG_520x360_f023c5e0f0a19a797a4e791fbb9b602f_JPG_f023c5e0f0a19a797a4e791fbb9b602f.jpg",
+   "fecha": "2019-05-26",
+   "fecha_texto": "26 May 2019",
+   "url": "https://warthunder.com/en/news/6216-video-the-shooting-range-149-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6214,
+   "titulo": "“Imperial Navy”: Teaser",
+   "resumen": "We present an epic trailer of the major feature in the upcoming update 1.89, the Japanese Imperial Navy in War Thunder!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/1_89ts_en_520h357_e331183e143c0f8734aa886fd2f022f5.jpg",
+   "fecha": "2019-05-25",
+   "fecha_texto": "25 May 2019",
+   "url": "https://warthunder.com/en/news/6214-video-imperial-navy-teaser-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6213,
+   "titulo": "Tournament and League News",
+   "resumen": "A month ago we announced the War Thunder League Finals. Today, the time has come to introduce the tournament ratings that will allow you to participate in these tournaments.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/WT_Tournaments_EN_520x357_31ed779ee9569ad020838719d04b48ee.jpg",
+   "fecha": "2019-05-24",
+   "fecha_texto": "24 May 2019",
+   "url": "https://warthunder.com/en/news/6213-esport-tournament-and-league-news-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6212,
+   "titulo": "Thunder Show: Tank spear",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/164_520x357_7e9b0aac73fe8c1a72a7d75f766c2459.jpg",
+   "fecha": "2019-05-24",
+   "fecha_texto": "24 May 2019",
+   "url": "https://warthunder.com/en/news/6212-video-thunder-show-tank-spear-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6210,
+   "titulo": "Douglas A2D-1 Skyshark: Wyvern to the Max!",
+   "resumen": "The Skyshark will suit fans of the attack aircraft, particularly those familiar with the Skyraider models. The same excellent vehicle but with even better dynamics and firepower!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_a2d_e9a621fa3d347a20f4c0ccdcdf6c8099.jpg",
+   "fecha": "2019-05-24",
+   "fecha_texto": "24 May 2019",
+   "url": "https://warthunder.com/en/news/6210-development-douglas-a2d-1-skyshark-wyvern-to-the-max-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6196,
+   "titulo": "Update 1.89: Get IIYAMA monitor and Kiyoshimo destroyer + winners announced",
+   "resumen": "Update 1.89 is fast approaching - it is time to treat our community with the help of our friends over at IIYAMA.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/2019-05-14_WT_Iiyama_Giveaway520x357_d6d70f4f20c91f613e76cc647453e91b.png",
+   "fecha": "2019-05-24",
+   "fecha_texto": "24 May 2019",
+   "url": "https://warthunder.com/en/news/6196-giveaway-update-1-89-get-iiyama-monitor-and-kiyoshimo-destroyer-winners-announced-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6211,
+   "titulo": "New locations in update 1.89 - “Smolensk” and “Volcanic Island”",
+   "resumen": "In update “Imperial Navy” we will add two new locations to the game - the aircraft location “Smolensk” and a naval location “Volcanic Island”!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/shot 2019_f5cdc35ebe730848e79954c3e41a9922_05_f5cdc35ebe730848e79954c3e41a9922_23 16_f5cdc35ebe730848e79954c3e41a9922_35_f5cdc35ebe730848e79954c3e41a9922_37_520_f5cdc35ebe730848e79954c3e41a9922.jpg",
+   "fecha": "2019-05-23",
+   "fecha_texto": "23 May 2019",
+   "url": "https://warthunder.com/en/news/6211-development-new-locations-in-update-1-89-smolensk-and-volcanic-island-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6209,
+   "titulo": "New clouds for air battles",
+   "resumen": "In War Thunder update 1.89 “\"Imperial Navy” we are improving the clouds in aircraft battles at high graphical settings.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/mapsmissions.png",
+   "fecha": "2019-05-23",
+   "fecha_texto": "23 May 2019",
+   "url": "https://warthunder.com/en/news/6209-development-update-new-clouds-for-air-battles-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6208,
+   "titulo": "Alvis Stormer HVM: Control of the skies!",
+   "resumen": "The Stormer HVM was the pinnacle of armoured vehicle and AA armament development by the UK. A close range anti-aircraft missile system on a mobile platform is an ideal combination to cover the ground troops.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_stormer_hvm_6ab1c0ee5586de92dcd399c4d1ca1f7b.jpg",
+   "fecha": "2019-05-22",
+   "fecha_texto": "22 May 2019",
+   "url": "https://warthunder.com/en/news/6208-development-alvis-stormer-hvm-control-of-the-skies-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6207,
+   "titulo": "Special: Climbing the ranks... Japanese aircraft",
+   "resumen": "This is our newest video in the series about the most interesting vehicles that a nation has to offer… and this time we soar up to the skies with the planes of the Japanese tech tree!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ENG_520x359_72e6b616d30ba8d7278af42ecff813b6_JPG_72e6b616d30ba8d7278af42ecff813b6.jpg",
+   "fecha": "2019-05-22",
+   "fecha_texto": "22 May 2019",
+   "url": "https://warthunder.com/en/news/6207-video-special-climbing-the-ranks-japanese-aircraft-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6205,
+   "titulo": "Mutsuki: Frozen in the Crosshairs",
+   "resumen": "Mutsuki was the lead ship of her class of twelve destroyers laid down for the Imperial Japanese Navy during the 1920s. Having participated in numerous operations in the Pacific theatre, Mutsuki is now set to arrive in War Thunder with the long-awaited introduction of the Japanese naval forces, coming with update 1.89 \"Imperial Navy\"!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_destroyer_mutsuki_38afc34ed12ff0d0cb816c0a23edffe7.jpg",
+   "fecha": "2019-05-22",
+   "fecha_texto": "22 May 2019",
+   "url": "https://warthunder.com/en/news/6205-development-mutsuki-frozen-in-the-crosshairs-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6206,
+   "titulo": "Hunter F.6: Winged Comfort",
+   "resumen": "The F.6 is devoid of the shortcomings of its predecessors, an improved fighter modification of the Hawker Hunter jet fighter, which joined the ranks of the RAF in the mid ‘50s. Fans of British aviation will not only rejoice the addition of this highly requested aircraft to War Thunder as part of update 1.89 “Imperial Navy”, but will also look forward to the unique missile armament that comes with it!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_hunter_f6_12b0e504e48da45d9530e491dfe2e984.jpg",
+   "fecha": "2019-05-21",
+   "fecha_texto": "21 May 2019",
+   "url": "https://warthunder.com/en/news/6206-development-hunter-f-6-winged-comfort-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6204,
+   "titulo": "Karo-Tei Type 2: Young Gunner",
+   "resumen": "The Karo-Tei Type 2 is a sub-chaser boat used by the Japanese in the later stages of WW2 to combat submarine threats in the waters of Okinawa and the Philippines. In update 1.89 “Imperial Navy”, the Karo-Tei Type 2 will be one of the first vessels unlocked by future IJN captains in War Thunder!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_karotei_type2_8c21cdac9232c1a2254a6bfe9c2d532f.jpg",
+   "fecha": "2019-05-20",
+   "fecha_texto": "20 May 2019",
+   "url": "https://warthunder.com/en/news/6204-development-karo-tei-type-2-young-gunner-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6203,
+   "titulo": "The Shooting Range #148",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ENG_520x360_v2_15893361b08a472d82824a3f10bf1c9e_JPG_15893361b08a472d82824a3f10bf1c9e.jpg",
+   "fecha": "2019-05-19",
+   "fecha_texto": "19 May 2019",
+   "url": "https://warthunder.com/en/news/6203-video-the-shooting-range-148-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6201,
+   "titulo": "OF-40 Mk.2 MTCA pre-order",
+   "resumen": "Finally, a rank 6 premium Italian tank comes in the 1.89 Update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/of_40mtca_520h357_c2ee7ee0b332348ccd4b3ac0165ed8e3.jpg",
+   "fecha": "2019-05-18",
+   "fecha_texto": "18 May 2019",
+   "url": "https://warthunder.com/en/news/6201-shop-of-40-mk-2-mtca-pre-order-en",
+   "etiqueta": "Shop"
+  },
+  {
+   "id": 6198,
+   "titulo": "Super AMX-30: The Stabilizer Is Ready to Go!",
+   "resumen": "This is a premium version of the popular French tank. The export version has received several upgrades, including... a long-awaited stabilizer!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_amx_30_super_f5e97c1c72388451b5dc509fa2270d7c.jpg",
+   "fecha": "2019-05-17",
+   "fecha_texto": "17 May 2019",
+   "url": "https://warthunder.com/en/news/6198-development-super-amx-30-the-stabilizer-is-ready-to-go-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6197,
+   "titulo": "Thunder Show: Oopsie!",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/163_520x357_e679a8445b59541b702e3f2c34af34ca.jpg",
+   "fecha": "2019-05-17",
+   "fecha_texto": "17 May 2019",
+   "url": "https://warthunder.com/en/news/6197-video-thunder-show-oopsie-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6195,
+   "titulo": "World War Mode - We answer your questions",
+   "resumen": "Having analysed the feedback of the first days of World War mode in War Thunder we would like to give our players some answers on the more popular questions and tell you about some bugs that were found that will be fixed in the nearest updates.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! 2019 NEWS/05 May/WW/_thumbs/520x/5_520_1b3b9524844a9d1932ae8ee2969be067.jpg",
+   "fecha": "2019-05-17",
+   "fecha_texto": "17 May 2019",
+   "url": "https://warthunder.com/en/news/6195-qa-world-war-mode-we-answer-your-questions-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6194,
+   "titulo": "Furutaka: Readied for War",
+   "resumen": "Furutaka is the lead ship of her class and also the first heavy cruiser commissioned by the Imperial Japanese Navy in the 1920s. Also coming to War Thunder as part of update 1.89, a highly modernized version of the Furutaka will be available as the top heavy cruiser to all aspiring captains of the upcoming Japanese naval tree!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_cruiser_furutaka_df93cbbdf45e56fe2f5d73573e86cadc.jpg",
+   "fecha": "2019-05-17",
+   "fecha_texto": "17 May 2019",
+   "url": "https://warthunder.com/en/news/6194-development-furutaka-readied-for-war-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6190,
+   "titulo": "Me 264: The Teutonic Superfortress",
+   "resumen": "The Messerschmitt Me 264 is a German strategic bomber, initially developed during the late 1930s as a long-range reconnaissance aircraft. In the upcoming update 1.89, pilots may look forward to getting the chance to fly aircraft of the well-known German Amerikabomber project!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_me_264_59ab44c03baeb5bcafaf9afac255a9a0.jpg",
+   "fecha": "2019-05-16",
+   "fecha_texto": "16 May 2019",
+   "url": "https://warthunder.com/en/news/6190-development-me-264-the-teutonic-superfortress-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6192,
+   "titulo": "New authentic decals (15.05-31.05)",
+   "resumen": "Make your vehicle more authentic! We regularly introduce new decals that you can unlock and/or purchase.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Deacls May 520_9f537572d6dd6cd3e707f985aff54e59.jpg",
+   "fecha": "2019-05-15",
+   "fecha_texto": "15 May 2019",
+   "url": "https://warthunder.com/en/news/6192-decals-new-authentic-decals-15-05-31-05-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6191,
+   "titulo": "Countermeasures against forbidden modifications - May",
+   "resumen": "464 accounts have been banned in War Thunder because of prohibited client modification use.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/preview_crowd_4215e42b5606559b79bc68ff0fc28997.png",
+   "fecha": "2019-05-15",
+   "fecha_texto": "15 May 2019",
+   "url": "https://warthunder.com/en/news/6191-countermeasures-against-forbidden-modifications-may-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6189,
+   "titulo": "Premium Vehicles - Semovente 105/25 M43",
+   "resumen": "In today's War Thunder Wiki video, we'll chat about the Semovente 105/25 M43,a great tank destroyers built by Italy in the later stages of the war.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_semovente_m43_105_d01526fb44367bd4d4260a2f6b183c44.jpg",
+   "fecha": "2019-05-15",
+   "fecha_texto": "15 May 2019",
+   "url": "https://warthunder.com/en/news/6189-video-premium-vehicles-semovente-105-25-m43-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6188,
+   "titulo": "Akizuki: Fire for Effect!",
+   "resumen": "Developed specifically to provide effective anti-air cover for carrier task forces, Akizuki will offer its captains the best anti-air platform available in the destroyer line of the upcoming Japanese naval forces tree, coming to War Thunder with update 1.89!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_akizuki_812061c71a617032b9604ea0a5aa3985.jpg",
+   "fecha": "2019-05-15",
+   "fecha_texto": "15 May 2019",
+   "url": "https://warthunder.com/en/news/6188-development-akizuki-fire-for-effect-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6185,
+   "titulo": "Best aircraft and tank combos! #2",
+   "resumen": "In this video we will show you a few tank and aircraft combinations that are… just darn good in our opinion.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Kombo_ENG_520x359_caef7f800cfac23193a737c510142876.jpg",
+   "fecha": "2019-05-14",
+   "fecha_texto": "14 May 2019",
+   "url": "https://warthunder.com/en/news/6185-video-best-aircraft-and-tank-combos-2-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6179,
+   "titulo": "World War has begun, soldiers! Mobilization!",
+   "resumen": "Troops, prepare for action, World War is about to start and it will begin with \"recon under fire!\"",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/WW_en_520h357_bfd81e6a4bd013ed721e728fd299a2ff.jpg",
+   "fecha": "2019-05-14",
+   "fecha_texto": "14 May 2019",
+   "url": "https://warthunder.com/en/news/6179-video-world-war-has-begun-soldiers-mobilization-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6186,
+   "titulo": "AMX-50 Surblindé: French Powerlifter",
+   "resumen": "A heavy, powerful tank with an 18-round automatic loader and a 120-mm cannon, the AMX-50 Surblindé is the main prize of the upcoming World War season \"Recon under Fire\".",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_amx_50_surblinde_59ce7169e24f5a7273f036bade1ebf39.jpg",
+   "fecha": "2019-05-13",
+   "fecha_texto": "13 May 2019",
+   "url": "https://warthunder.com/en/news/6186-development-amx-50-surblindé-french-powerlifter-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6183,
+   "titulo": "The Shooting Range #147",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Polygon_ENG_520x359_eea3976894645616a7b30d7402ac5afe_JPG_eea3976894645616a7b30d7402ac5afe.jpg",
+   "fecha": "2019-05-13",
+   "fecha_texto": "13 May 2019",
+   "url": "https://warthunder.com/en/news/6183-video-the-shooting-range-147-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6181,
+   "titulo": "World War Scenarios: The Battle of Vitebsk",
+   "resumen": "Learn more about one of the upcoming World War Scenarios: The Battle of Vitebsk",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! 2019 NEWS/05 May/WW/_thumbs/520x/vitebsk_wwmap_ingame_full_3873e3d92c7d5dc3bd558af668631811.jpg",
+   "fecha": "2019-05-12",
+   "fecha_texto": "12 May 2019",
+   "url": "https://warthunder.com/en/news/6181-development-world-war-scenarios-the-battle-of-vitebsk-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6177,
+   "titulo": "Leclerc S1 - La République’s Finest",
+   "resumen": "The Leclerc S1 is the first production model of the French main battle tank, developed during the 1980s as a replacement for the outdated AMX-30. Soon, French tankers will have the chance to get their hands on one of the most requested additions to War Thunder, arriving at long last with the upcoming update 1.89!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_leclerc_s1_35cf02e4b9947f0c43a741344b1bde27.jpg",
+   "fecha": "2019-05-12",
+   "fecha_texto": "12 May 2019",
+   "url": "https://warthunder.com/en/news/6177-development-leclerc-s1-la-république-s-finest-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6180,
+   "titulo": "World War Mode - Development Interview",
+   "resumen": "In this interview, Dmitry Gordeyev, the game designer and creator of the new World War mode, who overseen so many closed tests with you, will tell us about the most important and interesting features in the mode, starting with the very basics.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! 2019 NEWS/05 May/WW/_thumbs/520x/5_520_1b3b9524844a9d1932ae8ee2969be067.jpg",
+   "fecha": "2019-05-11",
+   "fecha_texto": "11 May 2019",
+   "url": "https://warthunder.com/en/news/6180-development-world-war-mode-development-interview-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6178,
+   "titulo": "Thunder Show: Missing proper",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/162_520x357_481485449ba3696bfb7ac0bb7f277e4d.jpg",
+   "fecha": "2019-05-10",
+   "fecha_texto": "10 May 2019",
+   "url": "https://warthunder.com/en/news/6178-video-thunder-show-missing-proper-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6176,
+   "titulo": "F-86K Sabre Dog: The Grand Tourist",
+   "resumen": "A new top ranking jet interceptor developed on the basis of the F-86 Sabre, featuring air-to-air missiles and afterburner!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_f86k_bc49ea1331d485239e73b7d53e107ad1.jpg",
+   "fecha": "2019-05-10",
+   "fecha_texto": "10 May 2019",
+   "url": "https://warthunder.com/en/news/6176-development-f-86k-sabre-dog-the-grand-tourist-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6175,
+   "titulo": "9P149 “Shturm-S”: The Invisible Hunter",
+   "resumen": "The MT-LB is the well-known multi-purpose armoured personnel carrier that was fitted with a huge variation of armament, including the “Shturm-S” missile system, which was capable of destroying heavily armoured targets.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_9p149_2125b567a66dc15721df36983531852e.jpg",
+   "fecha": "2019-05-08",
+   "fecha_texto": "8 May 2019",
+   "url": "https://warthunder.com/en/news/6175-development-9p149-shturm-s-the-invisible-hunter-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6170,
+   "titulo": "Victory Day!",
+   "resumen": "Today we commemorate \"VE Day\", also known as \"Victory in Europe Day\". Check out what we've prepared and celebrate this special day with us in War Thunder!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_9may_eng (1)_6a765a2b5747661da75692505cb8331f.jpg",
+   "fecha": "2019-05-08",
+   "fecha_texto": "8 May 2019",
+   "url": "https://warthunder.com/en/news/6170-special-victory-day-en",
+   "etiqueta": "Special"
+  },
+  {
+   "id": 6173,
+   "titulo": "Bradley ADATS: One to Rule Them All",
+   "resumen": "One guided missile to demolish tanks and aircraft alike? You got it! War Thunder is on the cusp of featuring an air defence anti-tank system based on the Bradley IFV chassis.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_adats_bradley_da0df6dd0bb6ca9509fdde2250892c83.jpg",
+   "fecha": "2019-05-07",
+   "fecha_texto": "7 May 2019",
+   "url": "https://warthunder.com/en/news/6173-development-bradley-adats-one-to-rule-them-all-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6171,
+   "titulo": "Kuma: The Fighting Bear",
+   "resumen": "Kuma is the lead ship of her class of five light cruisers built for the Imperial Japanese Navy in the late 1910s and early 1920s. The Kuma-class will be the first light cruiser vessel awaiting captains in the highly anticipated Japanese naval forces tree, coming to War Thunder with update 1.89!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_cruiser_kuma_7444a92f41b42e6f67f903387e74daed.jpg",
+   "fecha": "2019-05-07",
+   "fecha_texto": "7 May 2019",
+   "url": "https://warthunder.com/en/news/6171-development-kuma-the-fighting-bear-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6168,
+   "titulo": "No.4 Type CH-8: Bomb truck",
+   "resumen": "The submarine hunter CH.8 - big, durable, and capable of carrying a huge number of depth bombs!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_no4_ch8_a0424f200c3b437c58453bbec5a52b04.jpg",
+   "fecha": "2019-05-06",
+   "fecha_texto": "6 May 2019",
+   "url": "https://warthunder.com/en/news/6168-development-no-4-type-ch-8-bomb-truck-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6166,
+   "titulo": "Thunder Show: Danger Close",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/161_520x357_9af45e351c017b5c2eb24fe5d4115580.jpg",
+   "fecha": "2019-05-04",
+   "fecha_texto": "4 May 2019",
+   "url": "https://warthunder.com/en/news/6166-video-thunder-show-danger-close-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6163,
+   "titulo": "The Japanese Fleet in War Thunder: Pre-orders for the PG 02 and Kiyoshimo",
+   "resumen": "Warriors! In the next major update we will introduce the Japanese Naval research tree - Over 20 vessels, from torpedo boats to destroyers and cruisers.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/b7_520s357_cd1747b177ae134523e7ca111f570808.jpg",
+   "fecha": "2019-05-03",
+   "fecha_texto": "3 May 2019",
+   "url": "https://warthunder.com/en/news/6163-development-the-japanese-fleet-in-war-thunder-pre-orders-for-the-pg-02-and-kiyoshimo-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6161,
+   "titulo": "The War Thunder YouTube Cup: time-out",
+   "resumen": "We would also like to apologize to both the participants and the viewers. We hope to see you again in a few weeks in the renewed YouTube Cup!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/1YC_520h357_f3095afe62479ce3b4cdfa5a5b1feb10.jpg",
+   "fecha": "2019-05-03",
+   "fecha_texto": "3 May 2019",
+   "url": "https://warthunder.com/en/news/6161-esport-the-war-thunder-youtube-cup-time-out-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6156,
+   "titulo": "New War Thunder ITALERI model kit now available",
+   "resumen": "We have partnered up with an international manufacturer of plastic scale models to be able to deliver our own War Thunder branded scaled helicopter models to you.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/357_italeri_01532f5aa55d24ef97f645fe3ac4b8bf.png",
+   "fecha": "2019-05-03",
+   "fecha_texto": "3 May 2019",
+   "url": "https://warthunder.com/en/news/6156-news-new-war-thunder-italeri-model-kit-now-available-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6162,
+   "titulo": "Best aircraft and tank combos!",
+   "resumen": "In this video we will show you a few tank and aircraft combinations that are… just darn good in our opinion. The best plane and tank combos that don’t just work well together, but also sit at the same BR!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ENG_520x359_9d4c150b6cf3a3946150c467fd79a0ec_JPG_9d4c150b6cf3a3946150c467fd79a0ec.jpg",
+   "fecha": "2019-05-02",
+   "fecha_texto": "2 May 2019",
+   "url": "https://warthunder.com/en/news/6162-video-best-aircraft-and-tank-combos-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6160,
+   "titulo": "Answers from the developers",
+   "resumen": "Another round of questions and answers, with War Thunder producer Vyacheslav Bulannikov!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/520pokrysh_9dc092e5c6be23876a021de862e9efcd.png",
+   "fecha": "2019-04-30",
+   "fecha_texto": "30 April 2019",
+   "url": "https://warthunder.com/en/news/6160-qa-answers-from-the-developers-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6159,
+   "titulo": "How can you get premium vehicles? Warbonds!",
+   "resumen": "We present to you an assortment of Warbond shop items for May. Fulfill Battle Tasks, earn warbonds, improve your shop level and unlock rewards!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Warbonds May Anons_9ee38d1f423fc4414f29f4f220f18b3a.jpg",
+   "fecha": "2019-04-30",
+   "fecha_texto": "30 April 2019",
+   "url": "https://warthunder.com/en/news/6159-news-how-can-you-get-premium-vehicles-warbonds-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6158,
+   "titulo": "The Shooting Range #145: Gun stabilizers",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ENG_520x359_22bdecb13ef81e9e4718a489ab97a669.JPG",
+   "fecha": "2019-04-28",
+   "fecha_texto": "28 April 2019",
+   "url": "https://warthunder.com/en/news/6158-video-the-shooting-range-145-gun-stabilizers-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6157,
+   "titulo": "War Thunder League First Season Finals",
+   "resumen": "Fellow War Thunder Players, we are now half way through the first season of the War Thunder League - a great time to unveil the season finals and prizes for them!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/wt_league_en_anons_520x357_5b4360c62ef4cc1e79945352e963d70d.jpg",
+   "fecha": "2019-04-26",
+   "fecha_texto": "26 April 2019",
+   "url": "https://warthunder.com/en/news/6157-esport-war-thunder-league-first-season-finals-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6155,
+   "titulo": "Thunder Show: Spaghetti Western",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/160_520x357_14f9304ee48defbce3dab5eec39e0b7e.jpg",
+   "fecha": "2019-04-26",
+   "fecha_texto": "26 April 2019",
+   "url": "https://warthunder.com/en/news/6155-video-thunder-show-spaghetti-western-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6154,
+   "titulo": "Climbing the ranks with... french tanks!",
+   "resumen": "In this video, we take a quick look at the french nation tech tree, highlighting the most interesting vehicles that you definitely should check out !",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ENG_520x359_5afdf221c36df46428c720b1847076e4.jpg",
+   "fecha": "2019-04-24",
+   "fecha_texto": "24 April 2019",
+   "url": "https://warthunder.com/en/news/6154-video-climbing-the-ranks-with-french-tanks-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6153,
+   "titulo": "The Shooting Range #144",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! 2019 NEWS/04 April/_thumbs/_thumbs/520x/ENG_520x359_f6e5467e06b49b0c4d55212786ee3e6e_JPG_f6e5467e06b49b0c4d55212786ee3e6e.jpg",
+   "fecha": "2019-04-21",
+   "fecha_texto": "21 April 2019",
+   "url": "https://warthunder.com/en/news/6153-video-the-shooting-range-144-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6152,
+   "titulo": "Thunder Show: Tanks Don't Fly",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/159_520x357_7fd9528515f0193c7a46fbd0c0dc95a5.jpg",
+   "fecha": "2019-04-19",
+   "fecha_texto": "19 April 2019",
+   "url": "https://warthunder.com/en/news/6152-video-thunder-show-tanks-don-t-fly-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6151,
+   "titulo": "Countermeasures against forbidden modifications - April",
+   "resumen": "583 accounts have been banned in War Thunder because of prohibited client modification use.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/preview_crowd_4215e42b5606559b79bc68ff0fc28997.png",
+   "fecha": "2019-04-18",
+   "fecha_texto": "18 April 2019",
+   "url": "https://warthunder.com/en/news/6151-countermeasures-against-forbidden-modifications-april-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6150,
+   "titulo": "New authentic decals (18.04-15.05)",
+   "resumen": "Make your vehicle more authentic! We regularly introduce new decals that you can unlock and/or purchase.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/shot 2019_b01d2e73f7afea3d07e65a16ddcbb93c_04_b01d2e73f7afea3d07e65a16ddcbb93c_17 17_b01d2e73f7afea3d07e65a16ddcbb93c_38_b01d2e73f7afea3d07e65a16ddcbb93c_00_520_b01d2e73f7afea3d07e65a16ddcbb93c_76b7f7a5586a896c2ad5f43e2dcd185a.jpg",
+   "fecha": "2019-04-18",
+   "fecha_texto": "18 April 2019",
+   "url": "https://warthunder.com/en/news/6150-decals-new-authentic-decals-18-04-15-05-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6149,
+   "titulo": "Battlefield Engineer: all new vehicles!",
+   "resumen": "We recently started a new big event called “Battlefield Engineer.” This video is about ALL vehicles that can be claimed during this event!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ENG_520x359_ef09cb51e1e9a57b33b21f04551bd452_JPG_ef09cb51e1e9a57b33b21f04551bd452.jpg",
+   "fecha": "2019-04-18",
+   "fecha_texto": "18 April 2019",
+   "url": "https://warthunder.com/en/news/6149-video-battlefield-engineer-all-new-vehicles-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6148,
+   "titulo": "The Shooting Range #143",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ENG_520x359_26461dca231c6d69d6fde673f2d6f3dc_JPG_26461dca231c6d69d6fde673f2d6f3dc.jpg",
+   "fecha": "2019-04-14",
+   "fecha_texto": "14 April 2019",
+   "url": "https://warthunder.com/en/news/6148-video-the-shooting-range-143-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6147,
+   "titulo": "Thunder Show: Die Hard",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/158_520x357_f3ce72b501cd483ea0d08f3dd1754e24.jpg",
+   "fecha": "2019-04-12",
+   "fecha_texto": "12 April 2019",
+   "url": "https://warthunder.com/en/news/6147-video-thunder-show-die-hard-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6145,
+   "titulo": "Battlefield Engineer!",
+   "resumen": "Restore the rare fighter - the I-180S and trade it for the VFW SPG, Pr.122bis submarine chaser, the Ju 388 J interceptor, the Merkava Mk.1 MBT or the light cruiser HMS Tiger.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_spring_19_craft_event_4dff9fd1299d0cdfd5ca13a653cf9122.jpg",
+   "fecha": "2019-04-11",
+   "fecha_texto": "11 April 2019",
+   "url": "https://warthunder.com/en/news/6145-special-battlefield-engineer-en",
+   "etiqueta": "Special"
+  },
+  {
+   "id": 6146,
+   "titulo": "TOP 7 Most Armoured Vehicles",
+   "resumen": "Almost every nation has at least a few tanks that were designed with a big emphasis on armour. A lot of those machines are rather slow...but pretty tough. Here are seven most well-armoured vehicles in the game!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ENG_520x359_cb060dfb0579de353b821de1d990879c_JPG_cb060dfb0579de353b821de1d990879c.jpg",
+   "fecha": "2019-04-10",
+   "fecha_texto": "10 April 2019",
+   "url": "https://warthunder.com/en/news/6146-video-top-7-most-armoured-vehicles-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6144,
+   "titulo": "VFW: German Ballista",
+   "resumen": "The VFW was an experimental German heavy SPAAG, developed and tested in the later stages of WW2. Although the project was eventually abandoned, War Thunder players will have the chance to obtain this unforgiving tier III German heavy-hitter as part of the upcoming ”Battlefield Engineer” event!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_vsw_flak_41_01ff507dae40438bb0dad35c274ede26.jpg",
+   "fecha": "2019-04-08",
+   "fecha_texto": "8 April 2019",
+   "url": "https://warthunder.com/en/news/6144-development-vfw-german-ballista-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6143,
+   "titulo": "The Shooting Range #142",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Polygon_ENG_520x359_df35f5652d2f9dc05a3a918a2b8503f9_JPG_df35f5652d2f9dc05a3a918a2b8503f9.jpg",
+   "fecha": "2019-04-07",
+   "fecha_texto": "7 April 2019",
+   "url": "https://warthunder.com/en/news/6143-video-the-shooting-range-142-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6141,
+   "titulo": "HMS Tiger: The Annihilator",
+   "resumen": "The light cruiser HMS Tiger is the last traditional WW2-era British gun cruiser design, which due to construction delays, only saw service with the Royal Navy well after the war.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_cruiser_tiger_a6e58918c2e31bd4efc34e49d7851011.jpg",
+   "fecha": "2019-04-07",
+   "fecha_texto": "7 April 2019",
+   "url": "https://warthunder.com/en/news/6141-development-hms-tiger-the-annihilator-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6140,
+   "titulo": "Merkava Mk.1: Chariot of Fire",
+   "resumen": "The Merkava Mk.1 is the first MBT developed and built by Israel for use by its own armed forces. You will be able to get this long awaited famous MBT as one of the main prizes for the American tech tree in the upcoming ”Battlefield Engineer” event!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_merkava_mk1_4e3b02399066779af9e82e94ed64c7a2.jpg",
+   "fecha": "2019-04-06",
+   "fecha_texto": "6 April 2019",
+   "url": "https://warthunder.com/en/news/6140-development-merkava-mk-1-chariot-of-fire-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6142,
+   "titulo": "Thunder Show: Extra Frag",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/157_520x357_(1)_bef1cf3ad515d9c43917db8c651def02.jpg",
+   "fecha": "2019-04-05",
+   "fecha_texto": "5 April 2019",
+   "url": "https://warthunder.com/en/news/6142-video-thunder-show-extra-frag-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6137,
+   "titulo": "The big submarine chasers of Project 122bis: bombs away!",
+   "resumen": "The big submarine chasers of Project 122bis are an upgraded version of the submarine chasers of Project 122. In addition to enhanced anti-air weapons, the ship has received a bomb rocket launcher for destroying submarines.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_mpk_122bis_250229b3e1dd4b61348ecf925ce52a4d.jpg",
+   "fecha": "2019-04-05",
+   "fecha_texto": "5 April 2019",
+   "url": "https://warthunder.com/en/news/6137-development-the-big-submarine-chasers-of-project-122bis-bombs-away-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6138,
+   "titulo": "Junkers Ju 388 J: The High-Altitude Marauder",
+   "resumen": "The Junkers Ju 388J is a German late-war high altitude bomber hunter, designed in response to threat posed by the new American B-29 Superfortress bomber. War Thunder players will have the chance to obtain this aircraft as part of the upcoming ”Battlefield Engineer” event!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_ju_388j_8f1742d89bf7af61c23154c538dcfdc2.jpg",
+   "fecha": "2019-04-04",
+   "fecha_texto": "4 April 2019",
+   "url": "https://warthunder.com/en/news/6138-development-junkers-ju-388-j-the-high-altitude-marauder-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6136,
+   "titulo": "I-180S: Sky Acrobat",
+   "resumen": "The I-180 is an experimental pre-war further development of the renowned I-16 fighter, intended to offer much improved performance over its predecessor. The I-180S, a production version of the aircraft built only in limited numbers, will await War Thunder players as one of the prizes obtainable in the upcoming ”Battlefield Engineer” event!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_i_180_bd8002789e08296f9a515fb073bb9838.jpg",
+   "fecha": "2019-04-04",
+   "fecha_texto": "4 April 2019",
+   "url": "https://warthunder.com/en/news/6136-development-i-180s-sky-acrobat-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6135,
+   "titulo": "Battlefield Engineer!",
+   "resumen": "Construct at all costs! Coming soon to War Thunder!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_teaser_spring_event_48cca44a44c9f86299a7f558ba99b0cd.jpg",
+   "fecha": "2019-04-03",
+   "fecha_texto": "3 April 2019",
+   "url": "https://warthunder.com/en/news/6135-news-battlefield-engineer-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6134,
+   "titulo": "New authentic decals (03.04-18.04)",
+   "resumen": "Make your vehicle more authentic! We regularly introduce new decals that you can unlock and/or purchase.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Anons Decals April 3_5f17be403a7e2eea722ae6448e2366a9.jpg",
+   "fecha": "2019-04-03",
+   "fecha_texto": "3 April 2019",
+   "url": "https://warthunder.com/en/news/6134-decals-new-authentic-decals-03-04-18-04-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6133,
+   "titulo": "Book of Records: Aircraft / War Thunder",
+   "resumen": "There was recently a video on this channel listing a few records of Ground vehicles. The fastest tanks, the heaviest shells, the...longest barrels. In short, all the exciting record-breaking stuff.It’s only fair to make a Book of Records for aircraft, don’t you think?",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ENG_520x358_2ad2c0673e6f0826ba55e766b43dc69d.jpg",
+   "fecha": "2019-04-03",
+   "fecha_texto": "3 April 2019",
+   "url": "https://warthunder.com/en/news/6133-video-book-of-records-aircraft-war-thunder-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6132,
+   "titulo": "Video Highlights",
+   "resumen": "Pilots, Tankers and Captains! Its time for our regular roundup of Youtube creations from you, the War Thunder community. Enjoy!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/preview_fanvideo.jpg",
+   "fecha": "2019-04-02",
+   "fecha_texto": "2 April 2019",
+   "url": "https://warthunder.com/en/news/6132-video-video-highlights-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6130,
+   "titulo": "Alien combat vehicles from Green Hills",
+   "resumen": "We have collected all information available and reviewed all eye-witness accounts describing the combat vehicles involved in the Green Hills alien combat arena.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/et_anons_d2cf750bd5153d7ef5b6d1b2167c0f2b.jpg",
+   "fecha": "2019-04-01",
+   "fecha_texto": "1 April 2019",
+   "url": "https://warthunder.com/en/news/6130-development-alien-combat-vehicles-from-green-hills-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6128,
+   "titulo": "Earth Thunder: We are not their playthings!",
+   "resumen": "We called it “conspiracy theories” but it turned out to be true. The US city of Green Hills has become the scene of an intergalactic cyber-sports game in which aliens use humans as pilots of alien war machines. We need to know the truth!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/1_04_19_anons_7390a1d407954d4af64866a594cde827.jpg",
+   "fecha": "2019-04-01",
+   "fecha_texto": "1 April 2019",
+   "url": "https://warthunder.com/en/news/6128-special-earth-thunder-we-are-not-their-playthings-en",
+   "etiqueta": "Special"
+  },
+  {
+   "id": 6125,
+   "titulo": "The Shooting Range #141",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! 2019 NEWS/03 March/_thumbs/520x/ENG_520x359_ea826ddd02fb91b5765d67bc7743c1b5_JPG_ea826ddd02fb91b5765d67bc7743c1b5.jpg",
+   "fecha": "2019-03-31",
+   "fecha_texto": "31 March 2019",
+   "url": "https://warthunder.com/en/news/6125-video-the-shooting-range-141-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6120,
+   "titulo": "How can you get premium vehicles? Warbonds!",
+   "resumen": "We present to you an assortment of Warbond shop items for April. Fulfill Battle Tasks, earn warbonds, improve your shop level and unlock rewards!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Warbonds H3K Anons_d2a20dea1d8759e3015728cff592e598.jpg",
+   "fecha": "2019-03-31",
+   "fecha_texto": "31 March 2019",
+   "url": "https://warthunder.com/en/news/6120-news-how-can-you-get-premium-vehicles-warbonds-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6122,
+   "titulo": "“Spring camo” contest results",
+   "resumen": "Spring has sprung! So it's time to dress your vehicle in some bright clothes. We are really impressed by your work – that's why we have decided to increase the “jury” reward from 7 to 15 days of Premium!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Spring_camo_anons_51fde061008ce1646524b465ec9f18b5_a22ec156ec4cf585fb44b7398065d244.jpg",
+   "fecha": "2019-03-29",
+   "fecha_texto": "29 March 2019",
+   "url": "https://warthunder.com/en/news/6122-special-spring-camo-contest-results-en",
+   "etiqueta": "Special"
+  },
+  {
+   "id": 6121,
+   "titulo": "Thunder Show: Epic mishap",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/156_520x357_38305443cac5460847f6818563f5bb64.jpg",
+   "fecha": "2019-03-29",
+   "fecha_texto": "29 March 2019",
+   "url": "https://warthunder.com/en/news/6121-video-thunder-show-epic-mishap-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6119,
+   "titulo": "War Thunder - Leopard Evolution",
+   "resumen": "With the latest update, a brand new Leopard appeared on the very top of the German tech tree — so today, we’re going to tell you… no, not just about the latest Leo; let’s trace the history of the whole Leopard family, instead — starting with the earliest models.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ENG_520x357_7b5ff01e49c6e6d5563d9d3c5ae3513b_JPG_7b5ff01e49c6e6d5563d9d3c5ae3513b.jpg",
+   "fecha": "2019-03-26",
+   "fecha_texto": "26 March 2019",
+   "url": "https://warthunder.com/en/news/6119-video-war-thunder-leopard-evolution-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6118,
+   "titulo": "First Season of the War Thunder Tournament League",
+   "resumen": "Fellow War Thunder Players! Today, you can register a team and participate in the League tournaments!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/WTL_Season1_520x357_EN_25ec1955fc19328b238954debd5b51f2.jpg",
+   "fecha": "2019-03-26",
+   "fecha_texto": "26 March 2019",
+   "url": "https://warthunder.com/en/news/6118-esport-first-season-of-the-war-thunder-tournament-league-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6112,
+   "titulo": "Get ROCCAT® SKELTR keyboard and Japanese Sabre + winners",
+   "resumen": "Participate in the giveaway by letting us know what April's fool joke you think is coming this year.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/520_giveaway_b0074ce2e55af65987fe1268b3aa3f18.png",
+   "fecha": "2019-03-25",
+   "fecha_texto": "25 March 2019",
+   "url": "https://warthunder.com/en/news/6112-giveaway-get-roccat-skeltr-keyboard-and-japanese-sabre-winners-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6117,
+   "titulo": "The Shooting Range #140",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ENG_520x357_544d565439231692ebee8279521c49d2_JPG_544d565439231692ebee8279521c49d2.jpg",
+   "fecha": "2019-03-24",
+   "fecha_texto": "24 March 2019",
+   "url": "https://warthunder.com/en/news/6117-video-the-shooting-range-140-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6115,
+   "titulo": "Thunder Show: You can't escape fate",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/155_520x357_18b6bb1d614ac069a6c6da7c6e9436c4.jpg",
+   "fecha": "2019-03-22",
+   "fecha_texto": "22 March 2019",
+   "url": "https://warthunder.com/en/news/6115-video-thunder-show-you-can-t-escape-fate-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6114,
+   "titulo": "Tank football: friendly matches",
+   "resumen": "He shoots, he scores! The much loved “Tank football” is back this Friday.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_football_event_83e72c569d1eab55bcbf1b1b42ec2994_713822bb1169806cf4d6e0ffeae3a12f.jpg",
+   "fecha": "2019-03-22",
+   "fecha_texto": "22 March 2019",
+   "url": "https://warthunder.com/en/news/6114-event-tank-football-friendly-matches-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 6111,
+   "titulo": "Weekend tournaments, March 23rd and 24th",
+   "resumen": "Pilots, tankers and captains! Check out new tournaments this weekend on the TSS portal.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Weekend_Tournaments_EN_520x357_69cee0a16c50a791da261fc3d47faefc.jpg",
+   "fecha": "2019-03-21",
+   "fecha_texto": "21 March 2019",
+   "url": "https://warthunder.com/en/news/6111-esport-weekend-tournaments-march-23rd-and-24th-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6104,
+   "titulo": "Bonus Golden Eagles when using Paysafecard!",
+   "resumen": "Bonus Golden Eagles when using Paysafecard!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/DES-8039_Gaijin_SocialAdFormate_520x357_c3b9cb45cbdc0b2c0de5372092a11487.jpg",
+   "fecha": "2019-03-21",
+   "fecha_texto": "21 March 2019",
+   "url": "https://warthunder.com/en/news/6104-shop-bonus-golden-eagles-when-using-paysafecard-en",
+   "etiqueta": "Shop"
+  },
+  {
+   "id": 6110,
+   "titulo": "Countermeasures against forbidden modifications - March",
+   "resumen": "383 accounts have been banned in War Thunder because of prohibited client modification use.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/preview_crowd_4215e42b5606559b79bc68ff0fc28997.png",
+   "fecha": "2019-03-20",
+   "fecha_texto": "20 March 2019",
+   "url": "https://warthunder.com/en/news/6110-countermeasures-against-forbidden-modifications-march-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6109,
+   "titulo": "War Thunder Video: Amphibious vehicles!",
+   "resumen": "Apart from the conventional light, medium and heavy tanks, in War Thunder there is also an entire class of vehicles with special capabilities. Amphibians — or vehicles that can swim!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ENG_520x358_a75d91ec4b9c7f80a92fd414e4e4d6bc_JPG_a75d91ec4b9c7f80a92fd414e4e4d6bc.jpg",
+   "fecha": "2019-03-19",
+   "fecha_texto": "19 March 2019",
+   "url": "https://warthunder.com/en/news/6109-video-war-thunder-video-amphibious-vehicles-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6108,
+   "titulo": "Birthday of Alexander Pokryshkin",
+   "resumen": "In honour of the birthday of Alexander Pokryshkin, the purchase of “Pokryshkin’s P-39N-0” (USSR) premium aircraft will be available until 11:00 GMT on the 21st of March.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/pok Anons 520_c983c03cde6053f8b8e5ddfb15d57740.jpg",
+   "fecha": "2019-03-19",
+   "fecha_texto": "19 March 2019",
+   "url": "https://warthunder.com/en/news/6108-news-birthday-of-alexander-pokryshkin-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6102,
+   "titulo": "War Thunder Market: new trophy with user-created camos!",
+   "resumen": "We are pleased to introduce the update 1.87 \"Locked on!\" trophy! This time we selected 40 different camouflage variants for the War Thunder vehicles",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Anons 520 AH1Z_ec51fbda4769c376bd5d683c8fa4b587_92bf20a1d3bc8ab7ca8b1c569facb41a.jpg",
+   "fecha": "2019-03-19",
+   "fecha_texto": "19 March 2019",
+   "url": "https://warthunder.com/en/news/6102-war-thunder-market-new-trophy-with-user-created-camos-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6107,
+   "titulo": "Invite a friend - get a reward!",
+   "resumen": "Going to battle alone is dangerous, especially on the fierce battlefields of War Thunder. Playing together as a team is the key to victory.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/preview_crew.png",
+   "fecha": "2019-03-18",
+   "fecha_texto": "18 March 2019",
+   "url": "https://warthunder.com/en/news/6107-news-invite-a-friend-get-a-reward-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6106,
+   "titulo": "The Shooting Range 139",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Polygon_ENG_520x357_32b34139db5df7563df597a4696f8148.jpg",
+   "fecha": "2019-03-17",
+   "fecha_texto": "17 March 2019",
+   "url": "https://warthunder.com/en/news/6106-video-the-shooting-range-139-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6105,
+   "titulo": "Thunder Show: Thanks a lot!",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/154_520x357_d66567f5b41511553dd9c671f50ccb40.jpg",
+   "fecha": "2019-03-15",
+   "fecha_texto": "15 March 2019",
+   "url": "https://warthunder.com/en/news/6105-video-thunder-show-thanks-a-lot-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6103,
+   "titulo": "New authentic decals (15.03-03.04)",
+   "resumen": "Make your vehicle more authentic! We regularly introduce new decals that you can unlock and/or purchase.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Anons biweekly_6dbb978b2e4b37765d5523bd73d29417.jpg",
+   "fecha": "2019-03-15",
+   "fecha_texto": "15 March 2019",
+   "url": "https://warthunder.com/en/news/6103-decals-new-authentic-decals-15-03-03-04-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6101,
+   "titulo": "Tournament Leagues and Divisions in War Thunder",
+   "resumen": "The War Thunder League system - three divisions of tournaments based on the personal tournament rating of players.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/wt_league_en_6_anons_520x357_8a00e821e7db32a72a997a953fc4bd03.jpg",
+   "fecha": "2019-03-15",
+   "fecha_texto": "15 March 2019",
+   "url": "https://warthunder.com/en/news/6101-esport-tournament-leagues-and-divisions-in-war-thunder-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6100,
+   "titulo": "War Thunder Wiki | Rangefinding",
+   "resumen": "To make sure you will not make a mistake and to improve your chances of hitting the target, use the sights and rangefinding mechanics in game, which work just like their real counterparts - and the War Thunder Wiki team will help you to understand them!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Wiki Anons_30b623d88f9c423f8b7c27385235ba7e.jpg",
+   "fecha": "2019-03-14",
+   "fecha_texto": "14 March 2019",
+   "url": "https://warthunder.com/en/news/6100-video-wiki-war-thunder-wiki-rangefinding-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6099,
+   "titulo": "Weekend tournaments, March 16th and 17th",
+   "resumen": "Pilots, tankers and captains! Check out new tournaments this weekend on the TSS portal.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Weekend_Tournaments_EN_520x357_ca68628ee757a4971781667c10d48bfc.jpg",
+   "fecha": "2019-03-14",
+   "fecha_texto": "14 March 2019",
+   "url": "https://warthunder.com/en/news/6099-esport-weekend-tournaments-march-16th-and-17th-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6092,
+   "titulo": "Update 1.87 \"Locked on!\" - Survey added!",
+   "resumen": "The pioneers of Rank VII Ground Forces, New and advanced Supersonic jets, French Helicopters, New Cruisers and sophisticated Radar technology! All this and more awaits in 1.87!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/1_87_anons_main_a7303a47ef87b8902e45fd500ca7a6c5.jpg",
+   "fecha": "2019-03-12",
+   "fecha_texto": "12 March 2019",
+   "url": "https://warthunder.com/en/news/6092-news-update-1-87-locked-on-survey-added-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6098,
+   "titulo": "Leopard 2A5: This Time We Are Dead Serious",
+   "resumen": "The German Leopard 2A5 was a main focus of one of our past April Fools’ Events. Not much time has passed since then, and we are now happy to present you this new top-tier vehicle in the German ground forces tech tree – this time we are dead serious!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_leopard_2a5_31b6c550dad16283f0221e26bbfd68ef.jpg",
+   "fecha": "2019-03-11",
+   "fecha_texto": "11 March 2019",
+   "url": "https://warthunder.com/en/news/6098-development-leopard-2a5-this-time-we-are-dead-serious-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6096,
+   "titulo": "The Shooting Range 138",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ENG_520x357_107f4879b624dbf5067e032ed99b89e6_JPG_107f4879b624dbf5067e032ed99b89e6.jpg",
+   "fecha": "2019-03-10",
+   "fecha_texto": "10 March 2019",
+   "url": "https://warthunder.com/en/news/6096-video-the-shooting-range-138-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6095,
+   "titulo": "Type 1936A (Mob): Punching Above Its Weight",
+   "resumen": "The Type 1936A (Mob) is a further development of the base model Type 1936 destroyer already familiar to many players. This improved and upgunned version of the Type 1936 will soon be awaiting new captains in the upcoming War Thunder update 1.87!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_destroyer_class1936a_mob_z32_dac189529f749a80302f762bc01f2a48.jpg",
+   "fecha": "2019-03-09",
+   "fecha_texto": "9 March 2019",
+   "url": "https://warthunder.com/en/news/6095-development-type-1936a-mob-punching-above-its-weight-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6093,
+   "titulo": "Super Mystère B.2: Over the Barrier",
+   "resumen": "The Super Mystère is the final aircraft in the French Mystère family of jet fighters and the first one to attain supersonic speeds in level flight. In update 1.87 “Locked on!”, French pilots may look forward to also receiving access to rank VI aviation with the introduction of the highly anticipated Super Mystère B.2!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_md_460_super_mystere_180ed419a71c0efbeb0e2a2ee74e6e22.jpg",
+   "fecha": "2019-03-09",
+   "fecha_texto": "9 March 2019",
+   "url": "https://warthunder.com/en/news/6093-development-super-mystère-b-2-over-the-barrier-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6090,
+   "titulo": "International women's day",
+   "resumen": "Winter has come to an end and the sun is shining bright again, and today, we congratulate all the women of the world - today is your day! Shine as bright as the spring sun, and illuminate our way!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/8march_anons_34c731fb63d375df2ec60ce351b033d8_2559513e201e33d69e073721d1ac4332.jpg",
+   "fecha": "2019-03-08",
+   "fecha_texto": "8 March 2019",
+   "url": "https://warthunder.com/en/news/6090-news-international-women-s-day-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6084,
+   "titulo": "HMNZS Leander - The Legend of Defiance",
+   "resumen": "HMNZS Leander is the lead ship of the British Leander-class light cruisers. Captains and fans of British warships may look forward to the addition of the Leander to the ranks of the Royal Navy in the next major War Thunder update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_cruiser_leander_ca9ca1502e1b00aa22f69e68925b20ab.jpg",
+   "fecha": "2019-03-08",
+   "fecha_texto": "8 March 2019",
+   "url": "https://warthunder.com/en/news/6084-development-hmnzs-leander-the-legend-of-defiance-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6091,
+   "titulo": "Thunder Show: Vengeance",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/153_520x357_e387865676a40e2584e936d82cf5056c.jpg",
+   "fecha": "2019-03-07",
+   "fecha_texto": "7 March 2019",
+   "url": "https://warthunder.com/en/news/6091-video-thunder-show-vengeance-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6088,
+   "titulo": "Location: Coral islands",
+   "resumen": "“Coral islands” is a new location for naval battles in update 1.87. Let’s have a look!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Anonce_520_b6be805c287b6be5b84d671c28770ba7.jpg",
+   "fecha": "2019-03-07",
+   "fecha_texto": "7 March 2019",
+   "url": "https://warthunder.com/en/news/6088-development-location-coral-islands-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6087,
+   "titulo": "M1A1 Abrams: Leaping Forward",
+   "resumen": "The M1A1 is a later development of the well-known American Abrams MBT, which primarily introduced major improvements in firepower. Soon, War Thunder tankers will have the chance to command the arguably most iconic version of the Abrams, coming to the game as part of update 1.87. Buckle up!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_m1a1_abrams_fe7e539a73074b0919e1b8a252b7739e.jpg",
+   "fecha": "2019-03-07",
+   "fecha_texto": "7 March 2019",
+   "url": "https://warthunder.com/en/news/6087-development-m1a1-abrams-leaping-forward-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6086,
+   "titulo": "Weekend tournaments, March 9th and 10th",
+   "resumen": "Pilots, tankers and captains! Check out new tournaments this weekend on the TSS portal.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! 2019 NEWS/03 March/tournaments/_thumbs/520x/Weekend_Tournaments_EN_520x357_e42353655ae2ab9d326bd09dc1527553.jpg",
+   "fecha": "2019-03-07",
+   "fecha_texto": "7 March 2019",
+   "url": "https://warthunder.com/en/news/6086-esport-weekend-tournaments-march-9th-and-10th-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6085,
+   "titulo": "Climbing the ranks with JAPANESE TANKS",
+   "resumen": "Today we are going to talk about the most interesting vehicles found in the Japanese tech tree!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/ENG_520x358_65c67e7d1f8a98944ac93567681f2a29.jpg",
+   "fecha": "2019-03-06",
+   "fecha_texto": "6 March 2019",
+   "url": "https://warthunder.com/en/news/6085-video-climbing-the-ranks-with-japanese-tanks-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6083,
+   "titulo": "H-34 Choctaw: A Worthy Start",
+   "resumen": "The H-34 Choctaw is a further development of the overall concept used in the development of the well-known Sikorsky H-19 helicopter model. A licence-built version of the H-34 Choctaw will await all pilots as the starting machine of the upcoming French helicopter tree, arriving in War Thunder with the upcoming update 1.87!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_h_34_3b04c00f98651aaefd0dcf29a3d97d70.jpg",
+   "fecha": "2019-03-06",
+   "fecha_texto": "6 March 2019",
+   "url": "https://warthunder.com/en/news/6083-development-h-34-choctaw-a-worthy-start-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6081,
+   "titulo": "Squadron Activity Improvements",
+   "resumen": "We have prepared some major changes to the squadron activity mechanic as well as an entirely new reward - squadron vehicles! All this will be available in an upcoming update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Anons Collage_57f59dcd99d114971ab8e4da4bb6461b.jpg",
+   "fecha": "2019-03-05",
+   "fecha_texto": "5 March 2019",
+   "url": "https://warthunder.com/en/news/6081-development-squadron-activity-improvements-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6078,
+   "titulo": "G.91YS: Turning and Burning",
+   "resumen": "The G.91Y is a further development of the successful Italian G.91 fighter which considerably improved the aircraft’s flight characteristics. Coming to War Thunder as part of update 1.87 “Locked on!”, Italian pilots may look forward to their first rank VI aircraft, represented by a prototype version of the G.91Y. Pilots, meet the G.91YS!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_g91_ys_fce80335fa7652a48f9da09f9d7bf565.jpg",
+   "fecha": "2019-03-04",
+   "fecha_texto": "4 March 2019",
+   "url": "https://warthunder.com/en/news/6078-development-g-91ys-turning-and-burning-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6077,
+   "titulo": "The Shooting Range 137",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Polygon_136_ENG_520x357_588babbb178e72cd4a46a80905545907.jpg",
+   "fecha": "2019-03-03",
+   "fecha_texto": "3 March 2019",
+   "url": "https://warthunder.com/en/news/6077-video-the-shooting-range-137-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6075,
+   "titulo": "KMS Nürnberg: The Seasoned Sea Dog",
+   "resumen": "KMS Nürnberg is the second and final ship of the German Leipzig-class of light cruisers, which themselves are an improved version of the preceding K-class, coming to the top ranks of the Kriegsmarine very soon!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_cruiser_nurnberg_71c27b0612e5981aa4899dce226e750e.jpg",
+   "fecha": "2019-03-02",
+   "fecha_texto": "2 March 2019",
+   "url": "https://warthunder.com/en/news/6075-development-kms-nürnberg-the-seasoned-sea-dog-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6072,
+   "titulo": "Update 1.87 pre-orders!",
+   "resumen": "We are happy to announce that new pre-order packs with 1.87 update premium vehicles are available in the Gaijin store! Hurry up to get unique pre-order bonuses, as well as save some money in case you already own any pack included in new bundles!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/b4_520h357_a23226e644709584823d492d20b4c1e2_4539a029d018998b81962d98a5a8ad92.jpg",
+   "fecha": "2019-03-02",
+   "fecha_texto": "2 March 2019",
+   "url": "https://warthunder.com/en/news/6072-shop-update-1-87-pre-orders-en",
+   "etiqueta": "Shop"
+  },
+  {
+   "id": 6062,
+   "titulo": "SA.316B Alouette III: The High-Flying Skylark",
+   "resumen": "The SA.316 Alouette III is a French utility helicopter designed by Sud-Aviation in the late 1950s and was the successor to the popular SA.313 Alouette II. The SA.316B will soon become available to War Thunder pilots as part of the upcoming French helicopter tree, arriving to the game with update 1.87!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_sa_iar_316b_80abf8a1c5e5121f2663da6f0615a8e2.jpg",
+   "fecha": "2019-03-02",
+   "fecha_texto": "2 March 2019",
+   "url": "https://warthunder.com/en/news/6062-development-sa-316b-alouette-iii-the-high-flying-skylark-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6058,
+   "titulo": "Update 1.87: get INTEL Nuc Mini PC and French helicopters - winners announced",
+   "resumen": "Participate in the giveaway by letting us know what game improvements would you like to see this year - it's that simple!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/187520_357_b9416b60262584d5738a7f8b4a274573.png",
+   "fecha": "2019-03-02",
+   "fecha_texto": "2 March 2019",
+   "url": "https://warthunder.com/en/news/6058-giveaway-update-1-87-get-intel-nuc-mini-pc-and-french-helicopters-winners-announced-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6071,
+   "titulo": "Thunder Show: The Hell Kitty",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/152_520x357_4b033956bb5a8d2b6b31f40fcb696198.jpg",
+   "fecha": "2019-03-01",
+   "fecha_texto": "1 March 2019",
+   "url": "https://warthunder.com/en/news/6071-video-thunder-show-the-hell-kitty-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6070,
+   "titulo": "2S6 Tunguska: Better Together",
+   "resumen": "The 2S6 Tunguska is an advanced 1970s Soviet hybrid SPAA vehicle, intended to replace the highly successful, yet outdated Shilka. Coming as part of update 1.87 \"Locked on!\", the Tunguska will soon become the new guardian angel of Soviet top tier ground vehicles in War Thunder!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_2s6_aa1cb27dc32bf46f82ad56761e5db08b.jpg",
+   "fecha": "2019-03-01",
+   "fecha_texto": "1 March 2019",
+   "url": "https://warthunder.com/en/news/6070-development-2s6-tunguska-better-together-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6063,
+   "titulo": "Mitsubishi T-2: The Supersonic Stork",
+   "resumen": "The Mitsubishi T-2 is a domestically designed Japanese supersonic jet trainer aircraft, developed in the early 1970s. In update 1.87, Japanese pilots will also have the chance to enter the supersonic era with the introduction of an armed version of the T-2, coming to the game very soon!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_t2_afdc6ec688039dc60cb0e67132327be3.jpg",
+   "fecha": "2019-03-01",
+   "fecha_texto": "1 March 2019",
+   "url": "https://warthunder.com/en/news/6063-development-mitsubishi-t-2-the-supersonic-stork-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6067,
+   "titulo": "Type 74 mod G/Kai and Pre-Order of the Japanese Packs",
+   "resumen": "The Type 74 mod G/Kai is the last and highly modernised 1990s version of the familiar Japanese MBT. In update 1.87, tankers may look forward to having the chance to command one of the most highly anticipated Japanese ground vehicles, coming soon to War Thunder!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/type_74g_kai_xbox_520_043b09b0b2f8d7a0ced450f64607d714_fd7b0cc023f6921f94e006be47dc8e9a.png",
+   "fecha": "2019-02-28",
+   "fecha_texto": "28 February 2019",
+   "url": "https://warthunder.com/en/news/6067-development-shop-type-74-mod-g-kai-and-pre-order-of-the-japanese-packs-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6066,
+   "titulo": "Weekend tournaments, March 2nd and 3rd",
+   "resumen": "Pilots, tankers and captains! Check out new tournaments this weekend on the TSS portal.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Weekend_Tournaments_EN_520x357_c6266bc11952556b0502883fc216821d.jpg",
+   "fecha": "2019-02-28",
+   "fecha_texto": "28 February 2019",
+   "url": "https://warthunder.com/en/news/6066-esport-weekend-tournaments-march-2nd-and-3rd-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6065,
+   "titulo": "How can you get premium vehicles? Warbonds!",
+   "resumen": "We present to you an assortment of Warbond shop items for March. Fulfill Battle Tasks, earn warbonds, improve your shop level and unlock rewards!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Anons Hs 129B2_f47ec0d69b019012b209d90ce07d5f6d.jpg",
+   "fecha": "2019-02-28",
+   "fecha_texto": "28 February 2019",
+   "url": "https://warthunder.com/en/news/6065-news-how-can-you-get-premium-vehicles-warbonds-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6064,
+   "titulo": "Radar Station: New opportunities in the game",
+   "resumen": "In War Thunder update 1.87 \"Locked on!\" we will introduce new game mechanics - a sensor system, that will consist of means for radio detection and target lockon, as well as means for finding firing solution for airborne armament.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/520devblog_6cd89d6b9a9770c87cce92dc505f4ba2.png",
+   "fecha": "2019-02-28",
+   "fecha_texto": "28 February 2019",
+   "url": "https://warthunder.com/en/news/6064-development-radar-station-new-opportunities-in-the-game-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6059,
+   "titulo": "Book of Records: Ground Vehicles",
+   "resumen": "There are hundreds of interesting vehicles in War Thunder, but even on that list there are a few machines that clearly stand out. The special ones: the biggest, the heaviest...or, let’s say, the smallest ones. Why not? This video is about the most impressive ground vehicles of War Thunder — and all associated records!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/BookOfRecords_ENG_520x357_5aabda805cefb918323b314a822a25cb_JPG_5aabda805cefb918323b314a822a25cb.jpg",
+   "fecha": "2019-02-27",
+   "fecha_texto": "27 February 2019",
+   "url": "https://warthunder.com/en/news/6059-video-book-of-records-ground-vehicles-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6057,
+   "titulo": "SA.341F & SA.342M Gazelle: Light Hunter",
+   "resumen": "The Gazelle is a family of light French helicopters developed in the late 1960s by the Sud-Aviation company. They will form the backbone of the French helicopter tree, coming to War Thunder with update 1.87!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_sa_342_5357bba569bc477f8e06a6bb5aa10e74.jpg",
+   "fecha": "2019-02-27",
+   "fecha_texto": "27 February 2019",
+   "url": "https://warthunder.com/en/news/6057-development-sa-341f-sa-342m-gazelle-light-hunter-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6056,
+   "titulo": "SM.92: Second Chance for a Second Tail",
+   "resumen": "The SM.92 is a late-war Italian prototype heavy fighter, developed from the SM.91 that preceded it. Although this twin-boomed bird never got to the frontlines, Italian pilots will have a chance to thoroughly evaluate its design under combat conditions after its introduction to War Thunder with the upcoming update 1.87!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_sm_92_ee44ee674290bcd39463236d8a5752fc.jpg",
+   "fecha": "2019-02-26",
+   "fecha_texto": "26 February 2019",
+   "url": "https://warthunder.com/en/news/6056-development-sm-92-second-chance-for-a-second-tail-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6055,
+   "titulo": "Kirov light cruiser: Baltic Fleet Warrior",
+   "resumen": "The project-class 26 and 26bis include six Soviet cruisers, built during the second half of the 1930s on the basis of an existing Italian light cruiser of the time. Soon, War Thunder captains will have the chance to take command of the lead ship of the class - Kirov itself - with the release of the upcoming update 1.87!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_cruiser_kirov_61956d1056e2e50921b041865bb93190.jpg",
+   "fecha": "2019-02-26",
+   "fecha_texto": "26 February 2019",
+   "url": "https://warthunder.com/en/news/6055-development-kirov-light-cruiser-baltic-fleet-warrior-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6054,
+   "titulo": "Countermeasures against forbidden modifications - February",
+   "resumen": "386 accounts have been banned in War Thunder because of prohibited client modification use.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/preview_crowd_4215e42b5606559b79bc68ff0fc28997.png",
+   "fecha": "2019-02-25",
+   "fecha_texto": "25 February 2019",
+   "url": "https://warthunder.com/en/news/6054-countermeasures-against-forbidden-modifications-february-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6053,
+   "titulo": "The Shooting Range 136",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Polygon_136_ENG_520x357_ffc2fc1c7ca36e507bc21cf4113f0e0f.jpg",
+   "fecha": "2019-02-24",
+   "fecha_texto": "24 February 2019",
+   "url": "https://warthunder.com/en/news/6053-video-the-shooting-range-136-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6052,
+   "titulo": "Thunder Show: Duck vs Jumbo",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/151_520x357_45c76f5582ecb2ffd8eeca884ce4cef9.jpg",
+   "fecha": "2019-02-22",
+   "fecha_texto": "22 February 2019",
+   "url": "https://warthunder.com/en/news/6052-video-thunder-show-duck-vs-jumbo-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6051,
+   "titulo": "T-80U: Making Contact",
+   "resumen": "The T-80U is an improved version of the legendary Soviet T-80 main battle tank, featuring a more powerful engine, increased mobility, and improved protection. Being introduced to War Thunder as part of update 1.87, the T-80U will be the first vehicle awaiting Soviet tankers at the brand new seventh rank, coming to ground forces in the next major update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_t_80u_21a90a18847781d96963f430373202e3.jpg",
+   "fecha": "2019-02-22",
+   "fecha_texto": "22 February 2019",
+   "url": "https://warthunder.com/en/news/6051-development-t-80u-making-contact-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6050,
+   "titulo": "USS Brooklyn: More Means More",
+   "resumen": "The USS Brooklyn is coming to War Thunder, one of the most heavily armed light cruisers ever built for the U.S. Navy!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_cruiser_brooklyn_913007a49e77f7225a79d8976e74f17b.jpg",
+   "fecha": "2019-02-22",
+   "fecha_texto": "22 February 2019",
+   "url": "https://warthunder.com/en/news/6050-development-uss-brooklyn-more-means-more-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6049,
+   "titulo": "Weekend tournaments, February 23rd and 24th",
+   "resumen": "Pilots, tankers and captains! Check out new tournaments this weekend on the TSS portal.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Weekend_Tournaments_EN_520x357_1b6cbedf8f98eb4b882f5b0952d9a001.jpg",
+   "fecha": "2019-02-22",
+   "fecha_texto": "22 February 2019",
+   "url": "https://warthunder.com/en/news/6049-weekend-tournaments-february-23rd-and-24th-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6048,
+   "titulo": "Defender of the Fatherland",
+   "resumen": "Win unique decals and get reduction on 3 premium vehicles during our \"Defender of the Fatherland\" event!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/23f_anons_en_66ba88362e249a99c8172e443ddddd9c.jpg",
+   "fecha": "2019-02-22",
+   "fecha_texto": "22 February 2019",
+   "url": "https://warthunder.com/en/news/6048-event-defender-of-the-fatherland-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 6047,
+   "titulo": "MiG-19S: Magnificent Performance",
+   "resumen": "The MiG-19S is a further development of the Soviet Union’s first supersonic jet fighter, already familiar to some of our players from the modification of the MiG-19PT. In update 1.87, German pilots will also have the chance to reach supersonic speeds behind the controls of an East German MiG-19S, coming to War Thunder very soon!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_mig_19s_edce239f51b1de2e781df3018268741a.jpg",
+   "fecha": "2019-02-21",
+   "fecha_texto": "21 February 2019",
+   "url": "https://warthunder.com/en/news/6047-development-mig-19s-magnificent-performance-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6046,
+   "titulo": "User Tournaments and War Thunder eSports Partnership Program",
+   "resumen": "We present you the War Thunder eSports Program - the easy and convenient way for organizing, creating and running user tournaments by players, squadrons and eSport organizations in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/User_Tournaments_EN_520x357_bb8ddf704f192485e7a715bde3712002.jpg",
+   "fecha": "2019-02-21",
+   "fecha_texto": "21 February 2019",
+   "url": "https://warthunder.com/en/news/6046-esport-user-tournaments-and-war-thunder-esports-partnership-program-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6045,
+   "titulo": "War Thunder. Abrams vs.T-72A",
+   "resumen": "It’s been a while since we had a proper comparison on the channel. Today we restore this great tradition with a stand-off between two legendary heavies: the Soviet T-72A and the American M1 Abrams.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Versus_ENG_520x357_eab1843b783a4e7c01ad92a1783cafe7_JPG_eab1843b783a4e7c01ad92a1783cafe7.jpg",
+   "fecha": "2019-02-21",
+   "fecha_texto": "21 February 2019",
+   "url": "https://warthunder.com/en/news/6045-video-war-thunder-abrams-vs-t-72a-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6044,
+   "titulo": "Ballistic update - questions and answers from the developers",
+   "resumen": "Today, we wanted to share some more insight and answers on the recent penetration mechanic changes to explain our plans, goals and some more on your specific questions.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Anons News Center_8feda97fe37df4fbaf7a0c04fe733fbd.jpg",
+   "fecha": "2019-02-21",
+   "fecha_texto": "21 February 2019",
+   "url": "https://warthunder.com/en/news/6044-qa-ballistic-update-questions-and-answers-from-the-developers-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6043,
+   "titulo": "New Location: Alaska",
+   "resumen": "We continue to expand the number of locations represented in War Thunder with every update, and update 1.87 won’t be an exception to that. Today, we’re happy to present to our players a new location for ground battles, set in beautiful Alaska!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/520_357_0480594c5e80d1d9ed9d944251472cec.jpg",
+   "fecha": "2019-02-20",
+   "fecha_texto": "20 February 2019",
+   "url": "https://warthunder.com/en/news/6043-development-new-location-alaska-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6042,
+   "titulo": "USS Somers (DD-381): Strength in Numbers",
+   "resumen": "USS Somers is the lead ship of her class of five destroyers, which featured more efficient boilers and increased firepower over the preceding Porter-class. Soon, War Thunder captains will have the chance to take command over another new destroyer coming to the American naval tree with the upcoming update 1.87!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_destroyer_somers_1578ee97ba6fbfdd53363d4a2896ab4e.jpg",
+   "fecha": "2019-02-20",
+   "fecha_texto": "20 February 2019",
+   "url": "https://warthunder.com/en/news/6042-development-uss-somers-dd-381-strength-in-numbers-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6041,
+   "titulo": "Leningrad: From The Ashes",
+   "resumen": "The Leningrad is the lead ship of her class of three Soviet destroyers built for the Baltic Fleet during the 1930s, now available to all players as one of the main prizes in the ongoing naval marathon event!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_leningrad_a572ab112d7f3a4f6a301be55d104f27.jpg",
+   "fecha": "2019-02-19",
+   "fecha_texto": "19 February 2019",
+   "url": "https://warthunder.com/en/news/6041-development-leningrad-from-the-ashes-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6040,
+   "titulo": "PBM-3 Mariner: The Eye in the Sky",
+   "resumen": "The PBM Mariner is an American flying boat, developed by the Martin company in the late 1930s as a replacement for older flying boats in service with the USN at the time. The PBM-3, representative of the mid series of the Mariner, will be available to War Thunder pilots as one of the main prizes in the naval marathon event!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_pbm_3_323ea9d376ec516865c03adcb9da433b.jpg",
+   "fecha": "2019-02-19",
+   "fecha_texto": "19 February 2019",
+   "url": "https://warthunder.com/en/news/6040-development-pbm-3-mariner-the-eye-in-the-sky-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6039,
+   "titulo": "Sea Hawk FGA.6: Jet Vulture",
+   "resumen": "The Sea Hawk is the first jet-powered aircraft developed by the well-known Hawker company during the 1940s, which saw extensive service with several nation’s naval aviation. In the upcoming update 1.87, we’re planning to introduce one of the last modifications of the Sea Hawk to War Thunder. Pilots, meet the Sea Hawk FGA.6!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_sea_hawk_fga6_8816cbf4937acd31b469e85eba844ef3.jpg",
+   "fecha": "2019-02-18",
+   "fecha_texto": "18 February 2019",
+   "url": "https://warthunder.com/en/news/6039-development-sea-hawk-fga-6-jet-vulture-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6037,
+   "titulo": "Sea Voyage",
+   "resumen": "Our brave sailors will go on a “Sea Voyage”, in which pilots and ship commanders will be able to win premium vehicles and other prizes by completing the tasks in the combined naval battles!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_ship_marathon_0830ae796176bd5ba2c9893982be3b47.jpg",
+   "fecha": "2019-02-18",
+   "fecha_texto": "18 February 2019",
+   "url": "https://warthunder.com/en/news/6037-event-sea-voyage-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 6038,
+   "titulo": "The Shooting Range 135",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! 2019 NEWS/02 February/_thumbs/_thumbs/520x/Polygon_135_ENG_520x357_9d556129ba8de9582d954f68611d001d.jpg",
+   "fecha": "2019-02-17",
+   "fecha_texto": "17 February 2019",
+   "url": "https://warthunder.com/en/news/6038-video-the-shooting-range-135-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6036,
+   "titulo": "Thunder Show: High Precision Bombing",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/150_520x357_e16332d80156b5fb6a2e670dbfca893d.jpg",
+   "fecha": "2019-02-15",
+   "fecha_texto": "15 February 2019",
+   "url": "https://warthunder.com/en/news/6036-video-thunder-show-high-precision-bombing-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6035,
+   "titulo": "Challenger 2 and rank VII armored vehicles",
+   "resumen": "Developed in the mid ‘80s as a successor to the Challenger 1, the Challenger 2 entered service in the early ‘90s and continues to serve with the British Army today. In the upcoming update 1.87, War Thunder tankers may look forward to the opportunity of commanding the most modern MBT fielded by the British Army!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_challenger_2_331b817dab674296fb74e571e71ec9df.jpg",
+   "fecha": "2019-02-15",
+   "fecha_texto": "15 February 2019",
+   "url": "https://warthunder.com/en/news/6035-development-challenger-2-and-rank-vii-armored-vehicles-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6034,
+   "titulo": "Weekend tournaments, February 16th and 17th",
+   "resumen": "Pilots, tankers and captains! Check out new tournaments this weekend on the TSS portal.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Weekend_Tournaments_EN_520x357_a03c57f644b485acd0516c1dab01f35d.jpg",
+   "fecha": "2019-02-14",
+   "fecha_texto": "14 February 2019",
+   "url": "https://warthunder.com/en/news/6034-esport-weekend-tournaments-february-16th-and-17th-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6033,
+   "titulo": "Multi-turreted Tanks",
+   "resumen": "Today we're speaking about one of the most peculiar vehicle of War Thunder - the multi turrets tank! Epic, fearsome, sometimes borderline stupid… but still kind of awesome!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Multi-Turret_ENG_520x357_e431602f9c6c9893b40c96e080458feb.png",
+   "fecha": "2019-02-14",
+   "fecha_texto": "14 February 2019",
+   "url": "https://warthunder.com/en/news/6033-video-multi-turreted-tanks-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6032,
+   "titulo": "Valentine's day with War Thunder!",
+   "resumen": "Valentine’s day in War Thunder will bring more love - and you may share it with others and win valuable prizes!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_14_02_2019_2339a0dad7b146ffa63f72d385fc7169.jpg",
+   "fecha": "2019-02-14",
+   "fecha_texto": "14 February 2019",
+   "url": "https://warthunder.com/en/news/6032-special-valentine-s-day-with-war-thunder-en",
+   "etiqueta": "Special"
+  },
+  {
+   "id": 6031,
+   "titulo": "Valentine's Day contest!",
+   "resumen": "Participate in the ♥ Valentine's Day contest and win premium packs!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/small_valentine2019_88e4255b70f1b04812bf9d40692f2fcf.png",
+   "fecha": "2019-02-14",
+   "fecha_texto": "14 February 2019",
+   "url": "https://warthunder.com/en/news/6031-contest-valentine-s-day-contest-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6027,
+   "titulo": "Instagram: Get ITALERI models and premium packs + winners",
+   "resumen": "Participate in the INSTAGRAM giveaway and get War Thunder ITALERI models and Bf 109 Zwilling premium packs. Just follow us - it is that simple!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/small_image2_b1ea0c0b0c59e7c60a7f24e52ac5022e.png",
+   "fecha": "2019-02-13",
+   "fecha_texto": "13 February 2019",
+   "url": "https://warthunder.com/en/news/6027-giveaway-instagram-get-italeri-models-and-premium-packs-winners-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6030,
+   "titulo": "Tournament rating system",
+   "resumen": "We present to you a new rating system for everyone who plays tournaments on the TSS portal.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Tournament_Ratings_EN_520x357_a4f9d9d34e9668d0380398f7455293a5.jpg",
+   "fecha": "2019-02-12",
+   "fecha_texto": "12 February 2019",
+   "url": "https://warthunder.com/en/news/6030-news-esport-tournament-rating-system-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6028,
+   "titulo": "The Shooting Range 134",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Polygon_134_ENG_520x357_f6aedf46b9102d41f98a85670cdf31ee.jpg",
+   "fecha": "2019-02-10",
+   "fecha_texto": "10 February 2019",
+   "url": "https://warthunder.com/en/news/6028-video-the-shooting-range-134-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6026,
+   "titulo": "Thunder Show: Stealth Fighter",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/149_520x357_88962b3e3ccae7c69714fe7de0a4fcaf.jpg",
+   "fecha": "2019-02-08",
+   "fecha_texto": "8 February 2019",
+   "url": "https://warthunder.com/en/news/6026-video-thunder-show-stealth-fighter-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6024,
+   "titulo": "B0 105 CB-2",
+   "resumen": "Developed in the late 60s, BO 105 multipurpose helicopters were used for civilian and military needs in many countries. Check out our latest Wiki video on this interesting machine.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Wiki Anons_30b623d88f9c423f8b7c27385235ba7e.jpg",
+   "fecha": "2019-02-07",
+   "fecha_texto": "7 February 2019",
+   "url": "https://warthunder.com/en/news/6024-wiki-video-b0-105-cb-2-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6023,
+   "titulo": "Ballistic update - questions and answers from the developers",
+   "resumen": "Another round of questions and answers, with War Thunder producer Vyacheslav Bulannikov!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Anons News Center_8feda97fe37df4fbaf7a0c04fe733fbd.jpg",
+   "fecha": "2019-02-07",
+   "fecha_texto": "7 February 2019",
+   "url": "https://warthunder.com/en/news/6023-qa-ballistic-update-questions-and-answers-from-the-developers-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6022,
+   "titulo": "Weekend tournaments, February 9th and 10th",
+   "resumen": "Pilots, tankers and captains! Check out new tournaments this weekend on the TSS portal.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Weekend_Tournaments_EN_520x357_34754a74c0f5b4d799b04e40068e0e61.jpg",
+   "fecha": "2019-02-07",
+   "fecha_texto": "7 February 2019",
+   "url": "https://warthunder.com/en/news/6022-esport-weekend-tournaments-february-9th-and-10th-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6021,
+   "titulo": "Countermeasures against forbidden modifications - February",
+   "resumen": "286 accounts have been banned in War Thunder because of prohibited client modification use.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/preview_crowd_4215e42b5606559b79bc68ff0fc28997.png",
+   "fecha": "2019-02-06",
+   "fecha_texto": "6 February 2019",
+   "url": "https://warthunder.com/en/news/6021-countermeasures-against-forbidden-modifications-february-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6020,
+   "titulo": "Top-5 Reserve tanks",
+   "resumen": "In every tanker's life there are at least a few vehicles that he or she most certainly never played. These are the reserves: most of us only used a couple of them to burn through the lowest of ranks as quickly as possible. If you know what we're talking about, here is the most nostalgic and wholesome top five of them all.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Special_Reserve_ENG_520x357_791631fb2ded4b7f99812bf34391d1a1_JPG (1)_791631fb2ded4b7f99812bf34391d1a1.jpg",
+   "fecha": "2019-02-06",
+   "fecha_texto": "6 February 2019",
+   "url": "https://warthunder.com/en/news/6020-video-top-5-reserve-tanks-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6019,
+   "titulo": "The Lunar New Year in War Thunder",
+   "resumen": "Many people enjoy associating the New Year symbol to a specific animal according to an old Chinese tradition. Let’s bring some of that atmosphere to War Thunder!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/520x357_fcafb05c549909ab129727db5459b751_14a11ea35c32c16a36790517040e4e6a.jpg",
+   "fecha": "2019-02-05",
+   "fecha_texto": "5 February 2019",
+   "url": "https://warthunder.com/en/news/6019-news-the-lunar-new-year-in-war-thunder-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6018,
+   "titulo": "The Shooting Range 133",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! 2019 NEWS/02 February/_thumbs/520x/TheShooting__1217089dc011369a531d2ba06c7722c1.jpg",
+   "fecha": "2019-02-03",
+   "fecha_texto": "3 February 2019",
+   "url": "https://warthunder.com/en/news/6018-video-the-shooting-range-133-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6016,
+   "titulo": "Thunder Show: Party Crasher",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/148_520x357_59f5c9f000ae6a5fb35016e6aaa0663f.jpg",
+   "fecha": "2019-02-01",
+   "fecha_texto": "1 February 2019",
+   "url": "https://warthunder.com/en/news/6016-video-thunder-show-party-crasher-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6014,
+   "titulo": "How can you get premium vehicles? Warbonds!",
+   "resumen": "We present to you an assortment of Warbond shop items for February. Fulfill Battle Tasks, earn warbonds, improve your shop level and unlock rewards!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Warbonds Anons_bebcd0a403bfaa27dfaf9fad623e3a21.jpg",
+   "fecha": "2019-01-31",
+   "fecha_texto": "31 January 2019",
+   "url": "https://warthunder.com/en/news/6014-news-how-can-you-get-premium-vehicles-warbonds-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6013,
+   "titulo": "New authentic decals (31.01-21.02)",
+   "resumen": "Make your vehicle more authentic! We regularly introduce new decals that you can unlock and/or purchase.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Decals Anons_ed15dce6bbac05771c2f22ede2afcefb.jpg",
+   "fecha": "2019-01-31",
+   "fecha_texto": "31 January 2019",
+   "url": "https://warthunder.com/en/news/6013-decals-new-authentic-decals-31-01-21-02-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6012,
+   "titulo": "Weekend tournaments, February 2nd and 3rd",
+   "resumen": "Pilots, tankers and captains! Check out new tournaments this weekend on the TSS portal.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Weekend_Tournaments_EN_520x357_7289a6565f5f1bf81d1e028252536ed6.jpg",
+   "fecha": "2019-01-31",
+   "fecha_texto": "31 January 2019",
+   "url": "https://warthunder.com/en/news/6012-esport-weekend-tournaments-february-2nd-and-3rd-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6011,
+   "titulo": "Ammunition Belts 101",
+   "resumen": "Every time we go into an air battle, we choose to use certain ammunition belts — and it’s not always clear whether we make a right choice. Let’s settle this issue once and for all and answer three simple questions: what types of ammunition belts exist, what do they do… and which ones should we choose!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Aircraft_Belts_ENG_520x357_v2_1a8e45f73564c67e0f61cbe1d8d30ab7.png",
+   "fecha": "2019-01-30",
+   "fecha_texto": "30 January 2019",
+   "url": "https://warthunder.com/en/news/6011-video-ammunition-belts-101-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6010,
+   "titulo": "Improved Calculation of Armour Penetration in the game",
+   "resumen": "We are constantly improving the armour penetration system in War Thunder, and right now, we can highlight two phases that have been expressed in its development, each of which is fair and correct in its own way.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Anons_Tiger_c49faf35f6e1d87e8f90d3019808bf93.jpg",
+   "fecha": "2019-01-30",
+   "fecha_texto": "30 January 2019",
+   "url": "https://warthunder.com/en/news/6010-development-improved-calculation-of-armour-penetration-in-the-game-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 6009,
+   "titulo": "Answers from the developers",
+   "resumen": "Another round of questions and answers, with War Thunder producer Vyacheslav Bulannikov!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Anons News Center_8feda97fe37df4fbaf7a0c04fe733fbd.jpg",
+   "fecha": "2019-01-30",
+   "fecha_texto": "30 January 2019",
+   "url": "https://warthunder.com/en/news/6009-qa-answers-from-the-developers-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6007,
+   "titulo": "The Shooting Range 132",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/TheShootingRange_132_520x357_47b5fa1f1651256dbd1ddc0ca260feb6_JPG_47b5fa1f1651256dbd1ddc0ca260feb6.jpg",
+   "fecha": "2019-01-27",
+   "fecha_texto": "27 January 2019",
+   "url": "https://warthunder.com/en/news/6007-video-the-shooting-range-132-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6006,
+   "titulo": "Thunder Show: Sniper-cripple strikes back!",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/147_520x357_a484363095fa3842f9402c6ccc448aed.jpg",
+   "fecha": "2019-01-25",
+   "fecha_texto": "25 January 2019",
+   "url": "https://warthunder.com/en/news/6006-video-thunder-show-sniper-cripple-strikes-back-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6003,
+   "titulo": "The liberation of Leningrad 75th anniversary",
+   "resumen": "To celebrate the 75th anniversary of the end of the Siege of Leningrad we have prepared a special event with a RP gain bonus and a special decal.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/anons_liberation_of_Leningrad_3aaa9c2288f2123128acf89f9c4a7295.jpg",
+   "fecha": "2019-01-25",
+   "fecha_texto": "25 January 2019",
+   "url": "https://warthunder.com/en/news/6003-event-the-liberation-of-leningrad-75th-anniversary-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 6005,
+   "titulo": "Climbing the ranks with...German tanks!",
+   "resumen": "The German tech tree contains a lot of interesting vehicles: from lightly-armoured self-propelled guns to the heaviest tank clad in the thickest of armour… and all the way to the most modern MBTs.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/german_ENG_520x357_9daef479c3456a17f9f90789104ccb78.png",
+   "fecha": "2019-01-24",
+   "fecha_texto": "24 January 2019",
+   "url": "https://warthunder.com/en/news/6005-video-climbing-the-ranks-with-german-tanks-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6004,
+   "titulo": "Weekend tournaments, January 26th and 27th",
+   "resumen": "Pilots, tankers and captains! Check out new tournaments this weekend on the TSS portal.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Weekend_Tournaments_EN_520x357_3ceec5e3f3ad74d900d771317592ccbe.jpg",
+   "fecha": "2019-01-24",
+   "fecha_texto": "24 January 2019",
+   "url": "https://warthunder.com/en/news/6004-esport-weekend-tournaments-january-26th-and-27th-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 6002,
+   "titulo": "Video Highlights",
+   "resumen": "Pilots, Tankers and Captains! Its time for our regular roundup of Youtube creations from you, the War Thunder community. Enjoy!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/preview_fanvideo.jpg",
+   "fecha": "2019-01-22",
+   "fecha_texto": "22 January 2019",
+   "url": "https://warthunder.com/en/news/6002-video-video-highlights-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6001,
+   "titulo": "The Shooting Range 131",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/preview_ENG_58f24013af35ae0949a7b6621a09b6aa_JPG_58f24013af35ae0949a7b6621a09b6aa.jpg",
+   "fecha": "2019-01-20",
+   "fecha_texto": "20 January 2019",
+   "url": "https://warthunder.com/en/news/6001-video-the-shooting-range-131-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 6000,
+   "titulo": "Thunder Show: Sixth Sense",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/146_520x357_64da3db37efed23f412c6beeafe8f2b4.jpg",
+   "fecha": "2019-01-18",
+   "fecha_texto": "18 January 2019",
+   "url": "https://warthunder.com/en/news/6000-video-thunder-show-sixth-sense-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 5999,
+   "titulo": "New authentic decals (18.01-31.01)",
+   "resumen": "Make your vehicle more authentic! We regularly introduce new decals that you can unlock and/or purchase.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Anons decals 012019_9738090e30d3c5365feef2d529783aec.jpg",
+   "fecha": "2019-01-18",
+   "fecha_texto": "18 January 2019",
+   "url": "https://warthunder.com/en/news/5999-decals-new-authentic-decals-18-01-31-01-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 5998,
+   "titulo": "Weekend tournaments, January 19th and 20th",
+   "resumen": "Pilots, tankers and captains! Check out new tournaments this weekend on the TSS portal.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Weekend_Tournaments_EN_520x357_77980b6731f2f08f39c9cd148c79526b.jpg",
+   "fecha": "2019-01-17",
+   "fecha_texto": "17 January 2019",
+   "url": "https://warthunder.com/en/news/5998-esport-weekend-tournaments-january-19th-and-20th-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 5997,
+   "titulo": "Countermeasures against forbidden modifications - January",
+   "resumen": "328 accounts have been banned in War Thunder because of prohibited client modification use.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/preview_crowd_4215e42b5606559b79bc68ff0fc28997.png",
+   "fecha": "2019-01-17",
+   "fecha_texto": "17 January 2019",
+   "url": "https://warthunder.com/en/news/5997-countermeasures-against-forbidden-modifications-january-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 5996,
+   "titulo": "Invite a friend - get a reward!",
+   "resumen": "Going to battle alone is dangerous, especially on the fierce battlefields of War Thunder. Playing together as a team is the key to victory.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/preview_crew.png",
+   "fecha": "2019-01-15",
+   "fecha_texto": "15 January 2019",
+   "url": "https://warthunder.com/en/news/5996-news-invite-a-friend-get-a-reward-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 5995,
+   "titulo": "The Shooting Range 2.0",
+   "resumen": "We have a premiere! We are pleased to announce a new version of the “Shooting Range”! Don't hesitate, check out what we have prepared now!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Preview_03_ENG_v5_91d947ce3807c240347ccebca162d824.png",
+   "fecha": "2019-01-13",
+   "fecha_texto": "13 January 2019",
+   "url": "https://warthunder.com/en/news/5995-video-the-shooting-range-2-0-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 5994,
+   "titulo": "Thunder Show: Panacea",
+   "resumen": "It's time for your weekly episode of the Thunder Show! Enjoy our selection of epic and humorous Community videos of the week.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/145_520x357_59e46a28cd6c03f679f52b0f057c5773.jpg",
+   "fecha": "2019-01-11",
+   "fecha_texto": "11 January 2019",
+   "url": "https://warthunder.com/en/news/5994-video-thunder-show-panacea-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 5993,
+   "titulo": "Weekend tournaments, January 12th and 13th",
+   "resumen": "Pilots, tankers and captains! Check out new tournaments this weekend on the TSS portal.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Weekend_Tournaments_EN_520x357_1ac1cd541898375b738b9a736a045965.jpg",
+   "fecha": "2019-01-10",
+   "fecha_texto": "10 January 2019",
+   "url": "https://warthunder.com/en/news/5993-esport-weekend-tournaments-january-12th-and-13th-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 5991,
+   "titulo": "Italians: Speed and firepower",
+   "resumen": "We’ve already talked about the Soviet, the American and the British vehicles in great detail. Now it’s time to discuss the latest recruits — today we dive into the Italian ground tech tree which finally took its glorious final shape in the Supersonic update.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Italians_en_(1)_560b69d2b16bde76bda1f403fb6b48be_JPG_560b69d2b16bde76bda1f403fb6b48be.jpg",
+   "fecha": "2019-01-09",
+   "fecha_texto": "9 January 2019",
+   "url": "https://warthunder.com/en/news/5991-video-italians-speed-and-firepower-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 5988,
+   "titulo": "Going supersonic!",
+   "resumen": "With Update 1.85 our game reached yet another milestone, we finally broke the sound barrier! Today we are going to speak mostly about new aircraft… and the ways you can fight them!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/preview_520x357/_thumbs/520x/Supersonic!_en_2b75bcb433b49d32d665ba7dce628812.jpg",
+   "fecha": "2019-01-03",
+   "fecha_texto": "3 January 2019",
+   "url": "https://warthunder.com/en/news/5988-video-going-supersonic-en",
+   "etiqueta": "Video"
   }
  ]
 }
