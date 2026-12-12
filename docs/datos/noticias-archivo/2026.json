@@ -3608,7 +3608,9 @@
    "fecha": "2026-02-04",
    "fecha_texto": "4 February 2026",
    "url": "https://warthunder.com/en/news/9886-fixed-its-fixed-no112-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Está arreglado! №112",
+   "resumen_es": "Hoy hemos resumido y cubriremos algunas de las correcciones de errores y mejoras que hemos realizado en el juego hoy y durante las últimas semanas. Si desea ponerse al día con todos los errores corregidos, asegúrese de consultar la sección de registro de cambios en nuestro sitio web."
   },
   {
    "id": 9885,
@@ -3618,7 +3620,9 @@
    "fecha": "2026-02-03",
    "fecha_texto": "3 February 2026",
    "url": "https://warthunder.com/en/news/9885-development-rank-ix-aircraft-and-reshuffles-to-the-aviation-and-ground-vehicle-research-trees-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Aeronaves de rango IX y reorganizaciones en los árboles de investigación de aviación y vehículos terrestres",
+   "resumen_es": "A principios de marzo, introduciremos el rango IX para los árboles de investigación de aeronaves. Este rango incluirá algunos aviones de primer nivel existentes, mientras que algunos aviones de rango VIII se agruparán o reubicarán. A continuación se pueden ver imágenes comparativas de los árboles antes y después de los cambios. ¡Échales un vistazo!"
   },
   {
    "id": 9884,
@@ -3628,7 +3632,9 @@
    "fecha": "2026-01-30",
    "fecha_texto": "30 January 2026",
    "url": "https://warthunder.com/en/news/9884-event-pages-of-history-february-operation-detachment-en",
-   "etiqueta": "Event"
+   "etiqueta": "Event",
+   "titulo_es": "Páginas de Historia (febrero): Operación Destacamento",
+   "resumen_es": "En Páginas de Historia de este mes, te encontrarás en el centro de eventos que tuvieron lugar en varios teatros de guerra. Desde Iwo Jima y Narva, Laos e Irak: participa en batallas usando vehículos relacionados con estas batallas históricas y consigue algunos premios."
   },
   {
    "id": 9883,
@@ -3638,7 +3644,9 @@
    "fecha": "2026-01-22",
    "fecha_texto": "22 January 2026",
    "url": "https://warthunder.com/en/news/9883-development-paintball-arena-t-72b3-arena-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Campo de paintball: T-72B3 “Arena”",
+   "resumen_es": "Hoy echaremos un vistazo a la recompensa principal del evento Paintball Arena: ¡un tanque de batalla principal T-72B3 con el sistema de protección activa Arena-E!"
   },
   {
    "id": 9882,
@@ -3648,7 +3656,9 @@
    "fecha": "2026-01-21",
    "fecha_texto": "21 January 2026",
    "url": "https://warthunder.com/en/news/9882-fixed-its-fixed-no111-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Está arreglado! №111",
+   "resumen_es": "Hoy hemos resumido y cubriremos algunas de las correcciones de errores y mejoras que hemos realizado en el juego hoy y durante las últimas semanas. Si desea ponerse al día con todos los errores corregidos, asegúrese de consultar la sección de registro de cambios en nuestro sitio web."
   },
   {
    "id": 9881,
@@ -3658,7 +3668,9 @@
    "fecha": "2026-01-19",
    "fecha_texto": "19 January 2026",
    "url": "https://warthunder.com/en/news/9881-fair-play-fair-play-january-2026-en",
-   "etiqueta": "Fair Play"
+   "etiqueta": "Fair Play",
+   "titulo_es": "Juego limpio: enero de 2026",
+   "resumen_es": "Seguimos luchando contra los tramposos usando sus informes y el sistema antitrampas BattlEye y, como siempre, hoy compartimos un poco de información sobre las prohibiciones que hemos distribuido durante el último mes. Si quieres ayudar a mantener a War Thunder libre de trampas, puedes descubrir cómo presentar un informe y cómo funciona nuestro sistema anti-trampas en nuestra Wiki."
   },
   {
    "id": 9880,
@@ -3668,7 +3680,9 @@
    "fecha": "2026-01-19",
    "fecha_texto": "19 January 2026",
    "url": "https://warthunder.com/en/news/9880-warbonds-event-battle-pass-season-22-the-elusive-musketeer-and-its-warbond-shop-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Temporada 22 del Pase de Batalla: ¡“El esquivo mosquetero” y su tienda de bonos de guerra!",
+   "resumen_es": "La temporada 22 del Pase de batalla está dedicada a los valientes mosqueteros, celebrados por Alexandre Dumas. ¡Obtén calcomanías con los nombres de los mosqueteros y decoraciones con sus armas, un emblema de mosquetero y un marco dorado digno de la realeza! Además, no te olvides de los vehículos, donde la principal recompensa es el tanque francés ELC 901, que es rápido, maniobrable y realmente esquivo. ¡Y para los aviones está el mosquito sueco J30! Como siempre, te esperan bonos de guerra, potenciadores, leones de plata, tiempo de cuenta Premium, apuestas y mucho más."
   },
   {
    "id": 9879,
@@ -3678,7 +3692,9 @@
    "fecha": "2026-01-16",
    "fecha_texto": "16 January 2026",
    "url": "https://warthunder.com/en/news/9879-event-get-the-t-72b3-arena-in-the-paintball-arena-event-en",
-   "etiqueta": "Event"
+   "etiqueta": "Event",
+   "titulo_es": "¡Consigue el T-72B3 “Arena” en el evento Paintball Arena!",
+   "resumen_es": "¡El paintball es un deporte para verdaderos adictos a la adrenalina! Ponte los cascos, toma tu pistola de paintball, no olvides tu equipo y dirígete a la arena. ¡Mantente alerta, mantente a cubierto y no perdones a tus oponentes por sus errores, ya sea en una partida competitiva o en nuestro nuevo evento de tanques dedicado al T-72B3 “Arena”!"
   },
   {
    "id": 9878,
@@ -3688,7 +3704,9 @@
    "fecha": "2026-01-16",
    "fecha_texto": "16 January 2026",
    "url": "https://warthunder.com/en/news/9878-shop-the-xm1-gm-returns-for-operation-desert-storms-anniversary-en",
-   "etiqueta": "Shop"
+   "etiqueta": "Shop",
+   "titulo_es": "¡El XM1 (GM) regresa para el aniversario de la Operación Tormenta del Desierto!",
+   "resumen_es": "El 17 de enero de 1991, la coalición internacional lanzó la Operación Tormenta del Desierto, una respuesta a la ocupación iraquí de Kuwait. La operación comenzó con una campaña de bombardeos a gran escala contra las infraestructuras y las defensas aéreas iraquíes, hasta el 24 de febrero, cuando se desplegaron las fuerzas terrestres. En apenas cuatro días lograron un alto el fuego y la retirada de las tropas iraquíes de Kuwait. En esta operación, los tanques de batalla principales M1 Abrams sufrieron su bautismo de fuego, demostrando su superioridad en el campo de batalla."
   },
   {
    "id": 9877,
@@ -3698,7 +3716,9 @@
    "fecha": "2026-01-14",
    "fecha_texto": "14 January 2026",
    "url": "https://warthunder.com/en/news/9877-shop-the-sav-201248-for-swedish-armed-forces-day-en",
-   "etiqueta": "Shop"
+   "etiqueta": "Shop",
+   "titulo_es": "¡El SAV 20.12.48 para el Día de las Fuerzas Armadas Suecas!",
+   "resumen_es": "La historia del reino sueco moderno se remonta a 1523, cuando Gustav Vasa declaró la independencia del país y se convirtió en su rey. Las primeras fuerzas armadas de la Suecia independiente fueron los guardaespaldas personales de Vasa, voluntarios que se alistaron a su servicio el 14 de enero de 1521. Cien años más tarde, el rey Gustavo II Adolf transformó sus tropas en un ejército regular y disciplinado y, gracias a la coordinación de varias ramas de las fuerzas armadas y a nuevas tácticas, se convirtió en uno de los mejores de Europa."
   },
   {
    "id": 9876,
@@ -3708,7 +3728,9 @@
    "fecha": "2026-01-12",
    "fecha_texto": "12 January 2026",
    "url": "https://warthunder.com/en/news/9876-decals-monthly-decals-for-january-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Calcomanías mensuales para enero!",
+   "resumen_es": "¡Feliz año nuevo a todos! Esperamos que todos estén interesados ​​en adquirir más calcomanías históricas este año. Gracias por su continuo interés en estos eventos mensuales. Como siempre tenemos 5 calcomanías nuevas y 5 de eventos anteriores, este mes tiene una buena variedad de estilos diferentes, con bastantes marcas raras también. ¡También nos gustaría agradecer a nuestro artista de calcomanías por darle a Miguel Ángel una oportunidad con el emblema de GC III/7! Como siempre, siga dejando sus sugerencias para más calcomanías, siempre las estamos vigilando e incluimos ejemplos interesantes cuando podemos."
   },
   {
    "id": 9875,
@@ -3718,7 +3740,9 @@
    "fecha": "2026-01-09",
    "fecha_texto": "9 January 2026",
    "url": "https://warthunder.com/en/news/9875-shop-the-german-sea-hawk-mk100-is-on-sale-for-german-air-force-day-en",
-   "etiqueta": "Shop"
+   "etiqueta": "Shop",
+   "titulo_es": "¡El Sea Hawk Mk.100 alemán está a la venta para el Día de la Fuerza Aérea Alemana!",
+   "resumen_es": "La moderna Fuerza Aérea Alemana existe desde el 9 de enero de 1956. La Fuerza Aérea Alemana es parte de la Bundeswehr, las fuerzas armadas de Alemania. Su lema es “Immer im Einsatz” (Siempre en acción), cuenta con 27.700 personas y opera 380 aviones."
   }
  ]
 }

@@ -1,0 +1,674 @@
+{
+ "noticias": [
+  {
+   "id": 8050,
+   "titulo": "The Shooting Range #335",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/Small335_965ba33c3d263206ca5fb880f2ecc8d6.jpg",
+   "fecha": "2022-12-31",
+   "fecha_texto": "31 December 2022",
+   "url": "https://warthunder.com/en/news/8050-video-the-shooting-range-335-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 8048,
+   "titulo": "Happy New Year 2023!",
+   "resumen": "Thank you for spending 2022 with us! All the best for the coming New Year in 2023!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/anons_378_gaijin_ny_2023_eng_469eb2ea563dc454a592e45a073d52b1.jpg",
+   "fecha": "2022-12-31",
+   "fecha_texto": "31 December 2022",
+   "url": "https://warthunder.com/en/news/8048-happy-new-year-2023-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 8043,
+   "titulo": "Thunder Show: Rain of Fire",
+   "resumen": "Welcome to Thunder Show and the most festive moments of the past week. “Festive” because they make your heart happy... And because the New Year is at our doorstep! Hope you had the chance to decorate your hangars and houses. Meanwhile, let’s get started!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/TS_65_small_clear_23410e32ca1f6cbb55148fd93a6a2735.jpg",
+   "fecha": "2022-12-30",
+   "fecha_texto": "30 December 2022",
+   "url": "https://warthunder.com/en/news/8043-video-thunder-show-rain-of-fire-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 8049,
+   "titulo": "New Year tournaments",
+   "resumen": "We invite you to take part in holiday competitions on the tss.warthunder.com portal. We have prepared 14 tournaments for you with a total prize pool of 192,000 Golden Eagles!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/387_tournament_NY_3705f8717cff9661b547aa88916d10fd.jpg",
+   "fecha": "2022-12-29",
+   "fecha_texto": "29 December 2022",
+   "url": "https://warthunder.com/en/news/8049-esport-new-year-tournaments-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 8046,
+   "titulo": "War Thunder winter Sale!",
+   "resumen": "A second wave of discounts is here!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/wt_winter_anons_378х213_629d81448ea410cecd2c35864616e195.jpg",
+   "fecha": "2022-12-29",
+   "fecha_texto": "29 December 2022",
+   "url": "https://warthunder.com/en/news/8046-shop-war-thunder-winter-sale-en",
+   "etiqueta": "Shop"
+  },
+  {
+   "id": 8045,
+   "titulo": "It’s fixed! №69",
+   "resumen": "In this digest we would like to tell you about our continuing work on improvements and fixes in the game. You can find information about all updates that have been released in War Thunder in the website special section.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/520x/378Mig23_988af186b297f6415161a9df0eee8c48.jpg",
+   "fecha": "2022-12-28",
+   "fecha_texto": "28 December 2022",
+   "url": "https://warthunder.com/en/news/8045-it-s-fixed-69-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 8044,
+   "titulo": "Winter Vistas 2022",
+   "resumen": "The holiday season is finally here, and today we’re going to tell you about the best spots all across War Thunder to celebrate Christmas and New Year with your loved ones. Get that turkey going, put a batch of cut-out cookies into the oven... and let’s go!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/Small_141bdbab80a41305a7586fe2c142094d.jpg",
+   "fecha": "2022-12-28",
+   "fecha_texto": "28 December 2022",
+   "url": "https://warthunder.com/en/news/8044-video-winter-vistas-2022-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 8037,
+   "titulo": "Pages of History (January)",
+   "resumen": "For the whole month, you will have 8 tasks available to you one by one. Completion of each task will award you with a trophy containing a reward, while completing all tasks will award you with a unique in-game player icon",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/520x/378Х213_34dddac391c19e6caebb62d2c946779e.jpg",
+   "fecha": "2022-12-26",
+   "fecha_texto": "26 December 2022",
+   "url": "https://warthunder.com/en/news/8037-event-pages-of-history-january-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 8042,
+   "titulo": "The Shooting Range #334",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/SR /_thumbs/520x/Small334_a7a12277f5e44cff1001ca66767254c3.jpg",
+   "fecha": "2022-12-24",
+   "fecha_texto": "24 December 2022",
+   "url": "https://warthunder.com/en/news/8042-video-the-shooting-range-334-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 8041,
+   "titulo": "Happy Holidays from the War Thunder team!",
+   "resumen": "Dear players, thank you so much for playing War Thunder and being our family. We wish you happy holidays!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Videos/_thumbs/520x/WT_NY_e71bc9b83e3c93c5ea882b4bf0cefde2.jpg",
+   "fecha": "2022-12-24",
+   "fecha_texto": "24 December 2022",
+   "url": "https://warthunder.com/en/news/8041-video-happy-holidays-from-the-war-thunder-team-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 8040,
+   "titulo": "Merry Christmas and Happy New Year 2023!",
+   "resumen": "The Gaijin team wishes you a merry Christmas and the happiest New Year ever!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/anons_378_ny_2023_843fd8be59589f3676a8b2ecfa4c95f8.jpg",
+   "fecha": "2022-12-23",
+   "fecha_texto": "23 December 2022",
+   "url": "https://warthunder.com/en/news/8040-merry-christmas-and-happy-new-year-2023-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 8038,
+   "titulo": "Thunder Show: OOPS!",
+   "resumen": "Welcome to Thunder Show and the most impressive moments of the past week. Today’s episode is more than just spectacular: it’s also educational, with some secret knowledge and tips. Some of them might be deemed harmful, though, but that’s trivial. Let’s get started!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/TS_64_small_ENG_3adea13134e744e493f7b346b9620b08.jpg",
+   "fecha": "2022-12-23",
+   "fecha_texto": "23 December 2022",
+   "url": "https://warthunder.com/en/news/8038-video-thunder-show-oops-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 8036,
+   "titulo": "Trophies with user-created “Apex Predators” camouflages",
+   "resumen": "We're happy to present the new \"Apex Predators\" trophy that contains 40 new camouflages created by talented authors on the Live.WT portal!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/F163_Anons_7eb4bed6f59963731b0cf6840395372b.jpg",
+   "fecha": "2022-12-23",
+   "fecha_texto": "23 December 2022",
+   "url": "https://warthunder.com/en/news/8036-market-trophies-with-user-created-apex-predators-camouflages-en",
+   "etiqueta": "Market"
+  },
+  {
+   "id": 8035,
+   "titulo": "New Year with War Thunder!",
+   "resumen": "Christmas frost outside - it is time to decorate the Christmas tree and happily wait for the New Year. These winter days are the time of Christmas miracles, fun and gifts. Miracles we will leave to Santa but the fun and gifts will be provided by us!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/anons_378_ny_2023_843fd8be59589f3676a8b2ecfa4c95f8.jpg",
+   "fecha": "2022-12-22",
+   "fecha_texto": "22 December 2022",
+   "url": "https://warthunder.com/en/news/8035-special-new-year-with-war-thunder-en",
+   "etiqueta": "Special"
+  },
+  {
+   "id": 8033,
+   "titulo": "Char 2bis: the Beast of Champagne",
+   "resumen": "Char 2C is a superheavy French interwar tank, equipped with 155-mm howitzer. The apex predator of the low ranks!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/520x/anons_char_2c_bis_674c52dbb755d12da82f13ea5ffb0932.jpg",
+   "fecha": "2022-12-22",
+   "fecha_texto": "22 December 2022",
+   "url": "https://warthunder.com/en/news/8033-development-char-2bis-the-beast-of-champagne-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 8032,
+   "titulo": "VTOL Aircraft",
+   "resumen": "The advent of the jet era presented a new set of problems to the designers and manufacturers of naval aircraft. As jets needed longer runways, engineers were forced to outfit carriers with complicated and expensive systems for assisted take-off and landing. Even in the late 1950s, contemporary aircraft catapults still left much to be desired – and that’s why major powers of the world started developing VTOL tech – or aircraft with vertical take-off and landing capabilities.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/Small_322f5e00dea7f6b1c2e619f08427dbc1.jpg",
+   "fecha": "2022-12-21",
+   "fecha_texto": "21 December 2022",
+   "url": "https://warthunder.com/en/news/8032-video-vtol-aircraft-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 8025,
+   "titulo": "Winter event vehicles: Laté 298",
+   "resumen": "A French Premium Hydroplane with a deadly torpedo is one of the prize in the upcoming winter special event in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/520x/anons_late_298d_2f0b7d795a1deb9b5bdeedee4af56423.jpg",
+   "fecha": "2022-12-21",
+   "fecha_texto": "21 December 2022",
+   "url": "https://warthunder.com/en/news/8025-development-winter-event-vehicles-laté-298-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 8029,
+   "titulo": "Meet Major Update “Apex Predators”!",
+   "resumen": "Brand new Rank VIII 4th generation aircraft with the iconic trio of the F-16, the MiG-29 and the Tornado! A selection of over 40 new and updated models of aircraft, ground vehicles and naval vessels. New models for naval crews with reworked voice overs for naval events, drop-tank mechanics, two new locations and as always, a long list of bug fixes and smaller updates and changes! Prepare yourself, Apex Predators have arrived in War Thunder!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/anons_378_apex_predators_logo_796a7a7940db7fb4d36a221b41151fec.jpg",
+   "fecha": "2022-12-20",
+   "fecha_texto": "20 December 2022",
+   "url": "https://warthunder.com/en/news/8029-meet-major-update-apex-predators-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 8030,
+   "titulo": "News for the sea!",
+   "resumen": "Post-war uniforms, a total rehashing of crew voice-overs, as well as a new pack of WWII AI aircraft carriers for air battle modes! Only good news is coming from the sea in the Apex Predators update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022/12_December/Sea/_thumbs/520x/378_e1c234f029f944a8f8bd4a59eef713fc.jpg",
+   "fecha": "2022-12-19",
+   "fecha_texto": "19 December 2022",
+   "url": "https://warthunder.com/en/news/8030-development-news-for-the-sea-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 8011,
+   "titulo": "Squadron vehicles: Sea Harrier FRS.1",
+   "resumen": "The Sea Harrier is a later modification of the British V/STOL Harrier jet fighter that entered service with the Royal Navy in the late 1960s. Soon, the Sea Harrier FRS.1 will come to War Thunder as a new squadron vehicle, available with the release of the “Apex Predators” major update.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/520x/anons_harrier_frs1_40f62fdafe145bcd82d2ea7de4a63058.jpg",
+   "fecha": "2022-12-19",
+   "fecha_texto": "19 December 2022",
+   "url": "https://warthunder.com/en/news/8011-development-squadron-vehicles-sea-harrier-frs-1-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 8026,
+   "titulo": "The Shooting Range #333",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/Small333_37964d3bf50fe8737f40b9c9147af001.jpg",
+   "fecha": "2022-12-18",
+   "fecha_texto": "18 December 2022",
+   "url": "https://warthunder.com/en/news/8026-video-the-shooting-range-333-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 8024,
+   "titulo": "Winter event vehicles: Tornado IDS Marineflieger",
+   "resumen": "German top-tier Tornado IDS Marineflieger jet fighter is the main aviation prize of the upcoming winter special event in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/520x/anons_tornado_idf_de_mfg_9153bf5cb71900bb1b3cb31832522f13.jpg",
+   "fecha": "2022-12-16",
+   "fecha_texto": "16 December 2022",
+   "url": "https://warthunder.com/en/news/8024-development-winter-event-vehicles-tornado-ids-marineflieger-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 8022,
+   "titulo": "Thunder Show: Got a Light?",
+   "resumen": "Welcome to Thunder Show and the brightest moments of the past week. It’s getting pretty cold outside, at least for many of you, while this episode is going to be hot. Just as hot as inside an anti-air gun that had a close encounter with the British Crocodile’s flamethrowers. Let’s get started!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/TS_63_small_clear_00d78b77a4351fdb58be2e0fd49bdcd7.jpg",
+   "fecha": "2022-12-16",
+   "fecha_texto": "16 December 2022",
+   "url": "https://warthunder.com/en/news/8022-video-thunder-show-got-a-light-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 8021,
+   "titulo": "Winter Quest",
+   "resumen": "The winter has arrived - it’s time to warm up in the battles from the Winter Quest in War Thunder! To brighten up the long, dark evenings we have prepared many prizes that you can get for any of your usual activities, because you just need to get points to complete the tasks!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/anons_378_winter_marathon_2023_0058456500b08306ad4e9415dd76fd1f.jpg",
+   "fecha": "2022-12-16",
+   "fecha_texto": "16 December 2022",
+   "url": "https://warthunder.com/en/news/8021-event-winter-quest-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 8020,
+   "titulo": "Duca degli Abruzzi: Ultimate Freelancer",
+   "resumen": "Duca degli Abruzzi is the lead ship of the final Italian ‘Condottieri’ type cruiser class built for the Regia Marina in the years leading up to the outbreak of WWII. Arriving as part of the next major War Thunder update - “Apex Predators”, Duca degli Abruzzi will soon reinforce the Italian naval tree with its most advanced light cruiser design of the era!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/520x/anons_cruiser_garibaldi_class_abruzzi_c0b177dd9b65de96cc25da8a056a04b3.jpg",
+   "fecha": "2022-12-15",
+   "fecha_texto": "15 December 2022",
+   "url": "https://warthunder.com/en/news/8020-development-duca-degli-abruzzi-ultimate-freelancer-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 8019,
+   "titulo": "Apex Predators Update: New Locations",
+   "resumen": "Introducing two new locations for mixed battles that will be added to the game in the upcoming major update. Meet the industrial area of the mine complex in the location \"Gold Quarry\" and the winter version of your favorite \"Poland\"!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Locations/_thumbs/520x/anons_shot_20221214_231056_hires_55e84b917b7e0d152964aec7a54d27f0.jpg",
+   "fecha": "2022-12-15",
+   "fecha_texto": "15 December 2022",
+   "url": "https://warthunder.com/en/news/8019-development-apex-predators-update-new-locations-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 8018,
+   "titulo": "“Pandora’s Box”",
+   "resumen": "Join the weekend “Pandora’s Box” special event and get unique titles and trophies with boosters, universal back-ups or Silver Lions!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/378_df844f13403d91128abebdefc09f132a.jpg",
+   "fecha": "2022-12-15",
+   "fecha_texto": "15 December 2022",
+   "url": "https://warthunder.com/en/news/8018-event-pandora-s-box-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 8017,
+   "titulo": "Book of Records: IFVs",
+   "resumen": "Today we’re going to talk about the best IFVs available in War Thunder: the ones with the best mobility, the best protection... or just unusual design features.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/Small_ENG_1cdcc248f82405fefc4af74cdb33c338.jpg",
+   "fecha": "2022-12-14",
+   "fecha_texto": "14 December 2022",
+   "url": "https://warthunder.com/en/news/8017-video-book-of-records-ifvs-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 8016,
+   "titulo": "Khalid: The Sword from the Desert",
+   "resumen": "The Khalid is a modified variant of the well-known British Chieftain main battle tank, developed for service with Jordanian forces in the late 1970s. Coming to War Thunder as part of the next major update, the Khalid will offer tankers an interesting twist on the design of a popular British high tier classic!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/520x/anons_khalid_3f92066fef1fd6718203d85be80865c2.jpg",
+   "fecha": "2022-12-14",
+   "fecha_texto": "14 December 2022",
+   "url": "https://warthunder.com/en/news/8016-development-khalid-the-sword-from-the-desert-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 8015,
+   "titulo": "Pre-order: new rank VII Premium jet fighters (part 2)",
+   "resumen": "Another three outstanding Premium jet fighters that will boost research for any aircraft in their nation, including the freshly announced rank VIII top-tiers!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/520x/j7d_f4jk_mig23ml_378x213_3ba932c1015f53a15d85ec9934022551.jpg",
+   "fecha": "2022-12-13",
+   "fecha_texto": "13 December 2022",
+   "url": "https://warthunder.com/en/news/8015-shop-pre-order-new-rank-vii-premium-jet-fighters-part-2-en",
+   "etiqueta": "Shop"
+  },
+  {
+   "id": 8014,
+   "titulo": "M728: Combat Engineer",
+   "resumen": "The M728 is a combat engineering vehicle, developed on the basis of the American M60A1 tank by the Chrysler company during the early 1960s. Fans of peculiar American ground vehicles and oversized weapon calibers alike may look forward to the M728 soon making its way to War Thunder as part of the next major update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/520x/anons_m728__e723ac1c2256b5cba33a010cbd57dffc.jpg",
+   "fecha": "2022-12-13",
+   "fecha_texto": "13 December 2022",
+   "url": "https://warthunder.com/en/news/8014-development-m728-combat-engineer-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 8013,
+   "titulo": "Tornado IDS (GR.1): The European Striker",
+   "resumen": "The Panavia Tornado is arriving soon as the new rank VIII strike aircraft in three gaming nations with the next major War Thunder update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/520x/anons_tornado_gr1_3698e45f289c6e9ef0f6ef50f1900151.jpg",
+   "fecha": "2022-12-12",
+   "fecha_texto": "12 December 2022",
+   "url": "https://warthunder.com/en/news/8013-development-tornado-ids-gr-1-the-european-striker-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 8012,
+   "titulo": "Tank Versus #8",
+   "resumen": "This is Tank Versus! The most entertaining, most action-packed and the most spectacular show about which tank is stronger!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Videos/_thumbs/520x/Ep.8_small_7a336d4584d1b4f3abeff829c53f1a04.jpg",
+   "fecha": "2022-12-12",
+   "fecha_texto": "12 December 2022",
+   "url": "https://warthunder.com/en/news/8012-video-tank-versus-8-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 8010,
+   "titulo": "The Shooting Range #332",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/Small332_0f43f859431291eaf014e9830a9a487e.jpg",
+   "fecha": "2022-12-11",
+   "fecha_texto": "11 December 2022",
+   "url": "https://warthunder.com/en/news/8010-video-the-shooting-range-332-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 8008,
+   "titulo": "Thunder Show: Hog Hunter",
+   "resumen": "Hi! Welcome to Thunder Show and the most epic moments of the past week. This episode is all about duels where you have to make do with what you already have. Is this the best option? No. But it works!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/TS_62_small_clear_3bde8d29828e5bfb81359a7de90ad125.jpg",
+   "fecha": "2022-12-09",
+   "fecha_texto": "9 December 2022",
+   "url": "https://warthunder.com/en/news/8008-video-thunder-show-hog-hunter-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 8006,
+   "titulo": "MiG-29 (9-13): the Fulcrum",
+   "resumen": "4th generation Soviet MiG-29 (type 9-13) jet fighter arrives in War Thunder as one of the first rank VIII aircraft.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/520x/anons_mig_29_9_13_87260cc60fac8600cc2547a6eeb1ba5c.jpg",
+   "fecha": "2022-12-09",
+   "fecha_texto": "9 December 2022",
+   "url": "https://warthunder.com/en/news/8006-development-mig-29-9-13-the-fulcrum-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 8005,
+   "titulo": "Back on sale: Mi-24D!",
+   "resumen": "This is the “Crocodile” you all imagine it to be when you hear the name “Mi-24”. A development of the Mi-24A modification with glazed cockpit and the noticeably more powerful cannon armament in the nose turret.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/Mi24anons_eadb0f0583c217e9d34b46303e66daf2.jpg",
+   "fecha": "2022-12-09",
+   "fecha_texto": "9 December 2022",
+   "url": "https://warthunder.com/en/news/8005-wiki-back-on-sale-mi-24d-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 8003,
+   "titulo": "F-16A: American Fighting Falcon",
+   "resumen": "The F-16A Fighting Falcon jet fighter comes as a pioneer of the rank VIII aviation in the game. The ultimate vulture rises up to the War Thunder skies in the upcoming Apex Predators update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/520x/anons_f_16a_block_10_c4ef0ce04488308a30c61a0203933f69.jpg",
+   "fecha": "2022-12-09",
+   "fecha_texto": "9 December 2022",
+   "url": "https://warthunder.com/en/news/8003-development-f-16a-american-fighting-falcon-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 8007,
+   "titulo": "\"Apex Predators\" Update Teaser",
+   "resumen": "Prepare yourself for the arrival of Apex Predators!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/2,25_APEX_tr_378h213_62223be571c67888477af75c155c555b.jpg",
+   "fecha": "2022-12-08",
+   "fecha_texto": "8 December 2022",
+   "url": "https://warthunder.com/en/news/8007-video-apex-predators-update-teaser-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 8004,
+   "titulo": "Pre-order: new rank VII Premium jet fighters (part 1)",
+   "resumen": "Pre-order new store packs with Premium aircraft of rank VII with unique bonuses!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/520x/mig_lazur_anons_0cb2907332305d6d1948a1eac465fe58.jpg",
+   "fecha": "2022-12-08",
+   "fecha_texto": "8 December 2022",
+   "url": "https://warthunder.com/en/news/8004-shop-pre-order-new-rank-vii-premium-jet-fighters-part-1-en",
+   "etiqueta": "Shop"
+  },
+  {
+   "id": 8002,
+   "titulo": "Winter event vehicles: T-80UM-2",
+   "resumen": "Upgraded T-80U MBT with a hard-kill active protection system will be the main tank prize of the upcoming special winter event!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/520x/anons_378_t_80um2_ef047822c2f42e4cc0a698ec05139481.jpg",
+   "fecha": "2022-12-07",
+   "fecha_texto": "7 December 2022",
+   "url": "https://warthunder.com/en/news/8002-development-winter-event-vehicles-t-80um-2-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 8001,
+   "titulo": "Best Interceptors!",
+   "resumen": "Historically speaking, interceptors are a type of fighter aircraft designed specifically to counter enemy bombers and reconnaissance aircraft. There are two general classes of interceptor: light fighters, operated over short range, – and heavy fighters which can be used in adverse weather conditions and over longer ranges. Today, we’re talking about the best interceptors available in War Thunder!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/Small (1)_965f6758e87ffbe68411e75567c89cbe.jpg",
+   "fecha": "2022-12-07",
+   "fecha_texto": "7 December 2022",
+   "url": "https://warthunder.com/en/news/8001-video-best-interceptors-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 8000,
+   "titulo": "It’s fixed! №68",
+   "resumen": "In this digest we would like to tell you about our continuing work on improvements and fixes in the game. You can find information about all updates that have been released in War Thunder in the website special section.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/520x/AAAanons_f3c4a6aec33e171ce22482d2957cd869.jpg",
+   "fecha": "2022-12-07",
+   "fecha_texto": "7 December 2022",
+   "url": "https://warthunder.com/en/news/8000-it-s-fixed-68-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 7997,
+   "titulo": "SUB-I-II: Speed and Bite",
+   "resumen": "The SUB-I-II is one of four prototypes of what would eventually become the Type 73 APC in service with the JSDF from 1973. Coming to War Thunder as part of the next major update, Japanese tankers may look forward to the arrival of a specific version of this prototype, featuring a 20mm turret that didn’t make it into the production variant!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/520x/anons_sub_i_ii_20mm_24f66dbea24db86df0bdd7d44ae60053.jpg",
+   "fecha": "2022-12-06",
+   "fecha_texto": "6 December 2022",
+   "url": "https://warthunder.com/en/news/7997-development-sub-i-ii-speed-and-bite-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 7995,
+   "titulo": "Tank Versus #7",
+   "resumen": "This is Tank Versus! The most entertaining, most action-packed and the most spectacular show about which tank is stronger!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/Ep.7_eng_small_c913c75218a11950e0c308d8cc9a878e.jpg",
+   "fecha": "2022-12-05",
+   "fecha_texto": "5 December 2022",
+   "url": "https://warthunder.com/en/news/7995-video-tank-versus-7-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 7994,
+   "titulo": "AMX-32 (105): The Sidekick",
+   "resumen": "Arriving in the high tiers of the French ground forces tree as part of the next major update, the second variant of the AMX-32 - a further development of the renowned AMX-30 MBT - will soon make its way into War Thunder ground battles!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/520x/anons_amx_32_105_74c68802bb4118a88b9ca9c795a3a3e2.jpg",
+   "fecha": "2022-12-05",
+   "fecha_texto": "5 December 2022",
+   "url": "https://warthunder.com/en/news/7994-development-amx-32-105-the-sidekick-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 7992,
+   "titulo": "The Shooting Range #331",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Videos/_thumbs/520x/Small331_c7ef48ae5389ce3de9d4c1cc02b97eac.jpg",
+   "fecha": "2022-12-04",
+   "fecha_texto": "4 December 2022",
+   "url": "https://warthunder.com/en/news/7992-video-the-shooting-range-331-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 7991,
+   "titulo": "Winter Event: USS Newport News (CA-148)",
+   "resumen": "USS Newport News will be one of the top prizes awaiting participants of this season’s winter event in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/520x/anons_378_cruiser_des_moines_class_newport_news_e30c4a364249043cab4ae9b274499c3b.jpg",
+   "fecha": "2022-12-02",
+   "fecha_texto": "2 December 2022",
+   "url": "https://warthunder.com/en/news/7991-development-winter-event-uss-newport-news-ca-148-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 7990,
+   "titulo": "Thunder Show: Ancient Evil",
+   "resumen": "Hi! Welcome to Thunder Show and the most impressive moments of the past week. Today’s theme is massive destruction! Why try to score a single frag when you can try a double, right? Let’s get started!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Videos/_thumbs/520x/TS_60_small_clear_b813ce06ae41eb6bf1812a9b8754d97c.jpg",
+   "fecha": "2022-12-02",
+   "fecha_texto": "2 December 2022",
+   "url": "https://warthunder.com/en/news/7990-video-thunder-show-ancient-evil-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 7988,
+   "titulo": "Magach 7: The ram hits again!",
+   "resumen": "The Magach 7 is one of the most advanced conversions of the US built M60 tanks of the Cold War era. Old soldier gets new armor - meet the new Israeli main battle tank!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/520x/anons_378_magach_7c_b3238d28080c95133cf656ddebc3b564.jpg",
+   "fecha": "2022-12-01",
+   "fecha_texto": "1 December 2022",
+   "url": "https://warthunder.com/en/news/7988-development-magach-7-the-ram-hits-again-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 7986,
+   "titulo": "Art of Winning: AMX-50",
+   "resumen": "Project 141 was a very important milestone for the French tank industry. The first attempts to design a new universal combat platform date back to 1945, but the work took 13 years to complete. In time, the vehicle developed through that project received two more names: the M4... and the one that most people know today – the AMX-50. In War Thunder, tanks of this series can be found at Rank 4 and Rank 5 of the French tech tree. Today we’re going to discuss their playstyle, which is unorthodox but effective nevertheless.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/Small_d6e29c6be5e9eab3fe40d5691131f8f9.jpg",
+   "fecha": "2022-11-30",
+   "fecha_texto": "30 November 2022",
+   "url": "https://warthunder.com/en/news/7986-video-art-of-winning-amx-50-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 7984,
+   "titulo": "Aircraft Rank VIII announce and pre-order of the A-6E TRAM Intruder",
+   "resumen": "In the upcoming War Thunder update, our aircraft trees will climb to rank VIII! We are also introducing a rank VII Premium aircraft to boost research of the new top-tiers. Meet the A-6 Intruder, a highly sophisticated American all-weather attack aircraft, originally developed in the late 1950s based on the USN’s experiences in the Korean War.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/520x/anons_a_6e_tram__f76220e66343076deeb15a1dcdd90830.jpg",
+   "fecha": "2022-11-30",
+   "fecha_texto": "30 November 2022",
+   "url": "https://warthunder.com/en/news/7984-development-aircraft-rank-viii-announce-and-pre-order-of-the-a-6e-tram-intruder-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 7983,
+   "titulo": "9A35M2 - it’s time to master missiles!",
+   "resumen": "In the upcoming War Thunder update, the 9A35М2 will become the earliest SAM available for research in the Soviet tech tree.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/anons_378_9a35m2_eecefca478a3dcd244785d9a5814b4a9.jpg",
+   "fecha": "2022-11-29",
+   "fecha_texto": "29 November 2022",
+   "url": "https://warthunder.com/en/news/7983-development-9a35m2-it-s-time-to-master-missiles-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 7982,
+   "titulo": "Tank Versus #6",
+   "resumen": "This is Tank Versus! The most entertaining, most action-packed and the most spectacular show about which tank is stronger!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Videos/_thumbs/520x/Ep.6_small_9a79631fb73eb3ca4b0a368f00687b2c.jpg",
+   "fecha": "2022-11-28",
+   "fecha_texto": "28 November 2022",
+   "url": "https://warthunder.com/en/news/7982-video-tank-versus-6-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 7981,
+   "titulo": "Pages of History (December)",
+   "resumen": "For the whole month, you will have 8 tasks available to you one by one. Completion of each task will award you with a trophy containing a reward, while completing all tasks will award you with a unique in-game player icon.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/520x/378Х213_3e1fd9e9a6e040d2fb6e73347ee4bdb4.jpg",
+   "fecha": "2022-11-28",
+   "fecha_texto": "28 November 2022",
+   "url": "https://warthunder.com/en/news/7981-event-pages-of-history-december-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 7980,
+   "titulo": "The Shooting Range #330",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! 2022 NEWS/11_November/Shooting Range/_thumbs/520x/Small330_93151124b39434cdad2e7f1319859a01.jpg",
+   "fecha": "2022-11-27",
+   "fecha_texto": "27 November 2022",
+   "url": "https://warthunder.com/en/news/7980-video-the-shooting-range-330-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 7979,
+   "titulo": "Thunder Show: Desert Monster",
+   "resumen": "Welcome to Thunder Show and the most hilarious moments of the past week. If you never stop halfway to victory, if you’re a firm believer that your rounds will pierce the sky—or if you'd love it to be true—this episode is for you. To infinity and beyond! Let’s get started!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/TS_61_small_ENG_fbfa13c34f2c6a8d453185df992de46d.jpg",
+   "fecha": "2022-11-25",
+   "fecha_texto": "25 November 2022",
+   "url": "https://warthunder.com/en/news/7979-video-thunder-show-desert-monster-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 7978,
+   "titulo": "80th anniversary of the “Normandie — Niemen” regiment",
+   "resumen": "On November 25th, 1942, an agreement was signed between the USSR and France concerning forming a French aviation squadron on the eastern front. It was named “Normandie” after the French province whose coat of arms — a red shield with two golden lions — became the basis for the squadron’s insignia.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/520x/normandia_378_9f07815c023c23b74be76a8c5802f861.jpg",
+   "fecha": "2022-11-25",
+   "fecha_texto": "25 November 2022",
+   "url": "https://warthunder.com/en/news/7978-special-80th-anniversary-of-the-normandie-niemen-regiment-en",
+   "etiqueta": "Special"
+  },
+  {
+   "id": 7977,
+   "titulo": "New authentic decals (available until December 23rd)",
+   "resumen": "Introducing a new set of rare decals for all nations and all vehicle types! There are decals of all kinds in this selection: from a creepy skeleton hand and a red devil to a dancing cockroach and a skiing pikeman! There’s something for everyone.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/Swe_2_Anons_ca68eab0b9568fd424551cb8253b0a33.jpg",
+   "fecha": "2022-11-23",
+   "fecha_texto": "23 November 2022",
+   "url": "https://warthunder.com/en/news/7977-decals-new-authentic-decals-available-until-december-23rd-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 7976,
+   "titulo": "Westland Helicopters",
+   "resumen": "In the middle of the 20th century, legendary designs like the Huey, the Cobra and the Mi-24 heralded the start of the new era, the era of helicopters: combat vehicles perfectly suited for the purposes of lightning-fast air support. New helicopter designs were being developed by superpower states as well as many other countries with advanced defence capabilities, like West Germany, France and, naturally, the United Kingdom… which is perfect, because today we’re going to speak specifically about British helicopters.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Videos/_thumbs/520x/Small_7624920f65369a2290ba018ce2b0a11d.jpg",
+   "fecha": "2022-11-23",
+   "fecha_texto": "23 November 2022",
+   "url": "https://warthunder.com/en/news/7976-video-westland-helicopters-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 7975,
+   "titulo": "Black Friday Bundle!",
+   "resumen": "Special Black Friday bundle!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/BF2_378ň213_5b4a2ae87beb1df67ce239961fd3b75f.jpg",
+   "fecha": "2022-11-22",
+   "fecha_texto": "22 November 2022",
+   "url": "https://warthunder.com/en/news/7975-shop-black-friday-bundle-en",
+   "etiqueta": "Shop"
+  },
+  {
+   "id": 7974,
+   "titulo": "Tank Versus #5",
+   "resumen": "This is Tank Versus! The most entertaining, most action-packed and the most spectacular show about which tank is stronger!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/Ep.5_eng_small_f84c1e57fe60d3de80d1dcc09cd016cd.jpg",
+   "fecha": "2022-11-21",
+   "fecha_texto": "21 November 2022",
+   "url": "https://warthunder.com/en/news/7974-video-tank-versus-5-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 7973,
+   "titulo": "The Shooting Range #329",
+   "resumen": "You are watching The Shooting Range – a weekly show for all tankers, airmen and Captains in War Thunder.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Videos/_thumbs/520x/Small329_25f50ca5381d586823cbca8ef6076b1c.jpg",
+   "fecha": "2022-11-20",
+   "fecha_texto": "20 November 2022",
+   "url": "https://warthunder.com/en/news/7973-video-the-shooting-range-329-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 7972,
+   "titulo": "Thunder Show: AA SPG",
+   "resumen": "Welcome to Thunder Show and the most beautiful moments of the past week. This episode’s theme is “interception.” That sweet, sweet moment when you ruin all the enemy’s plans with a single maneuver or shot. If you don’t miss, of course. Let’s get started!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/TS_59_small_clear_f15a4b237f8c0e139e0aab371298c734.jpg",
+   "fecha": "2022-11-18",
+   "fecha_texto": "18 November 2022",
+   "url": "https://warthunder.com/en/news/7972-video-thunder-show-aa-spg-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 7971,
+   "titulo": "Battle Pass: Smell of Victory",
+   "resumen": "With the introduction of the “Fire and Ice” update, it’s time for a new battle-pass season – “Smell of Victory”. Starting with the 26th of October, you can fight your way to a free premium vehicle by playing games and completing tasks, and there are two more premium vehicles waiting for you if you purchase the battle-pass for 2,000 Golden Eagles – and that’s without mentioning all sorts of smaller rewards like boosters, fiery decals, decorators… and one very unusual “bomb”.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/_thumbs/520x/Small (1)_dcfdf23072faa29cf24cc102c06291d3.jpg",
+   "fecha": "2022-11-16",
+   "fecha_texto": "16 November 2022",
+   "url": "https://warthunder.com/en/news/7971-video-battle-pass-smell-of-victory-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 7970,
+   "titulo": "It’s fixed! №67",
+   "resumen": "In this digest we would like to tell you about our continuing work on improvements and fixes in the game. You can find information about all updates that have been released in War Thunder in the website special section.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/520x/hood_378_a75d6ef3b827ce55804cfde9a562055a.jpg",
+   "fecha": "2022-11-16",
+   "fecha_texto": "16 November 2022",
+   "url": "https://warthunder.com/en/news/7970-it-s-fixed-67-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 7968,
+   "titulo": "Tank Versus #4",
+   "resumen": "This is Tank Versus! The most entertaining, most action-packed and the most spectacular show about which tank is stronger! This time it’s a fight between two high-end MBTs. One of the most advanced early Leopards, the 1A5 and the American M60A2 Starship, capable of firing both conventional rounds and guided missiles!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/! new/Anons_378/_thumbs/520x/Ep.4_small_75a2eb45851726d64d605d73dfcfa4ad.jpg",
+   "fecha": "2022-11-14",
+   "fecha_texto": "14 November 2022",
+   "url": "https://warthunder.com/en/news/7968-video-tank-versus-4-en",
+   "etiqueta": "Video"
+  }
+ ]
+}
