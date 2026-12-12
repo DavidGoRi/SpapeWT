@@ -1808,7 +1808,9 @@
    "fecha": "2026-06-12",
    "fecha_texto": "12 June 2026",
    "url": "https://warthunder.com/en/news/10092-development-new-camouflage-management-features-and-new-decals-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "¡Nuevas funciones de gestión de camuflaje y nuevas calcomanías!",
+   "resumen_es": "¡Hoy veremos nuevas calcomanías desbloqueables, lógica actualizada para la aplicación automática de camuflaje de tanques y una categoría \"Favoritos\" para calcomanías y decoraciones!"
   },
   {
    "id": 10096,
@@ -1818,7 +1820,9 @@
    "fecha": "2026-06-11",
    "fecha_texto": "11 June 2026",
    "url": "https://warthunder.com/en/news/10096-esports-the-pro-league-major-ii-has-concluded-the-challenger-league-awaits-en",
-   "etiqueta": "Esports"
+   "etiqueta": "Esports",
+   "titulo_es": "La Pro League Major II ha concluido: ¡la Challenger League te espera!",
+   "resumen_es": "El fin de semana pasado marcó la conclusión de la WTCS Pro League Major II, el segundo gran evento profesional de la War Thunder Championships Series."
   },
   {
    "id": 10093,
@@ -1828,7 +1832,9 @@
    "fecha": "2026-06-11",
    "fecha_texto": "11 June 2026",
    "url": "https://warthunder.com/en/news/10093-decalsmonthly-decals-for-june-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Calcomanías mensuales para junio!",
+   "resumen_es": "¡Hola de nuevo a todos! ¡Estamos felices de regresar con algunas calcomanías desbloqueables nuevas para junio! Esta vez tenemos un puñado de inscripciones nuevas, ¡las tres sugeridas por usted! Así que, como siempre, sigan recibiendo sugerencias; si la calcomanía es adecuada e interesante, intentamos incorporarla en planes futuros siempre que sea posible."
   },
   {
    "id": 10088,
@@ -1838,7 +1844,9 @@
    "fecha": "2026-06-10",
    "fecha_texto": "10 June 2026",
    "url": "https://warthunder.com/en/news/10088-development-uss-north-carolina-the-showboat-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "USS Carolina del Norte: el barco espectáculo",
+   "resumen_es": "¡Hoy nos complace presentar el USS North Carolina, uno de los acorazados estadounidenses más emblemáticos de mediados del siglo XX!"
   },
   {
    "id": 10087,
@@ -1848,7 +1856,9 @@
    "fecha": "2026-06-10",
    "fecha_texto": "10 June 2026",
    "url": "https://warthunder.com/en/news/10087-shop-special-rn-geniere-discounts-and-a-new-decal-for-italian-navy-day-en",
-   "etiqueta": "Shop"
+   "etiqueta": "Shop",
+   "titulo_es": "¡RN Geniere, descuentos y una nueva calcomanía para el Día de la Armada Italiana!",
+   "resumen_es": "La Regia Marina, la Marina Real Italiana, fue fundada el 17 de marzo de 1861, mediante la unificación de las armadas del Reino de Cerdeña, Nápoles y Toscana. Luchó en la Guerra Italo-Turca, la Primera Guerra Mundial y la Segunda Guerra Mundial. En 1946, tras la proclamación de la República, la Armada recibió su nombre actual, Marina Militare. Celebra su fiesta profesional, la Festa della Marina, el 10 de junio, en memoria del hundimiento del acorazado Szent István durante la Primera Guerra Mundial."
   },
   {
    "id": 10086,
@@ -1858,7 +1868,9 @@
    "fecha": "2026-06-10",
    "fecha_texto": "10 June 2026",
    "url": "https://warthunder.com/en/news/10086-development-yak-130-and-m-346fa-a-common-beginning-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Yak-130 y M-346FA: un comienzo común",
+   "resumen_es": "El ruso Yak-130 y el italiano Aermacchi M-346 son dos aviones de entrenamiento de combate que surgieron del mismo proyecto."
   },
   {
    "id": 10084,
@@ -1868,7 +1880,9 @@
    "fecha": "2026-06-10",
    "fecha_texto": "10 June 2026",
    "url": "https://warthunder.com/en/news/10084-development-pre-order-j-22m1a-serbian-eagle-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Reserva: J-22M1A - Águila serbia",
+   "resumen_es": "¡El J-22M1A “Orao” es un avión de ataque serbio con buen armamento, un receptor de alerta de radar y contramedidas para la defensa antimisiles!"
   },
   {
    "id": 10082,
@@ -1878,7 +1892,9 @@
    "fecha": "2026-06-09",
    "fecha_texto": "9 June 2026",
    "url": "https://warthunder.com/en/news/10082-shop-discounts-on-the-i-153-and-i-16-type-28-for-nikolai-polikarpovs-birthday-en",
-   "etiqueta": "Shop"
+   "etiqueta": "Shop",
+   "titulo_es": "¡Descuentos en la I-153 y la I-16 Tipo 28 por el cumpleaños de Nikolai Polikarpov!",
+   "resumen_es": "El 9 de junio de 1892 nació Nikolai Nikolaevich Polikarpov. Fue uno de los fundadores de la escuela de diseño de aviones de combate soviéticos en la década de 1930. Su oficina de diseño desarrolló el I-16 (el primer caza monoplano producido en serie con tren de aterrizaje retráctil), el I-15 y el I-153 “Chaika” (los cazas biplanos más producidos en serie en la URSS en la segunda mitad de la década de 1930) y el U-2 (un avión polivalente extremadamente popular). Después de la muerte del diseñador en 1944, el U-2 pasó a llamarse Po-2 en su honor."
   },
   {
    "id": 10080,
@@ -1888,7 +1904,9 @@
    "fecha": "2026-06-08",
    "fecha_texto": "8 June 2026",
    "url": "https://warthunder.com/en/news/10080-development-hummel-a-lot-of-buzz-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Hummel: ¡Muchos rumores!",
+   "resumen_es": "¡Hoy nos complace presentarles el tan esperado Hummel! Esta poderosa AAP se unirá a los rangos inferiores del árbol de investigación alemán en la próxima gran actualización."
   },
   {
    "id": 10078,
@@ -1898,7 +1916,9 @@
    "fecha": "2026-06-08",
    "fecha_texto": "8 June 2026",
    "url": "https://warthunder.com/en/news/10078-development-nuclear-escalation-the-fight-continues-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Escalada nuclear: ¡la lucha continúa!",
+   "resumen_es": "¡Estamos empezando a probar el modo de escalada nuclear actualizado!"
   },
   {
    "id": 10079,
@@ -1908,7 +1928,9 @@
    "fecha": "2026-06-07",
    "fecha_texto": "7 June 2026",
    "url": "https://warthunder.com/en/news/10079-development-textures-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Explicación sobre las texturas de los vehículos.",
+   "resumen_es": "Explicación sobre las texturas de los vehículos utilizados en el juego."
   },
   {
    "id": 10072,
@@ -1918,7 +1940,9 @@
    "fecha": "2026-06-05",
    "fecha_texto": "5 June 2026",
    "url": "https://warthunder.com/en/news/10072-shop-special-a-decal-bundles-and-discounts-for-d-day-en",
-   "etiqueta": "Shop"
+   "etiqueta": "Shop",
+   "titulo_es": "Una calcomanía, paquetes y descuentos para el Día D",
+   "resumen_es": "El 6 de junio de 1944 fue uno de los días más importantes en la historia de la Segunda Guerra Mundial. Como parte de la masiva Operación Overlord, el Frente Occidental se abrió en el teatro de operaciones europeo gracias a los esfuerzos coordinados del ejército, la fuerza aérea y la marina aliados. Más de 150.000 soldados desembarcaron en las playas de Normandía, marcando el inicio de la rápida liberación de Francia."
   },
   {
    "id": 10067,
@@ -1928,7 +1952,9 @@
    "fecha": "2026-06-05",
    "fecha_texto": "5 June 2026",
    "url": "https://warthunder.com/en/news/10067-shop-special-canadian-armed-forces-day-with-decals-and-discounts-en",
-   "etiqueta": "Shop"
+   "etiqueta": "Shop",
+   "titulo_es": "¡Día de las Fuerzas Armadas Canadienses con calcomanías y descuentos!",
+   "resumen_es": "Desde 2002, cada año, el primer domingo de junio, Canadá reconoce a su personal militar activo, a los reservistas y a sus familias. Este día incluye jornadas de puertas abiertas en bases militares, exhibición de equipos, reuniones con miembros del servicio, ceremonias de premiación y conciertos de bandas militares. ¡Únase a nosotros para celebrar!"
   },
   {
    "id": 10066,
@@ -1938,7 +1964,9 @@
    "fecha": "2026-06-05",
    "fecha_texto": "5 June 2026",
    "url": "https://warthunder.com/en/news/10066-development-m1a2c-abrams-heavy-cavalry-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "M1A2C Abrams: ¡Caballería pesada!",
+   "resumen_es": "Hoy, echamos un vistazo a la modificación más avanzada del Abrams, la tercera variante de la modernización del SEP con el paquete de armadura adicional TUSK. ¡Conoce el M1A2C en la actualización de Caballería Pesada!"
   },
   {
    "id": 10065,
@@ -1948,7 +1976,9 @@
    "fecha": "2026-06-05",
    "fecha_texto": "5 June 2026",
    "url": "https://warthunder.com/en/news/10065-development-pre-order-f-14d-super-tomcat-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Reserva: F-14D Super Tomcat",
+   "resumen_es": "¡Hoy comenzamos los pedidos anticipados de este famoso miembro de la familia F-14!"
   },
   {
    "id": 10064,
@@ -1958,7 +1988,9 @@
    "fecha": "2026-06-05",
    "fecha_texto": "5 June 2026",
    "url": "https://warthunder.com/en/news/10064-market-esports-40-new-camouflages-now-available-in-the-wtcs-trophy-v-en",
-   "etiqueta": "Market"
+   "etiqueta": "Market",
+   "titulo_es": "¡40 nuevos camuflajes ahora disponibles en el WTCS Trophy V!",
+   "resumen_es": "¡Presentamos el WTCS Trophy V, que incluye 40 camuflajes de autores de WT Live! Este nuevo trofeo contiene 40 camuflajes para varios vehículos, tanto terrestres como aéreos en estilos ficticios o semihistóricos. Para este trofeo, hemos cubierto una amplia gama de vehículos de diferentes niveles, incluidas algunas máquinas que hasta ahora tampoco tienen opciones de camuflaje."
   },
   {
    "id": 10069,
@@ -1968,7 +2000,9 @@
    "fecha": "2026-06-04",
    "fecha_texto": "4 June 2026",
    "url": "https://warthunder.com/en/news/10069-video-heavy-cavalry-update-trailer-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "¡Tráiler de actualización de \"Caballería pesada\"!",
+   "resumen_es": "¡Presentamos el próximo tráiler de actualización importante de War Thunder: Heavy Cavalry!"
   },
   {
    "id": 10068,
@@ -1978,7 +2012,9 @@
    "fecha": "2026-06-04",
    "fecha_texto": "4 June 2026",
    "url": "https://warthunder.com/en/news/10068-development-ground-locations-reworks-arresting-gear-in-the-heavy-cavalry-update-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "¡Renovaciones de ubicaciones terrestres y equipo de arresto en la actualización de Caballería Pesada!",
+   "resumen_es": "¡Hoy estamos hablando de la reelaboración gráfica de las ubicaciones del río Ash, el paralelo 38 y las Ardenas (invierno) y del equipo de detención en los aeródromos terrestres!"
   },
   {
    "id": 10063,
@@ -1988,7 +2024,9 @@
    "fecha": "2026-06-04",
    "fecha_texto": "4 June 2026",
    "url": "https://warthunder.com/en/news/10063-development-aiming-points-for-salvo-firing-guided-weapons-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Puntos de mira para armas guiadas de disparo salvo",
+   "resumen_es": "¡Hoy nos gustaría hablar sobre cómo estamos ampliando la funcionalidad de los puntos de interés en aviones de primer nivel!"
   },
   {
    "id": 10062,
@@ -1998,7 +2036,9 @@
    "fecha": "2026-06-04",
    "fecha_texto": "4 June 2026",
    "url": "https://warthunder.com/en/news/10062-fair-play-fair-play-june-2026-en",
-   "etiqueta": "Fair Play"
+   "etiqueta": "Fair Play",
+   "titulo_es": "Juego limpio: junio de 2026",
+   "resumen_es": "Seguimos luchando contra los tramposos utilizando sus informes y los sistemas antitrampas y, como siempre, hoy compartimos un poco de información sobre las prohibiciones que hemos distribuido durante el último mes. Si quieres ayudar a mantener a War Thunder libre de trampas, puedes descubrir cómo presentar un informe y cómo funciona nuestro sistema anti-trampas en nuestra Wiki."
   },
   {
    "id": 10061,
@@ -2008,7 +2048,9 @@
    "fecha": "2026-06-03",
    "fecha_texto": "3 June 2026",
    "url": "https://warthunder.com/en/news/10061-development-comparison-of-missile-parameters-improved-tracking-on-the-minimap-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "¡Comparación de parámetros de misiles y seguimiento mejorado en el minimapa!",
+   "resumen_es": "Hoy continuamos con nuestra cobertura de las nuevas características que vienen en la próxima actualización importante, ¡esta vez centrándonos en las armas de los aviones!"
   },
   {
    "id": 10060,
@@ -2018,7 +2060,9 @@
    "fecha": "2026-06-03",
    "fecha_texto": "3 June 2026",
    "url": "https://warthunder.com/en/news/10060-shop-video-special-meet-the-new-senrai-maidens-heroines-in-the-cold-pursuit-episode-en",
-   "etiqueta": "Shop"
+   "etiqueta": "Shop",
+   "titulo_es": "¡Conoce a las nuevas heroínas de Senrai Maidens en el episodio Cold Pursuit!",
+   "resumen_es": "El escuadrón Senrai Maidens se enfrenta a una nueva amenaza: ¡las agentes Emily, Lin y Usagi deben frustrar los nefastos planes de un misterioso PMC y detener un tren que se precipita directamente hacia un acantilado!"
   },
   {
    "id": 10059,
@@ -2028,7 +2072,9 @@
    "fecha": "2026-06-03",
    "fecha_texto": "3 June 2026",
    "url": "https://warthunder.com/en/news/10059-development-spitfire-mk-vb-floatplane-going-full-circle-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Hidroavión Spitfire Mk Vb: ¡Completando el círculo!",
+   "resumen_es": "¡Una variante del Spitfire solicitada desde hace tiempo se une al juego con el regreso de un piloto bastante legendario!"
   },
   {
    "id": 10057,
@@ -2038,7 +2084,9 @@
    "fecha": "2026-06-02",
    "fecha_texto": "2 June 2026",
    "url": "https://warthunder.com/en/news/10057-development-rewards-for-crashed-aircraft-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "¡Recompensas por aviones estrellados!",
+   "resumen_es": "Hoy veremos algunos cambios en cómo funcionan las recompensas de los aviones cuando un avión enemigo se estrella sin sufrir ningún daño. ¡Entremos en ello!"
   },
   {
    "id": 10056,
@@ -2048,7 +2096,9 @@
    "fecha": "2026-06-02",
    "fecha_texto": "2 June 2026",
    "url": "https://warthunder.com/en/news/10056-shop-use-razer-gold-in-the-gaijinnet-store-to-get-cashback-and-extra-bonuses-en",
-   "etiqueta": "Shop"
+   "etiqueta": "Shop",
+   "titulo_es": "¡Usa Razer Gold en la tienda Gaijin.Net para obtener reembolsos y bonificaciones adicionales!",
+   "resumen_es": "Desde el 1 de junio hasta el 30 de junio podrás conseguir un 10% de Águilas de oro extra por la primera compra de cada uno de los packs a través de Razer Gold"
   },
   {
    "id": 10053,
@@ -2058,7 +2108,9 @@
    "fecha": "2026-06-02",
    "fecha_texto": "2 June 2026",
    "url": "https://warthunder.com/en/news/10053-development-washington-b1-a-friend-in-need-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Washington B.1: Un amigo necesitado",
+   "resumen_es": "¡Un legendario bombardero pesado de largo alcance refuerza la brecha de bombarderos pesados ​​en el árbol británico en la próxima gran actualización!"
   },
   {
    "id": 10054,
@@ -2068,7 +2120,9 @@
    "fecha": "2026-06-01",
    "fecha_texto": "1 June 2026",
    "url": "https://warthunder.com/en/news/10054-development-the-new-update-in-progress-detailed-x-ray-and-new-mfd-screens-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "La nueva actualización en progreso: rayos X detallados y nuevas pantallas MFD",
+   "resumen_es": "Hoy nos gustaría cubrir los modelos mejorados de daños de aviones y las nuevas pantallas multifuncionales (MFD) que estamos preparando para la próxima actualización de War Thunder."
   },
   {
    "id": 10052,
@@ -2078,7 +2132,9 @@
    "fecha": "2026-06-01",
    "fecha_texto": "1 June 2026",
    "url": "https://warthunder.com/en/news/10052-special-shop-discounts-on-turkish-vehicles-and-a-decal-trophy-for-turkish-air-force-day-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "¡Descuentos en vehículos turcos y un trofeo con calcomanías para el Día de la Fuerza Aérea Turca!",
+   "resumen_es": "¡Descuentos en vehículos turcos y un trofeo con calcomanías para el Día de la Fuerza Aérea Turca!"
   },
   {
    "id": 10051,
@@ -2088,7 +2144,45 @@
    "fecha": "2026-06-01",
    "fecha_texto": "1 June 2026",
    "url": "https://warthunder.com/en/news/10051-event-get-the-spitfire-mk-vb-float-in-the-wings-over-water-event-en",
-   "etiqueta": "Event"
+   "etiqueta": "Event",
+   "titulo_es": "¡Consigue el Spitfire Mk Vb (Flotante) en el evento Wings Over Water!",
+   "resumen_es": "El Spitfire Mk V fue uno de los cazas británicos más producidos en la Segunda Guerra Mundial. Entró en servicio en 1941 y sirvió hasta el final de la guerra, participando en el Día D. Sin embargo, también tenía una versión experimental, poco conocida, de hidroavión, prevista para su uso en el frente del Mediterráneo. ¡Participe en el nuevo evento y reciba un avión y calcomanías únicos dedicados a la Royal Air Force!"
+  },
+  {
+   "id": 10048,
+   "titulo": "Pre-orders: M60A1 Predator",
+   "resumen": "Today we’re launching pre-orders for the premium version of the American M60A1 RISE (P) tank.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_us_m60a1_rise_mod_bb9db0a5184b9f07efe528a6d8444996_519x293_ccd1f4bf006fcbad9f5873328e129df8.jpg",
+   "fecha": "2026-05-29",
+   "fecha_texto": "29 May 2026",
+   "url": "https://warthunder.com/en/news/10048-development-pre-orders-m60a1-predator-en",
+   "etiqueta": "Development",
+   "titulo_es": "Pedidos anticipados: Depredador M60A1",
+   "resumen_es": "Hoy lanzamos pedidos anticipados para la versión premium del tanque estadounidense M60A1 RISE (P)."
+  },
+  {
+   "id": 10047,
+   "titulo": "Watch WTCS Pro League Major II and Earn Twitch Drops!",
+   "resumen": "It’s time for the Pro League Major II Playoffs of the 2026 season!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_THUMBNAIL_PLAYOFFS_94db5b8b4c7f8cde4d0044728247ac06_519x293_5ac5bf4ca2d81617bb2eb10cae288210.jpg",
+   "fecha": "2026-05-29",
+   "fecha_texto": "29 May 2026",
+   "url": "https://warthunder.com/en/news/10047-esports-watch-wtcs-pro-league-major-ii-and-earn-twitch-drops-en",
+   "etiqueta": "Esports",
+   "titulo_es": "¡Mira WTCS Pro League Major II y gana Twitch Drops!",
+   "resumen_es": "¡Es hora de los Playoffs de la Pro League Major II de la temporada 2026!"
+  },
+  {
+   "id": 10046,
+   "titulo": "Get the Milan at a Discount as it Returns for the Anniversary of its First Flight!",
+   "resumen": "The first prototype of the Milan (Kite) jet fighter took to the air on May 29th 1970. It was easily recognizable by its “whiskers”: small forward canards on the sides of the nose which extended during takeoff and landing to improve performance.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/anounce_378_mirage_milan_00fcca321996df5815eef3005fe6e5d7_519x293_d33a66c02526594545a32db17d65af4c.jpg",
+   "fecha": "2026-05-29",
+   "fecha_texto": "29 May 2026",
+   "url": "https://warthunder.com/en/news/10046-shop-get-the-milan-at-a-discount-as-it-returns-for-the-anniversary-of-its-first-flight-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Consigue el Milán con descuento ya que regresa con motivo del aniversario de su primer vuelo!",
+   "resumen_es": "El primer prototipo del avión de combate Milán (Kite) despegó el 29 de mayo de 1970. Era fácilmente reconocible por sus “bigotes”: pequeños canards delanteros a los lados de la nariz que se extendían durante el despegue y el aterrizaje para mejorar el rendimiento."
   },
   {
    "id": 10043,
@@ -2098,7 +2192,1533 @@
    "fecha": "2026-05-29",
    "fecha_texto": "29 May 2026",
    "url": "https://warthunder.com/en/news/10043-development-palmaria-the-island-sized-slingshot-en",
+   "etiqueta": "Development",
+   "titulo_es": "Palmaria: el tirachinas del tamaño de una isla",
+   "resumen_es": "El Palmaria es un obús autopropulsado italiano desarrollado a finales de los años 1970 y principios de los 1980 por OTO Melara principalmente para operadores extranjeros sobre la base del tanque de batalla principal OF-40."
+  },
+  {
+   "id": 10044,
+   "titulo": "Pages of History (June): The Beaches of Normandy!",
+   "resumen": "In Pages of History this month, you will find yourself at the center of events that took place in various theaters of war. From Normandy and Karelia, Libya and Lithuania: participate in battles while using vehicles linked to these historic battles and get some prizes!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Infantry/_thumbs/519x293/378x213_anons_profile_header_d_day_23f9f912e1854205d29e8cb14e9c0e03_519x293_5b75b6538f2928c897e0be3956a2b554.jpg",
+   "fecha": "2026-05-28",
+   "fecha_texto": "28 May 2026",
+   "url": "https://warthunder.com/en/news/10044-event-pages-of-history-june-the-beaches-of-normandy-en",
+   "etiqueta": "Event",
+   "titulo_es": "Páginas de Historia (junio): ¡Las playas de Normandía!",
+   "resumen_es": "En Páginas de Historia de este mes, te encontrarás en el centro de eventos que tuvieron lugar en varios teatros de guerra. Desde Normandía y Karelia, Libia y Lituania: participa en batallas usando vehículos relacionados con estas batallas históricas y consigue algunos premios."
+  },
+  {
+   "id": 10042,
+   "titulo": "The Bf 109 Z-1 & Discounts on Bf 109 and Fw 190 Variants!",
+   "resumen": "30% discount on several Bf 109 and Fw 190 variants!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/109_940__Anons_35012ed09ce44c2572f2dbe1dbbf53a5_519x293_511469e37b56df3d79017ca2ffffc24a.jpg",
+   "fecha": "2026-05-28",
+   "fecha_texto": "28 May 2026",
+   "url": "https://warthunder.com/en/news/10042-shop-the-bf-109-z-1-discounts-on-bf-109-and-fw-190-variants-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡El Bf 109 Z-1 y descuentos en las variantes Bf 109 y Fw 190!",
+   "resumen_es": "¡30% de descuento en varias variantes de Bf 109 y Fw 190!"
+  },
+  {
+   "id": 10041,
+   "titulo": "Man-in-the-Loop: Guidance Mode for Munitions with TV and IR Seekers",
+   "resumen": "Today we’re talking about new retargeting mechanics for some munitions with TV and IR homing heads!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/mitl_01_anons_ab5cb99bc192806ea0fd18c4afd192b5_519x293_8bdf75c3ba7ac33a017e83a74faf5afa.jpg",
+   "fecha": "2026-05-28",
+   "fecha_texto": "28 May 2026",
+   "url": "https://warthunder.com/en/news/10041-development-man-in-the-loop-guidance-mode-for-munitions-with-tv-and-ir-seekers-en",
+   "etiqueta": "Development",
+   "titulo_es": "Man-in-the-Loop: Modo de guía para municiones con buscadores de TV e IR",
+   "resumen_es": "¡Hoy estamos hablando de nuevas mecánicas de reorientación para algunas municiones con cabezales de TV e IR!"
+  },
+  {
+   "id": 10036,
+   "titulo": "Hunter AFV: Singaporean Hunter",
+   "resumen": "Today we’re taking a look at an exotic combat vehicle from Singapore, built for speed, with a 30 mm Bushmaster and Spike ATGMs!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_hunter_afv_9e03ffb202b23cfa6720441c08627984_519x293_3e67403180c136ed27da6a288516b7df.jpg",
+   "fecha": "2026-05-28",
+   "fecha_texto": "28 May 2026",
+   "url": "https://warthunder.com/en/news/10036-development-hunter-afv-singaporean-hunter-en",
+   "etiqueta": "Development",
+   "titulo_es": "Hunter AFV: Cazador de Singapur",
+   "resumen_es": "¡Hoy echamos un vistazo a un exótico vehículo de combate de Singapur, construido para la velocidad, con un Bushmaster de 30 mm y ATGM Spike!"
+  },
+  {
+   "id": 10039,
+   "titulo": "A Decal and the SAV 20.12.48 for Swedish National Security Forces Day!",
+   "resumen": "As the Second World War raged, Sweden established its National Security Forces on May 28th 1940. They are responsible for territorial defense, protecting infrastructure, securing airbases and ports, and assisting civilian services in emergency situations.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/sweden_tank_05_54ef250da495deaeb4899815ca5fe826_Anons_5e0d1949d628b47c49a37a51a00761ca_519x293_22b4f39a287d216fe25c91f14f2d74d6.jpg",
+   "fecha": "2026-05-27",
+   "fecha_texto": "27 May 2026",
+   "url": "https://warthunder.com/en/news/10039-shop-special-a-decal-and-the-sav-201248-for-swedish-national-security-forces-day-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Una calcomanía y el SAV 20.12.48 para el Día de las Fuerzas de Seguridad Nacionales Suecas!",
+   "resumen_es": "Mientras la Segunda Guerra Mundial hacía estragos, Suecia estableció sus Fuerzas de Seguridad Nacional el 28 de mayo de 1940. Son responsables de la defensa territorial, la protección de la infraestructura, la seguridad de las bases aéreas y los puertos y la asistencia a los servicios civiles en situaciones de emergencia."
+  },
+  {
+   "id": 10038,
+   "titulo": "MAS 429: A Kid With A Club!",
+   "resumen": "Meet the MAS 429, a pre-war Italian patrol boat with a small secret!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_mas_class429_5a91439e13dcc32ec703b1f7b87330f4_519x293_718bedf22d8010c452b3c1119f3a9b59.jpg",
+   "fecha": "2026-05-27",
+   "fecha_texto": "27 May 2026",
+   "url": "https://warthunder.com/en/news/10038-development-mas-429-a-kid-with-a-club-en",
+   "etiqueta": "Development",
+   "titulo_es": "MAS 429: ¡Un niño con un garrote!",
+   "resumen_es": "¡Conoce el MAS 429, un barco patrullero italiano de antes de la guerra con un pequeño secreto!"
+  },
+  {
+   "id": 10034,
+   "titulo": "The F-4EJ ADTW is Back with a Discount for the Anniversary of the F-4 Phantom II’s First Flight!",
+   "resumen": "On May 27th 1958, the F-4 Phantom II fighter prototype made its maiden flight at McDonnell Airfield in St. Louis, Missouri. In the early 1960s, it set several speed and altitude records, after which it entered service with the US Navy, Air Force, and Marine Corps. Phantoms were also purchased by Australia, the United Kingdom, Germany, Greece, Egypt, Israel, Spain, Turkey, South Korea, and Japan.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/an_378_f_4ej_adtw_07ff114d52b11c1c34f1085657b05aec_519x293_878f41baee8d6e28eb2397bee33fcdc2.jpg",
+   "fecha": "2026-05-26",
+   "fecha_texto": "26 May 2026",
+   "url": "https://warthunder.com/en/news/10034-shop-the-f-4ej-adtw-is-back-with-a-discount-for-the-anniversary-of-its-first-flight-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡El F-4EJ ADTW está de regreso con un descuento por el aniversario del primer vuelo del F-4 Phantom II!",
+   "resumen_es": "El 27 de mayo de 1958, el prototipo de caza F-4 Phantom II realizó su vuelo inaugural en el aeródromo McDonnell en St. Louis, Missouri. A principios de la década de 1960, estableció varios récords de velocidad y altitud, después de lo cual entró en servicio con la Armada, la Fuerza Aérea y el Cuerpo de Marines de los EE. UU. Australia, el Reino Unido, Alemania, Grecia, Egipto, Israel, España, Turquía, Corea del Sur y Japón también compraron fantasmas."
+  },
+  {
+   "id": 10035,
+   "titulo": "Pre-order: Puma u14",
+   "resumen": "Today we’re launching pre-order offer for the German AFV Puma u14 wielding 30 mm cannon and Spike-LR II homing missiles.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_ger_schutzenpanzer_puma_vjtf_mod_b3b7e3f85b54360184f34e120bcb898a_519x293_f2df6a823f29dde0b13d0e1de2550843.jpg",
+   "fecha": "2026-05-25",
+   "fecha_texto": "25 May 2026",
+   "url": "https://warthunder.com/en/news/10035-development-pre-orders-puma-u14-en",
+   "etiqueta": "Development",
+   "titulo_es": "Reserva: Puma u14",
+   "resumen_es": "Hoy lanzamos una oferta de reserva para el AFV Puma u14 alemán con cañón de 30 mm y misiles guiados Spike-LR II."
+  },
+  {
+   "id": 10031,
+   "titulo": "Welkin F. Mk. I: From Heaven’s Vault",
+   "resumen": "The super-high-altitude Westland Welkin will be joining Britain’s heavy fighter line in the next major update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_welkin_fmk1_fb985c776062ac179ebe85bfe5e6fe15_519x293_bf3732c428179e6fd223e12c8d08f176.jpg",
+   "fecha": "2026-05-22",
+   "fecha_texto": "22 May 2026",
+   "url": "https://warthunder.com/en/news/10031-development-welkin-f-mk-i-and-fmki-late-from-heavens-vault-en",
+   "etiqueta": "Development",
+   "titulo_es": "Welkin F.Mk. Yo: Desde la Bóveda del Cielo",
+   "resumen_es": "¡El Westland Welkin, de gran altitud, se unirá a la línea de cazas pesados ​​de Gran Bretaña en la próxima gran actualización!"
+  },
+  {
+   "id": 10030,
+   "titulo": "Marine Gendarme: Glaive",
+   "resumen": "Glaive is a French Trident class patrol boat originally built in the 1960s as the French Navy was redefining the strategic value of smaller, more agile attack craft in its fleet.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_trident_class_glaive_p671_4962794f549aaa1341ce127c57e3b245_519x293_b7430c0b017e9f5b3728a8b94178ec60.jpg",
+   "fecha": "2026-05-20",
+   "fecha_texto": "20 May 2026",
+   "url": "https://warthunder.com/en/news/10030-development-marine-gendarme-glaive-en",
+   "etiqueta": "Development",
+   "titulo_es": "Gendarme marino: Glaive",
+   "resumen_es": "Glaive es una lancha patrullera francesa de clase Tridente construida originalmente en la década de 1960 cuando la Armada francesa estaba redefiniendo el valor estratégico de embarcaciones de ataque más pequeñas y ágiles en su flota."
+  },
+  {
+   "id": 10028,
+   "titulo": "PGZ88: Jack Of All Trades",
+   "resumen": "The PGZ88 is an SPAA with a pair of 37 mm cannons and a radar that can be effectively used against both air and ground targets!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_pgz_88_ade6788dcee00066d06851e2b6f9efe8_519x293_a0368f0a828fb1e1fd8039afa0e0b4f1.jpg",
+   "fecha": "2026-05-19",
+   "fecha_texto": "19 May 2026",
+   "url": "https://warthunder.com/en/news/10028-development-pgz88-jack-of-all-trades-en",
+   "etiqueta": "Development",
+   "titulo_es": "PGZ88: experto en todos los oficios",
+   "resumen_es": "¡El PGZ88 es un SPAA con un par de cañones de 37 mm y un radar que puede usarse eficazmente contra objetivos aéreos y terrestres!"
+  },
+  {
+   "id": 10027,
+   "titulo": "Get Glaive in the Marine Gendarme Event!",
+   "resumen": "The French Maritime Gendarmerie is a specialized unit of the National Gendarmerie, performing policing duties at sea and in port areas. Its tasks include inspecting vessels, enforcing navigation regulations, and combating poaching, smuggling and marine pollution. One of the boats that served off the coast of France was Glaive, which you can obtain in the new naval event!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_ship_marathon_marine_gendarme_25c862da92d6b55037d682d3b351709d_519x293_d6bd9d67452a06ed94b0f435794f2e1d.jpg",
+   "fecha": "2026-05-18",
+   "fecha_texto": "18 May 2026",
+   "url": "https://warthunder.com/en/news/10027-event-get-glaive-in-the-marine-gendarme-event-en",
+   "etiqueta": "Event",
+   "titulo_es": "¡Consigue Glaive en el evento Marine Gendarme!",
+   "resumen_es": "La Gendarmería Marítima Francesa es una unidad especializada de la Gendarmería Nacional que desempeña funciones policiales en el mar y en las zonas portuarias. Sus tareas incluyen inspeccionar embarcaciones, hacer cumplir las normas de navegación y combatir la caza furtiva, el contrabando y la contaminación marina. Uno de los barcos que sirvió en la costa de Francia fue Glaive, ¡que podrás obtener en el nuevo evento naval!"
+  },
+  {
+   "id": 10023,
+   "titulo": "Pre-order: Jean Bart — The Last French Battleship",
+   "resumen": "Jean Bart was a French battleship and the second completed ship of the successful Richelieu class, also becoming one of the last battleships in active service.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_battleship_richelieu_class_jean_bart_a54e51bfe86928c2c7c36cba8116a563_519x293_fd70941d3a2136a5037f70d48fa0bf9a.jpg",
+   "fecha": "2026-05-15",
+   "fecha_texto": "15 May 2026",
+   "url": "https://warthunder.com/en/news/10023-development-pre-order-jean-bart-the-last-french-battleship-en",
+   "etiqueta": "Development",
+   "titulo_es": "Reserva: Jean Bart - El último acorazado francés",
+   "resumen_es": "Jean Bart fue un acorazado francés y el segundo barco terminado de la exitosa clase Richelieu, convirtiéndose también en uno de los últimos acorazados en servicio activo."
+  },
+  {
+   "id": 10021,
+   "titulo": "Community Update No.11: Nuclear Escalation, Sound Mods & More",
+   "resumen": "Hey everyone! Today we’re back with another Community Update, we’ll be giving you some details on Nuclear Escalation, Sound Mods, the upcoming major update and our plans for vehicle events until August. So sit back, grab your favourite beverage and read on!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_crowd_378_de5a1378491d12fa4525b150a6258095_519x293_09e71de172c1751a3b992ac72f8debd9.jpg",
+   "fecha": "2026-05-15",
+   "fecha_texto": "15 May 2026",
+   "url": "https://warthunder.com/en/news/10021-development-community-update-no11-nuclear-escalation-sound-mods-more-en",
+   "etiqueta": "Development",
+   "titulo_es": "Actualización de la comunidad n.º 11: escalada nuclear, modificaciones de sonido y más",
+   "resumen_es": "¡Hola a todos! Hoy volvemos con otra actualización de la comunidad, les brindaremos algunos detalles sobre Nuclear Escalation, Modificaciones de sonido, la próxima actualización importante y nuestros planes para eventos de vehículos hasta agosto. ¡Así que siéntate, toma tu bebida favorita y sigue leyendo!"
+  },
+  {
+   "id": 10022,
+   "titulo": "A Decal Trophy for US Armed Forces Day!",
+   "resumen": "Since 1950, Armed Forces Day has been celebrated on the third Sunday in May. It is a unified holiday honoring members of the Army, Marine Corps, Air Force, Space Force, Navy, and Coast Guard. Parades, air shows, vehicle displays, and military band concerts are held on this day.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_national_armed_forces_day_36080fbc09dc618ed7342b04943acd4a_519x293_30ab8ef84e0fbbeeacf7d6489ad54313.jpg",
+   "fecha": "2026-05-14",
+   "fecha_texto": "14 May 2026",
+   "url": "https://warthunder.com/en/news/10022-special-a-decal-trophy-for-us-armed-forces-day-en",
+   "etiqueta": "Special",
+   "titulo_es": "¡Un trofeo de calcomanías para el Día de las Fuerzas Armadas de EE. UU.!",
+   "resumen_es": "Desde 1950, el Día de las Fuerzas Armadas se celebra el tercer domingo de mayo. Es un día festivo unificado que honra a los miembros del Ejército, la Infantería de Marina, la Fuerza Aérea, la Fuerza Espacial, la Armada y la Guardia Costera. En este día se llevan a cabo desfiles, espectáculos aéreos, exhibiciones de vehículos y conciertos de bandas militares."
+  },
+  {
+   "id": 10020,
+   "titulo": "Monthly Decals for May!",
+   "resumen": "Hey everyone! As we’re shuffling along through May we’re pleased to bring you another batch of historical decals! Some shields, paintings, inscriptions and badges, the full monty! We particularly like the rare French pinup BB Girl, and the highly detailed nose art of ace Vasily Isaev, recreated expertly by Fenris, one of our decal artists.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x291/Churchill_1_anons_7c58243cad0e3da9c95f9a4abf9a41bc_519x291_0b00718ff208903b944424145eb2ffc6.jpg",
+   "fecha": "2026-05-13",
+   "fecha_texto": "13 May 2026",
+   "url": "https://warthunder.com/en/news/10020-decals-monthly-decals-for-may-en",
+   "etiqueta": "News",
+   "titulo_es": "¡Calcomanías mensuales para mayo!",
+   "resumen_es": "¡Hola a todos! ¡Mientras avanzamos hasta mayo, nos complace traerles otro lote de calcomanías históricas! Algunos escudos, pinturas, inscripciones e insignias, ¡el monto completo! Nos gusta especialmente la rara pinup francesa BB Girl y el arte de la nariz muy detallado del as Vasily Isaev, recreado expertamente por Fenris, uno de nuestros artistas de calcomanías."
+  },
+  {
+   "id": 10017,
+   "titulo": "Discounts, a Trophy and an Event for Victory Day!",
+   "resumen": "Germany’s surrender brought an end to hostilities in Europe. The bloodiest war on the continent had finally come to an end. Let’s give cheers for all of the Allied soldiers, as without their heroism, this victory would have not been possible.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_victory_day_2026_650611bb594c6e8cd4538bdd88dcd340_519x293_5a58d6fc32c91f93467927363ff62469.jpg",
+   "fecha": "2026-05-08",
+   "fecha_texto": "8 May 2026",
+   "url": "https://warthunder.com/en/news/10017-shop-special-discounts-a-trophy-and-an-event-for-victory-day-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Descuentos, un trofeo y un evento para el Día de la Victoria!",
+   "resumen_es": "La rendición de Alemania puso fin a las hostilidades en Europa. La guerra más sangrienta del continente finalmente había llegado a su fin. Brindemos por todos los soldados aliados, ya que sin su heroísmo esta victoria no habría sido posible."
+  },
+  {
+   "id": 10016,
+   "titulo": "The May Sale in the Gaijin Store!",
+   "resumen": "To celebrate Victory in Europe Day, we’re temporarily returning rare bundles with themed vehicles to the store! You can also find huge discounts for individual packs.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/wt_2026_sale_may_378_394bcc693296aceb563d77e2fc37f78b_519x293_359189c90fd477035a95778ce3a9dc0f.jpg",
+   "fecha": "2026-05-07",
+   "fecha_texto": "7 May 2026",
+   "url": "https://warthunder.com/en/news/10016-shop-the-may-sale-in-the-gaijin-store-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Las rebajas de mayo en la tienda Gaijin!",
+   "resumen_es": "Para celebrar el Día de la Victoria en Europa, ¡volveremos temporalmente a la tienda paquetes raros con vehículos temáticos! También podrás encontrar grandes descuentos para packs individuales."
+  },
+  {
+   "id": 10015,
+   "titulo": "WTCS Pro League Major II Has Arrived: Sign Up Now for the Qualifiers!",
+   "resumen": "The War Thunder Championships Series (WTCS) continues! The second Major of the season features a 4v4 top-tier aircraft format. Whether you’re a seasoned pilot or a master of modern air combat, this tournament is for you! You’ll need to build a versatile roster of 7 players and develop the best strategies to dominate every match.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_THUMBNAIL_445b37273b2934666b2cb81ca21f7053_519x293_4685c1345d84af9246e38265cbe42c49.jpg",
+   "fecha": "2026-05-06",
+   "fecha_texto": "6 May 2026",
+   "url": "https://warthunder.com/en/news/10015-esports-wtcs-pro-league-major-ii-has-arrived-sign-up-now-for-the-qualifiers-en",
+   "etiqueta": "Esports",
+   "titulo_es": "Ya llegó el WTCS Pro League Major II: ¡Regístrate ahora para los clasificatorios!",
+   "resumen_es": "¡La Serie de Campeonatos de War Thunder (WTCS) continúa! El segundo Major de la temporada presenta un formato de aviones de primer nivel 4v4. Si eres un piloto experimentado o un maestro del combate aéreo moderno, ¡este torneo es para ti! Necesitarás crear una plantilla versátil de 7 jugadores y desarrollar las mejores estrategias para dominar cada partido."
+  },
+  {
+   "id": 10014,
+   "titulo": "KV-8: Lord of Fire",
+   "resumen": "Meet the KV-8, a variant of the KV-1 with a flamethrower and a 45 mm cannon, with excellent protection!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_kv_8_90825c8e80f3ded3199941e78d03a8de_519x293_ba053c0ebac4ee6ddede3f352d5b09dd.jpg",
+   "fecha": "2026-05-06",
+   "fecha_texto": "6 May 2026",
+   "url": "https://warthunder.com/en/news/10014-development-legend-of-victory-kv-8-en",
+   "etiqueta": "Development",
+   "titulo_es": "KV-8: Señor del Fuego",
+   "resumen_es": "Conoce el KV-8, una variante del KV-1 con lanzallamas y cañón de 45 mm, ¡con excelente protección!"
+  },
+  {
+   "id": 10013,
+   "titulo": "Legend of Victory: KV-8",
+   "resumen": "We’re pleased to introduce another Legend of Victory event! Tank #445 bearing the inscription “Suvorov” was a part of the 508th Separate Flamethrower Tank Battalion. Get this tank, its inscriptions as decals, and the FOG-2 flamethrower as a decoration in a new event commemorating the anniversary of the Allied Victory!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_legends_of_victory_kv_8_6b0ff3e4a458b57faf637b6dee0fa0f2_519x293_4bc0116be03c0829f99bb16d8a1b7954.jpg",
+   "fecha": "2026-05-04",
+   "fecha_texto": "4 May 2026",
+   "url": "https://warthunder.com/en/news/10013-event-legend-of-victory-kv-8-en",
+   "etiqueta": "Event",
+   "titulo_es": "Leyenda de la victoria: KV-8",
+   "resumen_es": "¡Nos complace presentarles otro evento de Leyenda de la Victoria! El tanque número 445 que llevaba la inscripción \"Suvorov\" era parte del 508.º Batallón Separado de Tanques Lanzallamas. ¡Consigue este tanque, sus inscripciones como calcomanías y el lanzallamas FOG-2 como decoración en un nuevo evento que conmemora el aniversario de la Victoria Aliada!"
+  },
+  {
+   "id": 10012,
+   "titulo": "A Trophy with Decals in Honor of Polish Constitution Day!",
+   "resumen": "In May, Poland celebrates several holidays in a row! May 1st is Labor Day, May 2nd is Flag Day, and May 3rd is Constitution Day, one of the country’s most important holidays. It was on this day in 1791 that one of the world’s first “modern” constitutions was adopted, ensuring the separation of powers and expanding the rights of citizens.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_poland_constitution_day_cbf72e1e9b6488b5bc5d578ab32648f3_519x293_85736bd7f0e0825a0a999da61eb5e57a.jpg",
+   "fecha": "2026-05-01",
+   "fecha_texto": "1 May 2026",
+   "url": "https://warthunder.com/en/news/10012-special-a-trophy-with-decals-in-honor-of-polish-constitution-day-en",
+   "etiqueta": "Special",
+   "titulo_es": "¡Un trofeo con calcomanías en honor al Día de la Constitución polaca!",
+   "resumen_es": "¡En mayo, Polonia celebra varias fiestas seguidas! El 1 de mayo es el Día del Trabajo, el 2 de mayo es el Día de la Bandera y el 3 de mayo es el Día de la Constitución, uno de los feriados más importantes del país. Fue en este día de 1791 cuando se adoptó una de las primeras constituciones \"modernas\" del mundo, que garantizaba la separación de poderes y ampliaba los derechos de los ciudadanos."
+  },
+  {
+   "id": 10011,
+   "titulo": "Anti-Cheat, Privacy, and Fair Play: Clarifying the Facts",
+   "resumen": "Hey everyone! Today, we’d like to go into the topic of anti-cheat as there have recently been concerns regarding data privacy. This is entirely understandable, especially in situations where there is limited information available and a lot of speculation.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_crowd_378_de5a1378491d12fa4525b150a6258095_519x293_38bdbf52d2427874ed92322790268eb9.jpg",
+   "fecha": "2026-04-30",
+   "fecha_texto": "30 April 2026",
+   "url": "https://warthunder.com/en/news/10011-development-anti-cheat-privacy-and-fair-play-clarifying-the-facts-en",
+   "etiqueta": "Development",
+   "titulo_es": "Antitrampas, privacidad y juego limpio: aclarando los hechos",
+   "resumen_es": "¡Hola a todos! Hoy nos gustaría abordar el tema anti-trampas, ya que recientemente ha habido preocupaciones con respecto a la privacidad de los datos. Esto es totalmente comprensible, especialmente en situaciones en las que la información disponible es limitada y hay mucha especulación."
+  },
+  {
+   "id": 10010,
+   "titulo": "War Thunder’s May Sale Is Here!",
+   "resumen": "As per tradition, we’re holding a big sale at the beginning of May, featuring vehicles, upgrades, consumables, and Premium Account time. It’s time to find great deals! After this sale ends, new discounts will be available in the Gaijin.Net store.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_fcd7536dc9ae84dcdea017251f4aaa52_519x293_82760f8e1b186b1e935696b6acd7c987.jpg",
+   "fecha": "2026-04-30",
+   "fecha_texto": "30 April 2026",
+   "url": "https://warthunder.com/en/news/10010-shop-war-thunders-may-sale-is-here-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡La oferta de mayo de War Thunder ya está aquí!",
+   "resumen_es": "Como es tradición, realizaremos una gran oferta a principios de mayo, con vehículos, mejoras, consumibles y tiempo de cuenta premium. ¡Es hora de encontrar grandes ofertas! Una vez finalizada esta oferta, habrá nuevos descuentos disponibles en la tienda Gaijin.Net."
+  },
+  {
+   "id": 10009,
+   "titulo": "Pages of History (May): To Berlin!",
+   "resumen": "In Pages of History this month, you will find yourself at the center of events that took place in various theaters of war. From Berlin to Tunisia, Madagascar to Crete: participate in battles while using vehicles linked to these historic battles and get some prizes!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/t3485_atack_Anons_2bec57b29cbbe009a37be949d49993fd_519x293_4cf3d1d77ba767dadc4b4b2697863bfc.jpg",
+   "fecha": "2026-04-30",
+   "fecha_texto": "30 April 2026",
+   "url": "https://warthunder.com/en/news/10009-event-pages-of-history-may-to-berlin-en",
+   "etiqueta": "Event",
+   "titulo_es": "Páginas de Historia (mayo): ¡A Berlín!",
+   "resumen_es": "En Páginas de Historia de este mes, te encontrarás en el centro de eventos que tuvieron lugar en varios teatros de guerra. De Berlín a Túnez, de Madagascar a Creta: participa en batallas utilizando vehículos relacionados con estas batallas históricas y consigue algunos premios."
+  },
+  {
+   "id": 10008,
+   "titulo": "It’s fixed! №115",
+   "resumen": "Today, we’ve rounded up and will be covering some of the fixes and improvements that we’ve made to the game today and over the past two weeks. If you’d like to catch up on every fixed bug, then be sure to check out the changelog section on our website.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/Tank_US_Anons_b6b94f36d9e3a0baa96b02f1f347df27_519x293_c3b3f38517a0d59b6a941902d0017ca6.jpg",
+   "fecha": "2026-04-29",
+   "fecha_texto": "29 April 2026",
+   "url": "https://warthunder.com/en/news/10008-fixed-its-fixed-no115-en",
+   "etiqueta": "News",
+   "titulo_es": "¡Está arreglado! №115",
+   "resumen_es": "Hoy hemos resumido y cubriremos algunas de las correcciones y mejoras que hemos realizado en el juego hoy y durante las últimas dos semanas. Si desea ponerse al día con todos los errores corregidos, asegúrese de consultar la sección de registro de cambios en nuestro sitio web."
+  },
+  {
+   "id": 10007,
+   "titulo": "A Decal Trophy for Golden Week in Japan!",
+   "resumen": "What a week! April 29th is Showa Day, May 3rd is Constitution Day, May 4th is Greenery Day, and May 5th is Children’s Day. We’ve created a decal for this festive week every year, and now’s your chance to get some you might have missed through the Golden Week decal trophy!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_japan_golden_week_247bc3534c82b7fdfc11df7daa4442d3_519x293_d04d3b0d0a6d72bc779f196b4dbf6552.jpg",
+   "fecha": "2026-04-29",
+   "fecha_texto": "29 April 2026",
+   "url": "https://warthunder.com/en/news/10007-special-a-decal-trophy-for-golden-week-in-japan-en",
+   "etiqueta": "Special",
+   "titulo_es": "¡Un trofeo de calcomanías para la Semana Dorada en Japón!",
+   "resumen_es": "¡Qué semana! El 29 de abril es el Día Showa, el 3 de mayo es el Día de la Constitución, el 4 de mayo es el Día Verde y el 5 de mayo es el Día del Niño. Hemos creado una calcomanía para esta semana festiva cada año, ¡y ahora tienes la oportunidad de conseguir algunas que quizás te hayas perdido gracias al trofeo de calcomanías de la Semana Dorada!"
+  },
+  {
+   "id": 10006,
+   "titulo": "War Thunder Infantry: Testing Continues!",
+   "resumen": "Hello everyone! War Thunder Infantry Closed Beta Testing is in full swing, and today we’d like to share some information relating to the second phase of testing. We’ll be covering the new features and improvements awaiting testers in the near future, and reveal some plans for the future of the closed beta. Let’s get started!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Infantry/_thumbs/519x293/preview_infantr_0426_16_213_9038846b8ab43b5a0c885cffcb37d19f_519x293_6267d2161cef4e4fa3d27fb10b0d5413.jpg",
+   "fecha": "2026-04-29",
+   "fecha_texto": "29 April 2026",
+   "url": "https://warthunder.com/en/news/10006-development-war-thunder-infantry-testing-continues-en",
+   "etiqueta": "Development",
+   "titulo_es": "Infantería de War Thunder: ¡Las pruebas continúan!",
+   "resumen_es": "¡Hola a todos! La prueba beta cerrada de War Thunder Infantry está en pleno apogeo y hoy nos gustaría compartir información relacionada con la segunda fase de la prueba. Cubriremos las nuevas funciones y mejoras que esperan a los probadores en un futuro próximo y revelaremos algunos planes para el futuro de la versión beta cerrada. ¡Empecemos!"
+  },
+  {
+   "id": 10005,
+   "titulo": "Fair Play: April 2026",
+   "resumen": "We keep fighting cheaters using your reports and the BattlEye anti-cheat system, and as usual, today we’re sharing a bit of info on bans that we’ve distributed over the past month.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/atomic_tank_Anons_04f482e10e9adf57e1b64f3bc911d2c4_519x293_1016346621e068fc41bd3500cbfbb0e1.jpg",
+   "fecha": "2026-04-24",
+   "fecha_texto": "24 April 2026",
+   "url": "https://warthunder.com/en/news/10005-fair-play-fair-play-april-2026-en",
+   "etiqueta": "Fair Play",
+   "titulo_es": "Juego limpio: abril de 2026",
+   "resumen_es": "Seguimos luchando contra los tramposos usando sus informes y el sistema antitrampas BattlEye y, como siempre, hoy compartimos un poco de información sobre las prohibiciones que hemos distribuido durante el último mes."
+  },
+  {
+   "id": 10004,
+   "titulo": "A Decal Trophy for the 81st Anniversary of the Liberation of Italy!",
+   "resumen": "Every year on April 25th, Italy celebrates Liberation Day in memory of the 1945 uprising that led to German forces leaving the country, the collapse of the fascist regime of the Republic of Salò, and the end of the civil war that had been raging since 1943. Let’s join in the congratulations and sing Bella Ciao!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_italian_liberation_day_06a5e048ec8583ad6009572f7c7749f4_519x293_991ab590a6c9eef200a8ea9b7c503fc0.jpg",
+   "fecha": "2026-04-24",
+   "fecha_texto": "24 April 2026",
+   "url": "https://warthunder.com/en/news/10004-special-a-decal-trophy-for-the-80th-anniversary-of-the-liberation-of-italy-en",
+   "etiqueta": "Special",
+   "titulo_es": "¡Un Trofeo de Calcomanías por el 81º Aniversario de la Liberación de Italia!",
+   "resumen_es": "Cada año, el 25 de abril, Italia celebra el Día de la Liberación en memoria del levantamiento de 1945 que llevó a las fuerzas alemanas a abandonar el país, el colapso del régimen fascista de la República de Salò y el fin de la guerra civil que se libraba desde 1943. ¡Unámonos a las felicitaciones y cantemos Bella Ciao!"
+  },
+  {
+   "id": 10003,
+   "titulo": "Get England’s Flag for St. George’s Day!",
+   "resumen": "Happy St. George’s Day!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/Lightning_1_Anons_e6962f9300b4415c4e4c85f26ec6ce71_519x293_9686b9b7f8918b639e3e600dba3ccb1f.jpg",
+   "fecha": "2026-04-23",
+   "fecha_texto": "23 April 2026",
+   "url": "https://warthunder.com/en/news/10003-shop-get-englands-flag-for-st-georges-day-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Consigue la bandera de Inglaterra para el día de San Jorge!",
+   "resumen_es": "¡Feliz día de San Jorge!"
+  },
+  {
+   "id": 10001,
+   "titulo": "Battle Pass Season 23: Apollo’s Chariot and Its Warbond Shop!",
+   "resumen": "Season 23 of the Battle Pass celebrates Greece! Get decals featuring Air Force unit emblems, the Royal Hellenic Navy flag, decorations featuring an ancient Greek sword and helmet, and a profile icon of Steve Pisanos, a Greek pilot who flew Spitfires in the Second World War with the American Volunteer Squadron. The main vehicle reward is a premium Spitfire LF Mk IXc with a clipped wing in the Royal Hellenic Air Force livery, along with the Japanese destroyer Suzutsuki. As always, the Battle Pass offers War Bonds, boosters, Silver Lions, Premium account days, wagers, and much more.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_spitfire_lf_mk9c_cw_greece_1c7d4a569a115687849c705842bd3206_519x293_c45bf3f7ccab14bdc8d7f2098b05b1d9.jpg",
+   "fecha": "2026-04-20",
+   "fecha_texto": "20 April 2026",
+   "url": "https://warthunder.com/en/news/10001-warbonds-event-battle-pass-season-23-apollos-chariot-and-its-warbond-shop-en",
+   "etiqueta": "News",
+   "titulo_es": "Pase de batalla temporada 23: ¡El carro de Apolo y su tienda de bonos de guerra!",
+   "resumen_es": "¡La temporada 23 del Pase de Batalla celebra Grecia! Obtenga calcomanías con emblemas de unidades de la Fuerza Aérea, la bandera de la Marina Real Helénica, decoraciones con una espada y un casco griegos antiguos y un ícono de perfil de Steve Pisanos, un piloto griego que voló Spitfires en la Segunda Guerra Mundial con el Escuadrón de Voluntarios Estadounidenses. La recompensa principal del vehículo es un Spitfire LF Mk IXc premium con un ala recortada con los colores de la Real Fuerza Aérea Helénica, junto con el destructor japonés Suzutsuki. Como siempre, el Pase de Batalla ofrece Bonos de Guerra, potenciadores, Leones de Plata, días de cuenta Premium, apuestas y mucho más."
+  },
+  {
+   "id": 10000,
+   "titulo": "The A-6E Intruder is Back with a Discount on its First Flight Anniversary!",
+   "resumen": "The Grumman A-6 Intruder first flew on April 19th 1960, and served in the U.S. Navy for over 35 years. It participated in most conflicts of its time, including the Vietnam and Persian Gulf Wars. In 1979, the aircraft received a major upgrade — the TRAM Target Recognition/Attack Multi-sensor system, significantly expanding its arsenal and increasing its accuracy.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/a_6e_intruder_Anons_e6047ca719c7c388628ad73b9930b9e1_519x293_8261ec44d6d7cb536b9d84a974a848eb.jpg",
+   "fecha": "2026-04-17",
+   "fecha_texto": "17 April 2026",
+   "url": "https://warthunder.com/en/news/10000-shop-the-a-6e-intruder-is-back-with-a-discount-on-its-first-flight-anniversary-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡El A-6E Intruder regresa con un descuento en su primer aniversario de vuelo!",
+   "resumen_es": "El Grumman A-6 Intruder voló por primera vez el 19 de abril de 1960 y sirvió en la Marina de los EE. UU. durante más de 35 años. Participó en la mayoría de los conflictos de su época, incluidas las guerras de Vietnam y del Golfo Pérsico. En 1979, el avión recibió una importante actualización: el sistema multisensor de ataque/reconocimiento de objetivos TRAM, que amplió significativamente su arsenal y aumentó su precisión."
+  },
+  {
+   "id": 9997,
+   "titulo": "The AMX A-1A Returns with a Discount for Brazilian Army Day!",
+   "resumen": "Brazil celebrates Army Day on April 19th, the anniversary of the First Battle of Guararapes, where in 1648 the Portuguese repelled a Dutch force twice their size. The modern Brazilian army has over 200,000 active personnel, with over a million in reserve.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/amx_a_1a_Anons_b901554c2afee3c49597648914f78a82_519x293_b732cd683a2cda15a4d7c5f822133a33.jpg",
+   "fecha": "2026-04-17",
+   "fecha_texto": "17 April 2026",
+   "url": "https://warthunder.com/en/news/9997-shop-the-amx-a-1a-returns-with-a-discount-for-brazilian-army-day-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡El AMX A-1A regresa con descuento por el Día del Ejército Brasileño!",
+   "resumen_es": "Brasil celebra el Día del Ejército el 19 de abril, aniversario de la Primera Batalla de Guararapes, donde en 1648 los portugueses repelieron una fuerza holandesa que duplicaba su tamaño. El ejército brasileño moderno tiene más de 200.000 efectivos activos, con más de un millón en reserva."
+  },
+  {
+   "id": 9998,
+   "titulo": "Go Esports with the New WTCS 2026 Season Pack!",
+   "resumen": "Ready to become a War Thunder Esports player, with style, precision and flair?",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_pack_thumbnail_mixed_9c951ba58c8bb76bf69876e5cc6acd4e_519x293_dc08382b90315aa60a2bc05d38e4c587.jpg",
+   "fecha": "2026-04-16",
+   "fecha_texto": "16 April 2026",
+   "url": "https://warthunder.com/en/news/9998-shop-esports-go-esports-with-the-new-wtcs-2026-season-pack-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Vaya a los deportes electrónicos con el nuevo paquete de temporada WTCS 2026!",
+   "resumen_es": "¿Listo para convertirte en un jugador de War Thunder Esports, con estilo, precisión y talento?"
+  },
+  {
+   "id": 9996,
+   "titulo": "Meet the Winner of the WTCS Challenger League Major I Tournament: EnyoProxy!",
+   "resumen": "Last weekend saw the finals of the WTCS Challenger League Major I, marking the start of the competition in the Challenger War Thunder Championships Series.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/THUMBNAIL_86fd1aab6c90ab73f6468c99b0af3370_519x293_7cd9dcbf75d65f86055a3c4856074ba9.jpg",
+   "fecha": "2026-04-15",
+   "fecha_texto": "15 April 2026",
+   "url": "https://warthunder.com/en/news/9996-esports-meet-the-winner-of-the-wtcs-challenger-league-major-i-tournament-enyoproxy-en",
+   "etiqueta": "Esports",
+   "titulo_es": "Conozca al ganador del torneo WTCS Challenger League Major I: ¡EnyoProxy!",
+   "resumen_es": "El fin de semana pasado se celebraron las finales del WTCS Challenger League Major I, marcando el inicio de la competición en la Challenger War Thunder Championships Series."
+  },
+  {
+   "id": 9995,
+   "titulo": "It’s fixed! №114",
+   "resumen": "Today, we’ve rounded up and will be covering some of the fixes and improvements that we’ve made to the game today and over the past two weeks. If you’d like to catch up on every fixed bug, then be sure to check out the changelog section on our website.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/Jaguar_art_Anons_d2584adb8c431da0663700a769378c52_519x293_b0b4f97d9393efea5940a3629c64503a.jpg",
+   "fecha": "2026-04-15",
+   "fecha_texto": "15 April 2026",
+   "url": "https://warthunder.com/en/news/9995-fixed-its-fixed-no114-en",
+   "etiqueta": "News",
+   "titulo_es": "¡Está arreglado! №114",
+   "resumen_es": "Hoy hemos resumido y cubriremos algunas de las correcciones y mejoras que hemos realizado en el juego hoy y durante las últimas dos semanas. Si desea ponerse al día con todos los errores corregidos, asegúrese de consultar la sección de registro de cambios en nuestro sitio web."
+  },
+  {
+   "id": 9994,
+   "titulo": "Lion of Peshawar: F-6C",
+   "resumen": "Meet the export version of the Chinese J-6 fighter for the Pakistan Air Force with new equipment and weapons!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_f_6c_pakistan_cab5320548a2220537a636d666ed282b_519x293_d0aa9f222ab58c93edebd28747e4776b.jpg",
+   "fecha": "2026-04-15",
+   "fecha_texto": "15 April 2026",
+   "url": "https://warthunder.com/en/news/9994-development-lion-of-peshawar-f-6c-en",
+   "etiqueta": "Development",
+   "titulo_es": "León de Peshawar: F-6C",
+   "resumen_es": "¡Conozca la versión de exportación del caza chino J-6 para la Fuerza Aérea de Pakistán con nuevos equipos y armas!"
+  },
+  {
+   "id": 9993,
+   "titulo": "Monthly Decals for April!",
+   "resumen": "Hey everyone! We’re back with some more authentic decals for you to unlock in April, we hope you liked the March collection. We have quite an eclectic mix of decals this month, with some rare and some popular emblems.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/F-15_Anons_2fbf054b5c6c7bd47a08711a08ad7505_519x293_ed80dfd789892423d714f59f4670fe65.jpg",
+   "fecha": "2026-04-13",
+   "fecha_texto": "13 April 2026",
+   "url": "https://warthunder.com/en/news/9993-decals-monthly-decals-for-april-en",
+   "etiqueta": "News",
+   "titulo_es": "¡Calcomanías mensuales para abril!",
+   "resumen_es": "¡Hola a todos! Regresamos con más calcomanías auténticas para que las desbloquees en abril. Esperamos que te haya gustado la colección de marzo. Este mes tenemos una mezcla bastante ecléctica de calcomanías, con algunos emblemas raros y otros populares."
+  },
+  {
+   "id": 9992,
+   "titulo": "Celebrating Vasily Matsievich’s Birthday with the Return of the Spitfire Mk IXc!",
+   "resumen": "Vasily Matsievich was born on April 13th 1913, and joined the Red Army in 1933. From 1942, he commanded a squadron of the 26th Fighter Aviation Regiment of the 7th Fighter Aviation Corps of the USSR Air Defense Forces. He was credited with 16 personal air victories and another 16 as part of a group. For his exemplary service, Matsievich was awarded the title Hero of the Soviet Union.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/SpitfireIXc_4_Anons_0cb0fa6a8f3c40931bd575aaa91c518f_519x293_55a68fc6b853fceeac8cac3cac328ae1.jpg",
+   "fecha": "2026-04-13",
+   "fecha_texto": "13 April 2026",
+   "url": "https://warthunder.com/en/news/9992-shop-celebrating-vasily-matsievichs-birthday-with-the-return-of-the-spitfire-mk-ixc-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Celebrando el cumpleaños de Vasily Matsievich con el regreso del Spitfire Mk IXc!",
+   "resumen_es": "Vasily Matsievich nació el 13 de abril de 1913 y se unió al Ejército Rojo en 1933. Desde 1942, estuvo al mando de un escuadrón del 26.º Regimiento de Aviación de Cazas del 7.º Cuerpo de Aviación de Cazas de las Fuerzas de Defensa Aérea de la URSS. Se le atribuyeron 16 victorias aéreas personales y otras 16 como parte de un grupo. Por su servicio ejemplar, Matsievich recibió el título de Héroe de la Unión Soviética."
+  },
+  {
+   "id": 9991,
+   "titulo": "Get the F-6C in the Lion of Peshawar Event!",
+   "resumen": "Peshawar is a large city in northwestern Pakistan, located near the border with Afghanistan. Peshawar is home to the Northern Command of the Pakistan Air Force and Pakistan’s air defense bases. Since the 1980s, the local air force base has housed and used F-6C fighter jets acquired from China, nicknamed Sher-e-Peshawar (the “Lion of Peshawar”), for border protection.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_aircraft_marathon_sky_farmer_778a2967a840cc9b28910a04a8ebd7da_519x293_01d4c8a144e45cbb2b36593b05202da1.jpg",
+   "fecha": "2026-04-13",
+   "fecha_texto": "13 April 2026",
+   "url": "https://warthunder.com/en/news/9991-event-get-the-f-6c-in-the-lion-of-peshawar-event-en",
+   "etiqueta": "Event",
+   "titulo_es": "¡Consigue el F-6C en el evento León de Peshawar!",
+   "resumen_es": "Peshawar es una gran ciudad en el noroeste de Pakistán, ubicada cerca de la frontera con Afganistán. Peshawar es el hogar del Comando Norte de la Fuerza Aérea de Pakistán y de las bases de defensa aérea de Pakistán. Desde la década de 1980, la base de la fuerza aérea local ha albergado y utilizado aviones de combate F-6C adquiridos de China, apodados Sher-e-Peshawar (el “León de Peshawar”), para la protección fronteriza."
+  },
+  {
+   "id": 9990,
+   "titulo": "65 Years Since the First Human Space Flight!",
+   "resumen": "On April 12th 1961, 65 years ago, one of the most important events in human history took place: Yuri Gagarin made the first human space flight! The anniversary of this achievement is celebrated to this day, where on April 12th, scientists, engineers, and cosmonauts are honored. Happy holiday!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_cosmonautics_day_60_abad2413ca946715d8b3093d78ee3f70_519x293_004579470e789abfafbdd8109b729783.jpg",
+   "fecha": "2026-04-10",
+   "fecha_texto": "10 April 2026",
+   "url": "https://warthunder.com/en/news/9990-special-65-years-since-the-first-human-space-flight-en",
+   "etiqueta": "Special",
+   "titulo_es": "¡65 años desde el primer vuelo espacial tripulado!",
+   "resumen_es": "El 12 de abril de 1961, hace 65 años, tuvo lugar uno de los acontecimientos más importantes de la historia de la humanidad: ¡Yuri Gagarin realizó el primer vuelo espacial humano! El aniversario de este logro se celebra hasta el día de hoy, donde el 12 de abril se rinde homenaje a científicos, ingenieros y cosmonautas. ¡Felices vacaciones!"
+  },
+  {
+   "id": 9989,
+   "titulo": "The Nuclear Football!",
+   "resumen": "A mysterious football containing the keys to the world’s most destructive arsenal has long been the subject of rumors, speculation, and all sorts of theories. What exactly does it contain? Well, in War Thunder, the answer is clear: prizes from past events and useful consumables!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_nuclear_football_silver_trophy_cd8bbcfcea3527a140e538ea58b8b457_519x293_dba3744dfb2d7d670b24fcecaf48efc0.jpg",
+   "fecha": "2026-04-09",
+   "fecha_texto": "9 April 2026",
+   "url": "https://warthunder.com/en/news/9989-special-the-nuclear-football-en",
+   "etiqueta": "Special",
+   "titulo_es": "¡El fútbol nuclear!",
+   "resumen_es": "Un misterioso balón de fútbol que contiene las claves del arsenal más destructivo del mundo ha sido durante mucho tiempo objeto de rumores, especulaciones y todo tipo de teorías. ¿Qué contiene exactamente? Bueno, en War Thunder la respuesta es clara: ¡premios de eventos pasados ​​y consumibles útiles!"
+  },
+  {
+   "id": 9987,
+   "titulo": "A Decal and the AV-8S for Royal Thai Air Force Day!",
+   "resumen": "In January 1911, a Belgian pilot gave the Prince of the Kingdom of Siam a ride in a plane! He was very impressed and decided to create the Siamese Air Force. In November 1913, three Thai pilots returned home after training in France and purchasing aircraft there. The country’s air force remained under the control of the army until April 9th 1937, when it was established as a separate branch. In 1939, with the renaming of the country, it became the Royal Thai Air Force. In the 1940s, it participated in the Franco-Thai War and World War II, first against Japan, then on its side.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/av_8s_matador_Anons_32b133eca6163b333c3a522acaa51fa3_519x293_3ab5edf68ce15caa75233b85008fb586.jpg",
+   "fecha": "2026-04-09",
+   "fecha_texto": "9 April 2026",
+   "url": "https://warthunder.com/en/news/9987-shop-special-a-decal-and-the-av-8s-for-royal-thai-air-force-day-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Una calcomanía y el AV-8S para el Día de la Real Fuerza Aérea Tailandesa!",
+   "resumen_es": "En enero de 1911, un piloto belga llevó en avión al Príncipe del Reino de Siam. Quedó muy impresionado y decidió crear la Fuerza Aérea Siamesa. En noviembre de 1913, tres pilotos tailandeses regresaron a casa después de entrenarse en Francia y comprar aviones allí. La fuerza aérea del país permaneció bajo el control del ejército hasta el 9 de abril de 1937, cuando se estableció como una rama separada. En 1939, con el cambio de nombre del país, se convirtió en Real Fuerza Aérea Tailandesa. En los años 1940 participó en la guerra franco-tailandesa y en la Segunda Guerra Mundial, primero contra Japón y luego a su lado."
+  },
+  {
+   "id": 9986,
+   "titulo": "Watch the Challenger League Major I and Earn Twitch Drops!",
+   "resumen": "It’s time for the Challenger League Major I Playoffs of the 2026 season!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_thumbnail_02658228a2cc5f8a5c1de12425611e79_519x293_d32882981672b1053bc7ec19f37b0787.jpg",
+   "fecha": "2026-04-03",
+   "fecha_texto": "3 April 2026",
+   "url": "https://warthunder.com/en/news/9986-esports-watch-the-challenger-league-major-i-and-earn-twitch-drops-en",
+   "etiqueta": "Esports",
+   "titulo_es": "¡Mira el Challenger League Major I y gana Twitch Drops!",
+   "resumen_es": "¡Es hora de los Playoffs del Major I de la Challenger League de la temporada 2026!"
+  },
+  {
+   "id": 9985,
+   "titulo": "Strategic bombers with nuclear bombs are coming to War Thunder!",
+   "resumen": "We’re excited to introduce a new vehicle type to War Thunder: strategic bombers capable of carrying both conventional and nuclear armaments! They’ll be joining the research trees and making a big splash in combined battles. You may have seen nuclear detonations in War Thunder before — but not often. Strategic aviation will change everything!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_wt_nuclear_08df10c8ea89c6407998722bf3c62de9_519x293_be39fd8ec0b3a3e1944a12a16f88e53b.jpg",
+   "fecha": "2026-04-01",
+   "fecha_texto": "1 April 2026",
+   "url": "https://warthunder.com/en/news/9985-strategic-bombers-with-nuclear-bombs-are-coming-to-war-thunder-en",
+   "etiqueta": "News",
+   "titulo_es": "¡Los bombarderos estratégicos con bombas nucleares llegan a War Thunder!",
+   "resumen_es": "Estamos entusiasmados de presentar un nuevo tipo de vehículo en War Thunder: ¡bombarderos estratégicos capaces de transportar armamento convencional y nuclear! Se unirán a los árboles de investigación y causarán un gran revuelo en las batallas combinadas. Es posible que hayas visto detonaciones nucleares en War Thunder antes, pero no con frecuencia. ¡La aviación estratégica lo cambiará todo!"
+  },
+  {
+   "id": 9983,
+   "titulo": "Nuclear Thunder!",
+   "resumen": "Take command of frontline and strategic aircraft armed with nuclear bombs with yields up to 1.6 megatons and protected by ECM.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_nuclear_thunder_logo_eng_6a9cb9fa7fc057d76d99e72433e6fd99_519x293_8e156cc5f2bcf0c55cac5126b5a1c3e7.jpg",
+   "fecha": "2026-04-01",
+   "fecha_texto": "1 April 2026",
+   "url": "https://warthunder.com/en/news/9983-event-nuclear-thunder-en",
+   "etiqueta": "Event",
+   "titulo_es": "¡Trueno nuclear!",
+   "resumen_es": "Tome el mando de aviones estratégicos y de primera línea armados con bombas nucleares con potencias de hasta 1,6 megatones y protegidos por ECM."
+  },
+  {
+   "id": 9978,
+   "titulo": "Go Nuclear with New Special Packs!",
+   "resumen": "Have you spent half your life observing half-life reactions? Do you know every radioisotope from P to U by name? Can you draw with your eyes closed, how an atomic nucleus passes through the Coulomb barrier via quantum tunneling? Then these special packs are just for you!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/1st_april_2026_378_78c8bb51fad720ddcf005ba304f3f8f2_519x293_40d1086fb4fb03d7f5e5f583caaa1261.jpg",
+   "fecha": "2026-04-01",
+   "fecha_texto": "1 April 2026",
+   "url": "https://warthunder.com/en/news/9978-shop-go-nuclear-with-new-special-packs-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Vuélvete nuclear con nuevos paquetes especiales!",
+   "resumen_es": "¿Has pasado la mitad de tu vida observando reacciones de vida media? ¿Conoce cada radioisótopo de P a U por su nombre? ¿Puedes dibujar con los ojos cerrados cómo un núcleo atómico atraviesa la barrera de Coulomb a través de un túnel cuántico? ¡Entonces estos paquetes especiales son solo para ti!"
+  },
+  {
+   "id": 9982,
+   "titulo": "Discounts on Rare Aircraft and a Royal Air Force Decal for the RAF’s Birthday!",
+   "resumen": "The Royal Air Force was formed on April 1st 1918, by merging the Royal Flying Corps and the Royal Naval Air Service. It became the world’s first independent air force! Its skill and technological prowess were most evident during the Battle of Britain, preventing the Luftwaffe from gaining air superiority.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/royal_air_force_birthday_Anons_4f20a87963cb45ab859b783f38a63812_519x293_5b793e30590c639b166450a886821318.jpg",
+   "fecha": "2026-03-31",
+   "fecha_texto": "31 March 2026",
+   "url": "https://warthunder.com/en/news/9982-special-shop-discounts-on-rare-aircraft-and-a-royal-air-force-decal-for-the-rafs-birthday-en",
+   "etiqueta": "Special",
+   "titulo_es": "¡Descuentos en aviones poco comunes y una calcomanía de la Royal Air Force para el cumpleaños de la RAF!",
+   "resumen_es": "La Royal Air Force se formó el 1 de abril de 1918, mediante la fusión del Royal Flying Corps y el Royal Naval Air Service. ¡Se convirtió en la primera fuerza aérea independiente del mundo! Su habilidad y destreza tecnológica fueron más evidentes durante la Batalla de Gran Bretaña, impidiendo que la Luftwaffe obtuviera superioridad aérea."
+  },
+  {
+   "id": 9981,
+   "titulo": "IJN Yamashiro Returns with a Discount for its Anniversary!",
+   "resumen": "On March 31st 1917, the battleship Yamashiro was commissioned into the Imperial Japanese Navy, seeing action during the Second World War. During the Battle of Leyte Gulf on October 25th 1944, Yamashiro engaged a large American force in a night battle in the Surigao Strait and was sunk by torpedoes.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/battleship_yamashiro_Anons_f702d15a043c0f9d43d0db9e94994acb_519x293_0c04cc5d6e51827ecf1c3c78e163378d.jpg",
+   "fecha": "2026-03-31",
+   "fecha_texto": "31 March 2026",
+   "url": "https://warthunder.com/en/news/9981-shop-ijn-yamashiro-returns-with-a-discount-for-its-anniversary-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡IJN Yamashiro regresa con un descuento por su aniversario!",
+   "resumen_es": "El 31 de marzo de 1917, el acorazado Yamashiro fue comisionado en la Armada Imperial Japonesa y entró en acción durante la Segunda Guerra Mundial. Durante la Batalla del Golfo de Leyte el 25 de octubre de 1944, Yamashiro se enfrentó a una gran fuerza estadounidense en una batalla nocturna en el Estrecho de Surigao y fue hundido por torpedos."
+  },
+  {
+   "id": 9976,
+   "titulo": "Pages of History (April): Operation Vulcan",
+   "resumen": "In Pages of History this month, you will find yourself at the center of events that took place in various theaters of war. From Austria and Iraq, Tunisia and Cambodia: participate in battles while using vehicles linked to these historic battles and get some prizes!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/operation_vulcan_378x213_186fed6a18dfb7ad4983d7d6ddab48d0_519x293_0588b324a3a758f5eca1553ddbb4f0a7.jpg",
+   "fecha": "2026-03-30",
+   "fecha_texto": "30 March 2026",
+   "url": "https://warthunder.com/en/news/9976-event-pages-of-history-april-operation-vulcan-en",
+   "etiqueta": "Event",
+   "titulo_es": "Páginas de Historia (abril): Operación Vulcano",
+   "resumen_es": "En Páginas de Historia de este mes, te encontrarás en el centro de eventos que tuvieron lugar en varios teatros de guerra. Desde Austria e Irak, Túnez y Camboya: participa en batallas utilizando vehículos relacionados con estas batallas históricas y consigue algunos premios."
+  },
+  {
+   "id": 9980,
+   "titulo": "40 New User-Created Camouflages in the Ninth Wave Trophy!",
+   "resumen": "This is the 40th camouflage trophy that contains... 40 new camouflages created by players on War Thunder Live! As per tradition, this trophy is timed to coincide with the release of a major update. It features a wide variety of camouflages for vehicles of all nations and ranks, including Rank IX aircraft released in the Ninth Wave major update! In addition to the camouflages, you can also receive a unique decal and rare vehicles, all in the form of coupons.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_ninth_wave_box_c3cda3e5a1f063bf2bdba8cc0bed8569_519x293_581516ea6d12c864c13c63097c90c9ec.jpg",
+   "fecha": "2026-03-27",
+   "fecha_texto": "27 March 2026",
+   "url": "https://warthunder.com/en/news/9980-market-40-new-user-created-camouflages-in-the-ninth-wave-trophy-en",
+   "etiqueta": "Market",
+   "titulo_es": "¡40 nuevos camuflajes creados por usuarios en el Trofeo de la Novena Ola!",
+   "resumen_es": "Este es el trofeo de camuflaje número 40 que contiene... ¡40 nuevos camuflajes creados por jugadores en War Thunder Live! Según la tradición, este trofeo coincide con el lanzamiento de una actualización importante. Cuenta con una amplia variedad de camuflajes para vehículos de todas las naciones y rangos, ¡incluidos los aviones de rango IX lanzados en la actualización principal de la Novena Ola! Además de los camuflajes, también podrás recibir una calcomanía única y vehículos raros, todo en forma de cupones."
+  },
+  {
+   "id": 9977,
+   "titulo": "Enjoy a Decal and Discounts on Three Vehicles for Italian Air Force Day!",
+   "resumen": "Italy was a pioneer in aviation. Airships served its army from the mid-1880s, and on March 28th 1923, the Air Force became a separate branch of the armed forces. Renowned director Hayao Miyazaki celebrated Italian aviation in his animated films Porco Rosso and The Wind Rises, and the image of a black horse standing on its heel, depicted on the plane of Italian World War I ace Francesco Baracca, inspired the Ferrari logo.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Helicopter/_thumbs/519x293/anons_378_italian_air_force_day_8fbcfd6ef3593cae8aa05739f2df7a80_519x293_b063b0b734cfe3054964abd980473998.jpg",
+   "fecha": "2026-03-27",
+   "fecha_texto": "27 March 2026",
+   "url": "https://warthunder.com/en/news/9977-special-shop-enjoy-a-decal-and-discounts-on-three-vehicles-for-italian-air-force-day-en",
+   "etiqueta": "Special",
+   "titulo_es": "¡Disfruta de una calcomanía y descuentos en tres vehículos para el Día de la Fuerza Aérea Italiana!",
+   "resumen_es": "Italia fue pionera en la aviación. Los dirigibles sirvieron a su ejército desde mediados de la década de 1880, y el 28 de marzo de 1923, la Fuerza Aérea se convirtió en una rama separada de las fuerzas armadas. El renombrado director Hayao Miyazaki celebró la aviación italiana en sus películas animadas Porco Rosso y The Wind Rises, y la imagen de un caballo negro parado sobre sus talones, representada en el avión del as italiano de la Primera Guerra Mundial Francesco Baracca, inspiró el logotipo de Ferrari."
+  },
+  {
+   "id": 9975,
+   "titulo": "Discounts on Two Rare Tanks for Bangladesh’s 55th Anniversary of Independence!",
+   "resumen": "On March 26th 1971, Bangladesh declared its independence. It had to be defended by force, after Pakistan did not want to lose its eastern territories. Soon after India was drawn into the war in December, Pakistan capitulated. March 26th is the most important public holiday in Bangladesh, widely celebrated with parades, concerts, and various ceremonies.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/520x292/379_type_69_2g_28d911983462e21d25a9f32720276b8c_520x292_466451c7aac49d2d8b6cd48f840c82aa.jpg",
+   "fecha": "2026-03-26",
+   "fecha_texto": "26 March 2026",
+   "url": "https://warthunder.com/en/news/9975-shop-discounts-on-two-rare-tanks-for-bangladeshs-55th-anniversary-of-independence-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Descuentos en dos tanques poco comunes para el 55.º aniversario de la independencia de Bangladesh!",
+   "resumen_es": "El 26 de marzo de 1971 Bangladesh declaró su independencia. Tuvo que ser defendido por la fuerza, después de que Pakistán no quisiera perder sus territorios orientales. Poco después de que la India se viera arrastrada a la guerra en diciembre, Pakistán capituló. El 26 de marzo es el día festivo más importante de Bangladesh y se celebra ampliamente con desfiles, conciertos y diversas ceremonias."
+  },
+  {
+   "id": 9973,
+   "titulo": "War Thunder Infantry: The Second Testing Phase!",
+   "resumen": "Hello there everyone! Today, we’re pleased to announce the second phase of Closed Beta Testing (CBT) for War Thunder Infantry. What can you expect? Solo gameplay with no bot squads, new missions, a new location, numerous improvements, new mechanics and weapons are ready for you. Let’s get into the details!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Infantry/_thumbs/519x293/infantry_0326_378x213_dd338d7fc4704f276a4aec4125e744aa_519x293_4ebdcc89e918023883877e552ba9a2cf.jpg",
+   "fecha": "2026-03-23",
+   "fecha_texto": "23 March 2026",
+   "url": "https://warthunder.com/en/news/9973-war-thunder-infantry-the-second-testing-phase-en",
+   "etiqueta": "News",
+   "titulo_es": "Infantería de War Thunder: ¡La segunda fase de prueba!",
+   "resumen_es": "¡Hola a todos! Hoy nos complace anunciar la segunda fase de la prueba beta cerrada (CBT) para War Thunder Infantry. ¿Qué puedes esperar? Juego en solitario sin escuadrones de robots, nuevas misiones, una nueva ubicación, numerosas mejoras, nuevas mecánicas y armas están listas para ti. ¡Entremos en los detalles!"
+  },
+  {
+   "id": 9974,
+   "titulo": "Get the German La-5FN as it Temporarily Returns to Mark the La-5’s First Flight!",
+   "resumen": "The La-5 fighter’s maiden flight took place on March 21st 1942. Thanks to its new engine, the La-5 achieved parity with Luftwaffe aircraft at low and medium altitudes. Many Soviet aces, such as Ivan Kozhedub, flew this fighter.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/La5_Anons_ca72f755037c7291bdb8e4b4aa5b68da_519x293_838c5e195b4b399a920797a3dc439ff0.jpg",
+   "fecha": "2026-03-20",
+   "fecha_texto": "20 March 2026",
+   "url": "https://warthunder.com/en/news/9974-shop-get-the-german-la-5fn-as-it-temporarily-returns-to-mark-the-la-5s-first-flight-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Consigue el La-5FN alemán que regresa temporalmente para conmemorar el primer vuelo del La-5!",
+   "resumen_es": "El vuelo inaugural del caza La-5 tuvo lugar el 21 de marzo de 1942. Gracias a su nuevo motor, el La-5 alcanzó la paridad con los aviones de la Luftwaffe en altitudes bajas y medias. Muchos ases soviéticos, como Ivan Kozhedub, volaron con este caza."
+  },
+  {
+   "id": 9972,
+   "titulo": "The WTCS Challenger League Major I is Here: Register Now For The Qualification Stage!",
+   "resumen": "Last Sunday marked the conclusion of the first Major of the year in the Pro League! An intense, high-level competition that sets the tone for what promises to be an incredible season.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/THUMBNAIL_99e41ff8bd46c764791f704689b62928_519x293_326d40cde963f1d906bb3f6dab2f1494.jpg",
+   "fecha": "2026-03-19",
+   "fecha_texto": "19 March 2026",
+   "url": "https://warthunder.com/en/news/9972-esports-the-wtcs-challenger-league-major-i-is-here-register-now-for-the-qualification-stage-en",
+   "etiqueta": "Esports",
+   "titulo_es": "El WTCS Challenger League Major I ya está aquí: ¡Regístrese ahora para la etapa de clasificación!",
+   "resumen_es": "¡El domingo pasado marcó la conclusión del primer Major del año en la Pro League! Una competición intensa y de alto nivel que marca la pauta de lo que promete ser una temporada increíble."
+  },
+  {
+   "id": 9971,
+   "titulo": "Enjoy Spring Discounts on Starter Packs!",
+   "resumen": "Spring is a time of sunshine, optimism, and new aspirations! Why not try your hand at a new research tree in War Thunder? Speed ​​up your new nation’s progress with one of our starter packs, available at a great price!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378_wt_starters_2025_86552fb47b4aad1851408988f3200154_519x293_48676e8cdf5df38ec4d1aa43ad0f4036.jpg",
+   "fecha": "2026-03-19",
+   "fecha_texto": "19 March 2026",
+   "url": "https://warthunder.com/en/news/9971-shop-enjoy-spring-discounts-on-starter-packs-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Disfruta de descuentos de primavera en paquetes de inicio!",
+   "resumen_es": "¡La primavera es una época de sol, optimismo y nuevas aspiraciones! ¿Por qué no probar suerte con un nuevo árbol de investigación en War Thunder? ¡Acelera el progreso de tu nueva nación con uno de nuestros paquetes de inicio, disponibles a un excelente precio!"
+  },
+  {
+   "id": 9970,
+   "titulo": "Thank you for your patience: Compensation for connection issues due to DDoS attacks",
+   "resumen": "Recently, DDoS attacks on the game’s infrastructure have increased. We’ve been mitigating them as quickly as we can, however some players experienced issues with authentication and joining battles. As a token of our gratitude for your patience, we are granting the compensation.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/ninth_wave_armoured_fighting_vehicles_Anons_561edcd9a1029c68e1641c787c7d472d_519x293_abd044e4779cd82f6ec4541e5b156cc2.jpg",
+   "fecha": "2026-03-18",
+   "fecha_texto": "18 March 2026",
+   "url": "https://warthunder.com/en/news/9970-thank-you-for-your-patience-compensation-for-connection-issues-due-to-ddos-attacks-en",
+   "etiqueta": "News",
+   "titulo_es": "Gracias por su paciencia: Compensación por problemas de conexión debido a ataques DDoS",
+   "resumen_es": "Recientemente, los ataques DDoS a la infraestructura del juego han aumentado. Los hemos estado mitigando lo más rápido posible, sin embargo, algunos jugadores experimentaron problemas con la autenticación y al unirse a batallas. Como muestra de nuestro agradecimiento por su paciencia, le concedemos la compensación."
+  },
+  {
+   "id": 9967,
+   "titulo": "Meet the “Ninth Wave” Major Update!",
+   "resumen": "The Ninth Wave major update brings a wealth of new content and improvements for everyone to enjoy. Key additions include several ground vehicles, including the Dragoon and the Second World War Ho-Ni II, as well as the AS90 for Great Britain. We’ve also added the new F-16CM PoBIT rank IX aircraft for the USA, alongside several Hungarian planes integrated into the Italian air tree. Naval enjoyers can acquire the notable USS Helm as a premium ship, accompanied by stunning new water effects. In addition to new vehicles, the map rotation welcomes back White Rock Fortress, featuring its classic layout now enhanced with graphical improvements!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_ninth_wave_logo_eng_092d180636ddc70eba1605af50b72faf_519x293_a73b8578d21a6e4c2836b3d8b9807478.jpg",
+   "fecha": "2026-03-18",
+   "fecha_texto": "18 March 2026",
+   "url": "https://warthunder.com/en/news/9967-meet-the-ninth-wave-major-update-en",
+   "etiqueta": "News",
+   "titulo_es": "¡Conozca la gran actualización “Ninth Wave”!",
+   "resumen_es": "La gran actualización de Ninth Wave trae una gran cantidad de contenido nuevo y mejoras para que todos disfruten. Las adiciones clave incluyen varios vehículos terrestres, incluido el Dragoon y el Ho-Ni II de la Segunda Guerra Mundial, así como el AS90 para Gran Bretaña. También hemos añadido el nuevo avión F-16CM PoBIT rango IX para EE. UU., junto con varios aviones húngaros integrados en el árbol aéreo italiano. Los amantes de la marina pueden adquirir el notable USS Helm como un barco premium, acompañado de nuevos e impresionantes efectos acuáticos. Además de los nuevos vehículos, la rotación del mapa da la bienvenida de nuevo a White Rock Fortress, que presenta su diseño clásico ahora mejorado con mejoras gráficas."
+  },
+  {
+   "id": 9964,
+   "titulo": "BTR-3E1: Eight Wheels of Fury",
+   "resumen": "The BTR-3 is a Ukrainian 8×8 armored personnel carrier developed in the early 2000s in an effort to maintain domestic military production following the collapse of the USSR.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_btr_3e1_8a426342b6cd936c4688edf0a0d9b0ce_519x293_fbca5ecd83c4a35f457cafd2c18e5547.jpg",
+   "fecha": "2026-03-16",
+   "fecha_texto": "16 March 2026",
+   "url": "https://warthunder.com/en/news/9964-development-btr-3e1-eight-wheels-of-fury-en",
+   "etiqueta": "Development",
+   "titulo_es": "BTR-3E1: Ocho ruedas de furia",
+   "resumen_es": "El BTR-3 es un vehículo blindado de transporte de personal ucraniano 8×8 desarrollado a principios de la década de 2000 en un esfuerzo por mantener la producción militar nacional tras el colapso de la URSS."
+  },
+  {
+   "id": 9961,
+   "titulo": "A Decal Trophy and Discount on LÉ Orla for St. Patrick’s Day!",
+   "resumen": "The main holiday of Irish culture and the memory of Ireland’s patron saint, St. Patrick, is celebrated on March 17th. Originally a missionary’s day of remembrance, it became widely recognized as a secular holiday at the end of the second millennium. It is celebrated worldwide, one example of this is the river in Chicago that has been dyed green on St. Patrick’s Day since 1962!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_saint_patricks_day_cc924760c9477513fe5146c4ba9b636b_519x293_c369d29354859d1f52986e93302221a8.jpg",
+   "fecha": "2026-03-16",
+   "fecha_texto": "16 March 2026",
+   "url": "https://warthunder.com/en/news/9961-shop-special-a-decal-trophy-and-discount-on-le-orla-for-st-patricks-day-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Un trofeo de calcomanías y descuento en LÉ Orla para el Día de San Patricio!",
+   "resumen_es": "La principal fiesta de la cultura irlandesa y en memoria del santo patrón de Irlanda, San Patricio, se celebra el 17 de marzo. Originalmente era un día de recuerdo de los misioneros, pero llegó a ser ampliamente reconocido como una festividad secular a finales del segundo milenio. Se celebra en todo el mundo, un ejemplo de ello es el río de Chicago que se tiñe de verde el Día de San Patricio desde 1962."
+  },
+  {
+   "id": 9960,
+   "titulo": "The M728 CEV is Available at a Discounted Price for the U.S. Army Corps of Engineers Anniversary!",
+   "resumen": "The Corps of Engineers was established in the American Army in 1775, but was disbanded shortly after the end of the Revolutionary War. The Act for the Peaceful Organization of the Army, signed on March 16th 1802, established the Corps of Engineers as a permanent, separate branch of the armed forces. The Corps of Engineers designs, builds, and maintains canals, dams, ports, and locks, helps protect the environment, and responds to natural disasters.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x291/anons_2e2326d28f4d64c11adc12c44e0e7b66_519x291_af7a90860efa0b5230264db0b36dd522.jpg",
+   "fecha": "2026-03-16",
+   "fecha_texto": "16 March 2026",
+   "url": "https://warthunder.com/en/news/9960-shop-the-m728-cev-is-available-at-a-discounted-price-for-the-us-army-corps-of-engineers-anniversary-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡El M728 CEV está disponible a un precio con descuento por el aniversario del Cuerpo de Ingenieros del Ejército de EE. UU.!",
+   "resumen_es": "El Cuerpo de Ingenieros se estableció en el ejército estadounidense en 1775, pero se disolvió poco después del final de la Guerra Revolucionaria. La Ley para la Organización Pacífica del Ejército, firmada el 16 de marzo de 1802, estableció el Cuerpo de Ingenieros como una rama permanente e independiente de las fuerzas armadas. El Cuerpo de Ingenieros diseña, construye y mantiene canales, presas, puertos y esclusas, ayuda a proteger el medio ambiente y responde a desastres naturales."
+  },
+  {
+   "id": 9958,
+   "titulo": "J-15T: The Flying Shark",
+   "resumen": "China’s new top tier aircraft is the J-15T carrier-based multirole jet fighter with long-range PL-12A missiles and a huge arsenal of guided weapons!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_j_15t_a0259299c12a0ca8dc0a42cbd27218f8_519x293_6462ec3dc3f12fa56728fe0a28f82955.jpg",
+   "fecha": "2026-03-16",
+   "fecha_texto": "16 March 2026",
+   "url": "https://warthunder.com/en/news/9958-development-j-15t-the-flying-shark-en",
+   "etiqueta": "Development",
+   "titulo_es": "J-15T: El tiburón volador",
+   "resumen_es": "¡El nuevo avión de primer nivel de China es el caza a reacción multifunción basado en portaaviones J-15T con misiles PL-12A de largo alcance y un enorme arsenal de armas guiadas!"
+  },
+  {
+   "id": 9959,
+   "titulo": "Discounts on a Hungarian Tank and some Aircraft for Hungarian Revolution Day!",
+   "resumen": "In 1848-49, the “Spring of Nations”, a series of democratic and national liberation uprisings swept across Europe. One of them erupted on March 15th 1848, in Pest. Protesters put forward 12 demands to the Austrian monarch, which he agreed to. Hungary became more autonomous within the empire, and serfdom was abolished. March 15th is a widely celebrated public holiday in modern Hungary.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/G2_2_Anons_dc06ab1ec7bac1c9c2fef632866135f3_519x293_10a20e4917c22bf8a8987a1f179a5735.jpg",
+   "fecha": "2026-03-13",
+   "fecha_texto": "13 March 2026",
+   "url": "https://warthunder.com/en/news/9959-shop-discounts-on-a-hungarian-tank-and-some-aircraft-for-hungarian-revolution-day-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Descuentos en un tanque húngaro y algunos aviones para el Día de la Revolución Húngara!",
+   "resumen_es": "En 1848-49, la “Primavera de las Naciones”, una serie de levantamientos democráticos y de liberación nacional se extendieron por toda Europa. Uno de ellos estalló el 15 de marzo de 1848, en Pest. Los manifestantes presentaron 12 demandas al monarca austríaco, a las que él accedió. Hungría se volvió más autónoma dentro del imperio y se abolió la servidumbre. El 15 de marzo es un día festivo ampliamente celebrado en la Hungría moderna."
+  },
+  {
+   "id": 9957,
+   "titulo": "Ninth Wave: New Water and Naval Battle Effects",
+   "resumen": "In the Ninth Wave major update, we’ll be adding completely reworked water and updated effects for naval battles!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/anonce_gen_10_true_378_85bf1cfcd92287816bca59237fa9b1aa_519x293_ad7f57436d4cf510d70ac7b0485411a3.jpg",
+   "fecha": "2026-03-13",
+   "fecha_texto": "13 March 2026",
+   "url": "https://warthunder.com/en/news/9957-development-ninth-wave-new-water-and-naval-battle-effects-en",
+   "etiqueta": "Development",
+   "titulo_es": "Novena Ola: Nuevos efectos de batalla naval y acuática",
+   "resumen_es": "¡En la actualización principal de la Novena Ola, agregaremos agua completamente reelaborada y efectos actualizados para las batallas navales!"
+  },
+  {
+   "id": 9955,
+   "titulo": "40 New Camouflages Now Available in the WTCS Trophy IV!",
+   "resumen": "There are new camouflages now available in the WTCS Trophy IV! This trophy is packed full with 40 camouflages from over a dozen talented community artists from WT Live!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/!2026/02/news/esport/_thumbs/519x293/378x213_THUMBNAIL_f783a3a4106853aea0780b64f1bfe443_519x293_457d14119c27ce4f4a587a76561f3c0c.jpg",
+   "fecha": "2026-03-12",
+   "fecha_texto": "12 March 2026",
+   "url": "https://warthunder.com/en/news/9955-esport-market-40-new-camouflages-now-available-in-the-wtcs-trophy-iv-en",
+   "etiqueta": "News",
+   "titulo_es": "¡40 nuevos camuflajes ahora disponibles en el WTCS Trophy IV!",
+   "resumen_es": "¡Ya hay nuevos camuflajes disponibles en el WTCS Trophy IV! ¡Este trofeo está repleto de 40 camuflajes de más de una docena de talentosos artistas comunitarios de WT Live!"
+  },
+  {
+   "id": 9953,
+   "titulo": "Monthly Decals for March!",
+   "resumen": "Hey everyone! We’re back with some more historical decals for March, we hope you liked the selection for February and are keen to collect some more! Quite a few rarer markings this time around, Erika proved to be especially obscure. We found one fuzzy photo of it in an old emblem book in our office, and as always our artist Colin did a great job of recreating it for the game. A note for the wizard, as the original placement was internal the decal won’t be able to be placed on the original location in the game (we’ve applied it directly to a skin for the screenshot), but we’re sure you can come up with some great spots for it all the same.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/TheFemale1_Anons_e549ff68c2a2b55fe5331ab345e19311_519x293_10eea3450271c610f331f4a723c038c8.jpg",
+   "fecha": "2026-03-12",
+   "fecha_texto": "12 March 2026",
+   "url": "https://warthunder.com/en/news/9953-decals-monthly-decals-for-march-en",
+   "etiqueta": "News",
+   "titulo_es": "¡Calcomanías mensuales para marzo!",
+   "resumen_es": "¡Hola a todos! Volvemos con más calcomanías históricas para marzo. ¡Esperamos que te haya gustado la selección de febrero y estés ansioso por coleccionar más! Esta vez, con bastantes marcas más raras, Erika resultó ser especialmente oscura. Encontramos una foto borrosa en un viejo libro de emblemas en nuestra oficina y, como siempre, nuestro artista Colin hizo un gran trabajo al recrearla para el juego. Una nota para el asistente, como la ubicación original era interna, la calcomanía no se podrá colocar en la ubicación original en el juego (la hemos aplicado directamente a una máscara para la captura de pantalla), pero estamos seguros de que de todos modos puedes encontrar algunos lugares geniales para ella."
+  },
+  {
+   "id": 9952,
+   "titulo": "Pacific Pearl: USS Oklahoma (BB-37)",
+   "resumen": "USS Oklahoma (BB-37) is the second of two Nevada-class battleships built for the U.S. Navy at the start of the 20th century.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_battleship_oklahoma_d8f7997b6fa5c51d4b793ec2a8e05bfe_519x293_7f2a7163c1bb065d5fcb3a47be0ba9ab.jpg",
+   "fecha": "2026-03-12",
+   "fecha_texto": "12 March 2026",
+   "url": "https://warthunder.com/en/news/9952-development-pacific-pearl-uss-oklahoma-bb-37-en",
+   "etiqueta": "Development",
+   "titulo_es": "Perla del Pacífico: USS Oklahoma (BB-37)",
+   "resumen_es": "El USS Oklahoma (BB-37) es el segundo de dos acorazados de clase Nevada construidos para la Marina de los EE. UU. a principios del siglo XX."
+  },
+  {
+   "id": 9954,
+   "titulo": "Centauro II (P): Evolutionized",
+   "resumen": "Today we’re looking at the prototype of the most modern wheeled tank destroyer of the Italian Army: the Centauro II (P)!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_centauro_2_e951063daab0d0710b72a62dca5202e8_519x293_4edd0d151b54a1ca7e40d02b21d101cc.jpg",
+   "fecha": "2026-03-11",
+   "fecha_texto": "11 March 2026",
+   "url": "https://warthunder.com/en/news/9954-development-centauro-ii-p-evolutionized-en",
+   "etiqueta": "Development",
+   "titulo_es": "Centauro II (P): Evolucionado",
+   "resumen_es": "Hoy estamos ante el prototipo del cazacarros sobre ruedas más moderno del ejército italiano: ¡el Centauro II (P)!"
+  },
+  {
+   "id": 9951,
+   "titulo": "Squadron vehicles: JAS39D — Twin-Seater Gripen",
+   "resumen": "The JAS39D is a later modification of the Swedish Gripen, incorporating the upgrades from the JAS39C with a twin-seater cockpit to facilitate training missions while not compromising on combat capability.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_saab_jas39d_365dbe845948aa2dea335438426dd40e_519x293_8017eded62fc5d7d86e1bbd52eb83a51.jpg",
+   "fecha": "2026-03-11",
+   "fecha_texto": "11 March 2026",
+   "url": "https://warthunder.com/en/news/9951-development-squadron-vehicles-jas39d-twin-seater-gripen-en",
+   "etiqueta": "Development",
+   "titulo_es": "Vehículos de escuadrón: JAS39D - Gripen biplaza",
+   "resumen_es": "El JAS39D es una modificación posterior del Gripen sueco, que incorpora las mejoras del JAS39C con una cabina biplaza para facilitar las misiones de entrenamiento sin comprometer la capacidad de combate."
+  },
+  {
+   "id": 9950,
+   "titulo": "Hungarian Aircraft: WM-21 and WM-23",
+   "resumen": "Please welcome two more unique Hungarian aircraft! The WM-21 light-reconnaissance bomber and the WM-23 prototype fighter, arriving in War Thunder in the Ninth Wave major update.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_wm_23_96ce2e94db42c68b87eea397fc60896d_519x293_f72db642ca0433eee1cee68068dbca3f.jpg",
+   "fecha": "2026-03-10",
+   "fecha_texto": "10 March 2026",
+   "url": "https://warthunder.com/en/news/9950-development-hungarian-aircraft-wm-21-and-wm-23-en",
+   "etiqueta": "Development",
+   "titulo_es": "Aviones húngaros: WM-21 y WM-23",
+   "resumen_es": "¡Démosle la bienvenida a dos aviones húngaros únicos más! El bombardero ligero de reconocimiento WM-21 y el prototipo de caza WM-23, que llegan a War Thunder en la gran actualización de la Novena Ola."
+  },
+  {
+   "id": 9949,
+   "titulo": "Celebrate Finnish Air Force Day with a Decal and Discounts!",
+   "resumen": "Finnish Air Force Day is celebrated on March 6th, the anniversary of the founding of the Finnish Air Force in 1918, when the first aircraft, a gift from Count Eric von Rosen, arrived in Vaasa. The holiday is primarily marked by ceremonies at air bases, including formations, awards and promotions, wreath-layings, and commemorative events. Open days and flyovers are also organized where possible.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_finnish_air_force_2023_4f51f622796dd4be9b38048b9219ae61_519x293_f584d373656bcb15d37a1291e2f20882.jpg",
+   "fecha": "2026-03-06",
+   "fecha_texto": "6 March 2026",
+   "url": "https://warthunder.com/en/news/9949-shop-special-celebrate-finnish-air-force-day-with-a-decal-and-discounts-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Celebre el Día de la Fuerza Aérea Finlandesa con una calcomanía y descuentos!",
+   "resumen_es": "El Día de la Fuerza Aérea Finlandesa se celebra el 6 de marzo, aniversario de la fundación de la Fuerza Aérea Finlandesa en 1918, cuando llegó a Vaasa el primer avión, un regalo del Conde Eric von Rosen. La festividad está marcada principalmente por ceremonias en las bases aéreas, que incluyen formaciones, premios y ascensos, colocación de ofrendas florales y eventos conmemorativos. Siempre que sea posible, también se organizan jornadas de puertas abiertas y pasos elevados."
+  },
+  {
+   "id": 9948,
+   "titulo": "Watch WTCS Pro League Major I, Support Your Favorite Team and Get Yourself Awesome Twitch Drops!",
+   "resumen": "It’s time for the very first Pro league Playoff of the 2026 season! The top 8 qualified teams are ready to battle in this new chapter of competition, setting the tone for the year ahead.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/!2026/02/news/esport_promo/_thumbs/519x293/378x213_thumbnail_esport_66e8389fb630115ab8591cb46a4dd75d_519x293_783134ca89ed8a46f21cbc3be983291e.jpg",
+   "fecha": "2026-03-06",
+   "fecha_texto": "6 March 2026",
+   "url": "https://warthunder.com/en/news/9948-esport-watch-wtcs-pro-league-major-i-support-your-favorite-team-and-get-yourself-awesome-twitch-drops-en",
+   "etiqueta": "News",
+   "titulo_es": "¡Mira WTCS Pro League Major I, apoya a tu equipo favorito y consigue increíbles Twitch Drops!",
+   "resumen_es": "¡Es hora del primer Playoff de la liga Pro de la temporada 2026! Los 8 mejores equipos clasificados están listos para luchar en este nuevo capítulo de la competición, marcando la pauta para el año que viene."
+  },
+  {
+   "id": 9947,
+   "titulo": "Get a Trophy with a Collection of Decals in Honor of International Women’s Day!",
+   "resumen": "On behalf of the entire War Thunder team, we would like to congratulate all women on March 8th, which is a celebration of spring and beauty! You are loved and appreciated for all you bring to the world, and as is tradition, you can get themed decals in War Thunder!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_8_march_2023_924c29308b939b470924659362c7cf31_519x293_093b03bf69128af3035920a6f8025d81.jpg",
+   "fecha": "2026-03-06",
+   "fecha_texto": "6 March 2026",
+   "url": "https://warthunder.com/en/news/9947-special-get-a-trophy-with-a-collection-of-decals-in-honor-of-international-womens-day-en",
+   "etiqueta": "Special",
+   "titulo_es": "¡Consigue un trofeo con una colección de calcomanías en honor al Día Internacional de la Mujer!",
+   "resumen_es": "En nombre de todo el equipo de War Thunder, nos gustaría felicitar a todas las mujeres el 8 de marzo, ¡que es una celebración de la primavera y la belleza! Eres amado y apreciado por todo lo que aportas al mundo y, como es tradición, ¡puedes obtener calcomanías temáticas en War Thunder!"
+  },
+  {
+   "id": 9946,
+   "titulo": "The P-39N-0 is Temporarily Available for Alexander Pokryshkin’s Birthday!",
+   "resumen": "On March 6th 1913, Alexander Ivanovich Pokryshkin was born. He was one of the most successful aces of the Second World war. His “thunderstorm formula” became a classic of aerial combat: “Altitude, speed, maneuver, fire!” Pokryshkin participated in 150 air battles and shot down approximately 50-60 enemy aircraft, for which he was awarded the title Hero of the Soviet Union three times.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x291/p39_Anons_fa96abacb8156652ce51b0d43c73f123_519x291_496eebf8984ebcf515a7b13727390266.jpg",
+   "fecha": "2026-03-06",
+   "fecha_texto": "6 March 2026",
+   "url": "https://warthunder.com/en/news/9946-shop-the-p-39n-0-is-temporarily-available-for-alexander-pokryshkins-birthday-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡El P-39N-0 está disponible temporalmente para el cumpleaños de Alexander Pokryshkin!",
+   "resumen_es": "El 6 de marzo de 1913 nació Alexander Ivanovich Pokryshkin. Fue uno de los ases más exitosos de la Segunda Guerra Mundial. Su “fórmula de tormenta” se convirtió en un clásico del combate aéreo: “¡Altitud, velocidad, maniobra, fuego!” Pokryshkin participó en 150 batallas aéreas y derribó aproximadamente entre 50 y 60 aviones enemigos, por lo que recibió el título de Héroe de la Unión Soviética en tres ocasiones."
+  },
+  {
+   "id": 9943,
+   "titulo": "Tank Football 2026!",
+   "resumen": "Tank football champions, it’s your turn! This traditional spring event returns with new rewards. So show off your skills in the sporting competition and earn decorations for your profile and vehicle!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_tank_football_2026_123c61639abac3cdd50989cac0f1072c_519x293_3325186c9ee00ba2ec130c0ac14727ae.jpg",
+   "fecha": "2026-03-05",
+   "fecha_texto": "5 March 2026",
+   "url": "https://warthunder.com/en/news/9943-event-tank-football-2026-en",
+   "etiqueta": "Event",
+   "titulo_es": "¡Fútbol de tanques 2026!",
+   "resumen_es": "Campeones de fútbol de tanques, ¡es vuestro turno! Este tradicional evento primaveral regresa con nuevas recompensas. ¡Demuestra tus habilidades en la competición deportiva y gana decoraciones para tu perfil y vehículo!"
+  },
+  {
+   "id": 9942,
+   "titulo": "AS90: Built to Bombard!",
+   "resumen": "Meet the AS90, a self-propelled howitzer with a 155 mm gun coming to Great Britain’s ground force tree to bolster lineups and bring some fun!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_as_90_mk_2_4e5493cfbcb2c12151efd320a01ed788_519x293_56a1248ea6c26e293dc28892d11b22cc.jpg",
+   "fecha": "2026-03-05",
+   "fecha_texto": "5 March 2026",
+   "url": "https://warthunder.com/en/news/9942-development-as90-built-to-bombard-en",
+   "etiqueta": "Development",
+   "titulo_es": "AS90: ¡Construido para bombardear!",
+   "resumen_es": "¡Conozca el AS90, un obús autopropulsado con un cañón de 155 mm que llega al árbol de fuerzas terrestres de Gran Bretaña para reforzar las lineups y brindar algo de diversión!"
+  },
+  {
+   "id": 9941,
+   "titulo": "Changes to the Cost of Researching and Purchasing Rank VI+ Aircraft",
+   "resumen": "Hey everyone! Today, along with the addition of the new rank IX for aircraft and the related changes we discussed earlier, the research and purchase costs for rank VI+ aircraft for all nations have been reduced.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378_seek_and_destroy_17c2ca72c97de65fc29510fa433728fb_519x293_2647710cd48169d927bce5744f9a76e0.jpg",
+   "fecha": "2026-03-05",
+   "fecha_texto": "5 March 2026",
+   "url": "https://warthunder.com/en/news/9941-development-changes-to-the-cost-of-researching-and-purchasing-rank-vi-aircraft-en",
+   "etiqueta": "Development",
+   "titulo_es": "Cambios en el costo de investigación y compra de aeronaves de rango VI+",
+   "resumen_es": "¡Hola a todos! Hoy, junto con la incorporación del nuevo rango IX para aviones y los cambios relacionados que discutimos anteriormente, se han reducido los costos de investigación y compra de aviones de rango VI+ para todas las naciones."
+  },
+  {
+   "id": 9935,
+   "titulo": "Pantsir SM-SV: All-In-One!",
+   "resumen": "Today we’re taking a look at the new headliner of the Soviet/Russian anti-air line, the Pantsir-SM-SV SAM system with increased range!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_pantsyr_sm_sv_7eacfaa5197574fdbf49aef988f68820_519x293_12deee661343e5f1cdf50ce08b057503.jpg",
+   "fecha": "2026-03-05",
+   "fecha_texto": "5 March 2026",
+   "url": "https://warthunder.com/en/news/9935-development-pantsir-sm-sv-all-in-one-en",
+   "etiqueta": "Development",
+   "titulo_es": "Pantsir SM-SV: ¡Todo en uno!",
+   "resumen_es": "¡Hoy echamos un vistazo al nuevo cabeza de cartel de la línea antiaérea soviética/rusa, el sistema SAM Pantsir-SM-SV con mayor alcance!"
+  },
+  {
+   "id": 9940,
+   "titulo": "Fair Play: March 2026",
+   "resumen": "We keep fighting cheaters using your reports and the BattlEye anti-cheat system, and as usual, today we’re sharing a bit of info on bans that we’ve distributed over the past month. If you’d like to help keep War Thunder free from cheating, you can find out how to file a report and how our anti-cheat system works on our Wiki.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/atomic_tank_Anons_0af203fe33bd73567fc05c7248f1f84d_519x293_7f5d21e4f0f99a1983a31856ba2ecf63.jpg",
+   "fecha": "2026-03-04",
+   "fecha_texto": "4 March 2026",
+   "url": "https://warthunder.com/en/news/9940-fair-play-fair-play-march-2026-en",
+   "etiqueta": "Fair Play",
+   "titulo_es": "Juego limpio: marzo de 2026",
+   "resumen_es": "Seguimos luchando contra los tramposos usando sus informes y el sistema antitrampas BattlEye y, como siempre, hoy compartimos un poco de información sobre las prohibiciones que hemos distribuido durante el último mes. Si quieres ayudar a mantener a War Thunder libre de trampas, puedes descubrir cómo presentar un informe y cómo funciona nuestro sistema anti-trampas en nuestra Wiki."
+  },
+  {
+   "id": 9939,
+   "titulo": "Get USS Oklahoma in the Pacific Pearl Event!",
+   "resumen": "Pearl Harbor is home to the largest base and headquarters of the US Pacific Fleet. The battleship USS Oklahoma was one of Pearl Harbor’s defenders and was destroyed in the Japanese attack on December 7th, 1941, without ever seeing action. We’re ready to change that! Participate in the new naval event, earn the USS Oklahoma, and use her incredible firepower in high-ranked battles!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_ship_marathon_uss_oklakhoma_324f208efb520c531cd602a2c8ffee8b_519x293_3b8a0447687bc29990d9707fb504292a.jpg",
+   "fecha": "2026-03-04",
+   "fecha_texto": "4 March 2026",
+   "url": "https://warthunder.com/en/news/9939-event-get-uss-oklahoma-in-the-pacific-pearl-event-en",
+   "etiqueta": "Event",
+   "titulo_es": "¡Consigue al USS Oklahoma en el evento Pacific Pearl!",
+   "resumen_es": "Pearl Harbor alberga la base y el cuartel general más grandes de la Flota del Pacífico de Estados Unidos. El acorazado USS Oklahoma fue uno de los defensores de Pearl Harbor y fue destruido en el ataque japonés el 7 de diciembre de 1941, sin jamás entrar en acción. ¡Estamos listos para cambiar eso! ¡Participa en el nuevo evento naval, gana el USS Oklahoma y usa su increíble potencia de fuego en batallas de alto rango!"
+  },
+  {
+   "id": 9936,
+   "titulo": "Pre-order: AH-64DJP (AT)",
+   "resumen": "The AH-64DJP (AT) is a special version of the AH-64D Apache Longbow attack helicopter in service with the Japan Air Self-Defense Forces, with its radar removed and skis equipped for all-terrain landings.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Helicopter/_thumbs/519x293/378x213_anons_ah_64d_japan_bdd818be9289bcfc9e4504da9f56b6d8_519x293_2a845152e32ca819d357b75b26294393.jpg",
+   "fecha": "2026-03-03",
+   "fecha_texto": "3 March 2026",
+   "url": "https://warthunder.com/en/news/9936-development-pre-order-ah-64djp-at-en",
+   "etiqueta": "Development",
+   "titulo_es": "Reserva: AH-64DJP (AT)",
+   "resumen_es": "El AH-64DJP (AT) es una versión especial del helicóptero de ataque AH-64D Apache Longbow en servicio con las Fuerzas Aéreas de Autodefensa de Japón, sin radar y con esquís equipados para aterrizajes todo terreno."
+  },
+  {
+   "id": 9933,
+   "titulo": "Reshuffles to the Great British Ground Vehicle Research Tree",
+   "resumen": "Hey everyone! With the release of the Ninth Wave major update, several armored vehicles in the Great British research tree will be moved. Comparison images of the tree before and after the changes can be seen below. Check it out!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/anons_danger_zone_g6_rhino_80b7f1cd88c53b3caa9f718d8d202b91_519x293_9c8ca31c2550e09fc8f6b74ff42347cf.jpg",
+   "fecha": "2026-03-03",
+   "fecha_texto": "3 March 2026",
+   "url": "https://warthunder.com/en/news/9933-development-reshuffles-to-the-great-british-ground-vehicle-research-tree-en",
+   "etiqueta": "Development",
+   "titulo_es": "Reorganizaciones del gran árbol de investigación de vehículos terrestres británicos",
+   "resumen_es": "¡Hola a todos! Con el lanzamiento de la actualización principal de la Novena Ola, se trasladarán varios vehículos blindados del árbol de investigación de Gran Bretaña. A continuación se pueden ver imágenes comparativas del árbol antes y después de los cambios. ¡Échale un vistazo!"
+  },
+  {
+   "id": 9934,
+   "titulo": "Me 210: The Hornet Swarm",
+   "resumen": "In the next major update, several variants of the classic and long-awaited Me 210 heavy fighter will be arriving for several nations!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_me_210ca_1_40_mm_hungary_name_0c1c145f3a0c3403ba162849335a1e3c_519x293_b53da08946cb7807fa09f0bbfd54fb40.jpg",
+   "fecha": "2026-03-02",
+   "fecha_texto": "2 March 2026",
+   "url": "https://warthunder.com/en/news/9934-development-me-210-the-hornet-swarm-en",
+   "etiqueta": "Development",
+   "titulo_es": "Yo 210: El enjambre de avispones",
+   "resumen_es": "¡En la próxima gran actualización, varias variantes del clásico y tan esperado caza pesado Me 210 llegarán a varias naciones!"
+  },
+  {
+   "id": 9927,
+   "titulo": "Rank IX Aircraft and the F-16C Block 52!",
+   "resumen": "The Ninth Wave major update will expand the newly-added rank IX with the most technologically advanced combat aircraft in the game.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/!2026/02/db/f_16c_block_52_aesa/_thumbs/519x293/378x213_anons_f_16c_block_52_aesa_0dd3461afc6526865acb1b0f7b9bfba2_519x293_b32cdb7a2a3880d138995519abd51785.jpg",
+   "fecha": "2026-02-27",
+   "fecha_texto": "27 February 2026",
+   "url": "https://warthunder.com/en/news/9927-development-f-16-en",
+   "etiqueta": "Development",
+   "titulo_es": "¡Aviones de rango IX y el F-16C Block 52!",
+   "resumen_es": "La gran actualización de la Novena Ola ampliará el rango IX recientemente agregado con el avión de combate tecnológicamente más avanzado del juego."
+  },
+  {
+   "id": 9925,
+   "titulo": "Pre-order: Alpha Jet A JaboG 41",
+   "resumen": "A Premium Alpha Jet A attack aircraft in the livery of the 41st Fighter-Bomber Regiment of the Luftwaffe is on the way!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/!2026/02/db/Preorders_feb_2026_alphajet/_thumbs/519x293/378_render_alpha_jet_a_jabog41_horizontal_ba952939922e92c45c8b372e857dd491_519x293_8fbf452aed093316a4cafc39257a027d.jpg",
+   "fecha": "2026-02-27",
+   "fecha_texto": "27 February 2026",
+   "url": "https://warthunder.com/en/news/9925-development-pre-order-alpha-jet-a-jabog-41-en",
+   "etiqueta": "Development",
+   "titulo_es": "Reserva: Alpha Jet A JaboG 41",
+   "resumen_es": "¡Un avión de ataque Premium Alpha Jet A con los colores del 41.º Regimiento de Cazas-Bombarderos de la Luftwaffe está en camino!"
+  },
+  {
+   "id": 9924,
+   "titulo": "Get the IAR 316B at a Discount for the Alouette III’s First Flight!",
+   "resumen": "The maiden flight of the Alouette III (prototype Sud Aviation SE 3160) took place on February 28th 1959, at the factory airfield in Marignane near Marseille. The Alouette III became one of the most widely produced European helicopters of the 1960s and 1970s, widely used by rescue services, police, the army, and the navy.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Helicopter/_thumbs/519x293/IAR316_Anons_0733aa71281b8715189d2a898399f0ab_519x293_813b1112652606e6637a7d107d7e91f8.jpg",
+   "fecha": "2026-02-27",
+   "fecha_texto": "27 February 2026",
+   "url": "https://warthunder.com/en/news/9924-shop-get-the-iar-316b-at-a-discount-for-the-alouette-iiis-first-flight-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Obtenga el IAR 316B con descuento para el primer vuelo del Alouette III!",
+   "resumen_es": "El vuelo inaugural del Alouette III (prototipo Sud Aviation SE 3160) tuvo lugar el 28 de febrero de 1959 en el aeródromo de la fábrica de Marignane, cerca de Marsella. El Alouette III se convirtió en uno de los helicópteros europeos más producidos en los años 1960 y 1970, ampliamente utilizado por los servicios de rescate, la policía, el ejército y la marina."
+  },
+  {
+   "id": 9930,
+   "titulo": "\"Ninth Wave\" Update Trailer!",
+   "resumen": "Introducing the next major update trailer for War Thunder: Ninth Wave!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Videos/_thumbs/519x293/2_55_Ninth_Wave_tr_378_213_b95bf1ea690a6d7a08b528fb879e75d8_519x293_ab11be0287cad7b8a3273c95041511bc.jpg",
+   "fecha": "2026-02-26",
+   "fecha_texto": "26 February 2026",
+   "url": "https://warthunder.com/en/news/9930-video-ninth-wave-update-trailer-en",
+   "etiqueta": "Video",
+   "titulo_es": "¡Tráiler de actualización de \"Novena Ola\"!",
+   "resumen_es": "¡Presentamos el próximo tráiler de actualización importante de War Thunder: Ninth Wave!"
+  },
+  {
+   "id": 9926,
+   "titulo": "Locations: Updated Ardennes and the return of White Rock Fortress!",
+   "resumen": "In the next major update, we'll introduce two visually redesigned combine battles locations. \"Ardennes\" and the long-awaited \"White Rock Fortress\"!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Locations/_thumbs/519x277/WhiteFortress_1_Anons_c9361017c29a349c3cd1195c36611d74_519x277_1529aeeecb9b2f2a88c3c705737abefb.jpg",
+   "fecha": "2026-02-26",
+   "fecha_texto": "26 February 2026",
+   "url": "https://warthunder.com/en/news/9926-development-locations-updated-ardennes-and-the-return-of-white-rock-fortress-en",
+   "etiqueta": "Development",
+   "titulo_es": "Ubicaciones: ¡Ardenas actualizadas y el regreso de White Rock Fortress!",
+   "resumen_es": "En la próxima actualización importante, presentaremos dos ubicaciones de batallas combinadas visualmente rediseñadas. ¡\"Ardenas\" y la tan esperada \"Fortaleza de la Roca Blanca\"!"
+  },
+  {
+   "id": 9923,
+   "titulo": "Happy St. David’s Day, Wales!",
+   "resumen": "Dydd Gŵyl Dewi Hapus (Happy St. David’s Day)!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/Ajax_1_Anons_00266675eb5fd363210c0b7ed18743b2_519x293_2c5cfed0377621f361310fe86f46bf98.jpg",
+   "fecha": "2026-02-26",
+   "fecha_texto": "26 February 2026",
+   "url": "https://warthunder.com/en/news/9923-special-happy-st-davids-day-wales-en",
+   "etiqueta": "Special",
+   "titulo_es": "¡Feliz día de San David, Gales!",
+   "resumen_es": "Dydd Gŵyl Dewi Hapus (¡Feliz día de San David)!"
+  },
+  {
+   "id": 9902,
+   "titulo": "USS Helm: The Destroyer Who Fought Back",
+   "resumen": "The American destroyer Helm was one of the first vessels to take action and fight back at Pearl Harbor. It’s coming as a new premium for the US Bluewater fleet in the next major update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_destroyer_bagley_class_helm_e99617d8df1991e6d04756e210c3a1c2_519x293_5bec560a38217d4fbee63a494568bd08.jpg",
+   "fecha": "2026-02-26",
+   "fecha_texto": "26 February 2026",
+   "url": "https://warthunder.com/en/news/9902-development-uss-helm-the-destroyer-who-fought-back-en",
+   "etiqueta": "Development",
+   "titulo_es": "USS Helm: el destructor que contraatacó",
+   "resumen_es": "El destructor estadounidense Helm fue uno de los primeros barcos en actuar y contraatacar en Pearl Harbor. ¡Llegará como una nueva prima para la flota Bluewater de EE. UU. en la próxima actualización importante!"
+  },
+  {
+   "id": 9922,
+   "titulo": "Boxer SWaTrInf: Down Under to Deutschland!",
+   "resumen": "Today we’re checking out the most modern representative of the Boxer family of wheeled combat vehicles, armed with a 30 mm autocannon and universal Spike-LR II ATGMs!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/!2026/02/db/boxer_swatrinf/_thumbs/519x293/378x213_anons_boxer_swatrinf_90139a2bac110cea3e7d716926701f23_519x293_f518fab81ac9797ee22fbc0376ea10f7.jpg",
+   "fecha": "2026-02-25",
+   "fecha_texto": "25 February 2026",
+   "url": "https://warthunder.com/en/news/9922-development-boxer-swatrinf-down-under-to-deutschland-en",
+   "etiqueta": "Development",
+   "titulo_es": "Boxer SWaTrInf: ¡Abajo a Alemania!",
+   "resumen_es": "¡Hoy estamos viendo el representante más moderno de la familia Boxer de vehículos de combate sobre ruedas, armado con un cañón automático de 30 mm y ATGM universales Spike-LR II!"
+  },
+  {
+   "id": 9921,
+   "titulo": "Pre-order: ZTZ96B",
+   "resumen": "Today we’re checking out China’s premium ZTZ96B MBT, which serves as the transitional link between the ZTZ96 and modern ZTZ99 families.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2026/2_February/ZTZ96B_new/_thumbs/519x293/378x213_anons_ztz_96b_51199e90719c3b10b824eb5ff1a6d2c6_519x293_a49fe5ce3bef136c90c9a87065e42264.jpg",
+   "fecha": "2026-02-25",
+   "fecha_texto": "25 February 2026",
+   "url": "https://warthunder.com/en/news/9921-development-pre-order-ztz96b-en",
+   "etiqueta": "Development",
+   "titulo_es": "Reserva: ZTZ96B",
+   "resumen_es": "Hoy estamos revisando el MBT premium ZTZ96B de China, que sirve como vínculo de transición entre las familias ZTZ96 y ZTZ99 moderna."
+  },
+  {
+   "id": 9920,
+   "titulo": "Pages of History (March): The Legless Ace",
+   "resumen": "In Pages of History this month, you will find yourself at the center of events that took place in various theaters of war. From Rzhev and Vienna, Rhine and Euphrates: participate in battles while using vehicles linked to these historic battles and get some prizes!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x291/BoB_Anons_822092cdb3c7c89bbc9eef2c7f52942d_519x291_97a0fc34f09d1789970af7db526e0600.jpg",
+   "fecha": "2026-02-24",
+   "fecha_texto": "24 February 2026",
+   "url": "https://warthunder.com/en/news/9920-event-pages-of-history-march-the-legless-ace-en",
+   "etiqueta": "Event",
+   "titulo_es": "Páginas de historia (marzo): El as sin piernas",
+   "resumen_es": "En Páginas de Historia de este mes, te encontrarás en el centro de eventos que tuvieron lugar en varios teatros de guerra. Desde Rzhev y Viena, Rin y Éufrates: participa en batallas usando vehículos vinculados a estas batallas históricas y consigue algunos premios."
+  },
+  {
+   "id": 9919,
+   "titulo": "Reshuffles to the US Ground Vehicle Research Tree",
+   "resumen": "Hey everyone! With the release of the upcoming major update, several armored vehicles in the USA research tree will be moved. Comparison images of the tree before and after the changes can be seen below. Check it out!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_national_armed_forces_day_36080fbc09dc618ed7342b04943acd4a_519x293_54d87bdce9678ea3a15c4fb23513280e.jpg",
+   "fecha": "2026-02-24",
+   "fecha_texto": "24 February 2026",
+   "url": "https://warthunder.com/en/news/9919-development-reshuffles-to-the-us-ground-vehicle-research-tree-en",
+   "etiqueta": "Development",
+   "titulo_es": "Reorganización del árbol de investigación de vehículos terrestres de EE. UU.",
+   "resumen_es": "¡Hola a todos! Con el lanzamiento de la próxima actualización importante, se trasladarán varios vehículos blindados del árbol de investigación de EE. UU. A continuación se pueden ver imágenes comparativas del árbol antes y después de los cambios. ¡Échale un vistazo!"
+  },
+  {
+   "id": 9918,
+   "titulo": "Hungarian Aircraft: The MÁVAG Héja I & II",
+   "resumen": "A pair of Hungarian Hawks will be making their way to the start of the Italian air tree in the next major update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_re_2000_heja_8c5b9b2876bc1598a2c5003b80ae0d18_519x293_44c411c3f4176ae6bc7a8e5eebce7985.jpg",
+   "fecha": "2026-02-24",
+   "fecha_texto": "24 February 2026",
+   "url": "https://warthunder.com/en/news/9918-development-hungarian-aircraft-the-mavag-heja-i-ii-en",
+   "etiqueta": "Development",
+   "titulo_es": "Aviones húngaros: MÁVAG Héja I y II",
+   "resumen_es": "¡Un par de halcones húngaros llegarán al inicio del árbol aéreo italiano en la próxima gran actualización!"
+  },
+  {
+   "id": 9913,
+   "titulo": "A Decal, Decoration, the Object 140 and Discounts on Soviet Vehicles!",
+   "resumen": "When German troops began their offensive against Russia in early 1918, the Bolsheviks, who had come to power as a result of the October Revolution, declared mobilization. The new armed forces were named the “Workers’ and Peasants’ Red Army”, and February 23rd, the day when recruitment for the Red Army began, became a public holiday within a few years. It is a day still celebrated today.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378_news_23_78cb29c231024cd56aa298c1f7e0b3de_519x293_7bc56cdbe3945d5b93388347dbd65601.jpg",
+   "fecha": "2026-02-20",
+   "fecha_texto": "20 February 2026",
+   "url": "https://warthunder.com/en/news/9913-shop-special-a-decal-decoration-the-object-140-and-discounts-on-soviet-vehicles-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Una calcomanía, decoración, el Objeto 140 y descuentos en vehículos soviéticos!",
+   "resumen_es": "Cuando las tropas alemanas comenzaron su ofensiva contra Rusia a principios de 1918, los bolcheviques, que habían llegado al poder como resultado de la Revolución de Octubre, declararon la movilización. Las nuevas fuerzas armadas recibieron el nombre de “Ejército Rojo Obrero y Campesino” y el 23 de febrero, día en que comenzó el reclutamiento para el Ejército Rojo, se convirtió en pocos años en día festivo. Es un día que todavía se celebra hoy."
+  },
+  {
+   "id": 9912,
+   "titulo": "RAAF F/A-18F: Twin-Seat Superbug!",
+   "resumen": "The two-seater version of the famous Super Hornet arrives in War Thunder! This time, the F/A-18F from the Royal Australian Air Force with AIM-120D missiles and a huge arsenal against ground targets!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_fa_18f_block_2_raaf_2aba7e68b86f718e856bfdf8b9f401ed_519x293_cea8d8e20554a1815d48245a680e7991.jpg",
+   "fecha": "2026-02-20",
+   "fecha_texto": "20 February 2026",
+   "url": "https://warthunder.com/en/news/9912-development-raaf-fa-18f-twin-seat-superbug-en",
+   "etiqueta": "Development",
+   "titulo_es": "RAAF F/A-18F: ¡Superbacteria biplaza!",
+   "resumen_es": "¡La versión biplaza del famoso Super Hornet llega a War Thunder! ¡Esta vez, el F/A-18F de la Real Fuerza Aérea Australiana con misiles AIM-120D y un enorme arsenal contra objetivos terrestres!"
+  },
+  {
+   "id": 9911,
+   "titulo": "M1296 Dragoon: Cavalry in the City!",
+   "resumen": "Today we’re taking a look at one of the modern variants of the US Army Stryker combat vehicle with a 30 mm automatic cannon!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_m1296_dragoon_e8e36dda1dcee9ae4633c0be7759643e_519x293_321f8e2fb20855efaff1e59ecbbaa80f.jpg",
+   "fecha": "2026-02-20",
+   "fecha_texto": "20 February 2026",
+   "url": "https://warthunder.com/en/news/9911-development-m1296-dragoon-cavalry-in-the-city-en",
+   "etiqueta": "Development",
+   "titulo_es": "M1296 Dragón: ¡Caballería en la ciudad!",
+   "resumen_es": "¡Hoy echamos un vistazo a una de las variantes modernas del vehículo de combate Stryker del ejército estadounidense con un cañón automático de 30 mm!"
+  },
+  {
+   "id": 9909,
+   "titulo": "Decals and Discounts on Vehicles for South African Armed Forces Day!",
+   "resumen": "Every year on February 21st, South Africa holds a parade to commemorate Armed Forces Day. This date was chosen to commemorate the South Africans who served in the First World War. The modern South African National Defense Force operates Olifant and Rooikat tanks, Ratel infantry fighting vehicles, Mamba armored personnel carriers, and Rooivalk helicopters. The country follows the tradition of naming its equipment after animals.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/rooikat_rooivalk_378x213_71a94ec9246513ddd5fc43f8f023b794_519x293_18084d7254cc7ac746088678869c6d87.jpg",
+   "fecha": "2026-02-20",
+   "fecha_texto": "20 February 2026",
+   "url": "https://warthunder.com/en/news/9909-shop-special-decals-and-discounts-on-vehicles-for-south-african-armed-forces-day-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Calcomanías y descuentos en vehículos para el Día de las Fuerzas Armadas de Sudáfrica!",
+   "resumen_es": "Cada año, el 21 de febrero, Sudáfrica realiza un desfile para conmemorar el Día de las Fuerzas Armadas. Esta fecha fue elegida para conmemorar a los sudafricanos que sirvieron en la Primera Guerra Mundial. La moderna Fuerza de Defensa Nacional de Sudáfrica opera tanques Olifant y Rooikat, vehículos de combate de infantería Ratel, vehículos blindados de transporte de personal Mamba y helicópteros Rooivalk. El país sigue la tradición de poner a sus equipos nombres de animales."
+  },
+  {
+   "id": 9908,
+   "titulo": "Workhorse: F-16A Block 5",
+   "resumen": "Meet the main reward in the Workhorse vehicle event! This is an early variant of the F-16A multirole fighter of the Royal Netherlands Air Force. This is the first time we’ve had an F-16 variant as an event vehicle, so if you haven’t had the opportunity to try one yet, now’s the perfect time!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_f_16a_block_5_netherlands_f44d468b1137fb525241a85748e084de_519x293_008a4e0d80c1b0bc92413ba3e7481ddb.jpg",
+   "fecha": "2026-02-19",
+   "fecha_texto": "19 February 2026",
+   "url": "https://warthunder.com/en/news/9908-development-workhorse-f-16a-block-5-en",
+   "etiqueta": "Development",
+   "titulo_es": "Caballo de batalla: F-16A Bloque 5",
+   "resumen_es": "¡Conoce la recompensa principal en el evento de vehículos Workhorse! Se trata de una de las primeras variantes del caza polivalente F-16A de la Real Fuerza Aérea de los Países Bajos. Esta es la primera vez que tenemos una variante del F-16 como vehículo de evento, así que si aún no has tenido la oportunidad de probar uno, ¡ahora es el momento perfecto!"
+  },
+  {
+   "id": 9907,
+   "titulo": "Ho-Ni II: Devastating Power",
+   "resumen": "Meet this Japanese self-propelled gun based on the Chi-Ha tank with a 105 mm howitzer, becoming a new and interesting vehicle for the Japanese lower ranks.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_type_2_ho_ni_2_101f9fc21fac8519a3c8cbeac6e67c4c_519x293_98e01e340e52355096ae6dbdab419ea3.jpg",
+   "fecha": "2026-02-19",
+   "fecha_texto": "19 February 2026",
+   "url": "https://warthunder.com/en/news/9907-development-ho-ni-ii-devastating-power-en",
+   "etiqueta": "Development",
+   "titulo_es": "Ho-Ni II: poder devastador",
+   "resumen_es": "Conoce este cañón autopropulsado japonés basado en el tanque Chi-Ha con obús de 105 mm, convirtiéndose en un nuevo e interesante vehículo para los rangos inferiores japoneses."
+  },
+  {
+   "id": 9905,
+   "titulo": "Pre-order: GBT 155: Frankenstein’s HE Slinger",
+   "resumen": "Meet the GBT 155, featuring a 155 mm howitzer mounted onto a Vickers chassis, coming to the game as a premium in the next major update.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_vickers_gbt_155_31e815214aac440672914298fdb1c6df_519x293_85693a1874c2a02590581c297e6dfd5d.jpg",
+   "fecha": "2026-02-18",
+   "fecha_texto": "18 February 2026",
+   "url": "https://warthunder.com/en/news/9905-development-pre-order-gbt-155-frankensteins-he-slinger-en",
+   "etiqueta": "Development",
+   "titulo_es": "Reserva: GBT 155: HE Slinger de Frankenstein",
+   "resumen_es": "Conoce el GBT 155, que cuenta con un obús de 155 mm montado en un chasis Vickers y que llegará al juego como un producto premium en la próxima actualización importante."
+  },
+  {
+   "id": 9904,
+   "titulo": "It’s fixed! №113",
+   "resumen": "Today, we’ve rounded up and will be covering some of the bug fixes and improvements that we’ve made to the game today and over the past few weeks. If you’d like to catch up on every fixed bug, then be sure to check out the changelog section on our website.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/cf_188a_canada_Anons_3cea3448bb5940fc8bbec04c1f6e5431_519x293_3d5754c78fe6b45de608126f76f20838.jpg",
+   "fecha": "2026-02-18",
+   "fecha_texto": "18 February 2026",
+   "url": "https://warthunder.com/en/news/9904-fixed-its-fixed-no113-en",
+   "etiqueta": "News",
+   "titulo_es": "¡Está arreglado! №113",
+   "resumen_es": "Hoy hemos resumido y cubriremos algunas de las correcciones de errores y mejoras que hemos realizado en el juego hoy y durante las últimas semanas. Si desea ponerse al día con todos los errores corregidos, asegúrese de consultar la sección de registro de cambios en nuestro sitio web."
+  },
+  {
+   "id": 9903,
+   "titulo": "The WTCS Pro League Major I is Here: Register Now For The Qualification Stage!",
+   "resumen": "The War Thunder Championships Series (WTCS) kicks off now. The first Major of the season is the 4v4 Mixed Realistic Battles (with markers). Whether you are an experienced pilot or a dedicated tank commander, this tournament is for you! You will need to build a versatile roster of 7 players and develop the best strategies for each map.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/!2026/esport/_thumbs/519x293/378x213_THUMBNAIL_7ed68ef5caf779b9fc18c6aed873597e_519x293_501bacfd09b02072d1057633e0790bee.jpg",
+   "fecha": "2026-02-17",
+   "fecha_texto": "17 February 2026",
+   "url": "https://warthunder.com/en/news/9903-esport-the-wtcs-pro-league-major-i-is-here-register-now-for-the-qualification-stage-en",
+   "etiqueta": "News",
+   "titulo_es": "El WTCS Pro League Major I ya está aquí: ¡Regístrese ahora para la etapa de clasificación!",
+   "resumen_es": "La serie de campeonatos de War Thunder (WTCS) comienza ahora. El primer Major de la temporada son las Batallas Realistas Mixtas 4v4 (con marcadores). Si eres un piloto experimentado o un comandante de tanques dedicado, ¡este torneo es para ti! Necesitarás crear una plantilla versátil de 7 jugadores y desarrollar las mejores estrategias para cada mapa."
+  },
+  {
+   "id": 9900,
+   "titulo": "Celebrate the Lunar New Year with a Decal, a Decoration, and Discounts!",
+   "resumen": "Lunar New Year is an ancient holiday and one of the most important in Eastern countries. Fireworks, gifts, and a festive atmosphere await you in War Thunder. We’re celebrating the Year of the Fire Horse!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/520x357/anons_chinese_newyear_7a03e9bef891e4f209ab06860143b043_520x357_c7d4a12f338d3d0962fdf53c3d908ef6.jpg",
+   "fecha": "2026-02-17",
+   "fecha_texto": "17 February 2026",
+   "url": "https://warthunder.com/en/news/9900-special-shop-celebrate-the-lunar-new-year-with-a-decal-a-decoration-and-discounts-en",
+   "etiqueta": "Special",
+   "titulo_es": "¡Celebra el Año Nuevo Lunar con una calcomanía, una decoración y descuentos!",
+   "resumen_es": "El Año Nuevo Lunar es una fiesta antigua y una de las más importantes en los países del Este. Fuegos artificiales, regalos y un ambiente festivo te esperan en War Thunder. ¡Estamos celebrando el Año del Caballo de Fuego!"
+  },
+  {
+   "id": 9899,
+   "titulo": "The Horseshoe Pouch!",
+   "resumen": "2026 is the Year of the Horse, and every horse, even a fiery one, needs horseshoes! When harnessing your trusty steed, don’t forget to take a horseshoe pouch with you, keeping your precious belongings safe.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_horseshoe_pouch_silver_trophy_fc860db6019e46324091f899f51ddf30_519x293_f2c592f39a3842768bc125c74e9d121f.jpg",
+   "fecha": "2026-02-17",
+   "fecha_texto": "17 February 2026",
+   "url": "https://warthunder.com/en/news/9899-special-the-horseshoe-pouch-en",
+   "etiqueta": "Special",
+   "titulo_es": "¡La bolsa de herradura!",
+   "resumen_es": "2026 es el Año del Caballo, ¡y todo caballo, incluso uno de fuego, necesita herraduras! Cuando enjaences a tu fiel corcel, no olvides llevar contigo una bolsa de herradura para mantener a salvo tus preciadas pertenencias."
+  },
+  {
+   "id": 9897,
+   "titulo": "Community Update No.10: Starting The Year Off!",
+   "resumen": "Hey everyone! Welcome to the first Community Update of 2026, where we’re going to be talking about what’s coming as well as some other bits and bobs. So sit back, grab your favourite snack and read on!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_crowd_378_de5a1378491d12fa4525b150a6258095_519x293_06d850e0c248f71f62143b947e6070a3.jpg",
+   "fecha": "2026-02-16",
+   "fecha_texto": "16 February 2026",
+   "url": "https://warthunder.com/en/news/9897-development-community-update-no10-starting-the-year-off-en",
+   "etiqueta": "Development",
+   "titulo_es": "Actualización de la comunidad n.º 10: ¡Comenzando el año!",
+   "resumen_es": "¡Hola a todos! Bienvenido a la primera Actualización de la comunidad de 2026, donde hablaremos sobre lo que está por venir, así como sobre algunos otros detalles. ¡Así que siéntate, toma tu refrigerio favorito y sigue leyendo!"
+  },
+  {
+   "id": 9896,
+   "titulo": "The BO 105 CB-2 is Temporarily Available at a Discounted Price to Celebrate its First Flight Anniversary!",
+   "resumen": "The maiden flight of the light twin-engine Bo 105 helicopter took place on February 16th 1967 at the Messerschmitt-Bölkow-Blohm airfield in Ottobrunn near Munich. The prototype took to the air with a new hingeless four-blade hub and composite blades, the key innovation of the project. The Bo 105 became the first production helicopter with a rigid rotor and one of the first light twin-engine helicopters. Its design guaranteed reliability and durability, and thanks to it, the Bo 105 could perform aerobatic maneuvers and found wide application in both military and civilian service.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Helicopter/_thumbs/519x291/378_bo_105cb2__680ad6b8aab454792ffc2d0278532e2b_519x291_64e8150a2d79a4df301a2bc5bfc37f67.jpg",
+   "fecha": "2026-02-16",
+   "fecha_texto": "16 February 2026",
+   "url": "https://warthunder.com/en/news/9896-shop-the-bo-105-cb-2-is-temporarily-available-at-a-discounted-price-to-celebrate-its-first-flight-anniversary-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡El BO 105 CB-2 está disponible temporalmente a un precio con descuento para celebrar su primer aniversario de vuelo!",
+   "resumen_es": "El vuelo inaugural del helicóptero ligero bimotor Bo 105 tuvo lugar el 16 de febrero de 1967 en el aeródromo Messerschmitt-Bölkow-Blohm en Ottobrunn, cerca de Múnich. El prototipo despegó con un nuevo buje de cuatro palas sin bisagras y palas compuestas, la innovación clave del proyecto. El Bo 105 se convirtió en el primer helicóptero de producción con rotor rígido y uno de los primeros helicópteros bimotores ligeros. Su diseño garantizaba fiabilidad y durabilidad, y gracias a él, el Bo 105 podía realizar maniobras acrobáticas y encontró una amplia aplicación tanto en el servicio militar como civil."
+  },
+  {
+   "id": 9895,
+   "titulo": "Celebrate Valentine’s Day with Decals, Decorations and the Return of a Rare Tank!",
+   "resumen": "Celebrating Valentine’s Day on February 14th is a charming tradition dating back to the Middle Ages. Valentine cards, flowers, and chocolates became symbols of the day in the 19th and 20th centuries. War Thunder has its own Valentines day traditions, there’s a themed decal trophy, a trophy with Valentine-themed decorations and the rare MK-IX “Valentine” tank!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/mk_9_valentine__Anons_6336e91bd79e667c5c2caa433b2615b4_519x293_3540cbba8c6c184aa96bbe2d589c47e7.jpg",
+   "fecha": "2026-02-13",
+   "fecha_texto": "13 February 2026",
+   "url": "https://warthunder.com/en/news/9895-shop-special-celebrate-valentines-day-with-a-decal-and-the-return-of-a-rare-tank-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Celebra el Día de San Valentín con calcomanías, decoraciones y el regreso de un tanque poco común!",
+   "resumen_es": "Celebrar el Día de San Valentín el 14 de febrero es una encantadora tradición que se remonta a la Edad Media. Las tarjetas de San Valentín, las flores y los chocolates se convirtieron en símbolos del día en los siglos XIX y XX. War Thunder tiene sus propias tradiciones del día de San Valentín, ¡hay un trofeo con calcomanías temáticas, un trofeo con decoraciones con temas de San Valentín y el raro tanque MK-IX “Valentine”!"
+  },
+  {
+   "id": 9894,
+   "titulo": "Get the Dutch F-16A in the Workhorse Event!",
+   "resumen": "The Year of the Horse is approaching, and to celebrate, we’re offering you a true workhorse of Western air forces: the ever-popular F-16A fighter in its Dutch configuration. And along with it, the emblems of two Royal Netherlands Air Force squadrons flying the F-16A. 322 Squadron traces its history back to the Second World War, when it flew with the Royal Air Force. In the 1980s, both squadrons received their F-16As and remain loyal to them to this day!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_aircraft_marathon_workhorse_9a56ac2cc6846200732950cf0cf5982b_519x293_704b120dcf2b132ef51189d160edf67d.jpg",
+   "fecha": "2026-02-13",
+   "fecha_texto": "13 February 2026",
+   "url": "https://warthunder.com/en/news/9894-event-get-the-dutch-f-16a-in-the-workhorse-event-en",
+   "etiqueta": "Event",
+   "titulo_es": "¡Consigue el F-16A holandés en el evento Workhorse!",
+   "resumen_es": "Se acerca el Año del Caballo y, para celebrarlo, le ofrecemos un verdadero caballo de batalla de las fuerzas aéreas occidentales: el siempre popular caza F-16A en su configuración holandesa. Y junto a él, los emblemas de dos escuadrones de la Real Fuerza Aérea de los Países Bajos que vuelan el F-16A. El Escuadrón 322 remonta su historia a la Segunda Guerra Mundial, cuando voló con la Royal Air Force. En la década de 1980, ambos escuadrones recibieron sus F-16A y les siguen siendo leales hasta el día de hoy."
+  },
+  {
+   "id": 9893,
+   "titulo": "Monthly Decals for February!",
+   "resumen": "February marks one full year of historical decals returning! As of this event we’ve added 60 new decals, along with returning 60 decals from previous events, so newer players have a chance to collect them as well. Have you had any favorite decals over the past year? Inscription-based decals seem to be the most popular overall, so we’ll try and include some more interesting ones this year too.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/MarderIII_news_Anons_d069b92aa9fec71c0816517cdec1dd11_519x293_56a0efb93ad07df85585effb7ba930da.jpg",
+   "fecha": "2026-02-12",
+   "fecha_texto": "12 February 2026",
+   "url": "https://warthunder.com/en/news/9893-decals-monthly-decals-for-february-en",
+   "etiqueta": "News",
+   "titulo_es": "¡Calcomanías mensuales para febrero!",
+   "resumen_es": "¡Febrero marca un año completo de regreso de calcomanías históricas! A partir de este evento, agregamos 60 calcomanías nuevas, además de devolver 60 calcomanías de eventos anteriores, para que los jugadores más nuevos también tengan la oportunidad de coleccionarlas. ¿Ha tenido alguna calcomanía favorita durante el año pasado? Las calcomanías basadas en inscripciones parecen ser las más populares en general, por lo que intentaremos incluir algunas más interesantes este año también."
+  },
+  {
+   "id": 9891,
+   "titulo": "Don’t Miss Out on Decals, Discounts, and Rare Vehicles for Japan’s National Foundation Day!",
+   "resumen": "Ancient Japanese chronicles date the accession of the first Emperor Jimmu to the first day of the first month of 660 BCE. During the transition to the Gregorian calendar in the Meiji era, this date was aligned with February 11th and made into a holiday. Japan widely celebrated the 2,600th anniversary of the founding of the empire in 1940. After World War II, the celebrations were discontinued, but in the mid-1960s they were resumed with refined wording, eliminating any mention of the empire. It is a patriotic holiday, marked by the flying of flags and numerous local festivals.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/jp_2026_sale_378_ef661d9bceb06eb5da4dce51df54e6c7_519x293_90d0e3124cd709ba4c5a4b1e86e90285.jpg",
+   "fecha": "2026-02-11",
+   "fecha_texto": "11 February 2026",
+   "url": "https://warthunder.com/en/news/9891-shop-special-dont-miss-out-on-decals-discounts-and-rare-vehicles-for-japans-national-foundation-day-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡No te pierdas calcomanías, descuentos y vehículos raros para el Día de la Fundación Nacional de Japón!",
+   "resumen_es": "Las antiguas crónicas japonesas fechan el ascenso del primer emperador Jimmu al primer día del primer mes del año 660 a. Durante la transición al calendario gregoriano en la era Meiji, esta fecha se alineó con el 11 de febrero y se convirtió en feriado. Japón celebró ampliamente el 2.600 aniversario de la fundación del imperio en 1940. Después de la Segunda Guerra Mundial, las celebraciones se interrumpieron, pero a mediados de la década de 1960 se reanudaron con una redacción refinada, eliminando cualquier mención del imperio. Es una fiesta patriótica, marcada por el ondeamiento de banderas y numerosas fiestas locales."
+  },
+  {
+   "id": 9890,
+   "titulo": "Don’t Miss Out On Discounts in the Gaijin.Net Store!",
+   "resumen": "Warm up on a cold February day with warm clothes, delicious coffee, and the joy of victories in War Thunder! Expand your vehicle lineup with premium vehicles at a great discount!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/2026_feb_9th_sale_378_789df2124a2b5751f73523a2ee1b8542_519x293_1d8180cce8b60055d5d6fbe924c08c51.jpg",
+   "fecha": "2026-02-09",
+   "fecha_texto": "9 February 2026",
+   "url": "https://warthunder.com/en/news/9890-shop-dont-miss-out-on-discounts-in-the-gaijinnet-store-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡No te pierdas los descuentos en la tienda Gaijin.Net!",
+   "resumen_es": "¡Calienta un frío día de febrero con ropa abrigada, un delicioso café y la alegría de las victorias en War Thunder! ¡Amplíe su línea de vehículos con vehículos premium con un gran descuento!"
+  },
+  {
+   "id": 9889,
+   "titulo": "War Thunder Championship Series 2026 Plans!",
+   "resumen": "As the dust settles on an unforgettable 2025 season, we stand on the threshold of a brand new year for War Thunder Esports, with 2026 promising to be bigger, bolder, and more competitive than ever.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/COVER_Planv_Anons_3b8ee35410d1f4bb9964b0fbacb4efe9_519x293_f7e5788744c7792b641e2a36ae2032b4.jpg",
+   "fecha": "2026-02-05",
+   "fecha_texto": "5 February 2026",
+   "url": "https://warthunder.com/en/news/9889-esports-war-thunder-championship-series-2026-plans-en",
+   "etiqueta": "Esports",
+   "titulo_es": "¡Planes de la serie de campeonatos de War Thunder para 2026!",
+   "resumen_es": "Mientras se asienta el polvo de una inolvidable temporada 2025, nos encontramos en el umbral de un nuevo año para War Thunder Esports, y el 2026 promete ser más grande, más audaz y más competitivo que nunca."
+  },
+  {
+   "id": 9887,
+   "titulo": "Bullet Hell Returns Today, With Changes!",
+   "resumen": "Last November, we hosted a three day event where top-tier aircraft fought each other... with just guns! No air-to-air missiles or other armaments were allowed. We saw the positive response, have taken in feedback, and will be rerunning this event for four days. Check out what we’ve changed below!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/bh_gallery_02_Anons_4fbd0804e629be6558812c690449e6e0_519x293_c5d3fed1f98eeaa3981f20edb4028f6c.jpg",
+   "fecha": "2026-02-05",
+   "fecha_texto": "5 February 2026",
+   "url": "https://warthunder.com/en/news/9887-event-bullet-hell-returns-today-with-changes-en",
+   "etiqueta": "Event",
+   "titulo_es": "¡Bullet Hell regresa hoy, con cambios!",
+   "resumen_es": "En noviembre pasado, organizamos un evento de tres días en el que aviones de primer nivel lucharon entre sí... ¡solo con armas! No se permitieron misiles aire-aire ni otros armamentos. Vimos la respuesta positiva, recibimos comentarios y volveremos a realizar este evento durante cuatro días. ¡Mira lo que hemos cambiado a continuación!"
+  },
+  {
+   "id": 9886,
+   "titulo": "It’s fixed! №112",
+   "resumen": "Today, we’ve rounded up and will be covering some of the bug fixes and improvements that we’ve made to the game today and over the past few weeks. If you’d like to catch up on every fixed bug, then be sure to check out the changelog section on our website.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/news_firebirds_Anons_e40a6d7b298c088ad628c74ea1b167d5_519x293_422e127000060a5534b96c7abd40b08d.jpg",
+   "fecha": "2026-02-04",
+   "fecha_texto": "4 February 2026",
+   "url": "https://warthunder.com/en/news/9886-fixed-its-fixed-no112-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 9885,
+   "titulo": "Rank IX Aircraft and Reshuffles to the Aviation and Ground Vehicle Research Trees",
+   "resumen": "At the beginning of March, we’ll be introducing rank IX for aircraft research trees. This rank will include some existing top-tier aircraft, while some rank VIII aircraft will be grouped or relocated. Comparison images of the trees before and after the changes can be seen below. Check them out!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/seek_and_destroy_Anons_cb8bcb5a8f4c12a461c89e418ca4a12e_519x293_c31d4b1cff7e217e465ac2bb556aa8bd.jpg",
+   "fecha": "2026-02-03",
+   "fecha_texto": "3 February 2026",
+   "url": "https://warthunder.com/en/news/9885-development-rank-ix-aircraft-and-reshuffles-to-the-aviation-and-ground-vehicle-research-trees-en",
    "etiqueta": "Development"
+  },
+  {
+   "id": 9884,
+   "titulo": "Pages of History (February): Operation Detachment",
+   "resumen": "In Pages of History this month, you will find yourself at the center of events that took place in various theaters of war. From Iwo Jima and Narva, Laos and Iraq: participate in battles while using vehicles linked to these historic battles and get some prizes!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_PoH_02_1b6dc62817d54baf15c076b7672a8b1f_519x293_5705e81abd41cda9d8cc112f4ad321ff.jpg",
+   "fecha": "2026-01-30",
+   "fecha_texto": "30 January 2026",
+   "url": "https://warthunder.com/en/news/9884-event-pages-of-history-february-operation-detachment-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 9883,
+   "titulo": "Paintball Arena: T-72B3 “Arena”",
+   "resumen": "Today we’ll be taking a look at the Paintball Arena event’s main reward: a T-72B3 main battle tank with the Arena-E active protection system!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_t_72b3_arena_b7b747e0ea272de9ef5d5b563a7f6df9_519x293_5781519f20db577e6a77619392c0ab8c.jpg",
+   "fecha": "2026-01-22",
+   "fecha_texto": "22 January 2026",
+   "url": "https://warthunder.com/en/news/9883-development-paintball-arena-t-72b3-arena-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9882,
+   "titulo": "It’s fixed! №111",
+   "resumen": "Today, we’ve rounded up and will be covering some of the bug fixes and improvements that we’ve made to the game today and over the past few weeks. If you’d like to catch up on every fixed bug, then be sure to check out the changelog section on our website.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Helicopter/_thumbs/519x293/Heli_Anons_f1753a26465a35ef99c79774aa9ff00b_519x293_a94aa0b6efc2fbdb90ed3a8c2a92ff8a.jpg",
+   "fecha": "2026-01-21",
+   "fecha_texto": "21 January 2026",
+   "url": "https://warthunder.com/en/news/9882-fixed-its-fixed-no111-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 9881,
+   "titulo": "Fair Play: January 2026",
+   "resumen": "We keep fighting cheaters using your reports and the BattlEye anti-cheat system, and as usual, today we’re sharing a bit of info on bans that we’ve distributed over the past month. If you’d like to help keep War Thunder free from cheating, you can find out how to file a report and how our anti-cheat system works on our Wiki.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/atomic_tank_Anons_0af203fe33bd73567fc05c7248f1f84d_519x293_74aa3d8de68b84faa3619186e44add51.jpg",
+   "fecha": "2026-01-19",
+   "fecha_texto": "19 January 2026",
+   "url": "https://warthunder.com/en/news/9881-fair-play-fair-play-january-2026-en",
+   "etiqueta": "Fair Play"
+  },
+  {
+   "id": 9880,
+   "titulo": "Battle Pass Season 22: “The Elusive Musketeer” and Its Warbond Shop!",
+   "resumen": "Battle Pass Season 22 is dedicated to the brave Musketeers, celebrated by Alexandre Dumas. Get decals with the Musketeers’ names and decorations featuring their weapons, a Musketeer emblem, and a gold frame worthy of royalty! Plus, don’t forget about the vehicles, where the main reward is the French ELC 901 tank, which is fast, maneuverable, and truly elusive! And for aircraft is the Swedish J30 Mosquito! As always, Warbonds, boosters, Silver Lions, Premium account time, wagers, and much more await you.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_amx_elc_901_18b6f820262d69de380a081c46907e5d_519x293_1e92be3c11de751483986c30d37361fb.jpg",
+   "fecha": "2026-01-19",
+   "fecha_texto": "19 January 2026",
+   "url": "https://warthunder.com/en/news/9880-warbonds-event-battle-pass-season-22-the-elusive-musketeer-and-its-warbond-shop-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 9879,
+   "titulo": "Get the T-72B3 “Arena” in the Paintball Arena Event!",
+   "resumen": "Paintball is a sport for true adrenaline junkies! Put on your helmets, grab your paintball gun, don’t forget your gear and head to the arena. Stay alert, stay behind cover, and don’t forgive your opponents for their mistakes, whether in a competitive match or in our new tank event dedicated to the T-72B3 “Arena”!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_event_t_72b3_arena_c6a99e45058cc4e804a7ef3efef4d9c4_519x293_588ad9049d06ddd60c9b095911767bce.jpg",
+   "fecha": "2026-01-16",
+   "fecha_texto": "16 January 2026",
+   "url": "https://warthunder.com/en/news/9879-event-get-the-t-72b3-arena-in-the-paintball-arena-event-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 9878,
+   "titulo": "The XM1 (GM) Returns for Operation Desert Storm’s Anniversary!",
+   "resumen": "On January 17th, 1991, the international coalition launched Operation Desert Storm, a response to Iraq’s occupation of Kuwait. The operation began with a large-scale bombing campaign targeting Iraqi air defenses and infrastructure, until February 24th, when ground forces were deployed. In just four days, they achieved a ceasefire and the withdrawal of Iraqi troops from Kuwait. This operation saw M1 Abrams main battle tanks undergo their baptism of fire, demonstrating their superiority on the battlefield.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/anonce_xm1_gm_378_79cbfe39e5af4f1a010f1c3f5e2ec978_519x293_0d03f035c0e4a7fd4d369273eb32886d.jpg",
+   "fecha": "2026-01-16",
+   "fecha_texto": "16 January 2026",
+   "url": "https://warthunder.com/en/news/9878-shop-the-xm1-gm-returns-for-operation-desert-storms-anniversary-en",
+   "etiqueta": "Shop"
+  },
+  {
+   "id": 9877,
+   "titulo": "The SAV 20.12.48 for Swedish Armed Forces Day!",
+   "resumen": "The history of the modern Swedish kingdom dates back to 1523, when Gustav Vasa declared the country’s independence and became its king. The first armed forces of independent Sweden were Vasa’s personal bodyguards, volunteers who enlisted in his service on January 14th 1521. A hundred years later, King Gustav II Adolf transformed his troops into a regular, disciplined army, and thanks to the coordination of various branches of the armed forces and new tactics, became one of the best in Europe.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/sav_fm_48_xbox_378_f798238cf0cc0edc25bcac44d22489cf_519x293_a81e8cfcbf5b0017c54e5e3c2823f969.jpg",
+   "fecha": "2026-01-14",
+   "fecha_texto": "14 January 2026",
+   "url": "https://warthunder.com/en/news/9877-shop-the-sav-201248-for-swedish-armed-forces-day-en",
+   "etiqueta": "Shop"
+  },
+  {
+   "id": 9876,
+   "titulo": "Monthly Decals for January!",
+   "resumen": "Happy New Year everyone! We hope you’re all keen to pick up some more historical decals this year, thank you for your continued interest in these monthly events. As always we have 5 new decals and 5 from previous events, this month has a nice variety of different styles, with quite a few rare markings as well. We’d also like to thank our decal artist for giving Michelangelo a run for his money with the emblem of GC III/7! As always please keep leaving your suggestions for more decals, we’re always keeping an eye on those and include interesting examples when we can.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/J21_Anons_833f02c932effd1acfc1177181b64a86_519x293_88af3ca84da55b30ba007d471f9cce94.jpg",
+   "fecha": "2026-01-12",
+   "fecha_texto": "12 January 2026",
+   "url": "https://warthunder.com/en/news/9876-decals-monthly-decals-for-january-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 9875,
+   "titulo": "The German Sea Hawk Mk.100 is on Sale for German Air Force Day!",
+   "resumen": "The modern German Air Force has existed since January 9th, 1956. The German Air Force is a part of the Bundeswehr, the armed forces of Germany. Its motto is “Immer im Einsatz” (Always in action), it has 27,700 personnel and operates 380 aircraft.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/an_sea_hawk_mk100_xbox_378_213_74fae6a31890735c3bee4aaff4f005eb_519x293_4232b228ed726a1a08e0e64a7cf0903b.jpg",
+   "fecha": "2026-01-09",
+   "fecha_texto": "9 January 2026",
+   "url": "https://warthunder.com/en/news/9875-shop-the-german-sea-hawk-mk100-is-on-sale-for-german-air-force-day-en",
+   "etiqueta": "Shop"
   }
  ]
 }

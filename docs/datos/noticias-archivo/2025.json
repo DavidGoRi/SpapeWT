@@ -1,0 +1,484 @@
+{
+ "noticias": [
+  {
+   "id": 9874,
+   "titulo": "Pages of History (January): In the Skies of Leningrad",
+   "resumen": "In Pages of History this month, you will find yourself at the center of events that took place in various theaters of war. From Leningrad and Khafji, to the Philippines and East Prussia: participate in battles while using vehicles linked to these historic battles and get some prizes!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/!2025/12/event/1920x1080_end_battle_caucasus_logo/_thumbs/519x293/anons_378_end_battle_caucasus_30c38e3605243e44aae5646c6e1b5cd3_519x293_6c19518af189a6c45c213ae8576a38a5.jpg",
+   "fecha": "2025-12-30",
+   "fecha_texto": "30 December 2025",
+   "url": "https://warthunder.com/en/news/9874-event-pages-of-history-january-in-the-skies-of-leningrad-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 9873,
+   "titulo": "40 New User-Created Camouflages in the Line of Contact Trophy!",
+   "resumen": "The holidays are here, and the festivities are in full swing! A major update, Line of Contact, was recently released — the fifth this year! Our work doesn’t stop there, and we’re continuing to bring you new content for the update. We present the Line of Contact trophy featuring camouflages created by authors from the Live.WT portal. It contains many camouflages for ground vehicles and aircraft from various nations and ranks, including vehicles from the recent update. In the trophy you’ll find both camouflages with unique creator styles and classic patterns used across different theaters of war. In addition to camouflages, you can also earn a unique decal and rare vehicles, all in the form of coupons!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/!2025/12/news/skins_trophy_screenshots/_thumbs/519x293/anons_cfb27c2daf324d191ef05c334bd9891b_519x293_b3e66900645bc053c83c72984e26eadd.jpg",
+   "fecha": "2025-12-29",
+   "fecha_texto": "29 December 2025",
+   "url": "https://warthunder.com/en/news/9873-market-40-new-user-created-camouflages-in-the-line-of-contact-trophy-en",
+   "etiqueta": "Market"
+  },
+  {
+   "id": 9871,
+   "titulo": "The Holiday Box for Golden Eagles!",
+   "resumen": "As per tradition, the Holiday Box awaits you in the in-game Item Shop, available for purchase with Golden Eagles.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_ny_card_2026_b99a899bbcf60a4d4e62af70ee398875_519x293_59fe89afd354f3833b151ebbc26723eb.jpg",
+   "fecha": "2025-12-24",
+   "fecha_texto": "24 December 2025",
+   "url": "https://warthunder.com/en/news/9871-the-holiday-box-for-golden-eagles-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 9870,
+   "titulo": "The Winter Sale in the Gaijin Store!",
+   "resumen": "It’s Christmas and the New Year is just around the corner, so it’s time to stock your hangar with new premium vehicles! The Gaijin store is having a holiday sale, with many packs going on sale with big discounts!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/ny_camo_2025_378_11fd9333ee8e44c14c90ce7369ee937d_519x293_ca98e93b65cdc185a55b31820da6f111.jpg",
+   "fecha": "2025-12-24",
+   "fecha_texto": "24 December 2025",
+   "url": "https://warthunder.com/en/news/9870-shop-the-winter-sale-in-the-gaijin-store-en",
+   "etiqueta": "Shop"
+  },
+  {
+   "id": 9869,
+   "titulo": "Tank Snowball: Get Ready For a Snowball Fight!",
+   "resumen": "Snow is falling, all around us! It’s Christmas, cold outside and snowing, so it’s time to take a break from regular battles and have a little fun with your enemies by throwing (firing!) snowballs at them!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_snowball_01_8a9a8ce4f6ffd5ad3df79947c3e453ae_519x293_7a431d96a23c4ff5d6df2e2c3e20ad2f.jpg",
+   "fecha": "2025-12-23",
+   "fecha_texto": "23 December 2025",
+   "url": "https://warthunder.com/en/news/9869-event-tank-snowball-get-ready-for-a-snowball-fight-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 9865,
+   "titulo": "Celebrate the Winter Holidays and the New Year in War Thunder!",
+   "resumen": "The holiday season is upon us! It’s that time of year where the snow is falling, the Christmas tree is decorated, good food will be had, presents will be unwrapped, and fireworks will light up the night’s sky on New Year’s Eve. Exciting things also await you in War Thunder, and today we’re going over all of the activities that are going on this holiday season! Get high-rank vehicles, trophies with rewards, decorations, a collection of decals, and treat yourself to discounts during sales. There’s also a Tank Snowball event, coming next week!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_events_hh_wt_26_logo_70958cabd2e6186dd5761ac71be4b055_519x293_d87c5bd07f915715371c663175b4874d.jpg",
+   "fecha": "2025-12-22",
+   "fecha_texto": "22 December 2025",
+   "url": "https://warthunder.com/en/news/9865-special-celebrate-the-winter-holidays-and-the-new-year-in-war-thunder-en",
+   "etiqueta": "Special"
+  },
+  {
+   "id": 9867,
+   "titulo": "Team DODEC is the Champion of WTCS 2025!",
+   "resumen": "Congratulations to all teams who competed throughout the season! WTCS 2025 showcased the very best of War Thunder Esports and laid a powerful foundation for what’s to come in future seasons.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/!2025/12/event/esport/_thumbs/519x293/378x230_THUMBNAILS_8672246fcef525db091ae4a7f32613f5_519x293_c01eb7a8c41576389fe92fe30af9e9f3.jpg",
+   "fecha": "2025-12-19",
+   "fecha_texto": "19 December 2025",
+   "url": "https://warthunder.com/en/news/9867-esport-team-dodec-is-the-champion-of-wtcs-2025-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 9866,
+   "titulo": "Winter Concert: MiG-25PD",
+   "resumen": "Today, we’re taking a look at the main aircraft reward in the Winter Concert event that started today: the record-breaking MiG-25PD jet fighter!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_mig_25pd_46e1a3c9fb002baeb2b274d847d1e43d_519x293_ddf72b4e903ebf007675b3599e8fb235.jpg",
+   "fecha": "2025-12-19",
+   "fecha_texto": "19 December 2025",
+   "url": "https://warthunder.com/en/news/9866-development-winter-concert-mig-25pd-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9864,
+   "titulo": "The Winter Sale in War Thunder!",
+   "resumen": "The temps are dropping, it’s frosty and cold outside, and snow is starting to fall (unless you’re in Australia!), so now’s the time for some winter discounts in War Thunder! This weather makes it the perfect time to start researching a new nation or get some high-tier vehicles that you’ve been missing.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_ny_2024_cd7d7bf3915e91e5831159e69729778e_519x293_6e54aef08a17bfc0e35a375f6cf229c7.jpg",
+   "fecha": "2025-12-18",
+   "fecha_texto": "18 December 2025",
+   "url": "https://warthunder.com/en/news/9864-shop-the-winter-sale-in-war-thunder-en",
+   "etiqueta": "Shop"
+  },
+  {
+   "id": 9863,
+   "titulo": "The Festive Cupcake for Silver Lions!",
+   "resumen": "A Festive Cupcake with a Christmas tree is perfect this time of year to go with your cup of hot chocolate, tea or coffee. It is also magical in War Thunder, as it can be opened for Silver Lions to get some cool items. Ho Ho Ho!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_silver_chest_2026_75bd24696b8befeda3e44f4a6e5b3e77_519x293_41452de1378a759872214363a9653d49.jpg",
+   "fecha": "2025-12-17",
+   "fecha_texto": "17 December 2025",
+   "url": "https://warthunder.com/en/news/9863-special-the-festive-cupcake-for-silver-lions-en",
+   "etiqueta": "Special"
+  },
+  {
+   "id": 9861,
+   "titulo": "Meet the “Line of Contact” Major Update!",
+   "resumen": "Meet Line of Contact, War Thunder’s winter 2025 update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_line_of_contact_fa_18e_block_2_logo_eng_6c1f9f32901c5d9322e58da0b1b882cb_519x293_852328cb3ab526cf2a9a01e3a22fa870.jpg",
+   "fecha": "2025-12-16",
+   "fecha_texto": "16 December 2025",
+   "url": "https://warthunder.com/en/news/9861-meet-the-line-of-contact-major-update-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 9860,
+   "titulo": "The Royal Malaysian Air Force Subtree is Coming to War Thunder!",
+   "resumen": "A new Royal Malaysian Air Force subtree is coming to the Japanese aircraft tree, with three amazing aircraft arriving in the Line of Contact major update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_su_30mkm_7dddf861f2b42eb52bc5e8c5b4bc3a49_519x293_2d20ef68380203c89ecb6377f248697b.jpg",
+   "fecha": "2025-12-15",
+   "fecha_texto": "15 December 2025",
+   "url": "https://warthunder.com/en/news/9860-development-the-royal-malaysian-air-force-subtree-is-coming-to-war-thunder-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9859,
+   "titulo": "Checking out USS South Dakota and HMS Prince of Wales!",
+   "resumen": "Today we’d like to show you two remarkable battleships that will be coming in the Line of Contact major update! Meet the Pacific Theater veteran USS South Dakota (BB-57) and Britain’s finest battleship, the King George V-class HMS Prince of Wales!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_battleships_7f0ae1f0e5a36535d0afadb01449ee69_519x293_db5fb6f7f2cb4dae11721b2ca13fee06.jpg",
+   "fecha": "2025-12-15",
+   "fecha_texto": "15 December 2025",
+   "url": "https://warthunder.com/en/news/9859-development-checking-out-uss-south-dakota-and-hms-prince-of-wales-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9856,
+   "titulo": "HQ11: Instrument Combat!",
+   "resumen": "Today we’re happy to unveil a new frontrunner for advanced SAM systems. Say hello to the HQ11, currently in service with the PLA!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_hq_11_c0d03096d6902ea99583ab192bb3fe6a_519x293_c54d0040b6326b2a40b418823c8cd93b.jpg",
+   "fecha": "2025-12-12",
+   "fecha_texto": "12 December 2025",
+   "url": "https://warthunder.com/en/news/9856-development-hq11-instrument-combat-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9855,
+   "titulo": "Christmas and New Year’s Gifts Await You in the Winter Concert Event!",
+   "resumen": "Wrap up warm and head over to the concert! The Santa troupe will be performing a set in a wide variety of genres, something for everyone! Decorate your vehicles with a decal of your favorite musician, hang up some lights, and make New Year’s battles even more festive!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_winter_marathon_2026_77813cdbdf1d06159bfdfcc7c4487da7_519x293_e5ea348d076dff11f32b750dc2ce53ca.jpg",
+   "fecha": "2025-12-12",
+   "fecha_texto": "12 December 2025",
+   "url": "https://warthunder.com/en/news/9855-event-christmas-and-new-years-gifts-await-you-in-the-winter-concert-event-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 9840,
+   "titulo": "Monthly Decals for December!",
+   "resumen": "Hey again! We’re back for the final set of monthly historical decals for the year, one for each nation. Incidentally we have some slightly rarer makings this time around, we were quite taken with the exasperated shark of (Tauch-)PzAbt. C. We thought “FOR SALE” would be fun too, this one was painted on a landing craft, and while we primarily want to include markings that were placed on playable vehicles we have in the game, we thought this one would have some fun applications, thanks for submitting it on the forum! We check the suggestions regularly, so make sure to keep posting decals there!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/213_378_53375010ec1a407915a770e59de1a69e_519x293_8508bcff6b5f1bf560b8ec59fb8355bc.jpg",
+   "fecha": "2025-12-12",
+   "fecha_texto": "12 December 2025",
+   "url": "https://warthunder.com/en/news/9840-decalsmonthly-decals-for-december-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 9853,
+   "titulo": "F/A-18E Super Hornet: The Hornet Queen!",
+   "resumen": "The Line of Contact update brings the American F/A-18E Super Hornet carrier-based fighter-attack aircraft, one of the best aircraft in its class in the world, to the game!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_fa_18e_block_2_1e50114661af205fd25c1dbcb821a40c_519x293_88f889f3a0dcde58f92f8456c12fdfa1.jpg",
+   "fecha": "2025-12-11",
+   "fecha_texto": "11 December 2025",
+   "url": "https://warthunder.com/en/news/9853-development-fa-18e-super-hornet-the-hornet-queen-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9852,
+   "titulo": "The Centauro RGO Returns With a Discount on Oman Armed Forces Day!",
+   "resumen": "The Sultan of Oman celebrates Armed Forces Day on December 11th. Oman is a long-standing ally of the United Kingdom and the United States, having hosted coalition troops in 1991 and 2001. The Omani Armed Forces have over 42,000 soldiers and are armed with modern equipment, including the Challenger 2 main battle tank, Piranha armored fighting vehicle, and Centauro tank destroyer.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/centauro_rgo_120_Anons_e22d51212130e658eb633d157c5c3e9e_519x293_68221ff803f27c7b15b14f762af05a70.jpg",
+   "fecha": "2025-12-11",
+   "fecha_texto": "11 December 2025",
+   "url": "https://warthunder.com/en/news/9852-shop-the-centauro-rgo-returns-with-a-discount-on-oman-armed-forces-day-en",
+   "etiqueta": "Shop"
+  },
+  {
+   "id": 9849,
+   "titulo": "NASAMS 3: Norwegian & American Air Protection!",
+   "resumen": "Today we’ll be taking a look at the NASAMS surface-to-air missile system, a joint development between Norway and the United States, coming to Sweden and the USA in the Line of Contact major update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_nasams_7b122e0937ee5f5faf1aa3bef5339b0a_519x293_a012b352beb2ffc7b1a4b0d01ebd7472.jpg",
+   "fecha": "2025-12-10",
+   "fecha_texto": "10 December 2025",
+   "url": "https://warthunder.com/en/news/9849-development-nasams-3-norwegian-american-air-protection-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9846,
+   "titulo": "Get Your Hands on the Hudson Mk V for the Anniversary of its First Flight!",
+   "resumen": "On December 10th, 1938 the Hudson bomber, developed by Lockheed, made its maiden flight. It demonstrated its versatility in service with Great Britain, Canada, and the United States, patrolling maritime borders, transporting cargo, participating in reconnaissance operations, and fought enemies with bombs and torpedoes. Almost 3,000 examples of this aircraft were produced.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/Hudson_4_Anons_92a406d1b337d13b8c7b98e8c402af2a_519x293_b51b634ddcf9370da92c76d06adcb8d1.jpg",
+   "fecha": "2025-12-10",
+   "fecha_texto": "10 December 2025",
+   "url": "https://warthunder.com/en/news/9846-shop-get-your-hands-on-the-hudson-mk-v-for-the-anniversary-of-its-first-flight-en",
+   "etiqueta": "Shop"
+  },
+  {
+   "id": 9844,
+   "titulo": "Typhoon AESA: The Next Generation!",
+   "resumen": "Today, we’ll be introducing you to the new generation of Eurofighter aircraft to crown the German, British and Italian aircraft trees. Meet the Typhoon AESA series!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_ef_2000_aesa_ea59e3352c955b8020deec80d9f40133_519x293_627304d901518fc4ea04d1d9038bc8b3.jpg",
+   "fecha": "2025-12-09",
+   "fecha_texto": "9 December 2025",
+   "url": "https://warthunder.com/en/news/9844-development-typhoon-aesa-the-next-generation-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9843,
+   "titulo": "M10 Booker: The Baby Abrams",
+   "resumen": "Today we’re checking out the M10 Booker, a light vehicle with a 105 mm gun, designed primary as a support vehicle for infantry.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_m10_booker_23d2a20f0ed8a828223951cd521280f7_519x293_d5b94b3b02983b563c90799f733446bb.jpg",
+   "fecha": "2025-12-09",
+   "fecha_texto": "9 December 2025",
+   "url": "https://warthunder.com/en/news/9843-development-m10-booker-the-baby-abrams-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9841,
+   "titulo": "Ajax: AJ the Great",
+   "resumen": "Today, we’re taking a look at the British Army’s Ajax, featuring a 40 mm cannon, great mobility, excellent ammo options and a lethal fire control system!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_ajax_5c980c6bf74ce29c035ff1ddfb5e2bf8_519x293_7f3474f6c98b679a9a30afe7a2deab83.jpg",
+   "fecha": "2025-12-08",
+   "fecha_texto": "8 December 2025",
+   "url": "https://warthunder.com/en/news/9841-development-ajax-aj-the-great-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9837,
+   "titulo": "War Thunder Infantry: Testing Details",
+   "resumen": "Hey everyone! Today, we’re going through the details regarding War Thunder’s infantry mode test and revealing some details about how the new game mode will work.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Infantry/_thumbs/519x293/378x213_anons_wt_Infantry_c1178e5faf85c352e4830d2bb91304a9_519x293_5b7628455666d75c71484e881ec10a3d.jpg",
+   "fecha": "2025-12-05",
+   "fecha_texto": "5 December 2025",
+   "url": "https://warthunder.com/en/news/9837-development-war-thunder-infantry-testing-details-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9836,
+   "titulo": "Terminator & Terminator 2 Pre-order: Protocol Activated!",
+   "resumen": "A brand new series of combat vehicles based on the T-72 family of tanks with 30 mm cannons and anti-tank missiles!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_bmpt_terminator_579dc5e8ac6b9fd3dd6f27a4376c9270_519x293_75b27e21bafd16cdd9941abacca075b7.jpg",
+   "fecha": "2025-12-05",
+   "fecha_texto": "5 December 2025",
+   "url": "https://warthunder.com/en/news/9836-development-terminator-terminator-2-pre-order-protocol-activated-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9838,
+   "titulo": "Line of Contact Update: Infantry in War Thunder!",
+   "resumen": "Introducing the Line of Contact major update and a new War Thunder game mode, featuring infantry!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/!2025/12/news/_thumbs/519x293/anons_video_b4507347b513e06a906f8854df65346a_519x293_ff6d42ea66fceffd2ee675d11cfee835.jpg",
+   "fecha": "2025-12-04",
+   "fecha_texto": "4 December 2025",
+   "url": "https://warthunder.com/en/news/9838-development-line-of-contact-update-infantry-in-war-thunder-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9835,
+   "titulo": "New Hangar Features and Updated Winter Poland!",
+   "resumen": "Hey everyone, today we’ll be taking a look at some new features in the hangar and the updated Winter Poland location, both coming to the game in the next major update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_hangar_378_213_e5b590dc09a9765aed9a52fe88c320f4_519x293_90e0382d1d99d6d82cab6341de9ec48e.jpg",
+   "fecha": "2025-12-04",
+   "fecha_texto": "4 December 2025",
+   "url": "https://warthunder.com/en/news/9835-development-new-hangar-features-and-updated-winter-poland-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9832,
+   "titulo": "Type 03 Chū-SAM: Advanced & Deadly",
+   "resumen": "The Type 03 Chū-SAM will soon become Japan’s new top-tier anti-air system in War Thunder’s next major update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_type_03_chusam_98e0cb8bff9c069a75218b58a9f2593e_519x293_c708fb0741c390dcca04a239faa7b021.jpg",
+   "fecha": "2025-12-03",
+   "fecha_texto": "3 December 2025",
+   "url": "https://warthunder.com/en/news/9832-development-type-03-chu-sam-advanced-deadly-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9831,
+   "titulo": "Sea Defender: AK-225",
+   "resumen": "A gun boat with radar, an automatic 57 mm cannon, and a six-barreled 30 mm AK-630 autocannon: meet a hunter and a ruthless anti-aircraft platform!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_pr_205pe_k225_373e7f079493e3620ab032eaa731bffb_519x293_bb38766e457af4bd95f67fcdb136ab89.jpg",
+   "fecha": "2025-12-03",
+   "fecha_texto": "3 December 2025",
+   "url": "https://warthunder.com/en/news/9831-development-sea-defender-ak-225-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9830,
+   "titulo": "FR-1 Fireball: A Name Too Fitting",
+   "resumen": "This unique mixed-propulsion fighter will be making its way to the US air tree as a premium in the next major update for War Thunder!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_fr_1_fireball_ae2f818972d2f0ea243c74e4ee893d0a_519x293_70b0a8c521b3467d8eb0287104885372.jpg",
+   "fecha": "2025-12-02",
+   "fecha_texto": "2 December 2025",
+   "url": "https://warthunder.com/en/news/9830-development-fr-1-fireball-a-name-too-fitting-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9829,
+   "titulo": "DB-LK: The Green Wing",
+   "resumen": "Today, we’re taking a look at an experimental Soviet bomber created according to the flying wing concept. A truly unusual design coming to the game in the next major update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_db_lk_553bcda497f72529820d564b2a3478ee_519x293_d2c44f2356477260ad0622d55e97e53f.jpg",
+   "fecha": "2025-12-01",
+   "fecha_texto": "1 December 2025",
+   "url": "https://warthunder.com/en/news/9829-development-db-lk-the-green-wing-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9827,
+   "titulo": "Moments of Valor: Portugal",
+   "resumen": "On December 1st, Portugal celebrates Restoration of Independence Day! It was on this date in 1640 that the Portuguese revolted against Spain, which had controlled the country for several decades at the time, and declared independence. Join in with a new video from our Moments of Valor series, dedicated to Portugal!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_PR_Mov_f9b530539278b17f708f23253cd9c268_519x293_17733e7c4d279959d66a5d5851cfca85.jpg",
+   "fecha": "2025-12-01",
+   "fecha_texto": "1 December 2025",
+   "url": "https://warthunder.com/en/news/9827-video-shop-moments-of-valor-portugal-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 9825,
+   "titulo": "Pre-order: Hawk 209",
+   "resumen": "Meet this export modification of the famous British Hawk aircraft for the Indonesian Air Force!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/hawk_209_indonesia_horizontal_378_dc84e9b8760240dd5b112cef72c29f0e_519x293_4b330f2ca194d3a9a751dfe670b370e9.jpg",
+   "fecha": "2025-11-28",
+   "fecha_texto": "28 November 2025",
+   "url": "https://warthunder.com/en/news/9825-development-pre-order-hawk-209-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9824,
+   "titulo": "It’s Time for Black Friday in War Thunder!",
+   "resumen": "Enjoy a special black friday bundle and separate packs with discount!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/black_friday_2024_378x213_eb742348cb644b52ee2618d8791f1f94_519x293_2637ee5beb1f9a6234382bee06b3b33c.jpg",
+   "fecha": "2025-11-28",
+   "fecha_texto": "28 November 2025",
+   "url": "https://warthunder.com/en/news/9824-shop-its-time-for-black-friday-in-war-thunder-en",
+   "etiqueta": "Shop"
+  },
+  {
+   "id": 9822,
+   "titulo": "Get the AK-225 in the Sea Defender Event!",
+   "resumen": "Our final naval event of the year is dedicated to the coastal guards who patrolled the USSR’s maritime borders on ships and boats. Participate in naval battles to earn themed decals, the Soviet border guard flag, and the AK-225 patrol gunboat!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_event_205pe_k225_c9bf965603e2d81db877c3c9d9185e8c_519x293_37ac3a318e8bb6368e5aa8e5d296a0a9.jpg",
+   "fecha": "2025-11-28",
+   "fecha_texto": "28 November 2025",
+   "url": "https://warthunder.com/en/news/9822-event-get-the-ak-225-in-the-sea-defender-event-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 9820,
+   "titulo": "Video Q&A with War Thunder Game Director Viacheslav Bulannikov!",
+   "resumen": "Check it out as Viacheslav answers some of the most upvoted and hottest questions that you’ve asked regarding the game.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Videos/_thumbs/519x293/Small_0668e06535dda77b1fcbeed18269beb8_519x293_5719ffcd53037e464837966b72f8396a.jpg",
+   "fecha": "2025-11-27",
+   "fecha_texto": "27 November 2025",
+   "url": "https://warthunder.com/en/news/9820-video-development-video-qa-with-war-thunder-game-director-viacheslav-bulannikov-en",
+   "etiqueta": "Video"
+  },
+  {
+   "id": 9819,
+   "titulo": "Stalingrad: The Cruiser Killer",
+   "resumen": "Meet Stalingrad, an ambitious Soviet battlecruiser designed chiefly as a “cruiser killer.”",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_battlecruiser_stalingrad_f0a631b36e75782331acde4212d3e451_519x293_55bc9caa1d92e00b511cb3f2160c0e82.jpg",
+   "fecha": "2025-11-27",
+   "fecha_texto": "27 November 2025",
+   "url": "https://warthunder.com/en/news/9819-development-stalingrad-the-cruiser-killer-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9818,
+   "titulo": "Announcing the Winners of the Senrai Maidens Fan Art Contest!",
+   "resumen": "It’s time to announce the winners of the Senrai Maidens Fan Art Contest!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/winners_Anons_ec4b024aa471fd9e43874fbffc3ac644_519x293_4db5f88bce5301f6b20a35b960c46947.jpg",
+   "fecha": "2025-11-27",
+   "fecha_texto": "27 November 2025",
+   "url": "https://warthunder.com/en/news/9818-announcing-the-winners-of-the-senrai-maidens-fan-art-contest-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 9816,
+   "titulo": "Community Update No.9: It’s The End of the Year!",
+   "resumen": "Hi everyone! Dive into our 9th Community Update article, in which we reveal some of the upcoming changes and additions coming to War Thunder in the near future. Buckle up and read along!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_crowd_378_de5a1378491d12fa4525b150a6258095_519x293_a93f6b752b5c01445f74e425e3af7ed0.jpg",
+   "fecha": "2025-11-27",
+   "fecha_texto": "27 November 2025",
+   "url": "https://warthunder.com/en/news/9816-community-update-no9-its-the-end-of-the-year-en",
+   "etiqueta": "Community"
+  },
+  {
+   "id": 9817,
+   "titulo": "It’s fixed! №110",
+   "resumen": "Today, we’ve rounded up and will be covering some of the bug fixes and improvements that we’ve made to the game today and over the past few weeks. If you’d like to catch up on every fixed bug, then be sure to check out the changelog section on our website.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/duel_Anons_9ad7b6e00960bd334d97f46449fe7dc1_519x293_6287894b9ee770e4d47df1b9c61965bc.jpg",
+   "fecha": "2025-11-26",
+   "fecha_texto": "26 November 2025",
+   "url": "https://warthunder.com/en/news/9817-fixed-its-fixed-no110-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 9815,
+   "titulo": "Watch the WTCS Grand Finals 2025, and Earn Amazing Twitch Drops!",
+   "resumen": "2025 was an unforgettable year, packed with high-intensity WTCS events, fierce competition, and unforgettable storylines. Now, it all comes down to one final showdown: who will claim the title of WTCS 2025 Champion?",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/!2025/11/esport/_thumbs/519x293/WTCS_GF_News_378x213_b89ab143f7d02f965a6236865319d4aa_519x293_dc7210de5b2b40ca7797d8ea65b68738.jpg",
+   "fecha": "2025-11-25",
+   "fecha_texto": "25 November 2025",
+   "url": "https://warthunder.com/en/news/9815-esport-watch-the-wtcs-grand-finals-2025-and-earn-amazing-twitch-drops-en",
+   "etiqueta": "News"
+  },
+  {
+   "id": 9814,
+   "titulo": "Pages of History (December): The Hero of the Ardennes",
+   "resumen": "In Pages of History this month, you’ll be taken all across the world through multiple theaters of war. Belgium and Italy, the USSR and China — take part in battles using vehicles linked to these historical engagements and get extra rewards!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/ww_news_06_02_2023_378x213_0442d23949e6f3b391b7b08ea98d2030_519x293_13ffe8c4bb75937d3d7dd00dcc1aaa65.jpg",
+   "fecha": "2025-11-25",
+   "fecha_texto": "25 November 2025",
+   "url": "https://warthunder.com/en/news/9814-event-pages-of-history-december-the-hero-of-the-ardennes-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 9811,
+   "titulo": "Bullet Hell: The Old Fashioned Way!",
+   "resumen": "Pilots with a bunch of fancy missiles. Without them, what are you? You’ll have the chance to find out in the new Bullet Hell event, a team deathmatch style mode where you fight in toptier jets with just cannons. No missiles allowed!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/bh_01_378x213_4136f839adc44f085c47afcca8154062_519x293_fda58ae9fbd2a087e315438fec004c67.jpg",
+   "fecha": "2025-11-19",
+   "fecha_texto": "19 November 2025",
+   "url": "https://warthunder.com/en/news/9811-event-bullet-hell-the-old-fashioned-way-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 9809,
+   "titulo": "Fast and Dangerous: R400",
+   "resumen": "Meet the main reward in the Fast and Dangerous event, the R400 wheeled combat vehicle with a 105 mm gun!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_th_400_8efbb0e48fa20415e95a3560e633b3f7_519x293_5d7296950af712c8d02a99b732ab66d3.jpg",
+   "fecha": "2025-11-19",
+   "fecha_texto": "19 November 2025",
+   "url": "https://warthunder.com/en/news/9809-development-fast-and-dangerous-r400-en",
+   "etiqueta": "Development"
+  },
+  {
+   "id": 9810,
+   "titulo": "Fair Play: November 2025",
+   "resumen": "We’d like to thank all of our players who file reports, you help us keep the game fair and free from cheaters! As usual, we’ll share some info on bans that we’ve distributed over the past month. If you’d like to help keep War Thunder free from cheating, you can find out how to file a report and how our anti-cheat system works on our Wiki.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/atomic_tank_Anons_0af203fe33bd73567fc05c7248f1f84d_519x293_77ef842568bfd4f5e0760f94a759ac3e.jpg",
+   "fecha": "2025-11-18",
+   "fecha_texto": "18 November 2025",
+   "url": "https://warthunder.com/en/news/9810-fair-play-fair-play-november-2025-en",
+   "etiqueta": "Fair Play"
+  },
+  {
+   "id": 9808,
+   "titulo": "40 New User-Created Camouflages in the Spearhead Trophy!",
+   "resumen": "This week we released the Spearhead major update, meaning it’s time for a new camouflage trophy featuring camouflages from WT Live! Of the 40 new camouflage we’ve included, 12 are for new vehicles from the update or from recent events, and following our usual tradition, five are popular camouflages from older trophies. Overall, this trophy features more camouflages for mid and high ranking vehicles, with ground vehicles being the most prevalent, and France and China being more widely represented than usual among nations. In addition to camouflages, you can also earn a unique decal and rare vehicles, all in the form of coupons!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/promo_spearhead_box_Anons_f3bf6cf15020ac32d275a2d2ab3eac17_519x293_fc1c9ac3c18251590d286e24957a3974.jpg",
+   "fecha": "2025-11-14",
+   "fecha_texto": "14 November 2025",
+   "url": "https://warthunder.com/en/news/9808-market-40-new-user-created-camouflages-in-the-spearhead-trophy-en",
+   "etiqueta": "Market"
+  },
+  {
+   "id": 9807,
+   "titulo": "Get the R400 in the Fast and Dangerous Event!",
+   "resumen": "Speed ​​and firepower are key characteristics of many vehicles in War Thunder. The experimental R400 light tank, created in Germany in 1986, is a great example of such a vehicle. Get it, along with themed German decals and a decoration in the new Fast and Dangerous ground event!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_event_r400_58fc857d2908e48f91b2d8673b68e865_519x293_feebcc3a9a30c78ed3e33580aa8a32ba.jpg",
+   "fecha": "2025-11-14",
+   "fecha_texto": "14 November 2025",
+   "url": "https://warthunder.com/en/news/9807-event-get-the-r400-in-the-fast-and-dangerous-event-en",
+   "etiqueta": "Event"
+  },
+  {
+   "id": 9806,
+   "titulo": "Decals and Rare German Premium Tanks for Bundeswehr Day!",
+   "resumen": "Bundeswehr Day is celebrated on November 12th! It was on this day 70 years ago that the first soldiers officially entered service in the new armed forces of the Federal Republic of Germany. In 1990, the Bundeswehr merged with the army of the GDR, and in 2011, it abolished conscription, switching to contract service. Currently, the Bundeswehr is undergoing a large-scale modernization, with 100 billion euros allocated to its development.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_bundeswehr_day_22_0183661504fc51338894674637f4777e_519x293_4600b3d3f5cb3368fdf5b3f5eb92caef.jpg",
+   "fecha": "2025-11-12",
+   "fecha_texto": "12 November 2025",
+   "url": "https://warthunder.com/en/news/9806-special-shop-decals-and-rare-german-premium-tanks-for-bundeswehr-day-en",
+   "etiqueta": "Special"
+  }
+ ]
+}
