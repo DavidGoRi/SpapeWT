@@ -4424,7 +4424,9 @@
    "fecha": "2022-03-15",
    "fecha_texto": "15 March 2022",
    "url": "https://warthunder.com/en/news/7601-development-machbet-desert-vulcan-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Machbet: Desierto “Vulcano”",
+   "resumen_es": "El Machbet es un vehículo antiaéreo israelí avanzado, desarrollado actualizando el VADS M163 existente de las FDI con misiles Stinger. Pronto, el Machbet estará disponible para los petroleros como la principal unidad SPAA del próximo árbol de fuerzas terrestres israelíes, ¡y llegará al juego como parte de la próxima gran actualización de War Thunder!"
   },
   {
    "id": 7600,
@@ -4434,7 +4436,9 @@
    "fecha": "2022-03-15",
    "fecha_texto": "15 March 2022",
    "url": "https://warthunder.com/en/news/7600-development-kongō-battleship-the-imperial-jewel-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Acorazado Kongō: La joya imperial",
+   "resumen_es": "Kongō fue un acorazado japonés construido originalmente por la compañía Vickers en Gran Bretaña y representa el barco líder de una serie de buques capitales avanzados construidos para la Armada Imperial Japonesa antes del estallido de la Primera Guerra Mundial. ¡Pronto, los capitanes de War Thunder verán este legendario buque de guerra japonés cuando llegue al juego con la próxima gran actualización!"
   },
   {
    "id": 7598,
@@ -4444,7 +4448,9 @@
    "fecha": "2022-03-14",
    "fecha_texto": "14 March 2022",
    "url": "https://warthunder.com/en/news/7598-development-lav-ad-revolving-firepower-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "LAV-AD: potencia de fuego giratoria",
+   "resumen_es": "El LAV-AD es una unidad SPAA estadounidense, desarrollada sobre la base del chasis altamente versátil del vehículo blindado ligero (LAV) a finales de los años 1980. Con un arsenal devastador y una movilidad excelente, el LAV-AD pronto se unirá a la lucha en batallas terrestres de primer nivel y llegará a War Thunder como parte de la próxima gran actualización \"Wind of Change\"."
   },
   {
    "id": 7597,
@@ -4454,7 +4460,9 @@
    "fecha": "2022-03-14",
    "fecha_texto": "14 March 2022",
    "url": "https://warthunder.com/en/news/7597-development-swedish-helicopters-in-war-thunder-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "¡Helicópteros suecos en War Thunder!",
+   "resumen_es": "¡Nos complace anunciar que la nación sueca pronto se ampliará con la adición de un árbol de helicópteros, que llegará a War Thunder como parte de la próxima gran actualización “Wind of Change”!"
   },
   {
    "id": 7596,
@@ -4464,7 +4472,9 @@
    "fecha": "2022-03-13",
    "fecha_texto": "13 March 2022",
    "url": "https://warthunder.com/en/news/7596-video-the-shooting-range-293-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #293",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 7594,
@@ -4474,7 +4484,9 @@
    "fecha": "2022-03-12",
    "fecha_texto": "12 March 2022",
    "url": "https://warthunder.com/en/news/7594-development-pre-order-ztz96a-prototype-china-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Reserva: Prototipo ZTZ96A (China)",
+   "resumen_es": "Un tanque de batalla principal chino experimental de la familia ZTZ96 con un complejo sistema de protección activa electroóptica contra armas guiadas."
   },
   {
    "id": 7595,
@@ -4484,7 +4496,9 @@
    "fecha": "2022-03-11",
    "fecha_texto": "11 March 2022",
    "url": "https://warthunder.com/en/news/7595-video-thunder-show-pitch-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Espectáculo de truenos: ¡Lanzamiento!",
+   "resumen_es": "¡Hola! ¡Bienvenidos a los mejores momentos de esta semana en Thunder Show! Hoy vamos a presentar una amplia gama de todos los momentos equivocados: bomba equivocada, música equivocada, caza equivocado, tanque equivocado... ¡e incluso un poste equivocado! Empecemos por el último de la lista."
   },
   {
    "id": 7591,
@@ -4494,7 +4508,9 @@
    "fecha": "2022-03-11",
    "fecha_texto": "11 March 2022",
    "url": "https://warthunder.com/en/news/7591-development-israeli-armored-vehicles-tech-tree-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Árbol tecnológico de vehículos blindados israelíes",
+   "resumen_es": "¡Les presentamos un árbol tecnológico planificado de las fuerzas blindadas israelíes que se agregará a War Thunder en la próxima actualización importante \"Wind of Change\"!"
   },
   {
    "id": 7590,
@@ -4504,7 +4520,9 @@
    "fecha": "2022-03-11",
    "fecha_texto": "11 March 2022",
    "url": "https://warthunder.com/en/news/7590-development-a-10a-thunderbolt-ii-the-warthog-arrives-in-war-thunder-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "A-10A Thunderbolt II: ¡El 'Warthog' llega a War Thunder!",
+   "resumen_es": "El A-10 Thunderbolt II es un avión de ataque a tierra estadounidense desarrollado a principios de la década de 1970 por Fairchild Republic y es uno de los aviones más reconocibles que todavía están en servicio en la USAF en la actualidad. ¡Dos versiones del icónico 'Warthog' también aparecerán pronto en War Thunder, llegando al rango más alto del árbol de la aviación estadounidense como parte de la próxima gran actualización \"Wind of Change\"!"
   },
   {
    "id": 7588,
@@ -4514,7 +4532,9 @@
    "fecha": "2022-03-10",
    "fecha_texto": "10 March 2022",
    "url": "https://warthunder.com/en/news/7588-development-location-sun-city-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Ubicación: Ciudad del Sol",
+   "resumen_es": "¡Una nueva ubicación para batallas mixtas, inspirada en las regiones costeras de Medio Oriente!"
   },
   {
    "id": 7587,
@@ -4524,7 +4544,9 @@
    "fecha": "2022-03-10",
    "fecha_texto": "10 March 2022",
    "url": "https://warthunder.com/en/news/7587-video-wind-of-change-update-teaser-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Avance de la actualización \"Viento de cambio\"",
+   "resumen_es": "Presentamos el próximo avance de actualización importante para War Thunder: \"Viento de cambio\""
   },
   {
    "id": 7586,
@@ -4534,7 +4556,9 @@
    "fecha": "2022-03-10",
    "fecha_texto": "10 March 2022",
    "url": "https://warthunder.com/en/news/7586-it-s-fixed-44-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Está arreglado! №44",
+   "resumen_es": "En este resumen nos gustaría informarles sobre nuestro trabajo continuo en mejoras y correcciones en el juego. Puedes encontrar información sobre todas las actualizaciones que se han lanzado en War Thunder en la sección especial del sitio web."
   },
   {
    "id": 7584,
@@ -4544,7 +4568,9 @@
    "fecha": "2022-03-10",
    "fecha_texto": "10 March 2022",
    "url": "https://warthunder.com/en/news/7584-event-a-fiery-ball-is-back-en",
-   "etiqueta": "Event"
+   "etiqueta": "Event",
+   "titulo_es": "¡“Una bola de fuego” está de vuelta!",
+   "resumen_es": "Los aficionados a las competiciones deportivas se quedan helados esperando el silbato del árbitro de fútbol. Ponte en la piel del comandante de un tanque de fútbol y golpea la portería del oponente. ¡Este es el primero de dos eventos populares que no solo regresan, sino que mejoran con valiosas recompensas para los participantes y ganadores!"
   },
   {
    "id": 7583,
@@ -4554,7 +4580,9 @@
    "fecha": "2022-03-10",
    "fecha_texto": "10 March 2022",
    "url": "https://warthunder.com/en/news/7583-development-dagor-engine-6-5-zoom-in-enhance-it-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Dagor Engine 6.5: Acercar... ¡Mejorarlo!",
+   "resumen_es": "Hoy queremos hablar sobre las mejoras gráficas globales, el cliente de juegos 4K/8K y la neuronet artística."
   },
   {
    "id": 7585,
@@ -4564,7 +4592,9 @@
    "fecha": "2022-03-09",
    "fecha_texto": "9 March 2022",
    "url": "https://warthunder.com/en/news/7585-development-dagor-engine-6-5-new-surface-rendering-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Dagor Engine 6.5: nueva representación de superficies",
+   "resumen_es": "Estamos a punto de actualizar nuestro motor gráfico Dagor a la versión 6.5. Hoy nos gustaría hablar sobre las nuevas capacidades de renderizado de superficies en el entorno de juego War Thunder."
   },
   {
    "id": 7582,
@@ -4574,7 +4604,9 @@
    "fecha": "2022-03-09",
    "fecha_texto": "9 March 2022",
    "url": "https://warthunder.com/en/news/7582-event-the-tailspin-is-back-en",
-   "etiqueta": "Event"
+   "etiqueta": "Event",
+   "titulo_es": "¡El “TailSpin” ha vuelto!",
+   "resumen_es": "¿Cómo se demuestra el derecho a poseer algo valioso en la comunidad pirata? Especialmente si están en juego increíbles islas flotantes entre las que tu base secreta lucirá genial. ¡La batalla aérea ha comenzado!"
   },
   {
    "id": 7581,
@@ -4584,7 +4616,9 @@
    "fecha": "2022-03-07",
    "fecha_texto": "7 March 2022",
    "url": "https://warthunder.com/en/news/7581-special-happy-international-women-s-day-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "¡Feliz Día Internacional de la Mujer!",
+   "resumen_es": "Queridos amigos! En el Día Internacional de la Mujer queremos recordaros lo importante que es brindar atención, palabras amables, amor y por supuesto flores a nuestras niñas más bellas e irremplazables. ¡Y por supuesto te invitamos a completar tu colección de calcomanías navideñas en War Thunder!"
   },
   {
    "id": 7579,
@@ -4594,7 +4628,9 @@
    "fecha": "2022-03-02",
    "fecha_texto": "2 March 2022",
    "url": "https://warthunder.com/en/news/7579-it-s-fixed-43-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Está arreglado! №43",
+   "resumen_es": "En este resumen nos gustaría informarles sobre nuestro trabajo continuo en mejoras y correcciones en el juego. Puedes encontrar información sobre todas las actualizaciones que se han lanzado en War Thunder en la sección especial del sitio web."
   },
   {
    "id": 7577,
@@ -4604,7 +4640,9 @@
    "fecha": "2022-02-25",
    "fecha_texto": "25 February 2022",
    "url": "https://warthunder.com/en/news/7577-development-b-26-marauder-into-the-fray-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "B-26 Marauder: En la refriega",
+   "resumen_es": "Desarrollado en los albores de la Segunda Guerra Mundial, el B-26 Marauder fue un icónico bombardero mediano estadounidense que registró una ilustre carrera de servicio con las fuerzas aliadas hasta el final de la guerra. ¡Pronto, los pilotos podrán esperar tener la oportunidad de tomar el control de este tan esperado bombardero estadounidense cuando llegue a War Thunder como parte de la próxima gran actualización!"
   },
   {
    "id": 7575,
@@ -4614,7 +4652,9 @@
    "fecha": "2022-02-25",
    "fecha_texto": "25 February 2022",
    "url": "https://warthunder.com/en/news/7575-special-spitfire-mk-ix-first-flight-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "Primer vuelo del Spitfire Mk.IX",
+   "resumen_es": "Hace 80 años, un excelente exponente de la legendaria familia de cazas, el Spitfire Mk IX, emprendió su vuelo virgen. Consigue trofeos de batalla en honor a este aniversario. Spitfire LF Mk.IXc de Plagis estará disponible temporalmente para Águilas de oro, Spitfire LF Mk.IXc (EE. UU.) está disponible con un 30% de descuento."
   },
   {
    "id": 7573,
@@ -4624,7 +4664,9 @@
    "fecha": "2022-02-24",
    "fecha_texto": "24 February 2022",
    "url": "https://warthunder.com/en/news/7573-development-zachlam-m3-tager-half-track-abroad-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Zachlam M3 (Tager): semioruga en el extranjero",
+   "resumen_es": "El Zachlam M3 (Tager) es un portaaviones ATGM desarrollado en el país por ingenieros israelíes sobre la base de los semiorugas estadounidenses M3 y M5, que estaban equipados con misiles franceses SS.11. ¡Este nuevo vehículo terrestre único esperará a los petroleros en el próximo árbol de fuerzas terrestres israelíes y llegará a War Thunder como parte de la próxima gran actualización!"
   },
   {
    "id": 7572,
@@ -4634,7 +4676,9 @@
    "fecha": "2022-02-24",
    "fecha_texto": "24 February 2022",
    "url": "https://warthunder.com/en/news/7572-development-albatros-sub-chaser-f-543-sea-shredder-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Subcazador de Albatros (F 543): Sea Shredder",
+   "resumen_es": "Albatros es el barco líder de una clase de 10 corbetas construidas para la marina italiana y otras armadas en los primeros días de la Guerra Fría. Al ser el primer buque de guerra italiano de producción nacional del período de posguerra, el Albatros pronto reforzará el rango superior de la flota costera italiana y llegará a War Thunder como parte de la próxima gran actualización."
   },
   {
    "id": 7571,
@@ -4644,7 +4688,9 @@
    "fecha": "2022-02-24",
    "fecha_texto": "24 February 2022",
    "url": "https://warthunder.com/en/news/7571-it-s-fixed-42-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Está arreglado! №42",
+   "resumen_es": "En este resumen nos gustaría informarles sobre nuestro trabajo continuo en mejoras y correcciones en el juego. Puedes encontrar información sobre todas las actualizaciones que se han lanzado en War Thunder en la sección especial del sitio web."
   },
   {
    "id": 7568,
@@ -4654,7 +4700,9 @@
    "fecha": "2022-02-22",
    "fecha_texto": "22 February 2022",
    "url": "https://warthunder.com/en/news/7568-special-esport-defender-tournament-and-gaijin-store-sale-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "¡Torneo de defensores y venta en la tienda Gaijin!",
+   "resumen_es": "¡Prepárate para una serie de eventos y torneos especiales de War Thunder para obtener premios únicos y toneladas de Águilas de oro! ¡También hay descuentos disponibles en la tienda Gaijin!"
   },
   {
    "id": 7567,
@@ -4664,7 +4712,9 @@
    "fecha": "2022-02-22",
    "fecha_texto": "22 February 2022",
    "url": "https://warthunder.com/en/news/7567-development-turm-iii-and-pre-order-bonuses-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Turm III y bonos de reserva",
+   "resumen_es": "El Turm III es un tanque experimental alemán, desarrollado a mediados de la década de 1960 sobre la base del tanque de batalla principal Leopard 1. ¡Pronto, el exclusivo Turm III llegará a las batallas terrestres mejor clasificadas de War Thunder y llegará al juego como parte de la próxima gran actualización!"
   },
   {
    "id": 7565,
@@ -4674,7 +4724,9 @@
    "fecha": "2022-02-20",
    "fecha_texto": "20 February 2022",
    "url": "https://warthunder.com/en/news/7565-video-the-shooting-range-292-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #292",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 7566,
@@ -4684,7 +4736,9 @@
    "fecha": "2022-02-18",
    "fecha_texto": "18 February 2022",
    "url": "https://warthunder.com/en/news/7566-video-thunder-show-a-nuke-in-60-seconds-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show: ¡Una bomba nuclear en 60 segundos!",
+   "resumen_es": "¡Hola! ¡Bienvenidos a los mejores momentos de esta semana en Thunder Show! Hoy les mostraremos la fuerza de penetración del IS-2, un artillero antiaéreo inteligente, un Maus increíblemente afortunado y dos episodios para el libro de registros de armas nucleares. ¡Empecemos!"
   },
   {
    "id": 7564,
@@ -4694,7 +4748,9 @@
    "fecha": "2022-02-18",
    "fecha_texto": "18 February 2022",
    "url": "https://warthunder.com/en/news/7564-shop-day-of-the-south-african-armed-forces-en",
-   "etiqueta": "Shop"
+   "etiqueta": "Shop",
+   "titulo_es": "Día de las fuerzas armadas sudafricanas",
+   "resumen_es": "El día de la Fuerza de Defensa Nacional de Sudáfrica (SANDF) se celebra anualmente el 21 de febrero. SANDF comprende todas las fuerzas armadas principales, incluidas las fuerzas terrestres, aéreas y navales. ¡También se pueden encontrar vehículos de combate sudafricanos en War Thunder! Por ejemplo, el ágil y letal Rooikat, muy apreciado por nuestra comunidad."
   },
   {
    "id": 7563,
@@ -4704,7 +4760,9 @@
    "fecha": "2022-02-18",
    "fecha_texto": "18 February 2022",
    "url": "https://warthunder.com/en/news/7563-development-uss-arizona-bb-39-all-or-nothing-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "USS Arizona (BB-39): ¡Todo o nada!",
+   "resumen_es": "El USS Arizona es uno de los dos acorazados de clase Pensilvania construidos para la Marina de los EE. UU. durante la Primera Guerra Mundial e incorpora muchas tecnologías nuevas que se encontrarían en diseños de acorazados estadounidenses posteriores. ¡Pronto, los capitanes tendrán la oportunidad de tomar el mando del famoso USS Arizona cuando llegue a las batallas navales de War Thunder con la próxima gran actualización!"
   },
   {
    "id": 7562,
@@ -4714,7 +4772,9 @@
    "fecha": "2022-02-18",
    "fecha_texto": "18 February 2022",
    "url": "https://warthunder.com/en/news/7562-special-battle-of-iwo-jima-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "Batalla de Iwo Jima",
+   "resumen_es": "La primera operación terrestre estadounidense en suelo japonés comenzó en la isla de Iwo Jima el 16 de febrero de 1945. Las tropas estadounidenses tuvieron que luchar a través de las defensas japonesas fuertemente fortificadas."
   },
   {
    "id": 7561,
@@ -4724,7 +4784,9 @@
    "fecha": "2022-02-16",
    "fecha_texto": "16 February 2022",
    "url": "https://warthunder.com/en/news/7561-video-best-wheeled-tanks-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Los mejores tanques con ruedas",
+   "resumen_es": "Durante la Primera Guerra Mundial, los tanques se utilizaron como vehículos de avance que atravesaban las defensas enemigas y podían sortear obstáculos como amplias trincheras. Sin embargo, con el tiempo su papel en el campo de batalla cambió considerablemente. Y cuando los ingenieros adquirieron la capacidad de montar armas poderosas en un chasis con ruedas rápido y barato, nació un nuevo tipo de vehículo de combate... el tanque con ruedas."
   },
   {
    "id": 7559,
@@ -4734,7 +4796,9 @@
    "fecha": "2022-02-16",
    "fecha_texto": "16 February 2022",
    "url": "https://warthunder.com/en/news/7559-decals-new-authentic-decals-available-until-the-23rd-of-march-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Nuevas calcomanías auténticas (disponibles hasta el 23 de marzo)",
+   "resumen_es": "¡Un nuevo conjunto de calcomanías para cazadores de rarezas!"
   },
   {
    "id": 7558,
@@ -4744,7 +4808,9 @@
    "fecha": "2022-02-16",
    "fecha_texto": "16 February 2022",
    "url": "https://warthunder.com/en/news/7558-it-s-fixed-41-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Está arreglado! №41",
+   "resumen_es": "En este resumen nos gustaría informarles sobre nuestro trabajo continuo en mejoras y correcciones en el juego. Puedes encontrar información sobre todas las actualizaciones que se han lanzado en War Thunder en la sección especial del sitio web."
   },
   {
    "id": 7540,
@@ -4754,7 +4820,9 @@
    "fecha": "2022-02-16",
    "fecha_texto": "16 February 2022",
    "url": "https://warthunder.com/en/news/7540-shop-bonus-golden-eagles-when-using-razer-gold-en",
-   "etiqueta": "Shop"
+   "etiqueta": "Shop",
+   "titulo_es": "¡Bonificación de Águilas de oro al usar Razer Gold!",
+   "resumen_es": "¡20% de Águilas de oro al comprar 2500 Águilas de oro o más a través de Razer Gold!"
   },
   {
    "id": 7554,
@@ -4764,7 +4832,9 @@
    "fecha": "2022-02-13",
    "fecha_texto": "13 February 2022",
    "url": "https://warthunder.com/en/news/7554-video-the-shooting-range-291-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #291",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 7557,
@@ -4774,7 +4844,9 @@
    "fecha": "2022-02-11",
    "fecha_texto": "11 February 2022",
    "url": "https://warthunder.com/en/news/7557-video-thunder-show-ground-torpedo-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Espectáculo de truenos: torpedo terrestre",
+   "resumen_es": "¡Bienvenidos a Thunder Show y a los mejores momentos de la semana pasada! Hoy en día te espera una increíble cantidad de artillería: cohetes japoneses locos, aviones salvajes, cohetes-torpedo de tanque... así como un despiadado cañón sueco sin retroceso y una bomba aérea. ¡Empecemos!"
   },
   {
    "id": 7555,
@@ -4784,7 +4856,9 @@
    "fecha": "2022-02-11",
    "fecha_texto": "11 February 2022",
    "url": "https://warthunder.com/en/news/7555-special-happy-valentine-s-day-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "¡Feliz día de San Valentín!",
+   "resumen_es": "En todo el mundo, personas se preparan para celebrar el día del amor, el apoyo y la comprensión con sus seres queridos. ¡Cupido ha vuelto al negocio! ¡Ayudémoslos!"
   },
   {
    "id": 7552,
@@ -4794,7 +4868,9 @@
    "fecha": "2022-02-11",
    "fecha_texto": "11 February 2022",
    "url": "https://warthunder.com/en/news/7552-special-channel-dash-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "Canal Dash",
+   "resumen_es": "El 11 de febrero de 1942, comenzó una operación para trasladar un escuadrón de dos acorazados, un solo crucero pesado y seis destructores de la Kriegsmarine de Brest a Alemania."
   },
   {
    "id": 7553,
@@ -4804,7 +4880,9 @@
    "fecha": "2022-02-10",
    "fecha_texto": "10 February 2022",
    "url": "https://warthunder.com/en/news/7553-video-mitsubishi-aircraft-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Aviones Mitsubishi",
+   "resumen_es": "La historia de cómo Mitsubishi empezó a fabricar aviones es bastante típica de una empresa japonesa de la época. Este estimado fabricante hizo una incursión en esta industria específica después de la Primera Guerra Mundial, al igual que muchos otros... pero a la empresa le llevó aproximadamente dos décadas encontrar su lugar allí. No todos sus diseños originales fueron un éxito, por lo que, durante bastante tiempo, los ingenieros de Mitsubishi tuvieron que conformarse con ensamblar aviones y motores bajo licencia."
   },
   {
    "id": 7550,
@@ -4814,7 +4892,9 @@
    "fecha": "2022-02-10",
    "fecha_texto": "10 February 2022",
    "url": "https://warthunder.com/en/news/7550-for-linked-playstation-accounts-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Para cuentas de PlayStation® vinculadas",
+   "resumen_es": "Las cuentas de PlayStation®, vinculadas a correos electrónicos, ahora pueden usar Águilas de oro comprados en PlayStation®Store al jugar en PC."
   },
   {
    "id": 7549,
@@ -4824,7 +4904,9 @@
    "fecha": "2022-02-10",
    "fecha_texto": "10 February 2022",
    "url": "https://warthunder.com/en/news/7549-special-national-foundation-day-in-japan-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "Día de la Fundación Nacional en Japón",
+   "resumen_es": "Japón, un país de una cultura asombrosa y una historia increíblemente larga, tan larga que incluso su cumpleaños es una leyenda. Misterioso y, por lo tanto, aún más interesante para los jugadores de War Thunder, el país de Japón celebra su día de fundación el 11 de febrero. ¡Unámonos a la celebración!"
   },
   {
    "id": 7548,
@@ -4834,7 +4916,9 @@
    "fecha": "2022-02-09",
    "fecha_texto": "9 February 2022",
    "url": "https://warthunder.com/en/news/7548-it-s-fixed-40-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Está arreglado! №40",
+   "resumen_es": "En este resumen nos gustaría informarles sobre nuestro trabajo continuo en mejoras y correcciones en el juego. Puedes encontrar información sobre todas las actualizaciones que se han lanzado en War Thunder en la sección especial del sitio web."
   },
   {
    "id": 7547,
@@ -4844,7 +4928,9 @@
    "fecha": "2022-02-08",
    "fecha_texto": "8 February 2022",
    "url": "https://warthunder.com/en/news/7547-development-battle-rating-update-and-important-changes-to-the-top-tier-air-battles-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Actualización del índice de batalla y cambios importantes en las batallas aéreas de primer nivel.",
+   "resumen_es": "¡La próxima actualización de clasificación de batalla irá acompañada de un par de cambios en el juego para la aviación de primer nivel!"
   },
   {
    "id": 7546,
@@ -4854,7 +4940,9 @@
    "fecha": "2022-02-08",
    "fecha_texto": "8 February 2022",
    "url": "https://warthunder.com/en/news/7546-special-operation-veritable-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "Operación verdadera",
+   "resumen_es": "El 8 de febrero de 1945, las fuerzas aliadas iniciaron la Operación Veritable para hacerse con un punto de apoyo al oeste del Rin en territorio alemán."
   },
   {
    "id": 7544,
@@ -4864,7 +4952,9 @@
    "fecha": "2022-02-06",
    "fecha_texto": "6 February 2022",
    "url": "https://warthunder.com/en/news/7544-video-the-shooting-range-290-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #290",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 7545,
@@ -4874,7 +4964,9 @@
    "fecha": "2022-02-04",
    "fecha_texto": "4 February 2022",
    "url": "https://warthunder.com/en/news/7545-video-thunder-show-rocket-rain-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Espectáculo de truenos: lluvia de cohetes",
+   "resumen_es": "¡Bienvenidos a Thunder Show y a los momentos más frescos de la semana pasada! Hoy veremos un par de disparos a ciegas especialmente eficientes, una loca carrera entre portaaviones nucleares, un disparo de francotirador en caída libre y algo de fuego naval penetrante. ¡Empecemos!"
   },
   {
    "id": 7543,
@@ -4884,7 +4976,9 @@
    "fecha": "2022-02-02",
    "fecha_texto": "2 February 2022",
    "url": "https://warthunder.com/en/news/7543-video-battle-pass-firepower-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Pase de batalla: potencia de fuego",
+   "resumen_es": "El 26 de enero presentamos una nueva temporada de pase de batalla: “Firepower”. Al completar misiones y simplemente jugar War Thunder, puedes obtener un vehículo premium gratis... y hay tres vehículos raros más que puedes reclamar si compras un pase de batalla por 2000 Águilas de oro. ¡No hace falta decir que hay todo tipo de premios y recompensas, incluidos refuerzos, refuerzos y más!"
   },
   {
    "id": 7542,
@@ -4894,7 +4988,9 @@
    "fecha": "2022-02-02",
    "fecha_texto": "2 February 2022",
    "url": "https://warthunder.com/en/news/7542-it-s-fixed-39-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Está arreglado! №39",
+   "resumen_es": "En este resumen nos gustaría informarles sobre nuestro trabajo continuo en mejoras y correcciones en el juego. Puedes encontrar información sobre todas las actualizaciones que se han lanzado en War Thunder en la sección especial del sitio web."
   },
   {
    "id": 7541,
@@ -4904,7 +5000,9 @@
    "fecha": "2022-02-02",
    "fecha_texto": "2 February 2022",
    "url": "https://warthunder.com/en/news/7541-special-end-of-the-battle-of-stalingrad-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "Fin de la batalla de Stalingrado",
+   "resumen_es": "La batalla de Stalingrado fue uno de los puntos de inflexión en la historia de la Segunda Guerra Mundial."
   },
   {
    "id": 7538,
@@ -4914,7 +5012,9 @@
    "fecha": "2022-01-30",
    "fecha_texto": "30 January 2022",
    "url": "https://warthunder.com/en/news/7538-video-the-shooting-range-289-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #289",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 7539,
@@ -4924,7 +5024,9 @@
    "fecha": "2022-01-28",
    "fecha_texto": "28 January 2022",
    "url": "https://warthunder.com/en/news/7539-video-thunder-show-too-late-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show: ¿Demasiado tarde?",
+   "resumen_es": "Bienvenidos a Thunder Show y a los mejores momentos que nos trajeron sus correos electrónicos en esta fría semana. Tenemos nada menos que tres bombas nucleares, un solo astuto helicóptero negro, un hidroavión de alto rendimiento y un avión torpedeado. ¡Empecemos!"
   },
   {
    "id": 7537,
@@ -4934,7 +5036,9 @@
    "fecha": "2022-01-27",
    "fecha_texto": "27 January 2022",
    "url": "https://warthunder.com/en/news/7537-development-planned-economy-changes-in-february-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Cambios económicos planificados en febrero",
+   "resumen_es": "En las actualizaciones económicas recientes, describimos la mecánica para ganar Leones de Plata y puntos de investigación, y propusimos que votaran por una de las posibles variantes para cambiar las recompensas adicionales al final de una misión."
   },
   {
    "id": 7534,
@@ -4944,7 +5048,9 @@
    "fecha": "2022-01-27",
    "fecha_texto": "27 January 2022",
    "url": "https://warthunder.com/en/news/7534-special-lunar-new-year-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "año nuevo lunar",
+   "resumen_es": "El equipo de War Thunder quisiera felicitar a los jugadores por las vacaciones del Año Nuevo Chino, al que también se hace referencia como Año Nuevo Lunar, o literalmente \"Festival de Primavera\"."
   },
   {
    "id": 7535,
@@ -4954,7 +5060,9 @@
    "fecha": "2022-01-26",
    "fecha_texto": "26 January 2022",
    "url": "https://warthunder.com/en/news/7535-video-lend-lease-aircraft-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Préstamo y arrendamiento de aeronaves",
+   "resumen_es": "La política de Préstamo y Arriendo fue un programa bajo el cual Estados Unidos proporcionó a las potencias aliadas equipo militar y recursos estratégicos. Oficialmente, el presidente Roosevelt promulgó el proyecto de ley de Préstamo y Arrendamiento el 11 de marzo de 1941... pero en realidad las cosas eran un poco más complicadas, especialmente con los aviones. Años antes del inicio de la guerra en Europa, Estados Unidos ya había comenzado a suministrar aviones estadounidenses a naciones amigas."
   },
   {
    "id": 7533,
@@ -4964,7 +5072,9 @@
    "fecha": "2022-01-26",
    "fecha_texto": "26 January 2022",
    "url": "https://warthunder.com/en/news/7533-it-s-fixed-38-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Está arreglado! №38",
+   "resumen_es": "En este resumen nos gustaría informarles sobre nuestro trabajo continuo en mejoras y correcciones en el juego. Puedes encontrar información sobre todas las actualizaciones que se han lanzado en War Thunder en la sección especial del sitio web."
   },
   {
    "id": 7532,
@@ -4974,7 +5084,9 @@
    "fecha": "2022-01-26",
    "fecha_texto": "26 January 2022",
    "url": "https://warthunder.com/en/news/7532-special-australia-day-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "Día de Australia",
+   "resumen_es": "¡El día de la fundación de todo un país! Cada año, los australianos celebran el 26 de enero a lo grande, y no nos importaría unirnos a la celebración, repartiendo calcomanías festivas a los \"australianos que lo merecen\", trayendo vehículos interesantes a la venta y compartiendo noticias igualmente interesantes. Considerándolo todo: ¡feliz Día de Australia!"
   },
   {
    "id": 7531,
@@ -4984,7 +5096,9 @@
    "fecha": "2022-01-26",
    "fecha_texto": "26 January 2022",
    "url": "https://warthunder.com/en/news/7531-warbonds-firepower-warbonds-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "“Potencia de fuego”: bonos de guerra",
+   "resumen_es": "Los artículos para el pase de batalla en la tienda Warbond, como de costumbre, estarán disponibles durante toda la temporada “Firepower” + 1 semana, disponible desde el 26 de enero hasta el 3 de mayo (una semana después del final de la temporada)."
   },
   {
    "id": 7530,
@@ -4994,7 +5108,9 @@
    "fecha": "2022-01-25",
    "fecha_texto": "25 January 2022",
    "url": "https://warthunder.com/en/news/7530-battle-pass-season-firepower-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Pase de batalla: temporada “Potencia de fuego”",
+   "resumen_es": "¡Prepárate para la sexta temporada del pase de batalla de War Thunder!"
   },
   {
    "id": 7528,
@@ -5004,7 +5120,9 @@
    "fecha": "2022-01-23",
    "fecha_texto": "23 January 2022",
    "url": "https://warthunder.com/en/news/7528-video-the-shooting-range-288-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #288",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 7529,
@@ -5014,7 +5132,9 @@
    "fecha": "2022-01-22",
    "fecha_texto": "22 January 2022",
    "url": "https://warthunder.com/en/news/7529-wiki-video-wiki-review-t-72av-turms-t-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Revisión de Wiki: Т-72AV (TURMS-T)",
+   "resumen_es": "Aquí puede acceder a una de las modificaciones más avanzadas de este vehículo, equipado con un sistema de control de incendios creado en Italia: TURMS-T. Encienda la cámara termográfica de alta calidad y dispare, confiando en la protección dinámica, la armadura combinada, el telémetro láser, el cargador automático e incluso los dispositivos de autoatrincheramiento."
   },
   {
    "id": 7527,
@@ -5024,7 +5144,9 @@
    "fecha": "2022-01-21",
    "fecha_texto": "21 January 2022",
    "url": "https://warthunder.com/en/news/7527-video-thunder-show-backseat-defenders-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show: Defensores del asiento trasero",
+   "resumen_es": "¡Hola! ¡Bienvenidos a los mejores momentos de esta semana en Thunder Show! Hoy te mostraremos algunos cohetes despiadados, puntería asistida por explosiones, desdén italiano y una doble puntuación retrasada simplemente asombrosa. ¡Empecemos!"
   },
   {
    "id": 7526,
@@ -5034,7 +5156,9 @@
    "fecha": "2022-01-21",
    "fecha_texto": "21 January 2022",
    "url": "https://warthunder.com/en/news/7526-development-battle-pass-vehicles-su-8-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Vehículos del Pase de Batalla: Su-8",
+   "resumen_es": "¡El avión de ataque bimotor Su-8 será el avión de cañón más fuertemente armado del juego en el momento del lanzamiento!"
   },
   {
    "id": 7525,
@@ -5044,7 +5168,9 @@
    "fecha": "2022-01-21",
    "fecha_texto": "21 January 2022",
    "url": "https://warthunder.com/en/news/7525-special-battle-of-anzio-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "Batalla de Anzio",
+   "resumen_es": "Incluso antes del Día D, los aliados ya habían realizado operaciones de desembarco exitosas. Uno de ellos fue el desembarco conjunto de tropas estadounidenses y británicas en la costa de Italia. Esta operación fue una gran sorpresa para el mando alemán, e incluso una contraofensiva no pudo impedir que los aliados liberaran Roma y avanzaran profundamente en Italia."
   },
   {
    "id": 7524,
@@ -5054,7 +5180,9 @@
    "fecha": "2022-01-20",
    "fecha_texto": "20 January 2022",
    "url": "https://warthunder.com/en/news/7524-development-battle-pass-vehicles-41-m-turán-ii-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Vehículos del Pase de Batalla: 41.M Turán II",
+   "resumen_es": "El 41.M Turan II fue una variante más desarrollada de un tanque medio húngaro, construido sobre la base de un diseño de prototipo checoslovaco a principios de la década de 1940. ¡Definido por características de combate completas, el Turán II estará disponible como uno de los principales premios que esperan a los jugadores en el próximo pase de batalla de War Thunder!"
   },
   {
    "id": 7523,
@@ -5064,7 +5192,9 @@
    "fecha": "2022-01-19",
    "fecha_texto": "19 January 2022",
    "url": "https://warthunder.com/en/news/7523-video-book-of-records-ussr-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Libro de Registros URSS",
+   "resumen_es": "Veamos cuáles son los vehículos más distinguidos e inusuales producidos por ingenieros que pertenecen a la misma escuela de pensamiento... ¡y empezaremos por las Fuerzas Terrestres Soviéticas!"
   },
   {
    "id": 7522,
@@ -5074,7 +5204,9 @@
    "fecha": "2022-01-19",
    "fecha_texto": "19 January 2022",
    "url": "https://warthunder.com/en/news/7522-it-s-fixed-37-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Está arreglado! №37",
+   "resumen_es": "En este resumen nos gustaría informarles sobre nuestro trabajo continuo en mejoras y correcciones en el juego. Puedes encontrar información sobre todas las actualizaciones que se han lanzado en War Thunder en la sección especial del sitio web."
   },
   {
    "id": 7521,
@@ -5084,7 +5216,9 @@
    "fecha": "2022-01-19",
    "fecha_texto": "19 January 2022",
    "url": "https://warthunder.com/en/news/7521-development-battle-pass-vehicles-m64-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Vehículos del Pase de Batalla: M64",
+   "resumen_es": "El M64 es un tanque ligero chino desarrollado a mediados de la década de 1970 combinando el casco del M42 Duster SPAAG con la torreta de los cazacarros M18 Hellcat previamente desmantelados. ¡El M64, fuertemente armado pero ágil, estará disponible como uno de los principales premios que esperan a los jugadores en el próximo pase de batalla de War Thunder!"
   },
   {
    "id": 7520,
@@ -5094,7 +5228,9 @@
    "fecha": "2022-01-18",
    "fecha_texto": "18 January 2022",
    "url": "https://warthunder.com/en/news/7520-development-battle-pass-vehicles-mtb-422-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Vehículos del Pase de Batalla: MTB-422",
+   "resumen_es": "El torpedero estadounidense MTB-422, transferido al Reino Unido en el marco del programa Lend-Lease, recibió armas de cubierta reforzadas."
   },
   {
    "id": 7519,
@@ -5104,7 +5240,9 @@
    "fecha": "2022-01-16",
    "fecha_texto": "16 January 2022",
    "url": "https://warthunder.com/en/news/7519-video-the-shooting-range-287-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #287",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 7518,
@@ -5114,7 +5252,9 @@
    "fecha": "2022-01-14",
    "fecha_texto": "14 January 2022",
    "url": "https://warthunder.com/en/news/7518-decals-new-authentic-decals-available-until-the-10th-of-february-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Nuevas calcomanías auténticas (disponibles hasta el 10 de febrero)",
+   "resumen_es": "¡Un nuevo conjunto de calcomanías para cazadores de rarezas!"
   },
   {
    "id": 7516,
@@ -5124,7 +5264,9 @@
    "fecha": "2022-01-14",
    "fecha_texto": "14 January 2022",
    "url": "https://warthunder.com/en/news/7516-special-birthday-of-the-mig-17-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "Cumpleaños del MiG-17",
+   "resumen_es": "El 14 de enero de 1950, el prototipo de avión SI (I-330), poco después denominado MiG-17, realizó su vuelo inaugural. Ya entonces el avión mostró mejores características de vuelo que su predecesor, el caza MiG-15bis. El MiG-17 estuvo en servicio en muchas fuerzas armadas y se utilizó en combates intensos, convirtiéndose en el principal de las copias con licencia china, polaca y checoslovaca."
   },
   {
    "id": 7515,
@@ -5134,7 +5276,9 @@
    "fecha": "2022-01-14",
    "fecha_texto": "14 January 2022",
    "url": "https://warthunder.com/en/news/7515-video-thunder-show-perfect-hit-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show: ¡Golpe perfecto!",
+   "resumen_es": "Este es Thunder Show y les mostraremos los mejores momentos del juego de la semana pasada. Hoy tenemos maestros de doble fragmentación, una explosión del pasado, un torpedero furioso y una pequeña nube humeante en el cielo. ¡Empecemos!"
   },
   {
    "id": 7514,
@@ -5144,7 +5288,9 @@
    "fecha": "2022-01-12",
    "fecha_texto": "12 January 2022",
    "url": "https://warthunder.com/en/news/7514-video-top-5-biplanes-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Los 5 mejores biplanos",
+   "resumen_es": "En los primeros años de la aviación, los ingenieros se dedicaban a construir aviones de ala fija con dos alas principales apiladas una encima de la otra. Los aviones de esta configuración se llamaban… biplanos. Hoy en día, esta configuración definitivamente parece anticuada, pero entonces era perfecta para solucionar las limitaciones técnicas de esa época."
   },
   {
    "id": 7513,
@@ -5154,7 +5300,9 @@
    "fecha": "2022-01-12",
    "fecha_texto": "12 January 2022",
    "url": "https://warthunder.com/en/news/7513-it-s-fixed-36-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Está arreglado! №36",
+   "resumen_es": "En este resumen nos gustaría informarles sobre nuestro trabajo continuo en mejoras y correcciones en el juego. Puedes encontrar información sobre todas las actualizaciones que se han lanzado en War Thunder en la sección especial del sitio web."
   },
   {
    "id": 7512,
@@ -5164,7 +5312,9 @@
    "fecha": "2022-01-10",
    "fecha_texto": "10 January 2022",
    "url": "https://warthunder.com/en/news/7512-special-vistula-oder-offensive-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "Ofensiva del Vístula-Oder",
+   "resumen_es": "En enero de 1945, el ejército soviético comenzó la ofensiva del Vístula-Oder para liberar la parte occidental de Polonia y garantizar un mayor avance de las tropas en territorio alemán. La operación se convirtió quizás en la operación ofensiva estratégica más intensa de la historia de la Europa moderna."
   },
   {
    "id": 7511,
@@ -5174,7 +5324,9 @@
    "fecha": "2022-01-09",
    "fecha_texto": "9 January 2022",
    "url": "https://warthunder.com/en/news/7511-video-the-shooting-range-286-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #286",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 7510,
@@ -5184,7 +5336,9 @@
    "fecha": "2022-01-07",
    "fecha_texto": "7 January 2022",
    "url": "https://warthunder.com/en/news/7510-video-thunder-show-jet-chase-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Espectáculo de truenos: persecución en avión",
+   "resumen_es": "¡Bienvenidos a los mejores momentos de esta semana en Thunder Show! Hoy en día se puede esperar ver una persecución al estilo Hollywood, una medida anti-torpedo explosiva y altamente eficiente y un montón de mala suerte. ¡Vamos!"
   },
   {
    "id": 7509,
@@ -5194,7 +5348,9 @@
    "fecha": "2022-01-05",
    "fecha_texto": "5 January 2022",
    "url": "https://warthunder.com/en/news/7509-video-holiday-spirit-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Espíritu navideño",
+   "resumen_es": "Las vacaciones de invierno son un momento para descansar y celebrar... ¡y tú también puedes llevar este espíritu festivo a los campos de batalla de War Thunder! En realidad, hay muchas maneras de desear a otros jugadores una feliz Navidad y un próspero año nuevo, ¡tanto en tierra como en el aire!"
   },
   {
    "id": 7508,
@@ -5204,7 +5360,9 @@
    "fecha": "2022-01-02",
    "fecha_texto": "2 January 2022",
    "url": "https://warthunder.com/en/news/7508-video-the-shooting-range-285-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #285",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 7504,
@@ -5214,7 +5372,9 @@
    "fecha": "2022-01-02",
    "fecha_texto": "2 January 2022",
    "url": "https://warthunder.com/en/news/7504-special-operation-bolo-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "Operación Boló",
+   "resumen_es": "El suministro activo de aviones y unidades de defensa aérea desde la URSS creó importantes dificultades para las Fuerzas Aéreas de Estados Unidos durante la Guerra de Vietnam. La aparición en los cielos de los últimos cazas soviéticos MiG-21 fue un factor clave para el lanzamiento de una operación activa para eliminar esta amenaza."
   }
  ]
 }

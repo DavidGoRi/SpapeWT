@@ -8,7 +8,9 @@
    "fecha": "2020-12-30",
    "fecha_texto": "30 December 2020",
    "url": "https://warthunder.com/en/news/7016-video-holiday-camouflages-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Camuflajes navideños",
+   "resumen_es": "El tema de hoy es “invierno”... prepárate para un caza soviético pintado como un juguete de cerámica... una temible belleza sueca... un festivo Stug 3... y un Object 279 en un papel bastante sorprendente."
   },
   {
    "id": 7014,
@@ -18,7 +20,9 @@
    "fecha": "2020-12-28",
    "fecha_texto": "28 December 2020",
    "url": "https://warthunder.com/en/news/7014-esport-winter-football-friendly-matches-and-new-year-tournaments-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Fútbol de invierno: partidos amistosos y torneos de Año Nuevo",
+   "resumen_es": "¡El invierno no se trata sólo de bolas de nieve! ¡Únete a los juegos de fútbol de tanques de invierno y descubre nuevas funciones, carreras alucinantes y saltos de altura!"
   },
   {
    "id": 7013,
@@ -28,7 +32,9 @@
    "fecha": "2020-12-28",
    "fecha_texto": "28 December 2020",
    "url": "https://warthunder.com/en/news/7013-shop-new-year-sale-en",
-   "etiqueta": "Shop"
+   "etiqueta": "Shop",
+   "titulo_es": "¡Oferta de Año Nuevo!",
+   "resumen_es": "¡Packs de Año Nuevo con un 50% de descuento!"
   },
   {
    "id": 7012,
@@ -38,7 +44,9 @@
    "fecha": "2020-12-27",
    "fecha_texto": "27 December 2020",
    "url": "https://warthunder.com/en/news/7012-video-the-shooting-range-232-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #232",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 7011,
@@ -48,7 +56,9 @@
    "fecha": "2020-12-25",
    "fecha_texto": "25 December 2020",
    "url": "https://warthunder.com/en/news/7011-video-thunder-show-king-of-the-underdogs-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show: Rey de los desamparados",
+   "resumen_es": "¡Es hora de tu episodio semanal del Thunder Show! Disfruta de nuestra selección de vídeos comunitarios épicos y divertidos de la semana."
   },
   {
    "id": 7009,
@@ -58,7 +68,9 @@
    "fecha": "2020-12-24",
    "fecha_texto": "24 December 2020",
    "url": "https://warthunder.com/en/news/7009-christmas-wishes-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Deseos de Navidad",
+   "resumen_es": "El equipo de War Thunder quisiera desearles a todos nuestros jugadores, sus familiares y amigos una muy \"Feliz Navidad\" y un \"Año Nuevo\" próspero, pacífico y, lo que es más importante, muy saludable en 2021."
   },
   {
    "id": 7010,
@@ -68,7 +80,9 @@
    "fecha": "2020-12-23",
    "fecha_texto": "23 December 2020",
    "url": "https://warthunder.com/en/news/7010-video-the-chieftain-family-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "La familia del cacique",
+   "resumen_es": "Los tanques Centurion, desarrollados durante la Segunda Guerra Mundial, sirvieron bien al ejército británico. El diseño demostró ser eficaz y la llegada del legendario cañón Royal Ordnance L7 permitió que el 'Cent' estuviera en uso quince años después de su primera aceptación en servicio."
   },
   {
    "id": 7008,
@@ -78,7 +92,9 @@
    "fecha": "2020-12-23",
    "fecha_texto": "23 December 2020",
    "url": "https://warthunder.com/en/news/7008-special-new-year-in-war-thunder-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "¡Año nuevo en War Thunder!",
+   "resumen_es": "La nieve brilla en el hangar, lo que significa que es hora de celebrar el Año Nuevo en War Thunder. ¡Descuentos, rebajas y eventos especiales te están esperando! Aquí tienes una guía del calendario de Año Nuevo de War Thunder: ¡echemos un vistazo!"
   },
   {
    "id": 7007,
@@ -88,7 +104,9 @@
    "fecha": "2020-12-22",
    "fecha_texto": "22 December 2020",
    "url": "https://warthunder.com/en/news/7007-market-trophies-with-a-user-created-hot-tracks-camouflage-en",
-   "etiqueta": "Market"
+   "etiqueta": "Market",
+   "titulo_es": "Trofeos con un camuflaje \"Hot Tracks\" creado por el usuario",
+   "resumen_es": "Consigue un trofeo único simplemente jugando. ¡Activa los cupones de camuflaje para tus vehículos o cámbialos en el mercado por Gaijin Coins!"
   },
   {
    "id": 7006,
@@ -98,7 +116,9 @@
    "fecha": "2020-12-20",
    "fecha_texto": "20 December 2020",
    "url": "https://warthunder.com/en/news/7006-video-the-shooting-range-231-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #231",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 6987,
@@ -108,7 +128,9 @@
    "fecha": "2020-12-20",
    "fecha_texto": "20 December 2020",
    "url": "https://warthunder.com/en/news/6987-giveaway-get-intel-core-i9-9900k-processor-and-harrier-packs-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Obtenga el procesador INTEL® Core™ i9-9900K y los paquetes Harrier",
+   "resumen_es": "Participe en el sorteo de Facebook y obtenga paquetes premium del procesador Intel® Core™ i9-9900K y Harrier. ¡Es bastante simple!"
   },
   {
    "id": 7005,
@@ -118,7 +140,9 @@
    "fecha": "2020-12-18",
    "fecha_texto": "18 December 2020",
    "url": "https://warthunder.com/en/news/7005-development-ztz99-pouncing-tiger-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "ZTZ99: Tigre que se abalanza",
+   "resumen_es": "El ZTZ99 es un tanque de batalla principal chino de tercera generación, desarrollado a finales de la década de 1980 como reemplazo de los MBT más antiguos en servicio en ese momento. ¡El altamente avanzado ZTZ99 ha llegado a War Thunder reforzando el rango superior del árbol de fuerzas terrestres chinas en la importante actualización \"Hot Tracks\"!"
   },
   {
    "id": 7004,
@@ -128,7 +152,9 @@
    "fecha": "2020-12-18",
    "fecha_texto": "18 December 2020",
    "url": "https://warthunder.com/en/news/7004-video-thunder-show-dashing-javelin-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Espectáculo de truenos: jabalina veloz",
+   "resumen_es": "¡Es hora de tu episodio semanal del Thunder Show! Disfruta de nuestra selección de vídeos comunitarios épicos y divertidos de la semana."
   },
   {
    "id": 7001,
@@ -138,7 +164,9 @@
    "fecha": "2020-12-18",
    "fecha_texto": "18 December 2020",
    "url": "https://warthunder.com/en/news/7001-development-class-3-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Clase 3",
+   "resumen_es": "Este vehículo será premio exclusivo en el evento “Operación INVIERNO”."
   },
   {
    "id": 6994,
@@ -148,7 +176,9 @@
    "fecha": "2020-12-18",
    "fecha_texto": "18 December 2020",
    "url": "https://warthunder.com/en/news/6994-news-meet-major-update-hot-tracks-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Conozca la importante actualización \"Hot Tracks\"!",
+   "resumen_es": "Adiciones al motor Dagor que incluyen disparos actualizados para vehículos navales y terrestres, 3 nuevos helicópteros para Italia y 30 nuevas máquinas para otros países."
   },
   {
    "id": 7003,
@@ -158,7 +188,9 @@
    "fecha": "2020-12-17",
    "fecha_texto": "17 December 2020",
    "url": "https://warthunder.com/en/news/7003-development-uss-baltimore-ca-68-1943-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "USS Baltimore (CA-68) (1943)",
+   "resumen_es": "Este vehículo será premio exclusivo en el evento “Operación INVIERNO”."
   },
   {
    "id": 7002,
@@ -168,7 +200,9 @@
    "fecha": "2020-12-17",
    "fecha_texto": "17 December 2020",
    "url": "https://warthunder.com/en/news/7002-development-type-k-8-class-no-13-kusentei-1942-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Tipo K-8/Clase No.13 Kusentei (1942)",
+   "resumen_es": "Este vehículo será premio exclusivo en el evento “Operación INVIERNO”."
   },
   {
    "id": 6999,
@@ -178,7 +212,9 @@
    "fecha": "2020-12-17",
    "fecha_texto": "17 December 2020",
    "url": "https://warthunder.com/en/news/6999-development-mig-21-pfm-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "MiG-21 PFM",
+   "resumen_es": "Este vehículo será premio exclusivo en el evento “Operación INVIERNO”."
   },
   {
    "id": 6998,
@@ -188,7 +224,9 @@
    "fecha": "2020-12-17",
    "fecha_texto": "17 December 2020",
    "url": "https://warthunder.com/en/news/6998-development-ro-57-quadriarma-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Ro.57 Cuadriarma",
+   "resumen_es": "Este vehículo será premio exclusivo en el evento “Operación INVIERNO”."
   },
   {
    "id": 6997,
@@ -198,7 +236,9 @@
    "fecha": "2020-12-16",
    "fecha_texto": "16 December 2020",
    "url": "https://warthunder.com/en/news/6997-video-the-phantom-family-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "La familia fantasma",
+   "resumen_es": "El interceptor y cazabombardero F-4 Phantom II es fácilmente uno de los aviones estadounidenses más conocidos de la era de la Guerra Fría. La Guerra de Vietnam, numerosas implicaciones en Oriente Medio, la Operación Tormenta del Desierto... Al ser el principal rival del siempre presente MiG soviético, el Phantom vio MUCHA acción. Pero vayamos al principio..."
   },
   {
    "id": 6992,
@@ -208,7 +248,9 @@
    "fecha": "2020-12-16",
    "fecha_texto": "16 December 2020",
    "url": "https://warthunder.com/en/news/6992-wiki-wiki-review-vl-pyörremyrsky-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Reseña de Wiki: VL Pyörremyrsky",
+   "resumen_es": "Pyörremyrsky es un caza finlandés, inspirado en la famosa serie Messerschmitts G."
   },
   {
    "id": 6991,
@@ -218,7 +260,9 @@
    "fecha": "2020-12-16",
    "fecha_texto": "16 December 2020",
    "url": "https://warthunder.com/en/news/6991-development-sd-kfz-251-21-deadly-triplets-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Sd.Kfz. 251/21: Trillizos mortales",
+   "resumen_es": "El Sd.Kfz. 251/21 fue una modificación tardía de la guerra del renombrado semioruga alemán de la Segunda Guerra Mundial. Los petroleros de War Thunder pronto tendrán la oportunidad de obtener el Sd.Kfz. 251/21 cuando llegue a la sucursal alemana de SPAAG con la próxima actualización importante “Hot Tracks!”."
   },
   {
    "id": 6990,
@@ -228,7 +272,9 @@
    "fecha": "2020-12-16",
    "fecha_texto": "16 December 2020",
    "url": "https://warthunder.com/en/news/6990-development-f-84f-thunderstreak-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "F-84F Rayo de trueno",
+   "resumen_es": "El F-84F Thunderstreak es un desarrollo posterior del Thunderjet anterior, introducido a principios de los años 1950. Muy parecido a su predecesor, el F-84F ofrece un rendimiento mejorado en un fuselaje algo familiar y esperará a todos los pilotos en la próxima actualización \"Hot Tracks\" de War Thunder."
   },
   {
    "id": 6980,
@@ -238,7 +284,9 @@
    "fecha": "2020-12-15",
    "fecha_texto": "15 December 2020",
    "url": "https://warthunder.com/en/news/6980-development-pola-in-it-together-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Pola: juntos en esto",
+   "resumen_es": "Pola fue el último barco de la clase Zara de cruceros pesados ​​italianos en construirse, destinado a servir como buque insignia de la clase. Pronto, este conocido veterano de la Regia Marina se unirá a las filas de la flota italiana de aguas azules en War Thunder, atracando en los puertos de los jugadores con el lanzamiento de “Hot Tracks”, ¡la próxima gran actualización!"
   },
   {
    "id": 6989,
@@ -248,7 +296,9 @@
    "fecha": "2020-12-14",
    "fecha_texto": "14 December 2020",
    "url": "https://warthunder.com/en/news/6989-development-italian-helicopters-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Helicópteros italianos",
+   "resumen_es": "Les presentamos el árbol de investigación italiano para helicópteros de combate. Hoy te contamos los tres primeros."
   },
   {
    "id": 6986,
@@ -258,7 +308,9 @@
    "fecha": "2020-12-13",
    "fecha_texto": "13 December 2020",
    "url": "https://warthunder.com/en/news/6986-giveaway-get-zotac-rtx-3060ti-gpu-and-yak-38-packs-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Obtenga paquetes de GPU ZOTAC RTX 3060Ti y Yak-38",
+   "resumen_es": "Participa en el sorteo de Instagram y obtén los paquetes premium ZOTAC GAMING GeForce RTX 3060Ti Twin Edge GPU y Yak-38. ¡Es bastante simple!"
   },
   {
    "id": 6985,
@@ -268,7 +320,9 @@
    "fecha": "2020-12-13",
    "fecha_texto": "13 December 2020",
    "url": "https://warthunder.com/en/news/6985-video-the-shooting-range-230-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #230",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 6984,
@@ -278,7 +332,9 @@
    "fecha": "2020-12-12",
    "fecha_texto": "12 December 2020",
    "url": "https://warthunder.com/en/news/6984-development-visual-effects-for-ground-vehicles-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Efectos visuales para vehículos terrestres.",
+   "resumen_es": "Seguimos mejorando las imágenes en War Thunder. En la próxima actualización, introduciremos nuevos efectos para vehículos terrestres: nuevos destellos de boca, huellas de tanques físicamente precisas y objetos GPU en ubicaciones terrestres."
   },
   {
    "id": 6982,
@@ -288,7 +344,9 @@
    "fecha": "2020-12-11",
    "fecha_texto": "11 December 2020",
    "url": "https://warthunder.com/en/news/6982-video-thunder-show-smile-for-the-missile-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show: ¡Sonríe por el misil!",
+   "resumen_es": "¡Es hora de tu episodio semanal del Thunder Show! Disfruta de nuestra selección de vídeos comunitarios épicos y divertidos de la semana."
   },
   {
    "id": 6979,
@@ -298,7 +356,9 @@
    "fecha": "2020-12-11",
    "fecha_texto": "11 December 2020",
    "url": "https://warthunder.com/en/news/6979-development-st-a3-the-fastest-gunslinger-in-the-east-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "ST-A3: El pistolero más rápido del Este",
+   "resumen_es": "El ST-A3 es un prototipo del tanque medio japonés Tipo 61, que se diferencia de la versión de producción principalmente por poseer un sistema automatizado de carga de armas. ¡Pronto, este vehículo único y tan esperado llegará al árbol de fuerzas terrestres japonesas, esperando a todos los comandantes de tanques en la próxima gran actualización de War Thunder!"
   },
   {
    "id": 6981,
@@ -308,7 +368,9 @@
    "fecha": "2020-12-10",
    "fecha_texto": "10 December 2020",
    "url": "https://warthunder.com/en/news/6981-special-operation-w-i-n-t-e-r-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "Operación INVIERNO",
+   "resumen_es": "¡Totalmente armados para las Fiestas! Iniciamos la ofensiva en la principal operación navideña."
   },
   {
    "id": 6978,
@@ -318,7 +380,9 @@
    "fecha": "2020-12-10",
    "fecha_texto": "10 December 2020",
    "url": "https://warthunder.com/en/news/6978-more-twitch-drops-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Más lanzamientos de Twitch!",
+   "resumen_es": "Para celebrar la tan esperada actualización importante 'New Power', ¡continuamos premiando a nuestros espectadores de transmisiones de Twitch con una oferta única y un vehículo único este fin de semana!"
   },
   {
    "id": 6975,
@@ -328,7 +392,9 @@
    "fecha": "2020-12-10",
    "fecha_texto": "10 December 2020",
    "url": "https://warthunder.com/en/news/6975-development-blackburn-buccaneer-s-2-banana-jet-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Blackburn Buccaneer S.2: Jet plátano",
+   "resumen_es": "El Buccaneer era un avión de ataque a reacción naval británico, desarrollado por la compañía Blackburn a finales de la década de 1950 como reemplazo del Supermarine Scimitar. ¡Pronto, los pilotos de War Thunder tendrán la oportunidad de tomar el control de una variante del conocido Buccaneer cuando llegue a los hangares de los jugadores con el lanzamiento de la próxima actualización importante!"
   },
   {
    "id": 6977,
@@ -338,7 +404,9 @@
    "fecha": "2020-12-09",
    "fecha_texto": "9 December 2020",
    "url": "https://warthunder.com/en/news/6977-video-is-7-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "IS-7",
+   "resumen_es": "En el vídeo de hoy hablaremos sobre un gigante fuertemente blindado de 68 toneladas diseñado para convertirse en el principal tanque pesado soviético de la era posterior a la Segunda Guerra Mundial. Conoce el IS-7"
   },
   {
    "id": 6974,
@@ -348,7 +416,9 @@
    "fecha": "2020-12-09",
    "fecha_texto": "9 December 2020",
    "url": "https://warthunder.com/en/news/6974-development-heroes-of-jutland-hms-invincible-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Héroes de Jutlandia: HMS Invencible",
+   "resumen_es": "El HMS Invincible fue el barco líder de su clase de tres cruceros de batalla construidos para la Royal Navy a finales del siglo XX y representa el primer buque de guerra tipo crucero de batalla jamás construido. ¡Pronto, los capitanes tendrán la oportunidad de tomar el mando del HMS Invincible mientras se convierte en uno de los primeros buques de guerra de su tipo en llegar a War Thunder como parte de la próxima gran actualización!"
   },
   {
    "id": 6976,
@@ -358,7 +428,9 @@
    "fecha": "2020-12-08",
    "fecha_texto": "8 December 2020",
    "url": "https://warthunder.com/en/news/6976-development-heroes-of-jutland-sms-von-der-tann-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Héroes de Jutlandia: SMS Von der Tann",
+   "resumen_es": "SMS Von der Tann fue un crucero de batalla alemán de la Primera Guerra Mundial, desarrollado en respuesta a la clase británica Invincible y considerado como uno de los buques de guerra más avanzados de su tiempo. Al participar activamente en numerosas operaciones navales de la Primera Guerra Mundial, SMS Von der Tann se ha preparado para la guerra una vez más mientras se prepara para unirse a la lucha en las batallas navales de War Thunder con el lanzamiento de la próxima actualización importante."
   },
   {
    "id": 6973,
@@ -368,7 +440,9 @@
    "fecha": "2020-12-07",
    "fecha_texto": "7 December 2020",
    "url": "https://warthunder.com/en/news/6973-development-a-7d-corsair-ii-bulk-delivery-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "A-7D Corsair II: entrega a granel",
+   "resumen_es": "El A-7D es la versión de la USAF del avión de ataque naval A-7 Corsair II, desarrollado a mediados de la década de 1960 por Ling-Temco-Vought como reemplazo del Douglas A-4 Skyhawk. ¡Pronto, los pilotos tendrán la oportunidad de tomar el control del sucesor del popular Skyhawk cuando llegue a War Thunder con el lanzamiento de la próxima actualización importante!"
   },
   {
    "id": 6972,
@@ -378,7 +452,9 @@
    "fecha": "2020-12-06",
    "fecha_texto": "6 December 2020",
    "url": "https://warthunder.com/en/news/6972-video-the-shooting-range-229-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #229",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 6971,
@@ -388,7 +464,9 @@
    "fecha": "2020-12-06",
    "fecha_texto": "6 December 2020",
    "url": "https://warthunder.com/en/news/6971-giveaway-get-torro-rc-tank-models-and-t-72-packs-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Consigue modelos de tanques Torro RC y paquetes T-72",
+   "resumen_es": "Participa en el sorteo de Facebook y consigue modelos de tanques TORRO 1/16 RC y paquetes premium T-72. ¡Es bastante simple!"
   },
   {
    "id": 6970,
@@ -398,7 +476,9 @@
    "fecha": "2020-12-04",
    "fecha_texto": "4 December 2020",
    "url": "https://warthunder.com/en/news/6970-video-thunder-show-you-can-t-see-me-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show: No puedes verme",
+   "resumen_es": "¡Es hora de tu episodio semanal del Thunder Show! Disfruta de nuestra selección de vídeos comunitarios épicos y divertidos de la semana."
   },
   {
    "id": 6969,
@@ -408,7 +488,9 @@
    "fecha": "2020-12-03",
    "fecha_texto": "3 December 2020",
    "url": "https://warthunder.com/en/news/6969-video-soviet-navy-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Armada soviética",
+   "resumen_es": "Este es un nuevo vídeo de la serie donde te contamos sobre los vehículos más interesantes de diferentes naciones, y hoy vamos a hablar de… la Armada Soviética."
   },
   {
    "id": 6968,
@@ -418,7 +500,9 @@
    "fecha": "2020-12-03",
    "fecha_texto": "3 December 2020",
    "url": "https://warthunder.com/en/news/6968-more-twitch-drops-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Más lanzamientos de Twitch!",
+   "resumen_es": "Para celebrar la tan esperada actualización importante 'New Power', ¡continuamos premiando a nuestros espectadores de transmisiones de Twitch con una oferta única y un vehículo único este fin de semana!"
   },
   {
    "id": 6967,
@@ -428,7 +512,9 @@
    "fecha": "2020-12-02",
    "fecha_texto": "2 December 2020",
    "url": "https://warthunder.com/en/news/6967-special-battle-pass-in-war-thunder-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "¡Pase de batalla en War Thunder!",
+   "resumen_es": "¡La primera temporada del “Pase de Batalla” ha comenzado! ¡Obtén artículos del juego y vehículos únicos simplemente jugando a War Thunder!"
   },
   {
    "id": 6960,
@@ -438,7 +524,9 @@
    "fecha": "2020-12-01",
    "fecha_texto": "1 December 2020",
    "url": "https://warthunder.com/en/news/6960-special-bmp-2-and-bvp-2-views-from-russia-and-the-czech-republic-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "BMP-2 y BVP-2: vistas desde Rusia y la República Checa",
+   "resumen_es": "Seguimos publicando historias reales sobre el uso en combate de los vehículos War Thunder. Hoy hablamos del BMP-2 IFV ruso y de la versión checa BVP-2, con nuestros dos invitados, uno conductor de BVP-2 y el otro artillero de BMP-2."
   },
   {
    "id": 6966,
@@ -448,7 +536,9 @@
    "fecha": "2020-11-29",
    "fecha_texto": "29 November 2020",
    "url": "https://warthunder.com/en/news/6966-video-the-shooting-range-228-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #228",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 6965,
@@ -458,7 +548,9 @@
    "fecha": "2020-11-29",
    "fecha_texto": "29 November 2020",
    "url": "https://warthunder.com/en/news/6965-giveaway-get-roccat-horde-aimo-keyboards-and-somua-sm-packs-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Obtenga teclados ROCCAT Horde Aimo y paquetes SOMUA SM",
+   "resumen_es": "Participa en el sorteo de Facebook y consigue teclados War Thunder ROCCAT y packs premium SM SOMUA. ¡Es bastante simple!"
   },
   {
    "id": 6964,
@@ -468,7 +560,9 @@
    "fecha": "2020-11-27",
    "fecha_texto": "27 November 2020",
    "url": "https://warthunder.com/en/news/6964-video-thunder-show-master-at-work-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show: Maestro en el trabajo",
+   "resumen_es": "¡Es hora de tu episodio semanal del Thunder Show! Disfruta de nuestra selección de vídeos comunitarios épicos y divertidos de la semana."
   },
   {
    "id": 6963,
@@ -478,7 +572,9 @@
    "fecha": "2020-11-27",
    "fecha_texto": "27 November 2020",
    "url": "https://warthunder.com/en/news/6963-development-a-4e-skyhawk-heinemann-s-hot-rod-grows-up-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "A-4E Skyhawk: el Hot-Rod de Heinemann crece",
+   "resumen_es": "¡Un nuevo vehículo de escuadrón llega a War Thunder! Esta vez, uno de los mejores aviones de ataque del juego, el estadounidense A-4E Skyhawk con un nuevo y potente motor y mayor carga de combate."
   },
   {
    "id": 6961,
@@ -488,7 +584,9 @@
    "fecha": "2020-11-26",
    "fecha_texto": "26 November 2020",
    "url": "https://warthunder.com/en/news/6961-twitch-drops-are-back-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Los Twitch Drops están de vuelta!",
+   "resumen_es": "Para celebrar la tan esperada actualización importante 'New Power', ¡nos gustaría premiar a nuestros espectadores de transmisiones de Twitch! Durante tres fines de semana, podrás obtener recompensas en el juego a través de Twitch Drops."
   },
   {
    "id": 6958,
@@ -498,7 +596,9 @@
    "fecha": "2020-11-26",
    "fecha_texto": "26 November 2020",
    "url": "https://warthunder.com/en/news/6958-decals-new-authentic-decals-until-the-22nd-of-december-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Nuevas calcomanías auténticas (hasta el 22 de diciembre)",
+   "resumen_es": "¡Ya está aquí un nuevo conjunto de calcomanías raras para tus vehículos de combate!"
   },
   {
    "id": 6959,
@@ -508,7 +608,9 @@
    "fecha": "2020-11-25",
    "fecha_texto": "25 November 2020",
    "url": "https://warthunder.com/en/news/6959-video-soviet-spaa-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "SPAA soviética",
+   "resumen_es": "Los vehículos SPAA son la forma principal y más confiable de proteger a su equipo de amenazas aéreas. Ya hemos hecho un vídeo sobre los vehículos SPAA que se encuentran en el árbol tecnológico alemán, incluido el avanzado y muy versátil Gepard... y el temible Kugelblitz. ¡Hoy vamos a mirar a sus homólogos soviéticos!"
   },
   {
    "id": 6957,
@@ -518,7 +620,9 @@
    "fecha": "2020-11-25",
    "fecha_texto": "25 November 2020",
    "url": "https://warthunder.com/en/news/6957-shop-black-friday-bundle-en",
-   "etiqueta": "Shop"
+   "etiqueta": "Shop",
+   "titulo_es": "¡Paquete de Viernes Negro!",
+   "resumen_es": "¡Aprovecha un Bundle especial para el Black Friday!"
   },
   {
    "id": 6955,
@@ -528,7 +632,9 @@
    "fecha": "2020-11-22",
    "fecha_texto": "22 November 2020",
    "url": "https://warthunder.com/en/news/6955-video-the-shooting-range-227-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #227",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 6954,
@@ -538,7 +644,9 @@
    "fecha": "2020-11-20",
    "fecha_texto": "20 November 2020",
    "url": "https://warthunder.com/en/news/6954-video-thunder-show-log-in-log-out-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show: iniciar sesión, cerrar sesión",
+   "resumen_es": "¡Es hora de tu episodio semanal del Thunder Show! Disfruta de nuestra selección de vídeos comunitarios épicos y divertidos de la semana."
   },
   {
    "id": 6953,
@@ -548,7 +656,9 @@
    "fecha": "2020-11-19",
    "fecha_texto": "19 November 2020",
    "url": "https://warthunder.com/en/news/6953-market-trophies-with-a-user-created-new-power-camouflage-en",
-   "etiqueta": "Market"
+   "etiqueta": "Market",
+   "titulo_es": "Trofeos con un camuflaje \"Nuevo poder\" creado por el usuario",
+   "resumen_es": "Consigue un trofeo único simplemente jugando. ¡Activa los cupones de camuflaje para tus vehículos o cámbialos en el mercado por Gaijin Coins!"
   },
   {
    "id": 6951,
@@ -558,7 +668,9 @@
    "fecha": "2020-11-18",
    "fecha_texto": "18 November 2020",
    "url": "https://warthunder.com/en/news/6951-video-book-of-records-helicopters-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Libro de récords: helicópteros",
+   "resumen_es": "Hoy ha llegado el momento de hablar de los helicópteros de combate: los héroes sumamente versátiles del apoyo aéreo cercano. ¡Encontremos lo mejor de lo mejor en todas las categorías!"
   },
   {
    "id": 6947,
@@ -568,7 +680,9 @@
    "fecha": "2020-11-17",
    "fecha_texto": "17 November 2020",
    "url": "https://warthunder.com/en/news/6947-news-meet-major-update-new-power-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "¡Conozca la importante actualización \"Nuevo poder\"!",
+   "resumen_es": "Una nueva versión del motor Dagor, los primeros acorazados, nuevos portaaviones, nuevo cielo, aviones de despegue vertical y muchos otros cambios importantes. War Thunder ahora está disponible en PlayStation®5 y Xbox Series X con gráficos mejorados, resolución 4K y velocidad de fotogramas de hasta 60 FPS."
   },
   {
    "id": 6946,
@@ -578,7 +692,9 @@
    "fecha": "2020-11-16",
    "fecha_texto": "16 November 2020",
    "url": "https://warthunder.com/en/news/6946-development-dagor-engine-6-0-visual-improvements-effects-and-dlss-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Dagor Engine 6.0: Mejoras visuales, efectos y DLSS",
+   "resumen_es": "Seguimos hablando de las mejoras en la apariencia del juego que traerá el motor gráfico actualizado 'Dagor Engine 6.0' en la próxima actualización importante \"New Power\" para War Thunder."
   },
   {
    "id": 6945,
@@ -588,7 +704,9 @@
    "fecha": "2020-11-16",
    "fecha_texto": "16 November 2020",
    "url": "https://warthunder.com/en/news/6945-development-battle-pass-in-war-thunder-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "¡Pase de batalla en War Thunder!",
+   "resumen_es": "¡El Pase de Batalla llega a War Thunder! Es un evento estacional, donde puedes participar cuando quieras. ¡Obtén útiles artículos de combate y artículos exclusivos! ¡Calcomanías, títulos, decoraciones, avatares e incluso vehículos Premium!"
   },
   {
    "id": 6944,
@@ -598,7 +716,9 @@
    "fecha": "2020-11-14",
    "fecha_texto": "14 November 2020",
    "url": "https://warthunder.com/en/news/6944-video-the-shooting-range-226-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #226",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 6943,
@@ -608,7 +728,9 @@
    "fecha": "2020-11-13",
    "fecha_texto": "13 November 2020",
    "url": "https://warthunder.com/en/news/6943-video-thunder-show-matter-of-fuse-time-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show: Cuestión de tiempo de fusión",
+   "resumen_es": "¡Es hora de tu episodio semanal del Thunder Show! Disfruta de nuestra selección de vídeos comunitarios épicos y divertidos de la semana."
   },
   {
    "id": 6942,
@@ -618,7 +740,9 @@
    "fecha": "2020-11-13",
    "fecha_texto": "13 November 2020",
    "url": "https://warthunder.com/en/news/6942-development-yak-38-yak-38m-hover-jet-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Yak-38 y Yak-38M: Jet flotante",
+   "resumen_es": "El Yak-38 era un caza de ataque soviético con capacidades VTOL, desarrollado a principios de los años 1970 por la oficina de diseño Yakovlev para su uso a bordo de portaaviones clase Kiev. Pronto, dos de las variantes más extendidas de este interesante avión se unirán a los primeros puestos del árbol de la aviación soviética en la próxima gran actualización de War Thunder. ¡“Nuevo poder”!"
   },
   {
    "id": 6941,
@@ -628,7 +752,9 @@
    "fecha": "2020-11-12",
    "fecha_texto": "12 November 2020",
    "url": "https://warthunder.com/en/news/6941-development-imperatritsa-mariya-the-empress-of-the-black-sea-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Imperatritsa Mariya: la emperatriz del Mar Negro",
+   "resumen_es": "Imperatritsa Mariya fue uno de los primeros acorazados acorazados que entró en servicio con el Imperio Ruso antes del estallido de la Primera Guerra Mundial. ¡Conoce el mejor barco de la Armada rusa en la actualización \"New Power\" de War Thunder!"
   },
   {
    "id": 6940,
@@ -638,7 +764,9 @@
    "fecha": "2020-11-11",
    "fecha_texto": "11 November 2020",
    "url": "https://warthunder.com/en/news/6940-video-french-panthers-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "panteras francesas",
+   "resumen_es": "En el vídeo de hoy hablamos de una interesante historia de Panthers utilizados en las Fuerzas Blindadas Francesas."
   },
   {
    "id": 6939,
@@ -648,7 +776,9 @@
    "fecha": "2020-11-11",
    "fecha_texto": "11 November 2020",
    "url": "https://warthunder.com/en/news/6939-development-celere-sahariano-the-desert-cheetah-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Celere Sahariano: el guepardo del desierto",
+   "resumen_es": "El Celere Sahariano fue un tanque medio italiano experimental de finales de la guerra. Aunque la guerra terminó antes de que el Celere Sahariano pudiera entrar en producción, ¡pronto reforzará los rangos inferiores del árbol de fuerzas terrestres italianas en la próxima actualización \"New Power\" de War Thunder!"
   },
   {
    "id": 6938,
@@ -658,7 +788,9 @@
    "fecha": "2020-11-11",
    "fecha_texto": "11 November 2020",
    "url": "https://warthunder.com/en/news/6938-event-102-year-anniversary-of-poland-regaining-independence-en",
-   "etiqueta": "Event"
+   "etiqueta": "Event",
+   "titulo_es": "102º aniversario de la recuperación de la independencia de Polonia",
+   "resumen_es": "El 11 de noviembre ocupa un lugar especial en el corazón del pueblo polaco. ¡En esta fecha Polonia celebra el aniversario de la recuperación de la independencia! Hace 102 años, el 11 de noviembre de 1918, después de 123 años, Polonia reapareció en los mapas europeos. ¡Para celebrar este aniversario, hemos preparado un evento especial!"
   },
   {
    "id": 6936,
@@ -668,7 +800,9 @@
    "fecha": "2020-11-10",
    "fecha_texto": "10 November 2020",
    "url": "https://warthunder.com/en/news/6936-development-ptz-89-hungry-dragon-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "PTZ-89: Dragón hambriento",
+   "resumen_es": "El PTZ-89 es un cazacarros chino, desarrollado durante la década de 1980 en un esfuerzo por producir un vehículo de combate capaz de derrotar a algunos de los MBT de segunda generación más comunes en ese momento. ¡Pronto, este tirador mortal se unirá a los primeros puestos del árbol de fuerzas terrestres chinas con el lanzamiento de la próxima gran actualización \"New Power\"!"
   },
   {
    "id": 6934,
@@ -678,7 +812,9 @@
    "fecha": "2020-11-09",
    "fecha_texto": "9 November 2020",
    "url": "https://warthunder.com/en/news/6934-development-m1128-stryker-mgs-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "M1128 Stryker MGS",
+   "resumen_es": "El M1128 Stryker MGS es un AFV con ruedas estadounidense, desarrollado a principios de la década de 2000 como puente entre los vehículos de combate más pesados ​​y ligeros existentes. ¡Pronto, el muy esperado Stryker MGS llegará a los primeros puestos del árbol de fuerzas terrestres estadounidenses y llegará a War Thunder como parte de la próxima gran actualización \"New Power\"!"
   },
   {
    "id": 6932,
@@ -688,7 +824,9 @@
    "fecha": "2020-11-08",
    "fecha_texto": "8 November 2020",
    "url": "https://warthunder.com/en/news/6932-video-the-shooting-range-225-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #225",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 6931,
@@ -698,7 +836,9 @@
    "fecha": "2020-11-06",
    "fecha_texto": "6 November 2020",
    "url": "https://warthunder.com/en/news/6931-development-t-90a-boris-the-bullet-dodger-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "T-90A: Boris el esquivabalas",
+   "resumen_es": "El T-90A era un tanque de la serie T-72B mejorado, con características de combate significativamente mejoradas. Lo has estado esperando durante mucho tiempo: ¡el nuevo top de la lineup soviética finalmente llega a War Thunder!"
   },
   {
    "id": 6930,
@@ -708,7 +848,9 @@
    "fecha": "2020-11-06",
    "fecha_texto": "6 November 2020",
    "url": "https://warthunder.com/en/news/6930-video-thunder-show-air-bodyguard-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show: Guardaespaldas aéreo",
+   "resumen_es": "¡Es hora de tu episodio semanal del Thunder Show! Disfruta de nuestra selección de vídeos comunitarios épicos y divertidos de la semana."
   },
   {
    "id": 6926,
@@ -718,7 +860,9 @@
    "fecha": "2020-11-06",
    "fecha_texto": "6 November 2020",
    "url": "https://warthunder.com/en/news/6926-development-uss-north-dakota-dreadnought-of-the-new-world-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "USS North Dakota: Acorazado del Nuevo Mundo",
+   "resumen_es": "El USS North Dakota es el segundo de dos acorazados estadounidenses de clase Delaware, construidos por la Marina de los EE. UU. a finales del siglo XX como respuesta a la aparición de los acorazados de tipo acorazado. ¡Con el lanzamiento de la próxima actualización importante, el USS North Dakota se convertirá en uno de los primeros acorazados estadounidenses disponibles para los capitanes en War Thunder!"
   },
   {
    "id": 6929,
@@ -728,7 +872,9 @@
    "fecha": "2020-11-05",
    "fecha_texto": "5 November 2020",
    "url": "https://warthunder.com/en/news/6929-development-settsu-serving-through-the-ages-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Settsu: sirviendo a través de los tiempos",
+   "resumen_es": "Settsu fue el segundo de dos acorazados clase Kawachi construidos para la Armada Imperial Japonesa después de la Guerra Ruso-Japonesa de principios del siglo XX. Siendo el primer acorazado verdadero construido por Japón, este formidable buque de guerra también pronto se convertirá en el primer acorazado en llegar a las filas de la IJN en War Thunder como parte de la próxima gran actualización \"New Power\"."
   },
   {
    "id": 6928,
@@ -738,7 +884,9 @@
    "fecha": "2020-11-04",
    "fecha_texto": "4 November 2020",
    "url": "https://warthunder.com/en/news/6928-special-the-meteor-family-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "La familia Meteoro",
+   "resumen_es": "Recientemente hicimos un vídeo sobre el primer avión de combate de producción, el icónico German Me. 262. Es difícil exagerar la importancia de ese avión... pero apenas unos meses después de su servicio, ya tenía un rival adecuado. En julio de 1944, la Royal Air Force ya utilizaba el Gloster Meteor."
   },
   {
    "id": 6927,
@@ -748,7 +896,9 @@
    "fecha": "2020-11-04",
    "fecha_texto": "4 November 2020",
    "url": "https://warthunder.com/en/news/6927-development-leopard-2a6-deadlier-than-ever-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Leopard 2A6: Más mortal que nunca",
+   "resumen_es": "El Leopard 2A6 es una evolución del conocido tanque de batalla principal alemán, que combina la magnífica protección de las variantes anteriores con una mayor potencia de fuego. ¡Pronto, los tanquistas tendrán la oportunidad de comandar el moderno Leopard 2A6, ya que se convierte en la nueva joya de la corona del árbol de fuerzas terrestres alemanas en la actualización “New Power” de War Thunder!"
   },
   {
    "id": 6925,
@@ -758,7 +908,9 @@
    "fecha": "2020-11-03",
    "fecha_texto": "3 November 2020",
    "url": "https://warthunder.com/en/news/6925-development-new-ai-aircraft-carriers-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Nuevos portaaviones de IA",
+   "resumen_es": "Con el lanzamiento de la actualización War Thunder: 'New Power', agregamos nuevos tipos de portaaviones de IA al juego que sirven como bases navales para aviones."
   },
   {
    "id": 6924,
@@ -768,7 +920,9 @@
    "fecha": "2020-11-02",
    "fecha_texto": "2 November 2020",
    "url": "https://warthunder.com/en/news/6924-shop-war-thunder-birthday-sale-in-gaijin-net-store-en",
-   "etiqueta": "Shop"
+   "etiqueta": "Shop",
+   "titulo_es": "¡Oferta de cumpleaños de War Thunder en la tienda Gaijin.net!",
+   "resumen_es": "¡Descuentos para paquetes y paquetes independientes!"
   },
   {
    "id": 6923,
@@ -778,7 +932,9 @@
    "fecha": "2020-11-02",
    "fecha_texto": "2 November 2020",
    "url": "https://warthunder.com/en/news/6923-development-sms-westfalen-into-a-new-era-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "SMS Westfalen: hacia una nueva era",
+   "resumen_es": "SMS Westfalen fue uno de los primeros cuatro acorazados alemanes tipo acorazado de la clase Nassau, construido para la Armada Imperial a finales del siglo XX. ¡Pronto, los capitanes experimentados de War Thunder tendrán la oportunidad de tomar el mando del SMS Westfalen cuando llegue al juego como uno de los primeros acorazados alemanes con la próxima actualización \"New Power\"!"
   },
   {
    "id": 6922,
@@ -788,7 +944,9 @@
    "fecha": "2020-11-01",
    "fecha_texto": "1 November 2020",
    "url": "https://warthunder.com/en/news/6922-video-the-shooting-range-224-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #224",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 6920,
@@ -798,7 +956,9 @@
    "fecha": "2020-10-31",
    "fecha_texto": "31 October 2020",
    "url": "https://warthunder.com/en/news/6920-event-halloween-in-war-thunder-en",
-   "etiqueta": "Event"
+   "etiqueta": "Event",
+   "titulo_es": "¡Halloween en War Thunder!",
+   "resumen_es": "Por la noche, cuando los espíritus malignos se esconden bajo la luz de la luna, volvemos a un método de limpieza probado. ¡Pon en marcha tus motores M18 y Po-2 y aterroriza a las fuerzas del mal hasta llevarlos al olvido en carreras gloriosas!"
   },
   {
    "id": 6918,
@@ -808,7 +968,9 @@
    "fecha": "2020-10-31",
    "fecha_texto": "31 October 2020",
    "url": "https://warthunder.com/en/news/6918-development-jump-jets-arrive-in-war-thunder-meet-the-harrier-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Los Jump Jets llegan a War Thunder: Conoce al Harrier",
+   "resumen_es": "El Hawker Siddeley Harrier fue el primer avión de ataque a tierra operativamente exitoso del mundo con capacidades de despegue y aterrizaje vertical/corto (V/STOL). Desarrollado durante la década de 1960, varias variantes del Harrier están ahora en camino de convertirse también en el primer avión V/STOL disponible para los pilotos en War Thunder cuando lleguen al juego como parte de la actualización 'New Power'."
   },
   {
    "id": 6919,
@@ -818,7 +980,9 @@
    "fecha": "2020-10-30",
    "fecha_texto": "30 October 2020",
    "url": "https://warthunder.com/en/news/6919-video-thunder-show-pro-active-fire-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show - Fuego proactivo",
+   "resumen_es": "¡Es hora de tu episodio semanal del Thunder Show! Disfruta de nuestra selección de vídeos comunitarios épicos y divertidos de la semana."
   },
   {
    "id": 6917,
@@ -828,7 +992,9 @@
    "fecha": "2020-10-30",
    "fecha_texto": "30 October 2020",
    "url": "https://warthunder.com/en/news/6917-event-the-phantom-menace-en",
-   "etiqueta": "Event"
+   "etiqueta": "Event",
+   "titulo_es": "“La amenaza fantasma”",
+   "resumen_es": "¡La situación en el mar alrededor de la isla de Spitsbergen se está poniendo candente! Toma el mando de un submarino moderno y utiliza todas las herramientas de detección disponibles no solo para contrarrestar una amenaza oculta sino también para tomar la iniciativa en tus propias manos. ¡Controla torpedos, escóndete del sonar enemigo, ataca con misiles balísticos y de crucero!"
   },
   {
    "id": 6916,
@@ -838,7 +1004,9 @@
    "fecha": "2020-10-30",
    "fecha_texto": "30 October 2020",
    "url": "https://warthunder.com/en/news/6916-development-new-hangars-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Nuevos hangares",
+   "resumen_es": "¡Hoy les mostraremos los nuevos hangares que aparecerán en el juego con el lanzamiento de la gran actualización “New Power” de War Thunder!"
   },
   {
    "id": 6915,
@@ -848,7 +1016,9 @@
    "fecha": "2020-10-29",
    "fecha_texto": "29 October 2020",
    "url": "https://warthunder.com/en/news/6915-development-fleet-research-changes-and-the-first-battleships-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "¡Cambios en la investigación de flotas y los primeros acorazados!",
+   "resumen_es": "Ahora los barcos de las flotas de aguas azules y costeras se investigarán en dos árboles de investigación diferentes. Además, aparecerá en el juego un nuevo tipo de barco: los acorazados. ¡Un “nuevo poder” en War Thunder!"
   },
   {
    "id": 6914,
@@ -858,7 +1028,9 @@
    "fecha": "2020-10-29",
    "fecha_texto": "29 October 2020",
    "url": "https://warthunder.com/en/news/6914-development-hms-dreadnought-the-face-of-a-new-generation-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "HMS Dreadnought: el rostro de una nueva generación",
+   "resumen_es": "El HMS Dreadnought fue un acorazado británico de principios del siglo XX que revolucionó el diseño de los buques de guerra con sus numerosas innovaciones y marcó un estándar para toda una generación de buques de guerra por venir. ¡Pronto, esta leyenda naval se unirá a las filas del árbol naval británico como uno de los primeros acorazados en llegar a War Thunder como parte de la importante actualización \"New Power\"!"
   },
   {
    "id": 6912,
@@ -868,7 +1040,9 @@
    "fecha": "2020-10-28",
    "fecha_texto": "28 October 2020",
    "url": "https://warthunder.com/en/news/6912-development-saab-sk-60b-instructed-to-destroy-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Saab Sk 60B: con instrucciones de destruir",
+   "resumen_es": "Desarrollado como parte de una empresa privada a principios de la década de 1960, el Saab Sk 60 era un avión de entrenamiento de combate versátil actualmente empleado por las fuerzas aéreas suecas y austriacas. ¡Pronto, los pilotos de War Thunder tendrán la oportunidad de tomar el control del ágil Saab Sk 60 cuando llegue a los rangos más altos del árbol de la aviación sueca en la próxima actualización “New Power”!"
   },
   {
    "id": 6911,
@@ -878,7 +1052,9 @@
    "fecha": "2020-10-28",
    "fecha_texto": "28 October 2020",
    "url": "https://warthunder.com/en/news/6911-development-new-visual-effects-for-aviation-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Nuevos efectos visuales para la aviación.",
+   "resumen_es": "Continuando con las novedades del próximo Dagor Engine 6.0, que aparecerá en el juego con el lanzamiento de la actualización \"New Power\" de War Thunder. ¡Hoy nos gustaría hablaros de los nuevos efectos para las batallas aéreas!"
   },
   {
    "id": 6910,
@@ -888,7 +1064,9 @@
    "fecha": "2020-10-28",
    "fecha_texto": "28 October 2020",
    "url": "https://warthunder.com/en/news/6910-development-t-72av-turms-t-syrian-guard-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Т-72АV (TURMS-T): Guardia Siria",
+   "resumen_es": "El T-72AV (TURMS-T) es un tanque soviético T-72AV modernizado para el ejército sirio."
   },
   {
    "id": 6909,
@@ -898,7 +1076,9 @@
    "fecha": "2020-10-27",
    "fecha_texto": "27 October 2020",
    "url": "https://warthunder.com/en/news/6909-development-new-skies-in-war-thunder-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Nuevos cielos en War Thunder",
+   "resumen_es": "Hoy les contaremos sobre los nuevos cielos en War Thunder: esta es la primera de una serie de publicaciones sobre la nueva versión del motor gráfico Dagor Engine 6.0."
   },
   {
    "id": 6903,
@@ -908,7 +1088,9 @@
    "fecha": "2020-10-27",
    "fecha_texto": "27 October 2020",
    "url": "https://warthunder.com/en/news/6903-development-mig-21bis-ultimate-fishbed-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "MiG-21bis: Cama de peces definitiva",
+   "resumen_es": "El MiG-21bis es la versión más avanzada producida en masa del famoso caza a reacción soviético de la época de la Guerra Fría. ¡Pronto, este caza a reacción de alto rendimiento y tan esperado llegará a los campos de batalla aéreos de War Thunder con el lanzamiento de la próxima actualización \"New Power\"!"
   },
   {
    "id": 6908,
@@ -918,7 +1100,9 @@
    "fecha": "2020-10-26",
    "fecha_texto": "26 October 2020",
    "url": "https://warthunder.com/en/news/6908-decals-new-authentic-decals-until-the-24th-of-november-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Nuevas calcomanías auténticas (hasta el 24 de noviembre)",
+   "resumen_es": "¡Ya está aquí un nuevo conjunto de calcomanías raras para tus vehículos de combate!"
   },
   {
    "id": 6907,
@@ -928,7 +1112,9 @@
    "fecha": "2020-10-26",
    "fecha_texto": "26 October 2020",
    "url": "https://warthunder.com/en/news/6907-special-8th-anniversary-of-war-thunder-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "8º aniversario de War Thunder",
+   "resumen_es": "¡Celebremos juntos el octavo aniversario de tu juego favorito!"
   },
   {
    "id": 6906,
@@ -938,7 +1124,9 @@
    "fecha": "2020-10-25",
    "fecha_texto": "25 October 2020",
    "url": "https://warthunder.com/en/news/6906-video-the-shooting-range-223-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #223",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 6905,
@@ -948,7 +1136,9 @@
    "fecha": "2020-10-23",
    "fecha_texto": "23 October 2020",
    "url": "https://warthunder.com/en/news/6905-video-thunder-show-quick-reflexes-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show - Reflejos rápidos",
+   "resumen_es": "¡Es hora de tu episodio semanal del Thunder Show! Disfruta de nuestra selección de vídeos comunitarios épicos y divertidos de la semana."
   },
   {
    "id": 6904,
@@ -958,7 +1148,9 @@
    "fecha": "2020-10-23",
    "fecha_texto": "23 October 2020",
    "url": "https://warthunder.com/en/news/6904-video-teaser-for-new-power-major-update-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "¡Avance de la gran actualización \"New Power\"!",
+   "resumen_es": "¡Un adelanto de la próxima actualización importante \"New Power\"!"
   },
   {
    "id": 6902,
@@ -968,7 +1160,9 @@
    "fecha": "2020-10-22",
    "fecha_texto": "22 October 2020",
    "url": "https://warthunder.com/en/news/6902-development-flarakrad-protective-sphere-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "FlaRakRad: Esfera protectora",
+   "resumen_es": "¡Uno de los vehículos más inusuales del juego será el sistema de defensa aérea Roland 3 montado en el chasis del camión MAN! ¡Un poderoso recién llegado se une a la batalla en la próxima gran actualización de War Thunder!"
   },
   {
    "id": 6901,
@@ -978,7 +1172,9 @@
    "fecha": "2020-10-21",
    "fecha_texto": "21 October 2020",
    "url": "https://warthunder.com/en/news/6901-special-the-t-54-t-55-family-en",
-   "etiqueta": "Special"
+   "etiqueta": "Special",
+   "titulo_es": "La familia T-54/T-55",
+   "resumen_es": "Hoy hablamos de los Kalashnikovs de orugas: el T-54 y el T-55. ¡Estos temibles y confiables vehículos sirvieron en Sudamérica, África, en la nieve finlandesa o en las selvas de Vietnam!"
   },
   {
    "id": 6900,
@@ -988,7 +1184,9 @@
    "fecha": "2020-10-21",
    "fecha_texto": "21 October 2020",
    "url": "https://warthunder.com/en/news/6900-development-vfm-5-private-venture-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "VFM 5: Empresa privada",
+   "resumen_es": "El VFM 5 fue un tanque ligero desarrollado por la compañía británica Vickers durante la década de 1980 basándose en un proyecto estadounidense anterior. ¡Pronto, los tanquistas de War Thunder podrán conducir este híbrido angloamericano único, ya que estará disponible como un nuevo tanque ligero superior en el árbol de fuerzas terrestres británicas en la próxima gran actualización!"
   },
   {
    "id": 6899,
@@ -998,7 +1196,9 @@
    "fecha": "2020-10-20",
    "fecha_texto": "20 October 2020",
    "url": "https://warthunder.com/en/news/6899-development-lorraine-37l-antichar-anti-tank-tractor-en",
-   "etiqueta": "Development"
+   "etiqueta": "Development",
+   "titulo_es": "Lorraine 37L Antichar: Tractor antitanque",
+   "resumen_es": "El Lorraine 37L Antichar es un cazacarros experimental francés, desarrollado apresuradamente durante la invasión de Francia como medida provisional en un esfuerzo por aumentar la fuerza del ejército. ¡En la próxima gran actualización, los tanquistas pueden esperar la llegada del Lorraine 37L a los rangos inferiores del árbol de fuerzas terrestres francesas en War Thunder!"
   },
   {
    "id": 6898,
@@ -1008,7 +1208,9 @@
    "fecha": "2020-10-18",
    "fecha_texto": "18 October 2020",
    "url": "https://warthunder.com/en/news/6898-video-the-shooting-range-222-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #222",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 6897,
@@ -1018,7 +1220,9 @@
    "fecha": "2020-10-16",
    "fecha_texto": "16 October 2020",
    "url": "https://warthunder.com/en/news/6897-video-thunder-show-dive-into-the-aims-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show: sumérgete en los objetivos",
+   "resumen_es": "¡Es hora de tu episodio semanal del Thunder Show! Disfruta de nuestra selección de vídeos comunitarios épicos y divertidos de la semana."
   },
   {
    "id": 6896,
@@ -1028,7 +1232,9 @@
    "fecha": "2020-10-15",
    "fecha_texto": "15 October 2020",
    "url": "https://warthunder.com/en/news/6896-video-most-unusual-aircraft-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Aviones más inusuales",
+   "resumen_es": "Ya hicimos un vídeo sobre los vehículos terrestres más singulares que tenemos en el juego: el tanque de misiles soviético… el SPG estadounidense armado con nada menos que seis rifles sin retroceso de 106 mm… y muchos otros. Ahora es el momento de mirar hacia arriba... y ver todos los increíbles y extraños diseños de aviones que la historia militar real y War Thunder tienen para ofrecer."
   },
   {
    "id": 6894,
@@ -1038,7 +1244,9 @@
    "fecha": "2020-10-13",
    "fecha_texto": "13 October 2020",
    "url": "https://warthunder.com/en/news/6894-birthday-of-the-united-states-navy-en",
-   "etiqueta": "News"
+   "etiqueta": "News",
+   "titulo_es": "Cumpleaños de la Armada de los Estados Unidos",
+   "resumen_es": "Hoy nos gustaría celebrar el cumpleaños de la Armada de los EE. UU., reconocido en el aniversario de la formación histórica de la Armada Continental durante la Revolución Americana."
   },
   {
    "id": 6893,
@@ -1048,7 +1256,9 @@
    "fecha": "2020-10-11",
    "fecha_texto": "11 October 2020",
    "url": "https://warthunder.com/en/news/6893-video-the-shooting-range-221-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "El campo de tiro #221",
+   "resumen_es": "Estás viendo The Shooting Range, un programa semanal para todos los petroleros, aviadores y capitanes de War Thunder."
   },
   {
    "id": 6892,
@@ -1058,7 +1268,9 @@
    "fecha": "2020-10-09",
    "fecha_texto": "9 October 2020",
    "url": "https://warthunder.com/en/news/6892-video-thunder-show-three-sad-cats-en",
-   "etiqueta": "Video"
+   "etiqueta": "Video",
+   "titulo_es": "Thunder Show - Tres gatos tristes",
+   "resumen_es": "¡Es hora de tu episodio semanal del Thunder Show! Disfruta de nuestra selección de vídeos comunitarios épicos y divertidos de la semana."
   },
   {
    "id": 6890,
