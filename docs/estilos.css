@@ -2587,3 +2587,44 @@ button.carta-dato:hover, button.carta-dato:focus-visible { border-color: var(--a
 .noticias-fin { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; margin: 18px 0 4px; color: var(--texto-3); font-size: 14px; text-align: center; }
 .noticias-fin .girando { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--borde-2); border-top-color: var(--acento); animation: girar .8s linear infinite; }
 @keyframes girar { to { transform: rotate(360deg); } }
+
+/* Noticias: selector de año junto a las categorías */
+.noticias-barra { display: flex; align-items: flex-start; gap: 10px 14px; flex-wrap: wrap; }
+.noticias-barra > .chips { flex: 1 1 420px; min-width: 0; }
+.noticias-anio { flex: none; margin-bottom: 14px; }
+@media (max-width: 640px) { .noticias-anio { width: 100%; } .noticias-anio select { flex: 1; } }
+
+/* Próxima actualización grande (estimación con el historial de noticias) */
+#prox-estimacion:not(:empty) { margin-bottom: 16px; }
+.estim-cuenta { min-width: 120px; gap: 2px; }
+.estim-cuenta b { font-size: 28px; white-space: nowrap; }
+.estim-tabla { display: grid; gap: 2px; margin-top: 8px; font-size: 14px; }
+.estim-fila { display: grid; grid-template-columns: minmax(0, 1.6fr) 1fr 1fr 52px; gap: 8px; align-items: center; padding: 7px 10px; border-radius: 10px; }
+.estim-fila:nth-child(even) { background: var(--superficie-2); }
+.estim-fila.cab { font-size: 12px; color: var(--texto-3); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; background: none; }
+.estim-fila.prox { border: 1px dashed var(--acento); }
+.estim-fila > span:first-child { font-weight: 600; overflow-wrap: anywhere; }
+.estim-fila small { color: var(--texto-3); font-weight: 500; }
+.estim-fila > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .estim-fila { grid-template-columns: minmax(0, 1.3fr) 1fr 1fr 34px; gap: 6px; padding: 6px 6px; font-size: 13px; } .estim-cuenta b { font-size: 22px; } }
+
+/* Ficha: en las noticias */
+.fnot-lista { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.fnot { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; text-align: left; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--borde); background: var(--superficie); cursor: pointer; transition: border-color var(--rapido), transform var(--rapido); animation: subir .35s var(--curva) both; animation-delay: calc(var(--i, 0) * 40ms); }
+.fnot:hover { border-color: var(--acento); transform: translateX(2px); }
+.fnot .etiqueta { position: static; font-size: 11px; }
+.fnot b { font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.fnot small { color: var(--texto-3); white-space: nowrap; font-size: 12px; }
+.fnot-mas { margin-top: 8px; }
+.fnot-mas > summary { cursor: pointer; color: var(--acento); font-weight: 600; font-size: 14px; }
+@media (max-width: 640px) { .fnot { grid-template-columns: minmax(0, 1fr) auto; } .fnot .etiqueta { grid-column: 1 / -1; justify-self: start; } }
+
+/* Tienda › Esperar: rebajas grandes de cada año */
+.tnd-rebajas { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 10px 0 4px; }
+.tnd-reb { display: grid; gap: 4px; align-content: start; padding: 12px 14px; border: 1px solid var(--borde); border-radius: 14px; background: var(--superficie); animation: subir .4s var(--curva) both; animation-delay: calc(var(--i) * 60ms); }
+.tnd-reb > b { font-size: 16px; }
+.tnd-reb > small { color: var(--texto-2); }
+.tnd-reb-prox { font-weight: 700; color: var(--texto-2); }
+.tnd-reb-prox.pronto { color: var(--acento); }
+.tnd-reb .enlace { justify-self: start; font-size: 13px; }
+@media (max-width: 640px) { .estim .act-cab { flex-direction: column; align-items: stretch; } .estim-cuenta { min-width: 0; } }

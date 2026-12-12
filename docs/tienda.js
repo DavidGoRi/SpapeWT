@@ -3,7 +3,7 @@
    Datos: datos/tienda.json (store.gaijin.net, cada hora), datos/ofertas.json (rebajas anunciadas en las noticias),
    datos/mercado.json (vehículos que se venden en trade.gaijin.net, del datamine). */
 export function instalar(G) {
-  const { D, Her, Rank, CATS_HER, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, esc, fechaCorta, imgVehiculo, nacion, num, t } = G;
+  const { D, cargarHistoria, diasEntre, hoyISO, Her, Rank, CATS_HER, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, esc, fechaCorta, imgVehiculo, nacion, num, t } = G;
   const S = { datos: null };
   const hoy = () => new Date().toISOString().slice(0, 10);
   const cargar = async () => {
@@ -110,6 +110,37 @@ export function instalar(G) {
       ${nota("tnd.baratos.nota", { e: num(Her.ge.eur) })}`;
   }
 
+  /* ---------------------------------------------------------- Rebajas grandes de cada año (historico.py) */
+  const REB = ["invierno", "mayo", "verano", "cumple", "blackfriday"];
+  const fechaReb = (iso) => new Date(iso + "T00:00:00").toLocaleDateString(G.locale(), { day: "numeric", month: "short" });
+  function bloqueRebajas(h) {
+    const R = h?.rebajas;
+    if (!R) return "";
+    const hoy = hoyISO(), anio = Number(hoy.slice(0, 4));
+    // Día del año de temporada: las de invierno de enero cuentan como diciembre (+365)
+    const tarjetas = REB.filter((k) => (R[k] || []).length >= 3).map((k) => {
+      const l = R[k].slice(-6);
+      const ds = l.map(([f]) => { let x = diasEntre("2001-01-01", `2001${f.slice(4).replace("-02-29", "-02-28")}`); if (k === "invierno" && x < 120) x += 365; return x; }).sort((a, b) => a - b);
+      const med = ds[(ds.length - 1) >> 1], min = ds[0], max = ds.at(-1);
+      const enAnio = (a, x) => { const base = Date.parse(`${a}-01-01T00:00:00Z`); return new Date(base + x * 864e5).toISOString().slice(0, 10); };
+      const temp = (f) => (k === "invierno" && f.slice(5, 7) === "01" ? Number(f.slice(0, 4)) - 1 : Number(f.slice(0, 4)));
+      const ultima = R[k].at(-1);
+      // Temporada actual: si ya salieron este año (o en esta temporada de invierno), la próxima es la del año que viene
+      let a = anio;
+      if (k === "invierno" && hoy.slice(5, 7) === "01") a = anio - 1;
+      const hecha = temp(ultima[0]) >= a;
+      if (hecha) a += 1;
+      const prev = enAnio(a, med);
+      const dias = diasEntre(hoy, prev);
+      const tarde = !hecha && hoy > enAnio(a, max);
+      return `<div class="tnd-reb" style="--i:${REB.indexOf(k)}"><b>${t("tnd.reb." + k)}</b>
+        <small>${t("tnd.reb.suelen", { a: fechaReb(enAnio(anio, min)), b: fechaReb(enAnio(anio, max)), n: l.length })}</small>
+        <span class="tnd-reb-prox ${hecha ? "" : "pronto"}">${hecha ? t("tnd.reb.este", { f: fechaReb(ultima[0]) }) : tarde ? t("tnd.reb.tarde") : t("tnd.reb.prox", { f: fechaReb(prev), n: dias })}</span>
+        <button class="enlace" data-noticia="${esc(ultima[1])}" data-nfecha="${esc(ultima[0])}">${t("tnd.reb.ver", { a: ultima[0].slice(0, 4) })}</button></div>`;
+    });
+    return tarjetas.length ? `${titulo("tnd.reb.titulo")}<div class="tnd-rebajas">${tarjetas.join("")}</div>${nota("tnd.reb.nota", { a: h.actualizaciones?.[0]?.salida?.[0]?.slice(0, 4) || "2015" })}` : "";
+  }
+
   /* ---------------------------------------------------------- Suelen rebajarse (mejor esperar) */
   async function pintarEsperar(cont) {
     await Rank.calcularTodos();
@@ -123,7 +154,8 @@ export function instalar(G) {
     for (const o of Object.values(O.o || {})) if (valida(o)) meses[Number(o.i.slice(5, 7))]++;
     const top = meses.map((n, m) => [m, n]).slice(1).sort((a, b) => b[1] - a[1]).slice(0, 3).filter(([, n]) => n);
     const desdeO = Object.values(O.o || {}).reduce((m, o) => (o.i && (!m || o.i < m) ? o.i : m), "");
-    cont.innerHTML = `<p class="nov-nota">${t("tnd.esperar.sub")}</p>${chipsCat()}
+    const hist = await cargarHistoria();
+    cont.innerHTML = `<p class="nov-nota">${t("tnd.esperar.sub")}</p>${bloqueRebajas(hist)}${chipsCat()}
       ${top.length ? `<div class="tnd-meses">${top.map(([m, n], i) => `<div style="--i:${i}"><b>${esc(mesNombre(m))}</b><small>${t("tnd.mesrebajas", { n })}</small></div>`).join("")}</div>` : ""}
       <div class="her-tabla">${lista.map((x, i) => {
         const p = enTienda.get(x.v.id);

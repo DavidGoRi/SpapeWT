@@ -1,7 +1,7 @@
 /* SpapeWT · ficha completa de un vehículo (armamento, duelo, economía, puesto a su BR, trayectoria, extras...) y comparador.
    Se descarga al abrir la primera ficha o con el navegador libre (app.js → cargarFicha). */
 export function instalar(G) {
-  const { $, $$, Cmp, D, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe } = G;
+  const { $, $$, Cmp, D, cargarMenciones, etiqueta, fechaDia, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe } = G;
 
 function tablaMunicion(opciones, nom, abierta, A) {
   const tipoChip = (b) => `<span class="tipo-proy" data-t="${esc(nom(b[1]))}" title="${esc(b[2] >= 0 ? nom(b[2]) : nom(b[1]))}">${esc(nom(b[1]))}</span>`;
@@ -458,6 +458,22 @@ function pintarPrecioFicha(v) {
     if (el) return T.ficha(v, el).then((hay) => { if (hay) { prepararPleg(el, "f-ficha-precio", false); revelar(el); } });
   }).catch(() => {});
 }
+/* En las noticias: las de la web oficial (desde 2015) cuyo título nombra el vehículo (historico.py) */
+async function pintarNoticiasVeh(v) {
+  const sel = () => $(`#ficha-noticias[data-id="${CSS.escape(v.id)}"]`);
+  if (!sel()) return;
+  const M = await cargarMenciones();
+  const cont = sel();
+  const ids = (M?.v?.[v.id] || []).filter((i) => M.n[i]);
+  if (!cont || !ids.length) { if (cont) cont.innerHTML = ""; return; }
+  const fila = (i, k) => { const [f, e, ti, tes] = M.n[i]; return `<li style="--i:${k % 10}"><button class="fnot" data-noticia="${esc(i)}" data-nfecha="${esc(f)}"><span class="etiqueta" data-e="${esc(e)}">${esc(etiqueta(e))}</span><b>${esc(G.L === "es" && tes ? tes : ti)}</b><small>${esc(fechaDia(f))} ${f.slice(0, 4)}</small></button></li>`; };
+  const P = 6;
+  cont.innerHTML = `<h3 class="seccion-titulo">${t("fnot.titulo", { n: ids.length })}</h3>
+    <ul class="fnot-lista">${ids.slice(0, P).map(fila).join("")}</ul>
+    ${ids.length > P ? `<details class="fnot-mas"><summary>${t("fnot.mas", { n: ids.length - P })}</summary><ul class="fnot-lista">${ids.slice(P).map(fila).join("")}</ul></details>` : ""}
+    <p class="pen-nota">${t("fnot.nota")}</p>`;
+  prepararPleg(cont, "f-ficha-noticias", false);
+}
 async function pintarOfertas(v) {
   const cont = $(`#ficha-ofertas[data-id="${CSS.escape(v.id)}"]`);
   if (!cont) return;
@@ -801,6 +817,7 @@ function pintarFicha(v) {
   pintarDuelo(v);
   pintarEconomia(v);
   pintarOfertas(v);
+  pintarNoticiasVeh(v);
   pintarPrecioFicha(v);
   pintarExtrasFicha(v);
   plegarFicha($("#modal-contenido"));

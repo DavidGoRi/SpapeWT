@@ -1010,6 +1010,8 @@ def main():
     import novedades
     paso("eventos", lambda: novedades.eventos(noticias, vehiculos), lambda: None)
     paso("previstos", lambda: novedades.previstos(vehiculos), lambda: None)
+    import historico
+    paso("historico", lambda: historico.generar(noticias, vehiculos), lambda: None)
     # Fecha de los datos de cada fuente (para la página de estado)
     for clave, archivo in (("noticias", "noticias.json"), ("vehiculos", "vehiculos.json"), ("proximos", "proximos.json"),
                            ("eventos", "eventos.json"), ("previstos", "previstos.json"), ("mapas", "mapas.json"),):
