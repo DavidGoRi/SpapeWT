@@ -1,6 +1,18 @@
 {
  "noticias": [
   {
+   "id": 10290,
+   "titulo": "Dreams Come True: Mistel 2 — Father and Son",
+   "resumen": "Mistel 2 was a German strike system built during the Second World War, consisting of a Fw 190 fighter acting as a carrier aircraft and a Ju 88 bomber, where the cockpit had been replaced by an explosive warhead!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_fw_190a_8_mistel_1393e6a1ff5b67a2f4471bcaa0d1fe65_519x293_7c857ff0eb02a6e70d560b0ff1f8e924.jpg",
+   "fecha": "2026-10-28",
+   "fecha_texto": "28 October 2026",
+   "url": "https://warthunder.com/en/news/10290-development-dreams-come-true-mistel-2-en",
+   "etiqueta": "Development",
+   "titulo_es": "Los sueños se hacen realidad: Mistel 2 – Padre e hijo",
+   "resumen_es": "Mistel 2 era un sistema de ataque alemán construido durante la Segunda Guerra Mundial, compuesto por un caza Fw 190 que actuaba como avión de transporte y un bombardero Ju 88, cuya cabina había sido sustituida por una ojiva explosiva."
+  },
+  {
    "id": 10288,
    "titulo": "Discounts in the Gaijin Store for War Thunder’s 14th Anniversary!",
    "resumen": "The game’s birthday celebrations are set to begin very soon, but in the meantime, we’re launching the second round of our major sale. This time, you’ll find discounts on a wide range of vehicle bundles in the Gaijin Store. Which one catches your eye?",

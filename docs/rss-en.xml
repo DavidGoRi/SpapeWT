@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Mon, 14 Dec 2026 10:17:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 11:17:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>The JH-7A Prototype is Available at a Discount to Mark the Anniversary of the JH-7’s First Flight!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10386</link>
+    <guid isPermaLink="false">spapewt-10386</guid>
+    <pubDate>Mon, 14 Dec 2026 11:17:00 +0000</pubDate>
+    <category>Shop</category>
+    <description>The JH-7 strike aircraft made its maiden flight on December 14th 1988. It did not enter mass production, where fewer than 20 units were built in total, but work soon began on upgrading the aircraft to expand its strike capabilities. The improved version, designated the JH-7A, remains in service with the Chinese Air Force to this day.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/jh_7a_prototype_Anons_8fbaeb188f9bfb48698de611df1478c6_519x293_04cbf861a98d6a35f5cb69d0bf775e69.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10386-shop-the-jh-7a-prototype-is-available-at-a-discount-to-mark-the-anniversary-of-the-jh-7s-first-flight-en">War Thunder</source>
+  </item>
   <item>
     <title>Monthly Decals for December!</title>
     <link>https://davidgori.github.io/SpapeWT/#noticia/10385</link>
@@ -397,16 +407,6 @@
     <description>Your reports and our anti-cheat systems continue to help us in the fight against cheaters. As is tradition, we’re sharing information about the bans issued since last Fair Play. If you want to help rid War Thunder of cheaters and unsportsmanlike players, you can learn how to submit a report and how our anti-cheat system works on our wiki.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/atomic_tank_Anons_04f482e10e9adf57e1b64f3bc911d2c4_519x293_c63bd358741b902ce3c035647e710217.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10333-fair-play-fair-play-november-2026-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Nuclear Escalation: New Models For AI Vehicles</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10332</link>
-    <guid isPermaLink="false">spapewt-10332</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Development</category>
-    <description>In the Eagle’s Shadow major update, we updated the models for AI ground vehicles in the Nuclear Escalation mode.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_babc72a7fc1e4955afd24faa8df77ce6_519x293_5aa33c465be243fbb2c88603a5a9842c.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10332-development-nuclear-escalation-new-models-for-ai-vehicles-en">War Thunder</source>
   </item>
 </channel>
 </rss>
