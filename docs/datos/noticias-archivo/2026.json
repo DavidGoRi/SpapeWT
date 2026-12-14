@@ -1,6 +1,18 @@
 {
  "noticias": [
   {
+   "id": 10288,
+   "titulo": "Discounts in the Gaijin Store for War Thunder’s 14th Anniversary!",
+   "resumen": "The game’s birthday celebrations are set to begin very soon, but in the meantime, we’re launching the second round of our major sale. This time, you’ll find discounts on a wide range of vehicle bundles in the Gaijin Store. Which one catches your eye?",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/bsale_2026_378_27fda374d248dcef3b19af5d43942de6_519x293_dcf52ab16a3ad70d1ae4ed68e5a0784b.jpg",
+   "fecha": "2026-10-28",
+   "fecha_texto": "28 October 2026",
+   "url": "https://warthunder.com/en/news/10288-shop-discounts-in-the-gaijin-store-for-war-thunders-14th-anniversary-en",
+   "etiqueta": "Shop",
+   "titulo_es": "¡Descuentos en la tienda Gaijin por el 14º aniversario de War Thunder!",
+   "resumen_es": "Las celebraciones del cumpleaños del juego comenzarán muy pronto, pero mientras tanto, estamos lanzando la segunda ronda de nuestra venta principal. Esta vez, encontrarás descuentos en una amplia gama de paquetes de vehículos en la Tienda Gaijin. ¿Cuál te llama la atención?"
+  },
+  {
    "id": 10284,
    "titulo": "IJN Takao: The Art of the Heavy Cruiser",
    "resumen": "Japanese Takao-class cruisers are often described as the most well-balanced ships of this type in the service of the IJN.",

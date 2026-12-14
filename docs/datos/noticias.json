@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-14T09:48:51Z",
+ "actualizado": "2026-12-14T10:17:32Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10385,
+   "titulo": "Monthly Decals for December!",
+   "resumen": "Hello all! We’re back with the last selection of decals for 2026. We did have a look around for Christmas-y emblems, there were several for some nations but others had almost no documented examples, but we thought we had to include one at least! With submarines joining us very shortly we thought it time to include our first sub decal well, lots more to come there! We’re also happy to include the 15th Tank Battalion emblem again, this decal was from our first ever monthly decal event back in 2017!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/Hurricane_Anons_e845413b520757fa72573e026606cc3a_519x293_cd699496e7e975a2abf75d48ad9882d0.jpg",
+   "fecha": "2026-12-14",
+   "fecha_texto": "14 December 2026",
+   "url": "https://warthunder.com/en/news/10385-decals-monthly-decals-for-december-en",
+   "etiqueta": "Decals",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-14T10:17Z",
+   "titulo_es": "¡Calcomanías mensuales para diciembre!",
+   "resumen_es": "¡Hola a todos! Volvemos con la última selección de calcomanías para 2026. Echamos un vistazo a los emblemas navideños, había varios para algunas naciones, pero otras casi no tenían ejemplos documentados, ¡pero pensamos que teníamos que incluir al menos uno! Con los submarinos uniéndose a nosotros muy pronto, pensamos que era hora de incluir nuestra primera subcalcomanía, ¡hay muchas más por venir! También estamos felices de incluir nuevamente el emblema del 15.° Batallón de Tanques. ¡Esta calcomanía fue de nuestro primer evento mensual de calcomanías en 2017!"
+  },
   {
    "id": 10381,
    "titulo": "MMPM: Missile Payload",
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "Los sueños se hacen realidad: Mistel 2 – Padre e hijo",
    "resumen_es": "Mistel 2 era un sistema de ataque alemán construido durante la Segunda Guerra Mundial, compuesto por un caza Fw 190 que actuaba como avión de transporte y un bombardero Ju 88, cuya cabina había sido sustituida por una ojiva explosiva."
-  },
-  {
-   "id": 10288,
-   "titulo": "Discounts in the Gaijin Store for War Thunder’s 14th Anniversary!",
-   "resumen": "The game’s birthday celebrations are set to begin very soon, but in the meantime, we’re launching the second round of our major sale. This time, you’ll find discounts on a wide range of vehicle bundles in the Gaijin Store. Which one catches your eye?",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/bsale_2026_378_27fda374d248dcef3b19af5d43942de6_519x293_dcf52ab16a3ad70d1ae4ed68e5a0784b.jpg",
-   "fecha": "2026-10-28",
-   "fecha_texto": "28 October 2026",
-   "url": "https://warthunder.com/en/news/10288-shop-discounts-in-the-gaijin-store-for-war-thunders-14th-anniversary-en",
-   "etiqueta": "Shop",
-   "fijada": false,
-   "comentarios": 0,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡Descuentos en la tienda Gaijin por el 14º aniversario de War Thunder!",
-   "resumen_es": "Las celebraciones del cumpleaños del juego comenzarán muy pronto, pero mientras tanto, estamos lanzando la segunda ronda de nuestra venta principal. Esta vez, encontrarás descuentos en una amplia gama de paquetes de vehículos en la Tienda Gaijin. ¿Cuál te llama la atención?"
   }
  ]
 }

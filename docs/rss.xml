@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Fri, 11 Dec 2026 14:02:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 10:17:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>¡Calcomanías mensuales para diciembre!</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10385.html</link>
+    <guid isPermaLink="false">spapewt-10385</guid>
+    <pubDate>Mon, 14 Dec 2026 10:17:00 +0000</pubDate>
+    <category>Decals</category>
+    <description>¡Hola a todos! Volvemos con la última selección de calcomanías para 2026. Echamos un vistazo a los emblemas navideños, había varios para algunas naciones, pero otras casi no tenían ejemplos documentados, ¡pero pensamos que teníamos que incluir al menos uno! Con los submarinos uniéndose a nosotros muy pronto, pensamos que era hora de incluir nuestra primera subcalcomanía, ¡hay muchas más por venir! También estamos felices de incluir nuevamente el emblema del 15.° Batallón de Tanques. ¡Esta calcomanía fue de nuestro primer evento mensual de calcomanías en 2017!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/Hurricane_Anons_e845413b520757fa72573e026606cc3a_519x293_cd699496e7e975a2abf75d48ad9882d0.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10385-decals-monthly-decals-for-december-en">War Thunder</source>
+  </item>
   <item>
     <title>MMPM: carga útil del misil</title>
     <link>https://davidgori.github.io/SpapeWT/n/10381.html</link>
@@ -397,16 +407,6 @@
     <description>En la actualización principal de Eagle 's Shadow, actualizamos los modelos para vehículos terrestres con IA en el modo Escalada nuclear.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_babc72a7fc1e4955afd24faa8df77ce6_519x293_5aa33c465be243fbb2c88603a5a9842c.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10332-development-nuclear-escalation-new-models-for-ai-vehicles-en">War Thunder</source>
-  </item>
-  <item>
-    <title>AVReS se coronó campeón del WTCS 2026: ¡las grandes finales han terminado!</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10331.html</link>
-    <guid isPermaLink="false">spapewt-10331</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Esports</category>
-    <description>Después de nueve días de intensas batallas aéreas, terrestres y mixtas, la Gran Final de la WTCS Pro League 2026 ha llegado a su fin. Ocho equipos llegaron al enfrentamiento final con 15.000 € en premios en juego, y solo uno pudo reclamar el título de Campeón Gran Maestro 2026.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_THUMBNAIL_a653a7174cfa2f25fd743824fb43ed57_519x293_3d49da9b55e25ba4ab8a9504361ce6ab.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10331-esports-avres-crowned-2026-wtcs-champions-the-grand-finals-are-over-en">War Thunder</source>
   </item>
 </channel>
 </rss>
