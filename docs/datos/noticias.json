@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T11:17:37Z",
+ "actualizado": "2026-12-14T12:02:33Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
   {
@@ -27,7 +27,7 @@
    "url": "https://warthunder.com/en/news/10385-decals-monthly-decals-for-december-en",
    "etiqueta": "Decals",
    "fijada": false,
-   "comentarios": 2,
+   "comentarios": 3,
    "primera_vez": "2026-12-14T10:17Z",
    "titulo_es": "¡Calcomanías mensuales para diciembre!",
    "resumen_es": "¡Hola a todos! Volvemos con la última selección de calcomanías para 2026. Echamos un vistazo a los emblemas navideños, había varios para algunas naciones, pero otras casi no tenían ejemplos documentados, ¡pero pensamos que teníamos que incluir al menos uno! Con los submarinos uniéndose a nosotros muy pronto, pensamos que era hora de incluir nuestra primera subcalcomanía, ¡hay muchas más por venir! También estamos felices de incluir nuevamente el emblema del 15.° Batallón de Tanques. ¡Esta calcomanía fue de nuestro primer evento mensual de calcomanías en 2017!"
@@ -716,7 +716,7 @@
    "fecha_texto": "11 November 2026",
    "url": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
    "etiqueta": "Development",
-   "fijada": true,
+   "fijada": false,
    "comentarios": 42,
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Conozca la actualización principal “ Eagle 's Shadow”!",
