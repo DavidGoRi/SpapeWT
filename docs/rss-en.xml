@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Mon, 14 Dec 2026 11:17:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 13:19:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>J-35: Blue Shark</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10383</link>
+    <guid isPermaLink="false">spapewt-10383</guid>
+    <pubDate>Mon, 14 Dec 2026 13:19:00 +0000</pubDate>
+    <category>Development</category>
+    <description>The J-35 is China’s fifth-generation fighter jet and one of the featured aircraft of the Spectre 35 update!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_j_35a_f44fcb6ec531d6717e84320a531933f1_519x293_4fc5d6e0cbd430fe6e58b72bfa2501ff.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10383-development-j-35-blue-shark-en">War Thunder</source>
+  </item>
   <item>
     <title>The JH-7A Prototype is Available at a Discount to Mark the Anniversary of the JH-7’s First Flight!</title>
     <link>https://davidgori.github.io/SpapeWT/#noticia/10386</link>
@@ -397,16 +407,6 @@
     <description>The Eagle’s Shadow major update has brought a wealth of new vehicles to War Thunder, and we know you’re eager to deck them out in unique camouflages. The Eagle’s Shadow trophy is here to help, containing a variety of camouflages for these newly added vehicles, as well as the best entries from the autumn camouflage contest on WT Live! In addition to camouflages, the trophy may also contain coupons for rare vehicles and a unique decal.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_eagles_shadow_box_6ca59110ea350886f6fce57334584b02_519x293_0c438d15b8d53b2bc916da22339c8c7c.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10334-market-40-new-user-created-camouflages-in-the-eagles-shadow-trophy-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Fair Play: November 2026</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10333</link>
-    <guid isPermaLink="false">spapewt-10333</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Fair Play</category>
-    <description>Your reports and our anti-cheat systems continue to help us in the fight against cheaters. As is tradition, we’re sharing information about the bans issued since last Fair Play. If you want to help rid War Thunder of cheaters and unsportsmanlike players, you can learn how to submit a report and how our anti-cheat system works on our wiki.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/atomic_tank_Anons_04f482e10e9adf57e1b64f3bc911d2c4_519x293_c63bd358741b902ce3c035647e710217.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10333-fair-play-fair-play-november-2026-en">War Thunder</source>
   </item>
 </channel>
 </rss>

@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T12:02:33Z",
+ "actualizado": "2026-12-14T13:19:56Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
   {
@@ -31,6 +31,21 @@
    "primera_vez": "2026-12-14T10:17Z",
    "titulo_es": "¡Calcomanías mensuales para diciembre!",
    "resumen_es": "¡Hola a todos! Volvemos con la última selección de calcomanías para 2026. Echamos un vistazo a los emblemas navideños, había varios para algunas naciones, pero otras casi no tenían ejemplos documentados, ¡pero pensamos que teníamos que incluir al menos uno! Con los submarinos uniéndose a nosotros muy pronto, pensamos que era hora de incluir nuestra primera subcalcomanía, ¡hay muchas más por venir! También estamos felices de incluir nuevamente el emblema del 15.° Batallón de Tanques. ¡Esta calcomanía fue de nuestro primer evento mensual de calcomanías en 2017!"
+  },
+  {
+   "id": 10383,
+   "titulo": "J-35: Blue Shark",
+   "resumen": "The J-35 is China’s fifth-generation fighter jet and one of the featured aircraft of the Spectre 35 update!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_j_35a_f44fcb6ec531d6717e84320a531933f1_519x293_4fc5d6e0cbd430fe6e58b72bfa2501ff.jpg",
+   "fecha": "2026-12-14",
+   "fecha_texto": "14 December 2026",
+   "url": "https://warthunder.com/en/news/10383-development-j-35-blue-shark-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-14T13:19Z",
+   "titulo_es": "J-35: Tiburón Azul",
+   "resumen_es": "¡El J-35 es el avión de combate de quinta generación de China y uno de los aviones destacados de la actualización Spectre 35!"
   },
   {
    "id": 10381,
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "Páginas de Historia (noviembre): Suerte increíble",
    "resumen_es": "En Páginas de Historia de este mes, te encontrarás en el centro de eventos que tuvieron lugar en varios teatros de guerra. Desde Italia y la URSS, Egipto e Irán: ¡participa en batallas usando vehículos relacionados con estos eventos históricos y obtén algunos premios!"
-  },
-  {
-   "id": 10292,
-   "titulo": "Updated Sun City and American Desert and Improved Weather Settings!",
-   "resumen": "Today we’re taking a look at the updated Sun City and American Desert maps, plus improved weather settings!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Locations/_thumbs/519x293/06_suncity_rework_Anons_1270eb59e6f4309c3d2ebe0e3b97735e_519x293_10647c5d88b01ef66d371dd4191d57ff.jpg",
-   "fecha": "2026-10-28",
-   "fecha_texto": "28 October 2026",
-   "url": "https://warthunder.com/en/news/10292-development-updated-sun-city-and-american-desert-and-improved-weather-settings-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 12,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡Sun City y American Desert actualizados y configuraciones climáticas mejoradas!",
-   "resumen_es": "¡Hoy echamos un vistazo a los mapas actualizados de Sun City y American Desert, además de configuraciones climáticas mejoradas!"
   }
  ]
 }

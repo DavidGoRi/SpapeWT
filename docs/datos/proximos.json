@@ -1,7 +1,43 @@
 {
- "actualizado": "2026-12-11T14:02:34Z",
+ "actualizado": "2026-12-14T13:19:56Z",
  "ultima_actualizacion_mayor": "2026-11-11",
  "vehiculos": [
+  {
+   "clave": "j35",
+   "nombre": "J-35",
+   "tipo": "Jet Fighter",
+   "nacion": "china",
+   "naciones": null,
+   "rango": 9,
+   "fecha": "2026-12-14",
+   "noticia": 10383,
+   "url": "https://warthunder.com/en/news/10383-development-j-35-blue-shark-en",
+   "titulo": "J-35: Blue Shark",
+   "resumen": "The Chinese J-35 is set to join the ranks of 5th-generation fighters in War Thunder. With high flight performance, stealth technology, state-of-the-art avionics, and precision weaponry, meet the blue shark!",
+   "vistazo": [
+    "Stealth technology",
+    "Advanced MAWS",
+    "New PL-10 missiles",
+    "A solid arsenal of precision air-to-surface weapons, including anti-radiation and anti-ship missiles",
+    "No built-in gun/fixed-forward armament"
+   ],
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2026/12_December/J_35/940x530_01_j_35a_80aa9ae252134782e6a57bb12423e60d.jpg",
+   "miniatura": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_j_35a_f44fcb6ec531d6717e84320a531933f1_519x293_4fc5d6e0cbd430fe6e58b72bfa2501ff.jpg",
+   "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/j_35_d55eb23f35e1270dd84875d491602235.mp4",
+   "en_juego": "j_35",
+   "estado": "en_juego",
+   "titulo_es": "J-35: Tiburón Azul",
+   "resumen_es": "El J-35 chino se unirá a las filas de los cazas de quinta generación en War Thunder. Con alto rendimiento de vuelo, tecnología sigilosa, aviónica de última generación y armamento de precisión, ¡conoce al tiburón azul!",
+   "vistazo_es": [
+    "Tecnología sigilosa",
+    "MAWS avanzado",
+    "Nuevos misiles PL-10",
+    "Un sólido arsenal de armas aire-tierra de precisión, incluidos misiles antirradiación y antibuque.",
+    "Sin arma incorporada/armamento delantero fijo"
+   ],
+   "evento": false,
+   "tipo_es": "Avión de combate"
+  },
   {
    "clave": "mmpm",
    "nombre": "MMPM",

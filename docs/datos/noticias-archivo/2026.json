@@ -1,6 +1,18 @@
 {
  "noticias": [
   {
+   "id": 10292,
+   "titulo": "Updated Sun City and American Desert and Improved Weather Settings!",
+   "resumen": "Today we’re taking a look at the updated Sun City and American Desert maps, plus improved weather settings!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Locations/_thumbs/519x293/06_suncity_rework_Anons_1270eb59e6f4309c3d2ebe0e3b97735e_519x293_10647c5d88b01ef66d371dd4191d57ff.jpg",
+   "fecha": "2026-10-28",
+   "fecha_texto": "28 October 2026",
+   "url": "https://warthunder.com/en/news/10292-development-updated-sun-city-and-american-desert-and-improved-weather-settings-en",
+   "etiqueta": "Development",
+   "titulo_es": "¡Sun City y American Desert actualizados y configuraciones climáticas mejoradas!",
+   "resumen_es": "¡Hoy echamos un vistazo a los mapas actualizados de Sun City y American Desert, además de configuraciones climáticas mejoradas!"
+  },
+  {
    "id": 10290,
    "titulo": "Dreams Come True: Mistel 2 — Father and Son",
    "resumen": "Mistel 2 was a German strike system built during the Second World War, consisting of a Fw 190 fighter acting as a carrier aircraft and a Ju 88 bomber, where the cockpit had been replaced by an explosive warhead!",
