@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Mon, 14 Dec 2026 13:19:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 15:02:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>¡Mejoras en la interfaz y la cámara de aviones y helicópteros en la actualización Spectre 35!</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10387.html</link>
+    <guid isPermaLink="false">spapewt-10387</guid>
+    <pubDate>Mon, 14 Dec 2026 15:02:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Ahora se puede personalizar el cambio cíclico entre las cámaras de aviones y helicópteros, y sus interfaces han recibido una serie de mejoras. ¡Echemos un vistazo más de cerca a los cambios!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/fa_18e_block_2_Anons_19f7524f5a64139e7a7c8cc5dd8536f5_519x293_0ef1418b9efdc3965eb5df127efe203e.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10387-development-aircraft-and-helicopter-camera-and-interface-improvements-in-the-spectre-35-update-en">War Thunder</source>
+  </item>
   <item>
     <title>J-35: Tiburón Azul</title>
     <link>https://davidgori.github.io/SpapeWT/n/10383.html</link>
@@ -397,16 +407,6 @@
     <description>La clase PCE-842 era un tipo de patrullero de escolta construido para la Armada de los Estados Unidos durante la Segunda Guerra Mundial. Es la única clase que la Marina de los EE. UU. designó oficialmente como “embarcación de escolta de patrulla”. Estos barcos estaban destinados a realizar tareas de patrulla costera, guerra antisubmarina e incluso escolta de convoyes en aguas costeras. Se construyeron un total de 68 buques de esta clase, que pasaron a servir en las armadas de varios países del mundo. ¡Participe en el nuevo evento naval para ganar el PCE-842, una bandera de la Guardia Costera de EE. UU. y calcomanías temáticas!</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_us_pce_842_class_dcf75ff8dbcf01f0d072423acf57562f_519x293_05be9f3fedb3a50e1dfc0f066a5af6a6.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10335-event-get-pce-842-in-the-coastal-defender-event-en">War Thunder</source>
-  </item>
-  <item>
-    <title>¡40 nuevos camuflajes creados por usuarios en el Trophy Eagle 's Shadow!</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10334.html</link>
-    <guid isPermaLink="false">spapewt-10334</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Market</category>
-    <description>La gran actualización Eagle 's Shadow ha traído una gran cantidad de vehículos nuevos a War Thunder, y sabemos que estás ansioso por adornarlos con camuflajes únicos. El trofeo Eagle 's Shadow está aquí para ayudar, ya que contiene una variedad de camuflajes para estos vehículos recién agregados, así como las mejores entradas del concurso de camuflaje de otoño en WT Live. Además de los camuflajes, el trofeo también puede contener cupones para vehículos raros y una calcomanía única.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_eagles_shadow_box_6ca59110ea350886f6fce57334584b02_519x293_0c438d15b8d53b2bc916da22339c8c7c.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10334-market-40-new-user-created-camouflages-in-the-eagles-shadow-trophy-en">War Thunder</source>
   </item>
 </channel>
 </rss>

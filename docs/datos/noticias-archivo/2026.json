@@ -1,6 +1,18 @@
 {
  "noticias": [
   {
+   "id": 10291,
+   "titulo": "Pages of History (November): Incredible Luck",
+   "resumen": "In Pages of History this month, you will find yourself at the center of events that took place in various theaters of war. From Italy and USSR, Egypt and Iran: participate in battles while using vehicles linked to these historic events and get some prizes!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/Hurricane_Anons_21b868d7782cace28baf942388e57009_519x293_09d84473e2592ba5d59128b48571516c.jpg",
+   "fecha": "2026-10-29",
+   "fecha_texto": "29 October 2026",
+   "url": "https://warthunder.com/en/news/10291-event-pages-of-history-november-incredible-luck-en",
+   "etiqueta": "Event",
+   "titulo_es": "Páginas de Historia (noviembre): Suerte increíble",
+   "resumen_es": "En Páginas de Historia de este mes, te encontrarás en el centro de eventos que tuvieron lugar en varios teatros de guerra. Desde Italia y la URSS, Egipto e Irán: ¡participa en batallas usando vehículos relacionados con estos eventos históricos y obtén algunos premios!"
+  },
+  {
    "id": 10292,
    "titulo": "Updated Sun City and American Desert and Improved Weather Settings!",
    "resumen": "Today we’re taking a look at the updated Sun City and American Desert maps, plus improved weather settings!",

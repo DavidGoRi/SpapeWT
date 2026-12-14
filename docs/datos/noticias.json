@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-14T13:19:56Z",
+ "actualizado": "2026-12-14T15:02:35Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10387,
+   "titulo": "Aircraft and Helicopter Camera and Interface Improvements in the Spectre 35 Update!",
+   "resumen": "Cyclic switching between aircraft and helicopter cameras can now be customized, and their interfaces have received a number of refinements. Let’s take a closer look at the changes!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/fa_18e_block_2_Anons_19f7524f5a64139e7a7c8cc5dd8536f5_519x293_0ef1418b9efdc3965eb5df127efe203e.jpg",
+   "fecha": "2026-12-14",
+   "fecha_texto": "14 December 2026",
+   "url": "https://warthunder.com/en/news/10387-development-aircraft-and-helicopter-camera-and-interface-improvements-in-the-spectre-35-update-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-14T15:02Z",
+   "titulo_es": "¡Mejoras en la interfaz y la cámara de aviones y helicópteros en la actualización Spectre 35!",
+   "resumen_es": "Ahora se puede personalizar el cambio cíclico entre las cámaras de aviones y helicópteros, y sus interfaces han recibido una serie de mejoras. ¡Echemos un vistazo más de cerca a los cambios!"
+  },
   {
    "id": 10386,
    "titulo": "The JH-7A Prototype is Available at a Discount to Mark the Anniversary of the JH-7’s First Flight!",
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "Pedidos anticipados: F/A-18D y Q-5D",
    "resumen_es": "¡Hoy comenzamos a realizar pedidos anticipados del biplaza estadounidense Hornet y del avión de ataque chino Q-5D!"
-  },
-  {
-   "id": 10291,
-   "titulo": "Pages of History (November): Incredible Luck",
-   "resumen": "In Pages of History this month, you will find yourself at the center of events that took place in various theaters of war. From Italy and USSR, Egypt and Iran: participate in battles while using vehicles linked to these historic events and get some prizes!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/Hurricane_Anons_21b868d7782cace28baf942388e57009_519x293_09d84473e2592ba5d59128b48571516c.jpg",
-   "fecha": "2026-10-29",
-   "fecha_texto": "29 October 2026",
-   "url": "https://warthunder.com/en/news/10291-event-pages-of-history-november-incredible-luck-en",
-   "etiqueta": "Event",
-   "fijada": false,
-   "comentarios": 2,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Páginas de Historia (noviembre): Suerte increíble",
-   "resumen_es": "En Páginas de Historia de este mes, te encontrarás en el centro de eventos que tuvieron lugar en varios teatros de guerra. Desde Italia y la URSS, Egipto e Irán: ¡participa en batallas usando vehículos relacionados con estos eventos históricos y obtén algunos premios!"
   }
  ]
 }
