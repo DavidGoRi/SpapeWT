@@ -1,6 +1,18 @@
 {
  "noticias": [
   {
+   "id": 10297,
+   "titulo": "\"Eagle's Shadow\" Update Trailer!",
+   "resumen": "Introducing the next major update trailer for War Thunder: Eagle's Shadow!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/Promo/_thumbs/519x293/2_61_378_66c01dbad7388e4ad1bb20b88c79328f_519x293_28bbf4251252362004cbc47a5d698539.jpg",
+   "fecha": "2026-10-29",
+   "fecha_texto": "29 October 2026",
+   "url": "https://warthunder.com/en/news/10297-video-eagles-shadow-update-trailer-en",
+   "etiqueta": "Video",
+   "titulo_es": "¡Tráiler de actualización de \" Eagle 's Shadow \"!",
+   "resumen_es": "¡Presentamos el próximo avance de actualización importante de War Thunder: Eagle 's Shadow!"
+  },
+  {
    "id": 10296,
    "titulo": "New Modules for Ground Vehicles!",
    "resumen": "In today’s dev blog, we’re talking about new modules and features for ground vehicles!",

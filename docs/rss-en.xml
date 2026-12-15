@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Tue, 15 Dec 2026 16:33:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 17:06:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>Planned Technical Works on 16.12.2026</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10391</link>
+    <guid isPermaLink="false">spapewt-10391</guid>
+    <pubDate>Tue, 15 Dec 2026 17:06:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Hey everyone, on December 16th from 08:00 GMT, the War Thunder game servers may be unavailable due to the release of the Spectre 35 major update!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/aircraft19_TW_Anons_10b5ac8e44fb37bbf71ff94f51eec10f_519x293_ed882cc89f875d6ee25411ea620197d7.png" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10391-planned-technical-works-on-16122026-en">War Thunder</source>
+  </item>
   <item>
     <title>Fair Play: December 2026</title>
     <link>https://davidgori.github.io/SpapeWT/#noticia/10393</link>
@@ -397,16 +407,6 @@
     <description>Today Steam is organizing the Steam Awards, where you can vote for your favorite games in several categories. We ask that you consider nominating us for the "Labor of Love" category.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/english_WT1_98992607d804359b5c30ac4c9ce3e4a1_519x293_dc9e298e984f88ca5f81730d08ce8c6b.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10342-steam-awards-labor-of-love-nomination-en">War Thunder</source>
-  </item>
-  <item>
-    <title>The NF-5A Returns for the Anniversary of the F-5A-21’s Victory in the IFA Competition!</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10341</link>
-    <guid isPermaLink="false">spapewt-10341</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Shop</category>
-    <description>Northrop licensed the production of F-5A fighter jets to Canada, where they were designated CF-5A. The Canadians also produced a batch of these aircraft for the Netherlands, designated NF-5. When developing the next generation of the F-5, Northrop drew upon features incorporated into the Dutch version; specifically the prototype, designated F-5A-21. This variant featured additional auxiliary air intakes (louvers), maneuvering flaps, and an extendable nose landing gear strut. On November 20th 1970, the F-5A-21 won the International Fighter Aircraft (IFA) competition and was subsequently adopted into service under the designation F-5E.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/anons_378_nf_5a_netherlands_18ce0f6d19b2d8f00cf57640ad9d0dfb_519x293_709fd89f8d92eaebad451e23458cf474.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10341-shop-the-nf-5a-returns-for-the-anniversary-of-the-f-5a-21s-victory-in-the-ifa-competition-en">War Thunder</source>
   </item>
 </channel>
 </rss>
