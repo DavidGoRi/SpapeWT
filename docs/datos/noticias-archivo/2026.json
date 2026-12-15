@@ -1,6 +1,18 @@
 {
  "noticias": [
   {
+   "id": 10296,
+   "titulo": "New Modules for Ground Vehicles!",
+   "resumen": "In today’s dev blog, we’re talking about new modules and features for ground vehicles!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/Italy_Anons_03154a8705e9f130274046c38b67c2b4_519x293_e1f2765e8568aabff85c3920cee4569d.jpg",
+   "fecha": "2026-10-29",
+   "fecha_texto": "29 October 2026",
+   "url": "https://warthunder.com/en/news/10296-development-new-modules-for-ground-vehicles-en",
+   "etiqueta": "Development",
+   "titulo_es": "¡Nuevos módulos para vehículos terrestres!",
+   "resumen_es": "¡En el blog de desarrollo de hoy, hablaremos sobre nuevos módulos y funciones para vehículos terrestres!"
+  },
+  {
    "id": 10294,
    "titulo": "Custom Battle Rating for Aircraft: More Freedom For Your Vehicles!",
    "resumen": "Introducing custom Battle Ratings: a new mechanic where researching specific modifications unlocks additional Battle Rating options for the same vehicle. You decide which configuration to take into battle!",
