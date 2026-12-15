@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Mon, 14 Dec 2026 15:02:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 11:25:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>The Vickers GBT 155 is Available at a Discount for Golden Eagles!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10388</link>
+    <guid isPermaLink="false">spapewt-10388</guid>
+    <pubDate>Tue, 15 Dec 2026 11:25:00 +0000</pubDate>
+    <category>Shop</category>
+    <description>In 1982, Vickers introduced the GBT 155, a 155 mm howitzer system designed to be mounted on the chassis of various British tanks. While this SPG failed to attract interest from potential buyers, its subsequent development served as the basis for the AS90, which entered service with the British Army in 1992. On December 15th 1998, the UK Ministry of Defence commissioned further enhancements to the AS90 systems.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/vickers_gbt_155_Anons_849f93ca84f9a64cb60afba45a9d927a_519x293_92c86cbd007b61fba4a85bc698c8c59a.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10388-shop-the-vickers-gbt-155-is-available-at-a-discount-for-golden-eagles-en">War Thunder</source>
+  </item>
   <item>
     <title>Aircraft and Helicopter Camera and Interface Improvements in the Spectre 35 Update!</title>
     <link>https://davidgori.github.io/SpapeWT/#noticia/10387</link>
@@ -397,16 +407,6 @@
     <description>Welcome to part 3! Today we’ll be talking about improvements to the game engine’s performance and new graphics features.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_f949fa7e4d4f606be68fe6afd6351b18_519x293_6673ee60c7044f43b5d6d06c77a05752.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10336-development-eagles-shadow-new-rendering-part-3-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Get PCE-842 in the Coastal Defender Event!</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10335</link>
-    <guid isPermaLink="false">spapewt-10335</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Event</category>
-    <description>The PCE-842 class was a type of patrol escort vessel built for the United States Navy during the Second World War. It is the only class that the U.S. Navy officially designated as “patrol craft escort”. These ships were intended to carry out coastal patrol duties, anti-submarine warfare, and even the escorting of convoys in coastal waters. A total of 68 vessels of this class were constructed, and they went on to serve in the navies of several countries around the world. Take part in the new naval event to earn the PCE-842, a U.S. Coast Guard flag, and themed decals!</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_us_pce_842_class_dcf75ff8dbcf01f0d072423acf57562f_519x293_05be9f3fedb3a50e1dfc0f066a5af6a6.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10335-event-get-pce-842-in-the-coastal-defender-event-en">War Thunder</source>
   </item>
 </channel>
 </rss>

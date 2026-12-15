@@ -1,6 +1,18 @@
 {
  "noticias": [
   {
+   "id": 10294,
+   "titulo": "Custom Battle Rating for Aircraft: More Freedom For Your Vehicles!",
+   "resumen": "Introducing custom Battle Ratings: a new mechanic where researching specific modifications unlocks additional Battle Rating options for the same vehicle. You decide which configuration to take into battle!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/a10c_hangar_maintenance_Anons_01b5d3f5c1f0799bcb2c9fac414b06b7_519x293_1b2b4f0b157d01f50bfcbcf756381365.jpg",
+   "fecha": "2026-10-29",
+   "fecha_texto": "29 October 2026",
+   "url": "https://warthunder.com/en/news/10294-development-custom-battle-rating-for-aircraft-more-freedom-for-your-vehicles-en",
+   "etiqueta": "Development",
+   "titulo_es": "Clasificación de batalla personalizada para aviones: ¡más libertad para tus vehículos!",
+   "resumen_es": "Presentamos clasificaciones de batalla personalizadas: una nueva mecánica en la que la investigación de modificaciones específicas desbloquea opciones de clasificación de batalla adicionales para el mismo vehículo. ¡Tú decides qué configuración llevar a la batalla!"
+  },
+  {
    "id": 10291,
    "titulo": "Pages of History (November): Incredible Luck",
    "resumen": "In Pages of History this month, you will find yourself at the center of events that took place in various theaters of war. From Italy and USSR, Egypt and Iran: participate in battles while using vehicles linked to these historic events and get some prizes!",

@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-15T09:31:34Z",
+ "actualizado": "2026-12-15T11:25:50Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10388,
+   "titulo": "The Vickers GBT 155 is Available at a Discount for Golden Eagles!",
+   "resumen": "In 1982, Vickers introduced the GBT 155, a 155 mm howitzer system designed to be mounted on the chassis of various British tanks. While this SPG failed to attract interest from potential buyers, its subsequent development served as the basis for the AS90, which entered service with the British Army in 1992. On December 15th 1998, the UK Ministry of Defence commissioned further enhancements to the AS90 systems.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/vickers_gbt_155_Anons_849f93ca84f9a64cb60afba45a9d927a_519x293_92c86cbd007b61fba4a85bc698c8c59a.jpg",
+   "fecha": "2026-12-15",
+   "fecha_texto": "15 December 2026",
+   "url": "https://warthunder.com/en/news/10388-shop-the-vickers-gbt-155-is-available-at-a-discount-for-golden-eagles-en",
+   "etiqueta": "Shop",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-15T11:25Z",
+   "titulo_es": "¡El Vickers GBT 155 está disponible con descuento para Águilas de oro!",
+   "resumen_es": "En 1982, Vickers presentó el GBT 155, un sistema de obús de 155 mm diseñado para montarse en el chasis de varios tanques británicos. Si bien este AAP no logró atraer el interés de compradores potenciales, su desarrollo posterior sirvió de base para el AS90, que entró en servicio en el ejército británico en 1992. El 15 de diciembre de 1998, el Ministerio de Defensa del Reino Unido encargó nuevas mejoras a los sistemas AS90."
+  },
   {
    "id": 10387,
    "titulo": "Aircraft and Helicopter Camera and Interface Improvements in the Spectre 35 Update!",
@@ -1051,21 +1066,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Nuevos módulos para vehículos terrestres!",
    "resumen_es": "¡En el blog de desarrollo de hoy, hablaremos sobre nuevos módulos y funciones para vehículos terrestres!"
-  },
-  {
-   "id": 10294,
-   "titulo": "Custom Battle Rating for Aircraft: More Freedom For Your Vehicles!",
-   "resumen": "Introducing custom Battle Ratings: a new mechanic where researching specific modifications unlocks additional Battle Rating options for the same vehicle. You decide which configuration to take into battle!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/a10c_hangar_maintenance_Anons_01b5d3f5c1f0799bcb2c9fac414b06b7_519x293_1b2b4f0b157d01f50bfcbcf756381365.jpg",
-   "fecha": "2026-10-29",
-   "fecha_texto": "29 October 2026",
-   "url": "https://warthunder.com/en/news/10294-development-custom-battle-rating-for-aircraft-more-freedom-for-your-vehicles-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 51,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Clasificación de batalla personalizada para aviones: ¡más libertad para tus vehículos!",
-   "resumen_es": "Presentamos clasificaciones de batalla personalizadas: una nueva mecánica en la que la investigación de modificaciones específicas desbloquea opciones de clasificación de batalla adicionales para el mismo vehículo. ¡Tú decides qué configuración llevar a la batalla!"
   },
   {
    "id": 10293,

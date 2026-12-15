@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Mon, 14 Dec 2026 15:02:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 11:25:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>¡El Vickers GBT 155 está disponible con descuento para Águilas de oro!</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10388.html</link>
+    <guid isPermaLink="false">spapewt-10388</guid>
+    <pubDate>Tue, 15 Dec 2026 11:25:00 +0000</pubDate>
+    <category>Shop</category>
+    <description>En 1982, Vickers presentó el GBT 155, un sistema de obús de 155 mm diseñado para montarse en el chasis de varios tanques británicos. Si bien este AAP no logró atraer el interés de compradores potenciales, su desarrollo posterior sirvió de base para el AS90, que entró en servicio en el ejército británico en 1992. El 15 de diciembre de 1998, el Ministerio de Defensa del Reino Unido encargó nuevas mejoras a los sistemas AS90.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/vickers_gbt_155_Anons_849f93ca84f9a64cb60afba45a9d927a_519x293_92c86cbd007b61fba4a85bc698c8c59a.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10388-shop-the-vickers-gbt-155-is-available-at-a-discount-for-golden-eagles-en">War Thunder</source>
+  </item>
   <item>
     <title>¡Mejoras en la interfaz y la cámara de aviones y helicópteros en la actualización Spectre 35!</title>
     <link>https://davidgori.github.io/SpapeWT/n/10387.html</link>
@@ -397,16 +407,6 @@
     <description>¡Bienvenidos a la parte 3! Hoy hablaremos sobre mejoras en el rendimiento del motor del juego y nuevas funciones gráficas.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_f949fa7e4d4f606be68fe6afd6351b18_519x293_6673ee60c7044f43b5d6d06c77a05752.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10336-development-eagles-shadow-new-rendering-part-3-en">War Thunder</source>
-  </item>
-  <item>
-    <title>¡Consigue PCE-842 en el evento Defensor costero!</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10335.html</link>
-    <guid isPermaLink="false">spapewt-10335</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Event</category>
-    <description>La clase PCE-842 era un tipo de patrullero de escolta construido para la Armada de los Estados Unidos durante la Segunda Guerra Mundial. Es la única clase que la Marina de los EE. UU. designó oficialmente como “embarcación de escolta de patrulla”. Estos barcos estaban destinados a realizar tareas de patrulla costera, guerra antisubmarina e incluso escolta de convoyes en aguas costeras. Se construyeron un total de 68 buques de esta clase, que pasaron a servir en las armadas de varios países del mundo. ¡Participe en el nuevo evento naval para ganar el PCE-842, una bandera de la Guardia Costera de EE. UU. y calcomanías temáticas!</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_us_pce_842_class_dcf75ff8dbcf01f0d072423acf57562f_519x293_05be9f3fedb3a50e1dfc0f066a5af6a6.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10335-event-get-pce-842-in-the-coastal-defender-event-en">War Thunder</source>
   </item>
 </channel>
 </rss>
