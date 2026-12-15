@@ -6,8 +6,17 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Tue, 15 Dec 2026 11:25:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 14:02:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>Una nueva categoría de calcomanías: ¡calcomanías de daños!</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10392.html</link>
+    <guid isPermaLink="false">spapewt-10392</guid>
+    <pubDate>Tue, 15 Dec 2026 14:02:00 +0000</pubDate>
+    <category>Development</category>
+    <description>¡Tu tanque ahora puede verse como si hubiera pasado por una picadora de carne real y salir aún más resistente! Conozca un nuevo tipo de calcomanías llamadas calcomanías de daño, que añaden daños por impacto de proyectiles en 3D al blindaje de su tanque, como abolladuras, astillas e incluso proyectiles alojados.</description>
+    <source url="https://warthunder.com/en/news/10392-development-a-new-category-of-decals-damage-decals-en">War Thunder</source>
+  </item>
   <item>
     <title>¡El Vickers GBT 155 está disponible con descuento para Águilas de oro!</title>
     <link>https://davidgori.github.io/SpapeWT/n/10388.html</link>
@@ -397,16 +406,6 @@
     <description>¡El premio principal del evento especial "Coastal Defender" es la fragata PCE-842, con tres tipos de lanzadores de cargas de profundidad a bordo!</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_pce_842_class_bfd67a5be31f444a2839c92cb93ed0db_519x293_8a4e42345e60f652770d6f6731131c1e.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10338-development-pce-842-coastal-defender-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Sombra del Eagle: ¡Nueva renderizacion! parte 3</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10336.html</link>
-    <guid isPermaLink="false">spapewt-10336</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Development</category>
-    <description>¡Bienvenidos a la parte 3! Hoy hablaremos sobre mejoras en el rendimiento del motor del juego y nuevas funciones gráficas.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_f949fa7e4d4f606be68fe6afd6351b18_519x293_6673ee60c7044f43b5d6d06c77a05752.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10336-development-eagles-shadow-new-rendering-part-3-en">War Thunder</source>
   </item>
 </channel>
 </rss>

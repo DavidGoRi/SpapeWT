@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-15T11:25:50Z",
+ "actualizado": "2026-12-15T14:02:42Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10392,
+   "titulo": "A New Category of Decals: Damage Decals!",
+   "resumen": "Your tank can now look as if it’s been through a real meat grinder, and come out even tougher! Meet a new type of decal called Damage Decals, these add 3D shell impact damage to your tank armor, like dents, chips and even lodged shells!",
+   "imagen": "",
+   "fecha": "2026-12-15",
+   "fecha_texto": "15 December 2026",
+   "url": "https://warthunder.com/en/news/10392-development-a-new-category-of-decals-damage-decals-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-15T14:02Z",
+   "titulo_es": "Una nueva categoría de calcomanías: ¡calcomanías de daños!",
+   "resumen_es": "¡Tu tanque ahora puede verse como si hubiera pasado por una picadora de carne real y salir aún más resistente! Conozca un nuevo tipo de calcomanías llamadas calcomanías de daño, que añaden daños por impacto de proyectiles en 3D al blindaje de su tanque, como abolladuras, astillas e incluso proyectiles alojados."
+  },
   {
    "id": 10388,
    "titulo": "The Vickers GBT 155 is Available at a Discount for Golden Eagles!",
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Nuevos módulos para vehículos terrestres!",
    "resumen_es": "¡En el blog de desarrollo de hoy, hablaremos sobre nuevos módulos y funciones para vehículos terrestres!"
-  },
-  {
-   "id": 10293,
-   "titulo": "Pre-orders: F/A-18D and Q-5D",
-   "resumen": "Today we’re starting pre-orders for the American two-seater Hornet and the Chinese Q-5D attack jet aircraft!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_fa_18d_late_ffa59245f9e1a725094db8eb6a059f7b_519x293_9c6ffa3d74b2eb3cb46db84fba6ee2b9.jpg",
-   "fecha": "2026-10-29",
-   "fecha_texto": "29 October 2026",
-   "url": "https://warthunder.com/en/news/10293-development-pre-orders-fa-18d-and-q-5d-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 0,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Pedidos anticipados: F/A-18D y Q-5D",
-   "resumen_es": "¡Hoy comenzamos a realizar pedidos anticipados del biplaza estadounidense Hornet y del avión de ataque chino Q-5D!"
   }
  ]
 }

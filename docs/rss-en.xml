@@ -6,8 +6,17 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Tue, 15 Dec 2026 11:25:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 14:02:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>A New Category of Decals: Damage Decals!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10392</link>
+    <guid isPermaLink="false">spapewt-10392</guid>
+    <pubDate>Tue, 15 Dec 2026 14:02:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Your tank can now look as if it’s been through a real meat grinder, and come out even tougher! Meet a new type of decal called Damage Decals, these add 3D shell impact damage to your tank armor, like dents, chips and even lodged shells!</description>
+    <source url="https://warthunder.com/en/news/10392-development-a-new-category-of-decals-damage-decals-en">War Thunder</source>
+  </item>
   <item>
     <title>The Vickers GBT 155 is Available at a Discount for Golden Eagles!</title>
     <link>https://davidgori.github.io/SpapeWT/#noticia/10388</link>
@@ -397,16 +406,6 @@
     <description>The main prize of the “Coastal Defender” special event is the PCE-842 frigate, with three types of depth charge launchers on board!</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_pce_842_class_bfd67a5be31f444a2839c92cb93ed0db_519x293_8a4e42345e60f652770d6f6731131c1e.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10338-development-pce-842-coastal-defender-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Eagle’s Shadow: New Rendering! Part 3</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10336</link>
-    <guid isPermaLink="false">spapewt-10336</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Development</category>
-    <description>Welcome to part 3! Today we’ll be talking about improvements to the game engine’s performance and new graphics features.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_f949fa7e4d4f606be68fe6afd6351b18_519x293_6673ee60c7044f43b5d6d06c77a05752.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10336-development-eagles-shadow-new-rendering-part-3-en">War Thunder</source>
   </item>
 </channel>
 </rss>
