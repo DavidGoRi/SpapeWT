@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261216a";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261216a";
+import * as SIM from "./simulador.js?v=20261216b";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261216b";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -22,7 +22,7 @@ const LOCALES = { es: "es-ES", en: "en-GB", fr: "fr-FR", de: "de-DE", pt: "pt-BR
 const EXTRA = {};
 async function cargarIdioma(l) {
   if (l === "es" || l === "en" || EXTRA[l]) return;
-  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261216a`)).default;
+  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261216b`)).default;
 }
 let L = IDIOMAS.some(([c]) => c === document.documentElement.lang) ? document.documentElement.lang : "es";
 try { await cargarIdioma(L); } catch (e) { L = "en"; }
@@ -506,9 +506,9 @@ function todasNoticias() {
 }
 const imagenGrande = (u) => u.replace(/_thumbs\/\d+x\d+\//, "").replace(/_\d+x\d+_[0-9a-f]{32}(\.\w+)$/, "$1");
 
-function tarjetaNoticia(n, i) {
+function tarjetaNoticia(n, i, animar = true) {
   const nueva = n.id > News.vistoHasta && News.vistoHasta > 0;
-  return `<button class="noticia revela" style="--i:${i % 9}" data-id="${n.id}">
+  return `<button class="noticia${animar ? " revela" : ""}" style="--i:${i % 9}" data-id="${n.id}">
     <div class="noticia-img">${n.imagen ? `<img src="${esc(n.imagen)}" alt="" loading="lazy">` : ""}
       <span class="etiqueta" data-e="${esc(n.etiqueta)}">${esc(etiqueta(n.etiqueta))}</span>
       ${n.fijada ? `<span class="fijada" title="${esc(t("not.fijada"))}"><svg><use href="#i-pin"/></svg></span>` : ""}</div>
@@ -569,25 +569,68 @@ function pintarNoticias(recientes = new Set()) {
       <p>${esc(resumenN(primera))}</p>
       <span class="leer">${t("not.leer")} <svg><use href="#i-flecha"/></svg></span>
     </div></article>`;
-  // Se pintan por tandas (las mismas que había, como mínimo) y el resto al bajar
+  // Se pintan por tandas de 24 (las mismas que había, como mínimo) y el resto al bajar. Las tandas que ya se
+  // habían vaciado por estar lejos se dejan vacías con su altura (no se vuelven a crear cientos de tarjetas)
+  const vacias = new Set($$("#noticias-lista .not-tanda.vacia").map((x) => Number(x.dataset.t)));
   News.lista = resto;
   News.pintadas = Math.min(resto.length, Math.max(News.POR, News.pintadas));
-  $("#noticias-lista").innerHTML = resto.slice(0, News.pintadas).map((n, i) => tarjetaNoticia(n, i)).join("");
+  Tandas.obs?.disconnect();
+  const nT = Math.ceil(News.pintadas / News.POR);
+  $("#noticias-lista").innerHTML = Array.from({ length: nT }, (_, k) => htmlTanda(k, !vacias.has(k))).join("");
+  $$("#noticias-lista .not-tanda").forEach((x) => Tandas.obs?.observe(x));
   pintarFinNoticias();
   recientes.forEach((id) => $(`.noticia[data-id="${id}"]`)?.classList.add("recien"));
   revelar($("#vista-noticias"));
 }
 
+/* Tandas de noticias: la lista se pinta en bloques de 24. Los que quedan lejos de la pantalla (más de ~2
+   pantallas) se vacían y guardan su altura, y se vuelven a pintar al acercarse. Antes se quedaban todas las
+   tarjetas y sus fotos en la página: tras bajar un rato había casi mil fotos en memoria y cada tanda nueva
+   costaba más (el móvil se bloqueaba). */
+const Tandas = {
+  alturas: new Map(),
+  obs: "IntersectionObserver" in window ? new IntersectionObserver((ents) => {
+    for (const e of ents) {
+      const el = e.target, k = Number(el.dataset.t);
+      if (!e.isIntersecting && !el.classList.contains("vacia") && e.boundingClientRect.height > 0) {
+        Tandas.alturas.set(k, e.boundingClientRect.height);
+        el.style.height = `${e.boundingClientRect.height}px`;
+        el.classList.add("vacia");
+        el.innerHTML = "";
+      } else if (e.isIntersecting && el.classList.contains("vacia")) {
+        el.innerHTML = News.lista.slice(k * News.POR, (k + 1) * News.POR).map((n, i) => tarjetaNoticia(n, i, false)).join("");
+        el.classList.remove("vacia");
+        el.style.height = "";
+      }
+    }
+  }, { rootMargin: "1600px 0px" }) : null,
+};
+function htmlTanda(k, llena = true) {
+  const items = News.lista.slice(k * News.POR, (k + 1) * News.POR);
+  if (!items.length) return "";
+  if (!llena && Tandas.alturas.has(k)) return `<div class="rejilla-noticias not-tanda vacia" data-t="${k}" data-n="${items.length}" style="height:${Tandas.alturas.get(k)}px"></div>`;
+  return `<div class="rejilla-noticias not-tanda" data-t="${k}" data-n="${items.length}">${items.map((n, i) => tarjetaNoticia(n, i)).join("")}</div>`;
+}
 const filtroNoticia = (n) => (News.etiqueta === "Todas" || n.etiqueta === News.etiqueta)
   && (!News.anio || String(n.fecha).startsWith(News.anio))
   && (!News.texto || norm(`${n.titulo} ${n.resumen} ${n.titulo_es || ""} ${n.resumen_es || ""}`).includes(News.texto));
 async function masNoticias() {
   if (vistaActual !== "noticias" || !D.noticias.length || Archivo.cargando) return;
   if (News.pintadas < News.lista.length) {
-    const desde = News.pintadas;
-    News.pintadas = Math.min(News.lista.length, desde + News.POR);
-    $("#noticias-lista").insertAdjacentHTML("beforeend", News.lista.slice(desde, News.pintadas).map((n, i) => tarjetaNoticia(n, i)).join(""));
-    revelar($("#noticias-lista"));
+    const cont = $("#noticias-lista");
+    const ult = $("#noticias-lista > .not-tanda:last-child");
+    // La última tanda estaba a medias (se acababa la lista) y ahora hay más: se completa en su sitio
+    if (ult && Number(ult.dataset.n) < News.POR && !ult.classList.contains("vacia")) {
+      const k = Number(ult.dataset.t);
+      ult.insertAdjacentHTML("afterend", htmlTanda(k));
+      ult.remove();
+    } else {
+      cont.insertAdjacentHTML("beforeend", htmlTanda(cont.querySelectorAll(":scope > .not-tanda").length));
+    }
+    const nueva = $("#noticias-lista > .not-tanda:last-child");
+    if (nueva) Tandas.obs?.observe(nueva);
+    News.pintadas = Math.min(News.lista.length, (Number(nueva?.dataset.t) + 1) * News.POR);
+    revelar(nueva || cont);
     pintarFinNoticias();
   } else if (faltaArchivo()) {
     // Otro año del archivo: lo nuevo es siempre más antiguo, así que va al final sin repintar lo que ya hay
@@ -628,11 +671,11 @@ $("#noticias-etiquetas").addEventListener("click", (e) => {
   const c = e.target.closest(".chip");
   if (!c) return;
   News.etiqueta = c.dataset.e;
-  News.pintadas = 0;
+  News.pintadas = 0; Tandas.alturas.clear();
   pintarNoticias();
 });
 $("#noticias-anio").addEventListener("change", async (e) => {
-  News.anio = e.target.value; News.pintadas = 0;
+  News.anio = e.target.value; News.pintadas = 0; Tandas.alturas.clear();
   if (News.anio && faltaArchivo()) {
     // Mientras llega ese año, solo el aviso de carga (no un «no hay noticias»)
     $("#noticias-destacada").innerHTML = ""; $("#noticias-lista").innerHTML = ""; News.lista = [];
@@ -646,7 +689,7 @@ $("#noticias-anio").addEventListener("change", async (e) => {
   if (ancla.getBoundingClientRect().top < 0) ancla.scrollIntoView({ block: "start", behavior: "smooth" });
 });
 $("#noticias-buscar").addEventListener("input", (e) => {
-  News.texto = norm(e.target.value); News.pintadas = 0;
+  News.texto = norm(e.target.value); News.pintadas = 0; Tandas.alturas.clear();
   pintarNoticias();
   // Al buscar, también en las antiguas
   if (News.texto && !archivoCompleto()) cargarArchivo(true).then(() => pintarNoticias());
@@ -1396,9 +1439,9 @@ async function pintarOtrasNaciones(v) {
 }
 /* La ficha completa (armamento, duelo, economía, trayectoria, extras...) y el comparador van en ficha.js */
 let promFicha = null;
-const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261216a").then((m) => m.instalar({ $, $$, Cmp, D, cargarMenciones, etiqueta, fechaDia, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
+const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261216b").then((m) => m.instalar({ $, $$, Cmp, D, cargarMenciones, etiqueta, fechaDia, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
 let promCalc = null;
-const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261216a").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
+const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261216b").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
 async function abrirComparador() { (await cargarFicha()).abrirComparador(); }
 document.addEventListener("click", (e) => {
   const m = e.target.closest("[data-veh]");
@@ -3470,7 +3513,7 @@ Her.pintarFarm = function (cont) {
 /* Calculadora de eventos y galería de camuflajes (calc.js) */
 Her.pintarEvento = async function (cont) { const C = await cargarCalc(); const p = this.evPedido; this.evPedido = null; await C.evento(cont, p); };
 let promLab = null;
-const cargarLab = () => (promLab ||= import("./lab.js?v=20261216a").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
+const cargarLab = () => (promLab ||= import("./lab.js?v=20261216b").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
 Her.pintarAvi = async function (cont) { await (await cargarLab()).aviones(cont); };
 Her.pintarCamos = async function (cont) { await (await cargarCalc()).camos(cont); };
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-evcalc]"); if (b) Her.evPedido = b.dataset.evcalc; });
@@ -4252,7 +4295,7 @@ document.addEventListener("click", (e) => { const h = e.target.closest(".pleg > 
 document.addEventListener("keydown", (e) => { const h = e.target.closest?.(".pleg > .seccion-titulo"); if (h && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); alternarPleg(h); } });
 /* Visor de repeticiones y panel en directo (repes.js + lector wtacrp/): solo se descargan al abrir su pestaña */
 let promRepes = null;
-const cargarRepes = () => (promRepes ||= import("./repes.js?v=20261216a").then((m) => m.instalar({ $, D, Garaje, aviso, cargarMapas, esc, guardar, leer, locale, num, t, get L() { return L; } })));
+const cargarRepes = () => (promRepes ||= import("./repes.js?v=20261216b").then((m) => m.instalar({ $, D, Garaje, aviso, cargarMapas, esc, guardar, leer, locale, num, t, get L() { return L; } })));
 Her.pintarRepe = async (cont) => (await cargarRepes()).pintarRepe(cont);
 Her.pintarDirecto = async (cont) => (await cargarRepes()).pintarDirecto(cont);
 /* «Lo mío» va en mio.js y se descarga la primera vez que hace falta */
@@ -4272,8 +4315,8 @@ const cargarPrecios = () => (promPrecios ||= cargarJSON("datos/mercado_precios.j
   }
   return P;
 }));
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261216a").then((m) => m.instalar({ D, cargarHistoria, diasEntre, hoyISO, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261216a").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261216b").then((m) => m.instalar({ D, cargarHistoria, diasEntre, hoyISO, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261216b").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -4281,7 +4324,7 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261216a")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261216b")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }
@@ -4635,7 +4678,7 @@ const VEH_CAMPOS_DET = ["rep", "mul", "fv", "xp", "rp", "tri", "nv", "ord", "col
   textosFijos();
   pintarBotonAvisos();
   $("#noticias-destacada").innerHTML = `<div class="esqueleto" style="height:340px;border-radius:20px;margin-bottom:26px"></div>`;
-  $("#noticias-lista").innerHTML = Array.from({ length: 6 }, () => `<div class="esqueleto" style="height:330px"></div>`).join("");
+  $("#noticias-lista").innerHTML = `<div class="rejilla-noticias">${Array.from({ length: 6 }, () => `<div class="esqueleto" style="height:330px"></div>`).join("")}</div>`;
   $("#veh-lista").innerHTML = Array.from({ length: 12 }, () => `<div class="esqueleto" style="height:200px"></div>`).join("");
   irA();
   requestAnimationFrame(moverIndicador);
