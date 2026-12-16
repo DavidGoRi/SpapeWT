@@ -1,6 +1,18 @@
 {
  "noticias": [
   {
+   "id": 10298,
+   "titulo": "Improvements to Tank Mobility Mechanics: New Steering Mechanisms and Engine Refinements",
+   "resumen": "Hi everyone! We’re continuing to refine mechanics related to vehicle mobility. Some of these will significantly alter how vehicles behave, making them more effective in certain situations while less so in others. We’ll introduce these on the dev server so that you can try them out. Other mechanics will improve vehicle performance regardless of the situation, and we plan to release these alongside the Eagle’s Shadow major update. Let’s dive in.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/m1a1_hc_abrams_1080p_Anons_840acce97441e4b9149d5d017c38a028_519x293_951d828948ff605662b5f71c94a70689.jpg",
+   "fecha": "2026-10-30",
+   "fecha_texto": "30 October 2026",
+   "url": "https://warthunder.com/en/news/10298-development-improvements-to-tank-mobility-mechanics-new-steering-mechanisms-and-engine-refinements-en",
+   "etiqueta": "Development",
+   "titulo_es": "Mejoras en la mecánica de movilidad de los tanques: nuevos mecanismos de dirección y refinamientos del motor",
+   "resumen_es": "¡Hola a todos! Seguimos perfeccionando la mecánica relacionada con la movilidad de los vehículos. Algunos de ellos alterarán significativamente el comportamiento de los vehículos, haciéndolos más eficaces en determinadas situaciones y menos en otras. Los presentaremos en el servidor de desarrollo para que puedas probarlos. Otras mecánicas mejorarán el rendimiento del vehículo independientemente de la situación y planeamos lanzarlas junto con la actualización principal de Eagle 's Shadow. Vamos a sumergirnos."
+  },
+  {
    "id": 10297,
    "titulo": "\"Eagle's Shadow\" Update Trailer!",
    "resumen": "Introducing the next major update trailer for War Thunder: Eagle's Shadow!",

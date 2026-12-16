@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Tue, 15 Dec 2026 17:06:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 09:25:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>¡Conozca la actualización principal “Spectre 35”!</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10389.html</link>
+    <guid isPermaLink="false">spapewt-10389</guid>
+    <pubDate>Wed, 16 Dec 2026 09:25:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Spectre 35 presenta el avión F-35 Lightning II para todas las naciones excepto la URSS y China, ¡que obtienen el Su-35S y el J-35 respectivamente!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_spectre_35_logo_eng_39358ca041394148996e00fef1a6dbf8_519x293_384366c57ba90622b350de429e359b2b.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10389-meet-the-spectre-35-major-update-en">War Thunder</source>
+  </item>
   <item>
     <title>Obras técnicas previstas el 16.12.2026</title>
     <link>https://davidgori.github.io/SpapeWT/n/10391.html</link>
@@ -397,16 +407,6 @@
     <description>En Páginas de Historia de este mes, te encontrarás en el centro de eventos que tuvieron lugar en varios teatros de guerra. Desde Papúa Nueva Guinea y el norte de África hasta Changsha y Stalingrad: ¡participa en batallas utilizando vehículos relacionados con estos acontecimientos históricos y consigue algunos premios!</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/t_26e_Anons_e33b78a5feea060655229c14b6804c43_519x293_43a4118a14f4a3ed904fde800f870dbd.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10343-event-pages-of-history-december-operation-little-saturn-en">War Thunder</source>
-  </item>
-  <item>
-    <title>The Steam Awards: Nomina War Thunder en la categoría “Labor of Love”</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10342.html</link>
-    <guid isPermaLink="false">spapewt-10342</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Development</category>
-    <description>Hoy Steam organiza los Steam Awards, donde podrás votar por tus juegos favoritos en varias categorías. Le pedimos que considere nominarnos para la categoría "Trabajo de Amor".</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/english_WT1_98992607d804359b5c30ac4c9ce3e4a1_519x293_dc9e298e984f88ca5f81730d08ce8c6b.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10342-steam-awards-labor-of-love-nomination-en">War Thunder</source>
   </item>
 </channel>
 </rss>
