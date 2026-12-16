@@ -144,7 +144,7 @@ Her.pintarGaraje = function (cont) {
     </div>
     <h3 class="seccion-titulo">${t("gar.anadirmano")}</h3>
     <div class="her-fila"><label class="her-campo ancho"><span>${t("gar.buscar")}</span><input type="search" list="gar-lista-dl" placeholder="Leopard 2A6, F-16A…" data-garadd></label>
-      <datalist id="gar-lista-dl">${D.vehiculos.filter((x) => !x.oc && !G.ids.has(x.id)).map((x) => `<option value="${esc(`${x.n} · ${nacion(x.p)}`)}">${ROMANOS[x.r]} · BR ${brTxt(x.br[1])}</option>`).join("")}</datalist></div>
+      <datalist id="gar-lista-dl">${(window.__dlGen.set("gar-lista-dl", () => D.vehiculos.filter((x) => !x.oc && !G.ids.has(x.id)).map((x) => `<option value="${esc(`${x.n} · ${nacion(x.p)}`)}">${ROMANOS[x.r]} · BR ${brTxt(x.br[1])}</option>`).join("")), "")}</datalist></div>
     ${mios.length ? `<h3 class="seccion-titulo">${t("gar.jugar")}</h3>
     <div class="her-fila"><div class="chips compactos">${chipsSel(MODOS_BR.map((x, i) => [i, x]), m, 'data-gk="modo" data-gv')}</div>
       <label class="her-campo"><span>BR</span><select data-garbr>${brs.map((b) => `<option ${Math.abs(b - G.br) < 0.05 ? "selected" : ""}>${b.toFixed(1)}</option>`).join("")}</select></label></div>

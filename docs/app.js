@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261212e";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261212e";
+import * as SIM from "./simulador.js?v=20261216a";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261216a";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -22,7 +22,7 @@ const LOCALES = { es: "es-ES", en: "en-GB", fr: "fr-FR", de: "de-DE", pt: "pt-BR
 const EXTRA = {};
 async function cargarIdioma(l) {
   if (l === "es" || l === "en" || EXTRA[l]) return;
-  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261212e`)).default;
+  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261216a`)).default;
 }
 let L = IDIOMAS.some(([c]) => c === document.documentElement.lang) ? document.documentElement.lang : "es";
 try { await cargarIdioma(L); } catch (e) { L = "en"; }
@@ -183,20 +183,48 @@ document.addEventListener("pointerdown", (e) => {
   setTimeout(() => o.remove(), 650);
 });
 
+/* La pastilla de las pestañas se coloca en el siguiente fotograma y todas a la vez: primero se mide todo y después
+   se escribe. Medir una barra, escribir y medir la siguiente obligaba a recalcular la página entera cada vez
+   (era lo que más bloqueaba el móvil al entrar). Las barras ocultas se colocan al mostrarse (irA, plegables). */
+const pastillasPend = new Set();
+let pastillaRaf = 0;
 function moverPastilla(cont) {
   if (!cont) return;
-  let p = $(".pastilla", cont);
-  if (!p) { p = document.createElement("span"); p.className = "pastilla"; cont.prepend(p); }
-  const a = $("button.activo", cont);
-  if (!a) { p.style.width = "0"; return; }
-  p.style.width = a.offsetWidth + "px";
-  p.style.transform = `translateX(${a.offsetLeft - 4 + (cont.classList.contains("mini") ? 1 : 0)}px)`;
+  pastillasPend.add(cont);
+  if (!pastillaRaf) pastillaRaf = requestAnimationFrame(colocarPastillas);
 }
+function colocarPastillas() {
+  pastillaRaf = 0;
+  const lista = [...pastillasPend].filter((c) => c.isConnected);
+  pastillasPend.clear();
+  const medidas = lista.map((cont) => {
+    const a = $("button.activo", cont);
+    if (!a) return [cont, 0];
+    return [cont, a.offsetParent ? [a.offsetWidth, a.offsetLeft] : null];
+  });
+  for (const [cont, m] of medidas) {
+    if (m === null) continue; // oculta: sin medidas todavía
+    let p = $(".pastilla", cont);
+    if (!p) { p = document.createElement("span"); p.className = "pastilla"; cont.prepend(p); }
+    if (!m) { p.style.width = "0"; continue; }
+    p.style.width = m[0] + "px";
+    p.style.transform = `translateX(${m[1] - 4 + (cont.classList.contains("mini") ? 1 : 0)}px)`;
+  }
+}
+/* Listas de sugerencias (datalist) con miles de vehículos: se rellenan al tocar su buscador, no al pintar.
+   Los módulos registran el contenido con window.__dlGen.set(id, () => html) y ponen el <datalist> vacío. */
+window.__dlGen ||= new Map();
+document.addEventListener("focusin", (e) => {
+  const id = e.target.matches?.("input[list]") && e.target.getAttribute("list");
+  const dl = id && document.getElementById(id);
+  const gen = id && window.__dlGen.get(id);
+  if (dl && gen && !dl.childElementCount) dl.innerHTML = gen();
+});
 // Pestañas: [valor, contenido, número opcional, nombre para lectores de pantalla si el contenido es solo un icono]
 function segmentos(cont, opciones, actual, alCambiar) {
   cont.setAttribute("role", "tablist");
   cont.innerHTML = opciones.map(([v, txt, n, nombre]) => { const on = String(v) === String(actual); return `<button role="tab" aria-selected="${on}" data-v="${esc(v)}" class="${on ? "activo" : ""}"${nombre ? ` aria-label="${esc(nombre)}" title="${esc(nombre)}"` : ""}>${txt}${n != null ? ` <span class="n">${num(n)}</span>` : ""}</button>`; }).join("");
-  requestAnimationFrame(() => moverPastilla(cont));
+  moverPastilla(cont);
   cont.onclick = (e) => {
     const b = e.target.closest("button");
     if (!b || b.classList.contains("activo")) return;
@@ -534,7 +562,7 @@ function pintarNoticias(recientes = new Set()) {
   }
   const nueva = primera.id > News.vistoHasta && News.vistoHasta > 0;
   dest.innerHTML = `<article class="destacada revela ${recientes.has(primera.id) ? "recien" : ""}" data-id="${primera.id}" tabindex="0">
-    <div class="destacada-img">${primera.imagen ? `<img src="${esc(imagenGrande(primera.imagen))}" data-alt="${esc(primera.imagen)}" alt="" fetchpriority="high" decoding="async">` : ""}</div>
+    <div class="destacada-img">${primera.imagen ? `<img src="${esc(imagenGrande(primera.imagen))}" data-alt="${esc(primera.imagen)}" alt="" ${vistaActual === "noticias" ? `fetchpriority="high"` : `loading="lazy"`} decoding="async">` : ""}</div>
     <div class="destacada-texto">
       <div class="meta"><span class="etiqueta" data-e="${esc(primera.etiqueta)}">${esc(etiqueta(primera.etiqueta))}</span>${primera.directo ? `<span class="nuevo">${t("not.recien")}</span>` : nueva ? `<span class="nuevo">${t("not.nuevo")}</span>` : ""}<span>${esc(diaRelativo(primera.fecha))}</span></div>
       <h2>${esc(tituloN(primera))}</h2>
@@ -1368,9 +1396,9 @@ async function pintarOtrasNaciones(v) {
 }
 /* La ficha completa (armamento, duelo, economía, trayectoria, extras...) y el comparador van en ficha.js */
 let promFicha = null;
-const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261212e").then((m) => m.instalar({ $, $$, Cmp, D, cargarMenciones, etiqueta, fechaDia, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
+const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261216a").then((m) => m.instalar({ $, $$, Cmp, D, cargarMenciones, etiqueta, fechaDia, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
 let promCalc = null;
-const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261212e").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
+const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261216a").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
 async function abrirComparador() { (await cargarFicha()).abrirComparador(); }
 document.addEventListener("click", (e) => {
   const m = e.target.closest("[data-veh]");
@@ -3418,7 +3446,7 @@ Her.pintarPlan = function (cont) {
   const rp = lista.reduce((s, x) => s + (x.rp || 0), 0), sl = lista.reduce((s, x) => s + (x.pl || 0), 0);
   cont.innerHTML = `<p class="nov-nota">${t("plan.sub")}</p>
     <div class="her-fila"><label class="her-campo ancho"><span>${t("plan.anadir")}</span><input type="search" list="plan-lista" placeholder="${esc(t("duelo.buscar").replace("tanque", "vehículo"))}" data-hc="plan.anadir"></label>
-      <datalist id="plan-lista">${D.vehiculos.filter((x) => x.o === "arbol" && !x.oc).map((x) => `<option value="${esc(`${x.n} · ${nacion(x.p)}`)}">${ROMANOS[x.r]} · BR ${brTxt(x.br[1])}</option>`).join("")}</datalist>
+      <datalist id="plan-lista">${(window.__dlGen.set("plan-lista", () => D.vehiculos.filter((x) => x.o === "arbol" && !x.oc).map((x) => `<option value="${esc(`${x.n} · ${nacion(x.p)}`)}">${ROMANOS[x.r]} · BR ${brTxt(x.br[1])}</option>`).join("")), "")}</datalist>
       <label class="her-campo"><span>${t("inv.rpbat")}</span><input type="number" min="100" step="100" value="${Inv.rpBatalla}" data-hc="inv.rp"></label></div>
     ${objetivos.length ? `<div class="chips plan-obj">${objetivos.map((v, i) => `<span class="chip activo" style="--i:${i}">${bandera(v.p)}${esc(v.n)}<button data-hk="plan.quitar" data-hv="${esc(v.id)}" aria-label="×">×</button></span>`).join("")}<button class="enlace" data-hk="plan.limpiar">${t("f.limpiar")}</button></div>
     <div class="inv-totales plan-tot"><div><small>${t("inv.rp")}</small><b>${num(rp)}</b><span>RP</span></div><div><small>${t("inv.sl")}</small><b>${num(sl)}</b><span>SL</span></div><div><small>${t("inv.batallas")}</small><b>${num(Math.ceil(rp / Inv.rpBatalla))}</b><span>${t("plan.vehs", { n: lista.length })}</span></div></div>
@@ -3442,7 +3470,7 @@ Her.pintarFarm = function (cont) {
 /* Calculadora de eventos y galería de camuflajes (calc.js) */
 Her.pintarEvento = async function (cont) { const C = await cargarCalc(); const p = this.evPedido; this.evPedido = null; await C.evento(cont, p); };
 let promLab = null;
-const cargarLab = () => (promLab ||= import("./lab.js?v=20261212e").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
+const cargarLab = () => (promLab ||= import("./lab.js?v=20261216a").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
 Her.pintarAvi = async function (cont) { await (await cargarLab()).aviones(cont); };
 Her.pintarCamos = async function (cont) { await (await cargarCalc()).camos(cont); };
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-evcalc]"); if (b) Her.evPedido = b.dataset.evcalc; });
@@ -4218,13 +4246,13 @@ function alternarPleg(h) {
   const ab = sec.classList.toggle("cerrado") === false;
   h.setAttribute("aria-expanded", String(ab));
   Pleg.estado[sec.dataset.pleg] = ab; guardar("plegados", Pleg.estado);
-  if (ab) revelar(sec);
+  if (ab) { revelar(sec); $$(".segmentos", sec).forEach(moverPastilla); }
 }
 document.addEventListener("click", (e) => { const h = e.target.closest(".pleg > .seccion-titulo"); if (h) alternarPleg(h); });
 document.addEventListener("keydown", (e) => { const h = e.target.closest?.(".pleg > .seccion-titulo"); if (h && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); alternarPleg(h); } });
 /* Visor de repeticiones y panel en directo (repes.js + lector wtacrp/): solo se descargan al abrir su pestaña */
 let promRepes = null;
-const cargarRepes = () => (promRepes ||= import("./repes.js?v=20261212e").then((m) => m.instalar({ $, D, Garaje, aviso, cargarMapas, esc, guardar, leer, locale, num, t, get L() { return L; } })));
+const cargarRepes = () => (promRepes ||= import("./repes.js?v=20261216a").then((m) => m.instalar({ $, D, Garaje, aviso, cargarMapas, esc, guardar, leer, locale, num, t, get L() { return L; } })));
 Her.pintarRepe = async (cont) => (await cargarRepes()).pintarRepe(cont);
 Her.pintarDirecto = async (cont) => (await cargarRepes()).pintarDirecto(cont);
 /* «Lo mío» va en mio.js y se descarga la primera vez que hace falta */
@@ -4244,8 +4272,8 @@ const cargarPrecios = () => (promPrecios ||= cargarJSON("datos/mercado_precios.j
   }
   return P;
 }));
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261212e").then((m) => m.instalar({ D, cargarHistoria, diasEntre, hoyISO, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261212e").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261216a").then((m) => m.instalar({ D, cargarHistoria, diasEntre, hoyISO, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261216a").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -4253,7 +4281,7 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261212e")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261216a")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }
@@ -4591,6 +4619,17 @@ async function unirDetalle(pDet) {
   const usaDetalle = Veh.f && (Veh.f.vista === "arbol" || ["nuevo", "reparacion", "recompensa", "arbol", "rentable", "puntuacion"].includes(Veh.f.orden));
   if (Veh.montado && vistaActual === "vehiculos" && usaDetalle) Veh.aplicar();
 }
+/* Espera a la foto de la noticia destacada (como mucho 2,5 s) */
+function fotoDestacada() {
+  return new Promise((r) => {
+    requestAnimationFrame(() => {
+      const img = $("#noticias-destacada img");
+      if (!img || img.complete) return r();
+      img.addEventListener("load", r, { once: true }); img.addEventListener("error", r, { once: true });
+      setTimeout(r, 2500);
+    });
+  });
+}
 const VEH_CAMPOS_DET = ["rep", "mul", "fv", "xp", "rp", "tri", "nv", "ord", "col", "fs", "bl", "blt"];
 (async function arrancar() {
   textosFijos();
@@ -4602,10 +4641,13 @@ const VEH_CAMPOS_DET = ["rep", "mul", "fv", "xp", "rp", "tri", "nv", "ord", "col
   requestAnimationFrame(moverIndicador);
 
   const pNoticias = cargarNoticias(true);
+  // Entrando por Noticias, la lista de vehículos (~190 KB) espera a que se vean las noticias y la foto destacada:
+  // en el móvil competían por la conexión. En el resto de apartados se pide ya (index.html la adelanta).
+  const esperaVeh = vistaActual === "noticias" ? pNoticias.then(fotoDestacada, () => {}) : Promise.resolve();
   // Primero la parte básica de la lista (tarjetas, filtros, búsqueda) y a la vez el detalle, que se une al llegar.
   // Si faltase alguna de las dos, se usa vehiculos.json entero como antes.
-  const pDet = cargarJSON("datos/vehiculos-detalle.json", false).catch(() => null);
-  const pVeh = cargarJSON("datos/vehiculos-base.json", false).catch(() => cargarJSON("datos/vehiculos.json", false)).then((d) => {
+  const pDet = esperaVeh.then(() => cargarJSON("datos/vehiculos-detalle.json", false)).catch(() => null);
+  const pVeh = esperaVeh.then(() => cargarJSON("datos/vehiculos-base.json", false)).catch(() => cargarJSON("datos/vehiculos.json", false)).then((d) => {
     D.vehiculos = d.vehiculos || [];
     D.huellaVeh = d.huella || null; // sin huella = vehiculos.json completo (ya trae el detalle)
     D.versionVeh = d.version;

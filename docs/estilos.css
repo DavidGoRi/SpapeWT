@@ -2628,3 +2628,11 @@ button.carta-dato:hover, button.carta-dato:focus-visible { border-color: var(--a
 .tnd-reb-prox.pronto { color: var(--acento); }
 .tnd-reb .enlace { justify-self: start; font-size: 13px; }
 @media (max-width: 640px) { .estim .act-cab { flex-direction: column; align-items: stretch; } .estim-cuenta { min-width: 0; } }
+
+/* Rendimiento: las tarjetas fuera de la pantalla no se dibujan ni se maquetan hasta acercarse
+   (las listas de noticias y vehículos llegan a miles de tarjetas) */
+.rejilla-noticias > .noticia { content-visibility: auto; contain-intrinsic-size: auto 330px; }
+.rejilla-vehiculos > .vehiculo { content-visibility: auto; contain-intrinsic-size: auto 200px; }
+
+/* Descuento de los packs: en el tema claro el verde es oscuro, así que el texto va en blanco */
+[data-tema="claro"] .tnd-desc { color: #fff; }

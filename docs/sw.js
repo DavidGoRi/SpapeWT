@@ -1,5 +1,5 @@
 /* SpapeWT · service worker: app instalable, funciona sin conexión con los últimos datos y avisa de noticias */
-const VERSION = "spapewt-20261212e";
+const VERSION = "spapewt-20261216a";
 const BASE = ["./", "index.html", "estilos.css", "app.js", "i18n.js", "simulador.js", "mio.js", "guia.js", "tienda.js", "ficha.js", "calc.js", "lab.js", "icono.svg", "icono-192.png", "icono-512.png", "manifest.webmanifest"];
 
 // Cachés: la web (se renueva con cada versión), los datos y las imágenes (se conservan entre versiones para
@@ -8,8 +8,11 @@ const DATOS = "spapewt-datos";
 const IMG = "spapewt-img";
 const MAX_IMG = 1500; // fotos guardadas como mucho (unos 30-60 MB); se borran las más antiguas
 
+// Los .js y .css se piden con ?v=<versión> (index.html y app.js): se guardan también con esa dirección exacta
+const V = VERSION.replace("spapewt-", "");
+const CON_V = (f) => /\.(js|css)$/.test(f) ? `${f}?v=${V}` : f;
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(BASE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(BASE.map(CON_V))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("spapewt-2")).filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -71,7 +74,21 @@ self.addEventListener("fetch", (e) => {
     }).catch(() => caches.match(clave, { cacheName: DATOS }).then((hit) => hit || Response.error())));
     return;
   }
-  // Resto de la web: primero la red (siempre la versión nueva) y, sin conexión, la copia guardada
+  // Archivos de la web con versión en la dirección (app.js?v=…, estilos.css?v=…): no cambian hasta la
+  // versión siguiente, así que salen de la caché al momento (antes se esperaba a la red en cada visita)
+  if (url.searchParams.has("v") && /\.(js|css)$/.test(url.pathname)) {
+    e.respondWith(caches.open(VERSION).then(async (c) => {
+      const hit = await c.match(req.url);
+      if (hit) return hit;
+      try {
+        const r = await fetch(req);
+        if (r.ok) c.put(req.url, r.clone()).catch(() => {});
+        return r;
+      } catch (err) { return (await caches.match(req, { ignoreSearch: true })) || Response.error(); }
+    }));
+    return;
+  }
+  // Resto de la web (la página): primero la red (siempre la versión nueva) y, sin conexión, la copia guardada
   e.respondWith(fetch(req).then((r) => {
     if (r.ok) { const copia = r.clone(); caches.open(VERSION).then((c) => c.put(url.origin + url.pathname, copia)); }
     return r;

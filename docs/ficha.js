@@ -272,7 +272,7 @@ async function pintarDuelo(v) {
     <div class="duelo">
       <div class="duelo-ctrl">
         <label class="duelo-buscar"><span>${t("duelo.rival")}</span><input type="search" list="duelo-lista" placeholder="${esc(t("duelo.buscar"))}" value="${esc(r ? `${r.n} · ${nacion(r.p)}` : "")}" data-duelo-rival></label>
-        <datalist id="duelo-lista">${D.vehiculos.filter((x) => x.c === "tierra" && !x.oc && x.id !== v.id).map((x) => `<option value="${esc(`${x.n} · ${nacion(x.p)}`)}">BR ${brTxt(x.br[1])}</option>`).join("")}</datalist>
+        <datalist id="duelo-lista">${(window.__dlGen.set("duelo-lista", () => D.vehiculos.filter((x) => x.c === "tierra" && !x.oc && x.id !== v.id).map((x) => `<option value="${esc(`${x.n} · ${nacion(x.p)}`)}">BR ${brTxt(x.br[1])}</option>`).join("")), "")}</datalist>
         ${mios.length > 1 ? `<label><span>${t("duelo.municion")}</span><select data-duelo-proy>${mios.map((p, i) => `<option value="${i}" ${i === Duelo.proy ? "selected" : ""}>${esc(p.nom)} (${esc(p.tipo)}) · ${num(p.pens[0])} mm</option>`).join("")}</select></label>` : ""}
         <div class="segmentos mini" id="duelo-dist"></div>
         <label class="duelo-ang"><span>${t("duelo.angulo")}</span><div class="segmentos mini" id="duelo-angs"></div></label>
