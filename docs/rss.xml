@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Wed, 16 Dec 2026 09:25:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 09:40:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>Mejoras en la mecánica de movilidad de los tanques: nuevos mecanismos de dirección y refinamientos del motor</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10298.html</link>
+    <guid isPermaLink="false">spapewt-10298</guid>
+    <pubDate>Wed, 16 Dec 2026 09:40:00 +0000</pubDate>
+    <category>Development</category>
+    <description>¡Hola a todos! Seguimos perfeccionando la mecánica relacionada con la movilidad de los vehículos. Algunos de ellos alterarán significativamente el comportamiento de los vehículos, haciéndolos más eficaces en determinadas situaciones y menos en otras. Los presentaremos en el servidor de desarrollo para que puedas probarlos. Otras mecánicas mejorarán el rendimiento del vehículo independientemente de la situación y planeamos lanzarlas junto con la actualización principal de Eagle 's Shadow. Vamos a sumergirnos.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/m1a1_hc_abrams_1080p_Anons_840acce97441e4b9149d5d017c38a028_519x293_951d828948ff605662b5f71c94a70689.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10298-development-improvements-to-tank-mobility-mechanics-new-steering-mechanisms-and-engine-refinements-en">War Thunder</source>
+  </item>
   <item>
     <title>¡Conozca la actualización principal “Spectre 35”!</title>
     <link>https://davidgori.github.io/SpapeWT/n/10389.html</link>
@@ -17,16 +27,6 @@
     <description>Spectre 35 presenta el avión F-35 Lightning II para todas las naciones excepto la URSS y China, ¡que obtienen el Su-35S y el J-35 respectivamente!</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_spectre_35_logo_eng_39358ca041394148996e00fef1a6dbf8_519x293_384366c57ba90622b350de429e359b2b.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10389-meet-the-spectre-35-major-update-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Obras técnicas previstas el 16.12.2026</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10391.html</link>
-    <guid isPermaLink="false">spapewt-10391</guid>
-    <pubDate>Tue, 15 Dec 2026 17:06:00 +0000</pubDate>
-    <category>Development</category>
-    <description>Hola a todos, el 16 de diciembre a partir de las 08:00 GMT, es posible que los servidores del juego War Thunder no estén disponibles debido al lanzamiento de la actualización principal de Spectre 35.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/aircraft19_TW_Anons_10b5ac8e44fb37bbf71ff94f51eec10f_519x293_ed882cc89f875d6ee25411ea620197d7.png" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10391-planned-technical-works-on-16122026-en">War Thunder</source>
   </item>
   <item>
     <title>Juego limpio: diciembre de 2026</title>
