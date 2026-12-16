@@ -27,25 +27,6 @@ TRIGGER;RELATED=END:-PT24H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:spapewt-10257@davidgori.github.io
-DTSTAMP:20261215T112554Z
-DTSTART;VALUE=DATE:20261013
-DTEND;VALUE=DATE:20261017
-SUMMARY:War Thunder · A Decal and Discounts on American Ships for the US N
- avy’s Birthday!
-CATEGORIES:Shop sale
-URL:https://davidgori.github.io/SpapeWT/
-DESCRIPTION:Shop sale: A Decal and Discounts on American Ships for the US N
- avy’s Birthday!\nhttps://davidgori.github.io/SpapeWT/\nMore on SpapeWT: 
- https://davidgori.github.io/SpapeWT/#proximos/eventos
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Ends tomorrow: A Decal and Discounts on American Ships for the 
- US Navy’s Birthday!
-TRIGGER;RELATED=END:-PT24H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:spapewt-10269@davidgori.github.io
 DTSTAMP:20261215T112554Z
 DTSTART;VALUE=DATE:20261021
