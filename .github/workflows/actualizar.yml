@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # para lanzar «Publicar la web» cuando hay datos nuevos
 
 concurrency:
   group: actualizar
@@ -80,6 +81,7 @@ jobs:
         run: python paginas.py
 
       - name: Guardar cambios
+        id: guardar
         run: |
           git config user.name "spapewt-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -91,3 +93,10 @@ jobs:
           fi
           git commit -m "Datos: $(date -u +'%Y-%m-%d %H:%M') UTC"
           git push
+          echo "subido=true" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar la web con los datos nuevos
+        if: steps.guardar.outputs.subido == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml --ref main

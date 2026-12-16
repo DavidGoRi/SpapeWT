@@ -1,0 +1,45 @@
+name: Publicar la web
+
+# GitHub Pages publica _site/: la carpeta docs/ con el código reducido (construir_web.py).
+# Se lanza al subir cambios de la web y, para los datos, desde «Actualizar datos» (sus commits los hace
+# GITHUB_TOKEN, que no dispara el evento push).
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", "construir_web.py", ".github/workflows/publicar.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si llega una publicación más nueva, la anterior ya no hace falta
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Reducir el código (docs/ → _site/)
+        run: python3 construir_web.py _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publicar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@v4

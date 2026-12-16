@@ -23,7 +23,8 @@ import threading
 from playwright.sync_api import sync_playwright
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
-DOCS = os.path.join(RAIZ, "docs")
+# REVISAR_DIR permite revisar la web ya compilada (_site, construir_web.py) en vez de docs/
+DOCS = os.environ.get("REVISAR_DIR") or os.path.join(RAIZ, "docs")
 PUERTO = 8765
 TAMANOS = {"móvil": {"width": 375, "height": 812, "mobile": True}, "escritorio": {"width": 1366, "height": 850, "mobile": False}}
 PESTANAS = ["herramientas/" + x for x in ("plan", "evento", "nac", "avi", "farm", "esc", "pr", "datos")] + ["tienda/" + x for x in ("ofertas", "baratos", "esperar", "mercado", "ge", "camos")] + ["mio/" + x for x in ("garaje", "stats", "repe", "directo", "med", "quiz")] + ["guia", "proximos", "armamento", "simulador", "mapas"]
