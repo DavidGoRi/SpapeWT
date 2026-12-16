@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-16T09:40:09Z",
+ "actualizado": "2026-12-16T14:03:38Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10395,
+   "titulo": "Vehicles, Decals, and Decorations Await You in the New Year’s Action Movie Event!",
+   "resumen": "Beneath the night sky, a brilliant blossom of an explosion unfolds. Stunt performers go flying, executing rehearsed somersaults in mid-air, while the camera operator captures the stunt from the perfect angle. “Cut! ... That’s a wrap!”",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Other/_thumbs/519x292/1920x1080_new_year_action_movie_logo_71887ae4f4311ba8e6c7903bb8cac680_519x292_8087108332e80fa7260fd78755363c38.jpg",
+   "fecha": "2026-12-16",
+   "fecha_texto": "16 December 2026",
+   "url": "https://warthunder.com/en/news/10395-event-vehicles-decals-and-decorations-await-you-in-the-new-years-action-movie-event-en",
+   "etiqueta": "Event",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-16T14:03Z",
+   "titulo_es": "¡Vehículos, calcomanías y decoraciones te esperan en el evento de película Action de Año Nuevo!",
+   "resumen_es": "Bajo el cielo nocturno se desarrolla el brillante florecimiento de una explosión. Los especialistas salen volando, ejecutando saltos mortales ensayados en el aire, mientras el operador de cámara captura el truco desde el ángulo perfecto. \"¡Corten!... ¡Eso es todo!\""
+  },
   {
    "id": 10389,
    "titulo": "Meet the “Spectre 35” Major Update!",
@@ -12,7 +27,7 @@
    "url": "https://warthunder.com/en/news/10389-meet-the-spectre-35-major-update-en",
    "etiqueta": "Development",
    "fijada": true,
-   "comentarios": 1,
+   "comentarios": 20,
    "primera_vez": "2026-12-16T09:25Z",
    "titulo_es": "¡Conozca la actualización principal “Spectre 35”!",
    "resumen_es": "Spectre 35 presenta el avión F-35 Lightning II para todas las naciones excepto la URSS y China, ¡que obtienen el Su-35S y el J-35 respectivamente!"
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "War Thunder cumple 14 años: ¡únete a la celebración!",
    "resumen_es": "War Thunder abrió sus puertas a todos el 1 de noviembre de 2012, el día en que comenzó la prueba Beta Abierta del juego. Gracias a todos los que se han quedado con nosotros desde entonces, así como a todos los que nos han acompañado durante los últimos 14 años. ¡Ven a celebrar el cumpleaños del juego con nosotros! Tenemos el tanque Maus, una calcomanía conmemorativa, descuentos en la tienda del juego y el extraordinario bombardero Mistel 2 esperándote."
-  },
-  {
-   "id": 10298,
-   "titulo": "Improvements to Tank Mobility Mechanics: New Steering Mechanisms and Engine Refinements",
-   "resumen": "Hi everyone! We’re continuing to refine mechanics related to vehicle mobility. Some of these will significantly alter how vehicles behave, making them more effective in certain situations while less so in others. We’ll introduce these on the dev server so that you can try them out. Other mechanics will improve vehicle performance regardless of the situation, and we plan to release these alongside the Eagle’s Shadow major update. Let’s dive in.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/m1a1_hc_abrams_1080p_Anons_840acce97441e4b9149d5d017c38a028_519x293_951d828948ff605662b5f71c94a70689.jpg",
-   "fecha": "2026-10-30",
-   "fecha_texto": "30 October 2026",
-   "url": "https://warthunder.com/en/news/10298-development-improvements-to-tank-mobility-mechanics-new-steering-mechanisms-and-engine-refinements-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 13,
-   "primera_vez": "2026-12-16T09:40Z",
-   "titulo_es": "Mejoras en la mecánica de movilidad de los tanques: nuevos mecanismos de dirección y refinamientos del motor",
-   "resumen_es": "¡Hola a todos! Seguimos perfeccionando la mecánica relacionada con la movilidad de los vehículos. Algunos de ellos alterarán significativamente el comportamiento de los vehículos, haciéndolos más eficaces en determinadas situaciones y menos en otras. Los presentaremos en el servidor de desarrollo para que puedas probarlos. Otras mecánicas mejorarán el rendimiento del vehículo independientemente de la situación y planeamos lanzarlas junto con la actualización principal de Eagle 's Shadow. Vamos a sumergirnos."
   }
  ]
 }

@@ -6,17 +6,17 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Wed, 16 Dec 2026 09:40:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 14:03:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
   <item>
-    <title>Improvements to Tank Mobility Mechanics: New Steering Mechanisms and Engine Refinements</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10298</link>
-    <guid isPermaLink="false">spapewt-10298</guid>
-    <pubDate>Wed, 16 Dec 2026 09:40:00 +0000</pubDate>
-    <category>Development</category>
-    <description>Hi everyone! We’re continuing to refine mechanics related to vehicle mobility. Some of these will significantly alter how vehicles behave, making them more effective in certain situations while less so in others. We’ll introduce these on the dev server so that you can try them out. Other mechanics will improve vehicle performance regardless of the situation, and we plan to release these alongside the Eagle’s Shadow major update. Let’s dive in.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/m1a1_hc_abrams_1080p_Anons_840acce97441e4b9149d5d017c38a028_519x293_951d828948ff605662b5f71c94a70689.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10298-development-improvements-to-tank-mobility-mechanics-new-steering-mechanisms-and-engine-refinements-en">War Thunder</source>
+    <title>Vehicles, Decals, and Decorations Await You in the New Year’s Action Movie Event!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10395</link>
+    <guid isPermaLink="false">spapewt-10395</guid>
+    <pubDate>Wed, 16 Dec 2026 14:03:00 +0000</pubDate>
+    <category>Event</category>
+    <description>Beneath the night sky, a brilliant blossom of an explosion unfolds. Stunt performers go flying, executing rehearsed somersaults in mid-air, while the camera operator captures the stunt from the perfect angle. “Cut! ... That’s a wrap!”</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Other/_thumbs/519x292/1920x1080_new_year_action_movie_logo_71887ae4f4311ba8e6c7903bb8cac680_519x292_8087108332e80fa7260fd78755363c38.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10395-event-vehicles-decals-and-decorations-await-you-in-the-new-years-action-movie-event-en">War Thunder</source>
   </item>
   <item>
     <title>Meet the “Spectre 35” Major Update!</title>
