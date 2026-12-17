@@ -261,6 +261,20 @@ def nombre_variante(cod, lang):
     return (f"{en} #{n.group(1)}", f"{es} #{n.group(1)}") if n else (en, es)
 
 
+def prefijo_misiones(carpeta, archivos):
+    """Prefijo de las misiones de una carpeta. Casi siempre es el nombre de la carpeta, pero no siempre:
+    avg_rheinland_snow/rheinland_snow_dom (Christmas Cologne), poland_fields/poland_02_dom, sinai_sands/sinai_02_*…"""
+    nombres = [a for a in archivos if not a.startswith("template_")]
+    if any(a.startswith(carpeta) for a in nombres):
+        return carpeta
+    cand = {}
+    for a in nombres:
+        mt = re.match(r"^(.+)_n?(?:dom|conq|bttl)\d*[ab]?$", a)
+        if mt:
+            cand[mt.group(1)] = cand.get(mt.group(1), 0) + 1
+    return max(cand, key=cand.get) if cand else carpeta
+
+
 def generar():
     lang = idiomas()
     arbol_mis = arbol("mis.vromfs.bin_u")
@@ -284,10 +298,11 @@ def generar():
             if "newbie" in carpeta or carpeta.startswith(("test", "event")):
                 continue
             m = mapa(carpeta, cat)
+            pre = m["_pref"] = prefijo_misiones(carpeta, archivos)
             for a in archivos:
-                if a.startswith("template_") or not a.startswith(carpeta):
+                if a.startswith("template_") or not a.startswith(pre):
                     continue
-                cod = re.sub(r"^\d+_", "", a[len(carpeta):].lstrip("_"))
+                cod = re.sub(r"^\d+_", "", a[len(pre):].lstrip("_"))
                 if not cod or not re.fullmatch(r"[a-z]+\d*[ab]?", cod) or QUITAR.match(cod):  # Columna/convoy y Ruptura: no se muestran
                     continue
                 k, en, es = nombre_modo(cod, lang)
@@ -295,7 +310,7 @@ def generar():
                 md["n"] += 1
             # Plantillas: template_<mapa>_<modo>_<arcade|realistic|hardcore>
             for a in archivos:
-                mt = re.match(rf"template_{re.escape(carpeta)}_(.+?)_(arcade|realistic|hardcore)$", a)
+                mt = re.match(rf"template_{re.escape(pre)}_(.+?)_(arcade|realistic|hardcore)$", a)
                 if mt and not QUITAR.match(mt.group(1)):
                     cod = mt.group(1)
                     k, en, es = nombre_modo(cod, lang)
@@ -310,16 +325,17 @@ def generar():
                 continue
             archivos = [p for p in mis if p.startswith(f"{base}{carpeta}/") and p.count("/") == base.count("/") + 1]
             lista_v = []
+            pre = m.get("_pref") or carpeta
             for p in archivos:
                 a = p.rsplit("/", 1)[1][:-5]
-                if a.startswith("template_") or not a.startswith(carpeta):
+                if a.startswith("template_") or not a.startswith(pre):
                     continue
-                cod = re.sub(r"^\d+_", "", a[len(carpeta):].lstrip("_"))
+                cod = re.sub(r"^\d+_", "", a[len(pre):].lstrip("_"))
                 if not cod or not re.fullmatch(r"[a-z]+\d*[ab]?", cod) or QUITAR.match(cod):  # Columna/convoy y Ruptura: no se muestran
                     continue
                 plant = []
                 for q in archivos:
-                    mt = re.match(rf"template_{re.escape(carpeta)}_{re.escape(cod)}_(arcade|realistic|hardcore)$", q.rsplit("/", 1)[1][:-5])
+                    mt = re.match(rf"template_{re.escape(pre)}_{re.escape(cod)}_(arcade|realistic|hardcore)$", q.rsplit("/", 1)[1][:-5])
                     if mt:
                         plant.append((PLANTILLA[mt.group(1)], q))
                 lista_v.append((cod, p, plant))
@@ -459,9 +475,12 @@ def generar():
         if cat == "aire" and not m.get("tex"):
             base_n = re.sub(r"^(air|avg|arcade)_|_(frontline|generic|ec|bfd|winter|snow)$", "", clave)
             m["tex"] = next((x for x in (f"{clave}_map", f"air_{base_n}_map", f"arcade_{base_n}_map", f"avg_{base_n}_map", f"{base_n}_map") if x in texturas), None)
-        par = lang.get(f"{clave}/name") or lang.get(f"location/{clave}") or lang.get(f"{re.sub(r'^(avg|air)_', '', clave)}/name")
+        pre = m.get("_pref") if m.get("_pref") not in (None, clave) else None
+        par = (pre and lang.get(f"{pre}/name")) or lang.get(f"{clave}/name") or lang.get(f"location/{clave}") or lang.get(f"{re.sub(r'^(avg|air)_', '', clave)}/name")
+        if not (par and par[0]) and pre:
+            continue  # carpeta con prefijo distinto y sin nombre en el juego (Norway 02, Poland Snow Fields): aún sin usar
         en, es = par if par and par[0] else (clave.replace("_", " ").title(),) * 2
-        img = next((i for i in (f"chapters/{clave}.png", f"images/game_modes_tiles/{clave}_wide.png", f"chapters/{re.sub(r'_(snow|winter|summer|night)$', '', clave)}.png") if i in imgs), None)
+        img = next((i for i in (f"chapters/{clave}.png", f"chapters/{m.get('_pref')}.png", f"images/game_modes_tiles/{clave}_wide.png", f"chapters/{re.sub(r'_(snow|winter|summer|night)$', '', clave)}.png") if i in imgs), None)
         lista.append({
             "id": clave, "c": cat, "en": en, "es": es,
             "img": RAW + "images.vromfs.bin_u/" + img if img else None,

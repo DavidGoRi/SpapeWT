@@ -809,6 +809,27 @@ def datos_vuelo(shp):
             r(shp.get("rollRate")), r(shp.get("maxAltitude")), r(pw, 2)]
 
 
+def tras_actualizacion_grande(actual):
+    """True si la última actualización grande salió el mismo día o después de los datos que hay y el datamine ya
+    tiene otra versión. Así los vehículos, BR y mapas nuevos llegan el día de la salida (y con los parches del
+    día siguiente) en vez de esperar a la regeneración semanal. Tras regenerar, la fecha de los datos ya es
+    posterior y no se repite."""
+    try:
+        hist = leer_json(os.path.join(DATOS, "noticias-archivo", "historia.json"), {}) or {}
+        salidas = [a["salida"][0] for a in hist.get("actualizaciones", []) if a.get("salida")]
+        if not salidas:
+            return False
+        ult = max(salidas)
+        dia_datos = (actual.get("actualizado") or "")[:10]
+        if not dia_datos or ult < dia_datos:
+            return False
+        _, version, _ = datamine_sha()
+        return bool(version) and version != actual.get("version")
+    except Exception as e:  # noqa: BLE001
+        log(f"  no se pudo comprobar si hay actualización grande: {e}")
+        return False
+
+
 def actualizar_vehiculos(forzar=False):
     log("Vehículos…")
     ruta = os.path.join(DATOS, "vehiculos.json")
@@ -817,6 +838,9 @@ def actualizar_vehiculos(forzar=False):
         edad = dt.datetime.utcnow() - dt.datetime.strptime(actual.get("actualizado", ""), "%Y-%m-%dT%H:%M:%SZ")
     except ValueError:
         edad = None
+    if not forzar and actual.get("vehiculos") and tras_actualizacion_grande(actual):
+        log("  ha salido una actualización grande después de los últimos datos: se regeneran ya")
+        forzar = True
     if not forzar and actual.get("vehiculos") and edad is not None and edad < dt.timedelta(days=DIAS_VEHICULOS, hours=-1):
         quedan = dt.timedelta(days=DIAS_VEHICULOS) - edad
         log(f"  BR al día (se actualizan cada {DIAS_VEHICULOS} días; faltan {quedan.days} d {quedan.seconds // 3600} h)")
