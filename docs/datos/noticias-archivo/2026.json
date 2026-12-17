@@ -13,6 +13,18 @@
    "resumen_es": "Hola a todos, el 16 de diciembre a partir de las 08:00 GMT, es posible que los servidores del juego War Thunder no estén disponibles debido al lanzamiento de la actualización principal de Spectre 35."
   },
   {
+   "id": 10299,
+   "titulo": "War Thunder is 14 Years Old: Join the Celebration!",
+   "resumen": "War Thunder opened its doors to everyone on November 1st 2012, the day the game’s Open Beta test began. Thanks to everyone who has stayed with us ever since, as well as everyone who has joined us over the past 14 years. Come celebrate the game’s birthday with us! We have the Maus tank, a commemorative decal, in-game store discounts and the remarkable Mistel 2 bomber waiting for you.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_wt_14_years_588b8d7e5dac1a13822ec83cfa293e60_519x293_494a45ab12691b5b7c6d2ae02ad9ab7c.jpg",
+   "fecha": "2026-10-30",
+   "fecha_texto": "30 October 2026",
+   "url": "https://warthunder.com/en/news/10299-special-war-thunder-is-14-years-old-join-the-celebration-en",
+   "etiqueta": "Special",
+   "titulo_es": "War Thunder cumple 14 años: ¡únete a la celebración!",
+   "resumen_es": "War Thunder abrió sus puertas a todos el 1 de noviembre de 2012, el día en que comenzó la prueba Beta Abierta del juego. Gracias a todos los que se han quedado con nosotros desde entonces, así como a todos los que nos han acompañado durante los últimos 14 años. ¡Ven a celebrar el cumpleaños del juego con nosotros! Tenemos el tanque Maus, una calcomanía conmemorativa, descuentos en la tienda del juego y el extraordinario bombardero Mistel 2 esperándote."
+  },
+  {
    "id": 10298,
    "titulo": "Improvements to Tank Mobility Mechanics: New Steering Mechanisms and Engine Refinements",
    "resumen": "Hi everyone! We’re continuing to refine mechanics related to vehicle mobility. Some of these will significantly alter how vehicles behave, making them more effective in certain situations while less so in others. We’ll introduce these on the dev server so that you can try them out. Other mechanics will improve vehicle performance regardless of the situation, and we plan to release these alongside the Eagle’s Shadow major update. Let’s dive in.",

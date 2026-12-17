@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Wed, 16 Dec 2026 14:03:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 11:08:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>The In-Game Winter Sale in War Thunder!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10396</link>
+    <guid isPermaLink="false">spapewt-10396</guid>
+    <pubDate>Thu, 17 Dec 2026 11:08:00 +0000</pubDate>
+    <category>Shop</category>
+    <description>The winter holidays are just around the corner, bringing plenty of free time! If you’re planning to spend it in War Thunder, you’ll surely find some new premium vehicles, useful consumables, and a Premium Account handy, all of which are currently available at a discount!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_ny_2024_cd7d7bf3915e91e5831159e69729778e_519x293_40cb4f93261f98961d5d4a11e131456c.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10396-shop-the-in-game-winter-sale-in-war-thunder-en">War Thunder</source>
+  </item>
   <item>
     <title>Vehicles, Decals, and Decorations Await You in the New Year’s Action Movie Event!</title>
     <link>https://davidgori.github.io/SpapeWT/#noticia/10395</link>
@@ -397,16 +407,6 @@
     <description>Commanders! Submarines from the Kriegsmarine and the U.S. Navy have been placed under your command. Take part in testing this long-awaited new class of vessels in War Thunder and enjoy a unique experience. All hands, man your battle stations!</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378_sub_1_8e24a201e51a6b81106ee4bff3dfba87_519x293_4f9a4674f633f33a345df0a314d70545.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10344-event-testing-submarines-in-war-thunder-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Pages of History (December): Operation Little Saturn</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10343</link>
-    <guid isPermaLink="false">spapewt-10343</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Event</category>
-    <description>In Pages of History this month, you will find yourself at the center of events that took place in various theaters of war. From Papua New Guinea and North Africa to Changsha and Stalingrad: participate in battles while using vehicles linked to these historic events and get some prizes!</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/t_26e_Anons_e33b78a5feea060655229c14b6804c43_519x293_43a4118a14f4a3ed904fde800f870dbd.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10343-event-pages-of-history-december-operation-little-saturn-en">War Thunder</source>
   </item>
 </channel>
 </rss>

@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-17T08:38:07Z",
+ "actualizado": "2026-12-17T11:08:16Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10396,
+   "titulo": "The In-Game Winter Sale in War Thunder!",
+   "resumen": "The winter holidays are just around the corner, bringing plenty of free time! If you’re planning to spend it in War Thunder, you’ll surely find some new premium vehicles, useful consumables, and a Premium Account handy, all of which are currently available at a discount!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_ny_2024_cd7d7bf3915e91e5831159e69729778e_519x293_40cb4f93261f98961d5d4a11e131456c.jpg",
+   "fecha": "2026-12-17",
+   "fecha_texto": "17 December 2026",
+   "url": "https://warthunder.com/en/news/10396-shop-the-in-game-winter-sale-in-war-thunder-en",
+   "etiqueta": "Shop",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-17T11:08Z",
+   "titulo_es": "¡Las rebajas de invierno en el juego War Thunder!",
+   "resumen_es": "¡Las vacaciones de invierno están a la vuelta de la esquina y traen mucho tiempo libre! Si planeas gastarlo en War Thunder, seguramente encontrarás algunos vehículos premium nuevos, consumibles útiles y una Cuenta Premium a mano, ¡todos los cuales están actualmente disponibles con descuento!"
+  },
   {
    "id": 10395,
    "titulo": "Vehicles, Decals, and Decorations Await You in the New Year’s Action Movie Event!",
@@ -27,7 +42,7 @@
    "url": "https://warthunder.com/en/news/10389-meet-the-spectre-35-major-update-en",
    "etiqueta": "Development",
    "fijada": true,
-   "comentarios": 33,
+   "comentarios": 42,
    "primera_vez": "2026-12-16T09:25Z",
    "titulo_es": "¡Conozca la actualización principal “Spectre 35”!",
    "resumen_es": "Spectre 35 presenta el avión F-35 Lightning II para todas las naciones excepto la URSS y China, ¡que obtienen el Su-35S y el J-35 respectivamente!"
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "Leopard 2A8: un Trophy codiciado",
    "resumen_es": "¡Presentamos el Leopard 2A8, el tanque más avanzado de Europa y el primer Leo producido en serie equipado con un sistema de protección activa!"
-  },
-  {
-   "id": 10299,
-   "titulo": "War Thunder is 14 Years Old: Join the Celebration!",
-   "resumen": "War Thunder opened its doors to everyone on November 1st 2012, the day the game’s Open Beta test began. Thanks to everyone who has stayed with us ever since, as well as everyone who has joined us over the past 14 years. Come celebrate the game’s birthday with us! We have the Maus tank, a commemorative decal, in-game store discounts and the remarkable Mistel 2 bomber waiting for you.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_wt_14_years_588b8d7e5dac1a13822ec83cfa293e60_519x293_494a45ab12691b5b7c6d2ae02ad9ab7c.jpg",
-   "fecha": "2026-10-30",
-   "fecha_texto": "30 October 2026",
-   "url": "https://warthunder.com/en/news/10299-special-war-thunder-is-14-years-old-join-the-celebration-en",
-   "etiqueta": "Special",
-   "fijada": false,
-   "comentarios": 36,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "War Thunder cumple 14 años: ¡únete a la celebración!",
-   "resumen_es": "War Thunder abrió sus puertas a todos el 1 de noviembre de 2012, el día en que comenzó la prueba Beta Abierta del juego. Gracias a todos los que se han quedado con nosotros desde entonces, así como a todos los que nos han acompañado durante los últimos 14 años. ¡Ven a celebrar el cumpleaños del juego con nosotros! Tenemos el tanque Maus, una calcomanía conmemorativa, descuentos en la tienda del juego y el extraordinario bombardero Mistel 2 esperándote."
   }
  ]
 }
