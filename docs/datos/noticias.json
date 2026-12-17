@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-17T11:08:16Z",
+ "actualizado": "2026-12-17T13:05:32Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10397,
+   "titulo": "The Snowman for Silver Lions!",
+   "resumen": "A cheerful snowman is a true symbol of winter, just one look at him is enough to lift your spirits! But this snowman is no ordinary one, as he’s hiding one of many gifts inside. What will he bestow upon you this time?",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_silver_chest_2027_ce731c1adeb046604f283ae1f90787bb_519x293_5f132a3e4aa20b99a04ac0f8969e13c9.jpg",
+   "fecha": "2026-12-17",
+   "fecha_texto": "17 December 2026",
+   "url": "https://warthunder.com/en/news/10397-special-the-snowman-for-silver-lions-en",
+   "etiqueta": "Special",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-17T13:05Z",
+   "titulo_es": "¡El muñeco de nieve de los Leones de Plata!",
+   "resumen_es": "Un alegre muñeco de nieve es un verdadero símbolo del invierno, ¡solo una mirada es suficiente para levantar el ánimo! Pero este muñeco de nieve no es cualquiera, ya que esconde uno de los muchos regalos en su interior. ¿Qué te regalará esta vez?"
+  },
   {
    "id": 10396,
    "titulo": "The In-Game Winter Sale in War Thunder!",
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Bombas de racimo en batallas aéreas!",
    "resumen_es": "¡Hola a todos! Así es, ¡las bombas de racimo llegarán a War Thunder batallas aéreas! En el blog de desarrollo de hoy, repasaremos qué son y para qué se utilizan. ¡Vamos a sumergirnos!"
-  },
-  {
-   "id": 10301,
-   "titulo": "Leopard 2A8: A Coveted Trophy",
-   "resumen": "Introducing the Leopard 2A8, Europe’s most advanced tank and the first mass-produced Leo equipped with an active protection system!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_leopard_2a8_67f6439e307c0560353059ca500f0cb6_519x293_83a0a66bd5812f2efd9e925a6fab22fb.jpg",
-   "fecha": "2026-10-30",
-   "fecha_texto": "30 October 2026",
-   "url": "https://warthunder.com/en/news/10301-development-leopard-2a8-a-coveted-trophy-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 24,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Leopard 2A8: un Trophy codiciado",
-   "resumen_es": "¡Presentamos el Leopard 2A8, el tanque más avanzado de Europa y el primer Leo producido en serie equipado con un sistema de protección activa!"
   }
  ]
 }

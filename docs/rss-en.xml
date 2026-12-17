@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Thu, 17 Dec 2026 11:08:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 13:05:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>The Snowman for Silver Lions!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10397</link>
+    <guid isPermaLink="false">spapewt-10397</guid>
+    <pubDate>Thu, 17 Dec 2026 13:05:00 +0000</pubDate>
+    <category>Special</category>
+    <description>A cheerful snowman is a true symbol of winter, just one look at him is enough to lift your spirits! But this snowman is no ordinary one, as he’s hiding one of many gifts inside. What will he bestow upon you this time?</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_378_silver_chest_2027_ce731c1adeb046604f283ae1f90787bb_519x293_5f132a3e4aa20b99a04ac0f8969e13c9.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10397-special-the-snowman-for-silver-lions-en">War Thunder</source>
+  </item>
   <item>
     <title>The In-Game Winter Sale in War Thunder!</title>
     <link>https://davidgori.github.io/SpapeWT/#noticia/10396</link>
@@ -397,16 +407,6 @@
     <description>Enjoy a special Black Friday bundle and separate packs with discounts!</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/black_friday_2024_378x213_588dc2cc61232d30d50b74d3527aa685_519x293_a1e0ebf8d1324f15db49e736b2025afc.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10345-shop-its-time-for-black-friday-in-war-thunder-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Testing Submarines in War Thunder!</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10344</link>
-    <guid isPermaLink="false">spapewt-10344</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Event</category>
-    <description>Commanders! Submarines from the Kriegsmarine and the U.S. Navy have been placed under your command. Take part in testing this long-awaited new class of vessels in War Thunder and enjoy a unique experience. All hands, man your battle stations!</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378_sub_1_8e24a201e51a6b81106ee4bff3dfba87_519x293_4f9a4674f633f33a345df0a314d70545.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10344-event-testing-submarines-in-war-thunder-en">War Thunder</source>
   </item>
 </channel>
 </rss>
