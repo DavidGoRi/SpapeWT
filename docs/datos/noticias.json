@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-18T07:36:28Z",
+ "actualizado": "2026-12-18T11:05:03Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10398,
+   "titulo": "Festive Gifts and Promotions in War Thunder!",
+   "resumen": "The winter holiday celebrations are underway, so come join the fun! Decorations, decals, and four vehicles await you in the New Year’s Action Movie event. You can now pick up some awesome hardware in-game at half price, and it’s the perfect time to spend some spare Silver Lions on Snowmen silver trophies. Don’t forget to add a quirky gnome to your favorite tank. And stay tuned, because there’s another exciting event just around the corner!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_event_ny_wt_27_d9e7628d885ddaf8fab6b2f7e9c75579_519x293_28a16e5ecf5a84bc01411b1d640ed74a.jpg",
+   "fecha": "2026-12-18",
+   "fecha_texto": "18 December 2026",
+   "url": "https://warthunder.com/en/news/10398-special-festive-gifts-and-promotions-in-war-thunder-en",
+   "etiqueta": "Special",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-18T11:04Z",
+   "titulo_es": "¡Regalos festivos y promociones en War Thunder!",
+   "resumen_es": "Las celebraciones navideñas de invierno están en marcha, ¡así que únete a la diversión! Decoraciones, calcomanías y cuatro vehículos te esperan en el evento Película Action de Año Nuevo. Ahora puedes conseguir hardware increíble en el juego a mitad de precio, y es el momento perfecto para gastar algunos Leones de Plata sobrantes en trofeos de plata de Muñecos de Nieve. No olvides agregar un gnomo peculiar a tu tanque favorito. ¡Y estad atentos porque hay otro evento emocionante a la vuelta de la esquina!"
+  },
   {
    "id": 10397,
    "titulo": "The Snowman for Silver Lions!",
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "Su-15TM: Guardia Fronteriza Aérea",
    "resumen_es": "¡El Su-15TM es el interceptor a reacción más producido en la URSS y llegará al juego en la próxima actualización importante!"
-  },
-  {
-   "id": 10303,
-   "titulo": "Cluster Bombs in Air Battles!",
-   "resumen": "Hey everyone! That’s right, cluster bombs are coming to War Thunder Air Battles! In today’s dev blog, we’ll go over what they are and what they’re used for. Let’s dive in!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/new_power_jaguar_Anons_65a001d0b35d8b423d5c8192d098b348_519x293_22c48f5f0d72c577770dd614ea9be425.jpg",
-   "fecha": "2026-11-02",
-   "fecha_texto": "2 November 2026",
-   "url": "https://warthunder.com/en/news/10303-development-cluster-bombs-in-air-battles-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 28,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡Bombas de racimo en batallas aéreas!",
-   "resumen_es": "¡Hola a todos! Así es, ¡las bombas de racimo llegarán a War Thunder batallas aéreas! En el blog de desarrollo de hoy, repasaremos qué son y para qué se utilizan. ¡Vamos a sumergirnos!"
   }
  ]
 }

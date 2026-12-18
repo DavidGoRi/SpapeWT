@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Thu, 17 Dec 2026 13:05:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 11:04:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>¡Regalos festivos y promociones en War Thunder!</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10398.html</link>
+    <guid isPermaLink="false">spapewt-10398</guid>
+    <pubDate>Fri, 18 Dec 2026 11:04:00 +0000</pubDate>
+    <category>Special</category>
+    <description>Las celebraciones navideñas de invierno están en marcha, ¡así que únete a la diversión! Decoraciones, calcomanías y cuatro vehículos te esperan en el evento Película Action de Año Nuevo. Ahora puedes conseguir hardware increíble en el juego a mitad de precio, y es el momento perfecto para gastar algunos Leones de Plata sobrantes en trofeos de plata de Muñecos de Nieve. No olvides agregar un gnomo peculiar a tu tanque favorito. ¡Y estad atentos porque hay otro evento emocionante a la vuelta de la esquina!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_event_ny_wt_27_d9e7628d885ddaf8fab6b2f7e9c75579_519x293_28a16e5ecf5a84bc01411b1d640ed74a.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10398-special-festive-gifts-and-promotions-in-war-thunder-en">War Thunder</source>
+  </item>
   <item>
     <title>¡El muñeco de nieve de los Leones de Plata!</title>
     <link>https://davidgori.github.io/SpapeWT/n/10397.html</link>
@@ -397,16 +407,6 @@
     <description>¡Conoce el VN20 chino, posiblemente el vehículo de combate de infantería más grande y pesado del juego!</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_vn_20_newa8c1d83ba8b9b548e80cb9ac8dbf238f_519x293_2dafd0a1ffed114f71b7b32e5b5397ac.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10346-development-vn20-a-big-plus-en">War Thunder</source>
-  </item>
-  <item>
-    <title>¡Es hora del Black Friday en War Thunder!</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10345.html</link>
-    <guid isPermaLink="false">spapewt-10345</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Shop</category>
-    <description>¡Disfruta de un paquete especial de Black Friday y paquetes separados con descuentos!</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/black_friday_2024_378x213_588dc2cc61232d30d50b74d3527aa685_519x293_a1e0ebf8d1324f15db49e736b2025afc.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10345-shop-its-time-for-black-friday-in-war-thunder-en">War Thunder</source>
   </item>
 </channel>
 </rss>
