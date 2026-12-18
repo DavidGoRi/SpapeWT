@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Fri, 18 Dec 2026 13:06:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 14:03:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>Infantería en War Thunder: ¡Prueba de confrontación en la cuarta fase!</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10400.html</link>
+    <guid isPermaLink="false">spapewt-10400</guid>
+    <pubDate>Fri, 18 Dec 2026 14:03:00 +0000</pubDate>
+    <category>Development</category>
+    <description>¡Hola a todos! Estamos listos para la cuarta etapa de la prueba beta cerrada para la infantería de War Thunder y planeamos lanzarla la próxima semana. Hoy te contaremos sobre el nuevo modo Confrontación y varios cambios más. Si aún no has participado en las pruebas, ¡ahora es el momento perfecto para presentar tu solicitud!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Infantry/_thumbs/519x293/Infantry_CBT_4_anons_857a27e44b1391ec5edd1ed353e1496d_519x293_44b16a5e2ce7f2c688190d15970f62eb.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10400-development-infantry-in-war-thunder-testing-confrontation-in-the-fourth-phase-en">War Thunder</source>
+  </item>
   <item>
     <title>Película Action de Año Nuevo: HIMAG</title>
     <link>https://davidgori.github.io/SpapeWT/n/10399.html</link>
@@ -397,16 +407,6 @@
     <description>¿Cómo te va, destetados? ¡Hoy Escocia celebra el Día de San Andrés! Recuperamos la calcomanía escocesa Saltire y dos nuevas calcomanías escocesas históricas para que las obtengas y celebres.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/Stuart_Anons_236ea1756ae9f3b7a630eae7fb746353_519x293_7574edca944058fe7c075e9b3bda766d.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10350-event-three-decals-for-st-andrews-day-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Actualización de la comunidad n.° 14: planes y perspectivas para 2027</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10347.html</link>
-    <guid isPermaLink="false">spapewt-10347</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Development</category>
-    <description>¡Hola a todos! Hoy volvemos con otra Actualización de la Comunidad, la última de 2026.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_crowd_378_de5a1378491d12fa4525b150a6258095_519x293_eae7569fb4c223656a67b96cac2168c2.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10347-development-community-update-no14-plans-and-looking-into-2027-en">War Thunder</source>
   </item>
 </channel>
 </rss>

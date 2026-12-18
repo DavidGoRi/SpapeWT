@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-18T13:06:48Z",
+ "actualizado": "2026-12-18T14:04:11Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10400,
+   "titulo": "Infantry in War Thunder: Testing Confrontation in the Fourth Phase!",
+   "resumen": "Hello everyone! We’re ready for the fourth stage of the closed beta test for War Thunder’s infantry and plan to launch it next week. Today, we’ll tell you about the new Confrontation mode and several other changes. If you haven’t taken part in the testing yet, now is the perfect time to apply!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Infantry/_thumbs/519x293/Infantry_CBT_4_anons_857a27e44b1391ec5edd1ed353e1496d_519x293_44b16a5e2ce7f2c688190d15970f62eb.jpg",
+   "fecha": "2026-12-18",
+   "fecha_texto": "18 December 2026",
+   "url": "https://warthunder.com/en/news/10400-development-infantry-in-war-thunder-testing-confrontation-in-the-fourth-phase-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-18T14:03Z",
+   "titulo_es": "Infantería en War Thunder: ¡Prueba de confrontación en la cuarta fase!",
+   "resumen_es": "¡Hola a todos! Estamos listos para la cuarta etapa de la prueba beta cerrada para la infantería de War Thunder y planeamos lanzarla la próxima semana. Hoy te contaremos sobre el nuevo modo Confrontación y varios cambios más. Si aún no has participado en las pruebas, ¡ahora es el momento perfecto para presentar tu solicitud!"
+  },
   {
    "id": 10399,
    "titulo": "New Year’s Action Movie: HIMAG",
@@ -72,7 +87,7 @@
    "url": "https://warthunder.com/en/news/10395-event-vehicles-decals-and-decorations-await-you-in-the-new-years-action-movie-event-en",
    "etiqueta": "Event",
    "fijada": true,
-   "comentarios": 29,
+   "comentarios": 39,
    "primera_vez": "2026-12-16T14:03Z",
    "titulo_es": "¡Vehículos, calcomanías y decoraciones te esperan en el evento de película Action de Año Nuevo!",
    "resumen_es": "Bajo el cielo nocturno se desarrolla el brillante florecimiento de una explosión. Los especialistas salen volando, ejecutando saltos mortales ensayados en el aire, mientras el operador de cámara captura el truco desde el ángulo perfecto. \"¡Corten!... ¡Eso es todo!\""
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "Pedidos anticipados: Olifant Mk.1B Optimering y JAS39-5",
    "resumen_es": "¡El tanque South Olifant Optimering y una variante de preproducción del Gripen ahora están disponibles como paquetes de reserva! Hoy te contaremos un poco más sobre ellos."
-  },
-  {
-   "id": 10306,
-   "titulo": "NVIDIA DLSS 5 Is Coming to War Thunder!",
-   "resumen": "The most advanced upscaling and frame-generation technology with neural rendering is arriving in War Thunder, and it’s a game-changer.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/01_Anonce_991c3934a7ff9886d948589577645f98_519x293_e3347434c4e9111faaac85ac690bc5d9.jpg",
-   "fecha": "2026-11-03",
-   "fecha_texto": "3 November 2026",
-   "url": "https://warthunder.com/en/news/10306-development-nvidia-dlss-5-is-coming-to-war-thunder-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 41,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡NVIDIA DLSS 5 llega a War Thunder!",
-   "resumen_es": "La tecnología de generación de cuadros y mejora de escala más avanzada con renderizado neuronal está llegando a War Thunder y supone un cambio radical."
   }
  ]
 }

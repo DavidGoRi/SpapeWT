@@ -13,6 +13,18 @@
    "resumen_es": "Hola a todos, el 16 de diciembre a partir de las 08:00 GMT, es posible que los servidores del juego War Thunder no estén disponibles debido al lanzamiento de la actualización principal de Spectre 35."
   },
   {
+   "id": 10306,
+   "titulo": "NVIDIA DLSS 5 Is Coming to War Thunder!",
+   "resumen": "The most advanced upscaling and frame-generation technology with neural rendering is arriving in War Thunder, and it’s a game-changer.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/01_Anonce_991c3934a7ff9886d948589577645f98_519x293_e3347434c4e9111faaac85ac690bc5d9.jpg",
+   "fecha": "2026-11-03",
+   "fecha_texto": "3 November 2026",
+   "url": "https://warthunder.com/en/news/10306-development-nvidia-dlss-5-is-coming-to-war-thunder-en",
+   "etiqueta": "Development",
+   "titulo_es": "¡NVIDIA DLSS 5 llega a War Thunder!",
+   "resumen_es": "La tecnología de generación de cuadros y mejora de escala más avanzada con renderizado neuronal está llegando a War Thunder y supone un cambio radical."
+  },
+  {
    "id": 10304,
    "titulo": "Su-15TM: Aerial Border Guard",
    "resumen": "The Su-15TM is the USSR’s most widely produced jet interceptor, coming to the game in the next major update!",
