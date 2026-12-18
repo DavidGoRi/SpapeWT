@@ -335,11 +335,14 @@ export function instalar(G) {
     const primero = todo[0], ultimo = todo[todo.length - 1];
     const rev = primero.p ? ultimo.p / primero.p - 1 : null;
     const minT = todo.reduce((a, b) => (b.p < a.p ? b : a)), maxT = todo.reduce((a, b) => (b.p > a.p ? b : a));
+    // Media por mes del rango elegido; con más de 2 años de datos, por año (si no, son más de 100 barras)
+    const nMeses = new Set(pts.map((q) => q.f.slice(0, 7))).size;
+    const porAnio = nMeses > 24;
     const porMes = {};
-    for (const q of todo) (porMes[q.f.slice(0, 7)] ||= []).push(q.p);
+    for (const q of pts) (porMes[q.f.slice(0, porAnio ? 4 : 7)] ||= []).push(q.p);
     const meses = Object.entries(porMes).map(([m, l]) => [m, l.reduce((a, b) => a + b, 0) / l.length, l.length]).filter((m) => m[2] >= 5);
     const mMin = meses.length >= 3 ? meses.reduce((a, b) => (b[1] < a[1] ? b : a)) : null;
-    const nomMes = (m) => new Date(`${m}-15T00:00:00`).toLocaleDateString(G.locale(), { month: "short", year: "2-digit" });
+    const nomMes = (m) => porAnio ? m : new Date(`${m}-15T00:00:00`).toLocaleDateString(G.locale(), { month: "short", year: "2-digit" });
     const pc = (r) => `${r > 0 ? "▲" : r < 0 ? "▼" : ""} ${Math.abs(Math.round(r * 100))} %`;
     const maxMes = meses.length ? Math.max(...meses.map((m) => m[1])) : 1, minMes = meses.length ? Math.min(...meses.map((m) => m[1])) * 0.92 : 0;
     return `<h4 class="tnd-hist-tit">${t("hp.titulo")}</h4>
@@ -355,8 +358,8 @@ export function instalar(G) {
         <div style="--i:2"><b>${gjn(maxT.p)}</b><small>${t("hp.max", { f: fechaCorta(maxT.f) })}</small></div>
         <div style="--i:3"><b>${num(todo.length)}</b><small>${t("hp.dias")}</small></div>
       </div>
-      ${meses.length >= 2 ? `<div class="hp-meses" role="list" aria-label="${esc(t("hp.pormes"))}">${meses.map(([m, p], i) => `<div role="listitem" class="${mMin && m === mMin[0] ? "barato" : ""}" style="--i:${i};--h:${Math.max(8, ((p - minMes) / Math.max(0.01, maxMes - minMes)) * 100).toFixed(0)}%" title="${esc(`${nomMes(m)}: ${gjn(p)}`)}"><i></i><small>${esc(nomMes(m))}</small></div>`).join("")}</div>
-        <p class="pen-nota">${mMin ? t("hp.mesbarato", { m: esc(nomMes(mMin[0])), p: gjn(mMin[1]) }) : t("hp.pormes.nota")}</p>` : ""}
+      ${meses.length >= 2 ? `<div class="hp-meses" role="list" aria-label="${esc(t(porAnio ? "hp.poranio" : "hp.pormes"))}">${meses.map(([m, p], i) => `<div role="listitem" class="${mMin && m === mMin[0] ? "barato" : ""}" style="--i:${i};--h:${Math.max(8, ((p - minMes) / Math.max(0.01, maxMes - minMes)) * 100).toFixed(0)}%" title="${esc(`${nomMes(m)}: ${gjn(p)}`)}"><i></i><small>${esc(nomMes(m))}</small></div>`).join("")}</div>
+        <p class="pen-nota">${mMin ? t(porAnio ? "hp.aniobarato" : "hp.mesbarato", { m: esc(nomMes(mMin[0])), p: gjn(mMin[1]) }) : t("hp.pormes.nota")}</p>` : ""}
       <p class="pen-nota">${t("hp.nota")}</p>`;
   }
   document.addEventListener("click", (e) => {
@@ -452,7 +455,14 @@ export function instalar(G) {
     const pjc = cont.querySelector("[data-pj-cont]");
     if (pjc) pjc.innerHTML = bloquePrecioJusto(x, v, await cargarOfertas());
     const hc = cont.querySelector("[data-hp-cont]");
-    if (hc) { hc._x = x; hc._v = v; hc._o = await cargarOfertas(); hc.innerHTML = historiaPrecio(x, v, hc._o); }
+    if (hc) {
+      // El historial completo (años) va en un archivo propio por vehículo: solo se baja al abrir su ficha
+      if (x.sf && !x.sCompleta) {
+        const full = await cargarJSON(`datos/mercado-serie/${x.sf}.json`).catch(() => null);
+        if (Array.isArray(full) && full.length) { x.s = full; x.sCompleta = true; }
+      }
+      hc._x = x; hc._v = v; hc._o = await cargarOfertas(); hc.innerHTML = historiaPrecio(x, v, hc._o);
+    }
     return true;
   }
   document.addEventListener("click", (e) => {

@@ -31,6 +31,23 @@ PAISES = {"usa": "usa", "germany": "germany", "ussr": "ussr", "britain": "britai
 PAISES_ES = {"EEUU": "usa", "Alemania": "germany", "URSS": "ussr", "Gran Bretaña": "britain", "Japón": "japan", "China": "china",
              "Italia": "italy", "Francia": "france", "Suecia": "sweden", "Israel": "israel"}
 BUENO, CARO = 0.90, 1.15  # precio de ahora / mediana del último mes
+SERIES = os.path.join(DATOS, "mercado-serie")  # historial diario completo, un archivo por vehículo (se baja al abrir su ficha)
+DIAS_CORTA = 95  # en mercado_precios.json solo van los últimos 95 días (listas de 3 meses y «Precio justo»)
+
+
+def clave_archivo(hn):
+    return re.sub(r"[^a-z0-9]+", "_", (hn or "").lower()).strip("_")[:80] or "x"
+
+
+def compacta(serie):
+    """[[fecha, precio], …] de los últimos DIAS_CORTA días → (primer día, [precio o None por cada día])."""
+    if not serie:
+        return None, []
+    fin = dt.date.fromisoformat(serie[-1][0])
+    ini = max(dt.date.fromisoformat(serie[0][0]), fin - dt.timedelta(days=DIAS_CORTA - 1))
+    dias = dict(serie)
+    lista = [dias.get((ini + dt.timedelta(days=i)).isoformat()) for i in range((fin - ini).days + 1)]
+    return ini.isoformat(), lista
 
 
 def norm(x):
@@ -130,10 +147,22 @@ def main():
                 sin.append(hn)
         r["h"] = [x for x in r["h"] if x[0] != fecha] + [[fecha, desde, nventa, compra]]
         r["m"] = {"med": med, "min": mn, "max": mx, "med7": med7, "pts": pts, "ini": ini}
+        clave = clave_archivo(hn)
+        ruta_s = os.path.join(SERIES, clave + ".json")
+        try:
+            completa = json.load(open(ruta_s, encoding="utf-8"))
+        except (OSError, ValueError):
+            completa = []
+        dias = {d: p for d, p in (r.pop("s", None) or []) + completa}
         if serie:
-            dias = {d: p for d, p in r.get("s", [])}
             dias.update({d: round(p, 2) for d, p in serie if p and re.match(r"\d{4}-\d{2}-\d{2}$", d)})
-            r["s"] = sorted([d, p] for d, p in dias.items())
+        if dias:
+            completa = sorted([d, p] for d, p in dias.items())
+            os.makedirs(SERIES, exist_ok=True)
+            with open(ruta_s, "w", encoding="utf-8") as f:
+                json.dump(completa, f, separators=(",", ":"))
+            r["s0"], r["sp"] = compacta(completa)
+            r["sf"], r["sn"], r["si"] = clave, len(completa), completa[0][0]
         r["vd"] = veredicto(desde, med, pts or 0)
         r.pop("x", None)
     for hn, r in datos["v"].items():
