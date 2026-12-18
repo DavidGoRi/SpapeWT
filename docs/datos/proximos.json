@@ -1,5 +1,44 @@
 {
- "actualizado": "2026-12-16T09:25:18Z",
+ "actualizado": "2026-12-18T13:06:49Z",
  "ultima_actualizacion_mayor": "2026-12-16",
- "vehiculos": []
+ "vehiculos": [
+  {
+   "clave": "himag",
+   "nombre": "HIMAG",
+   "tipo": "Event Vehicle Light Tank",
+   "nacion": "usa",
+   "naciones": null,
+   "rango": 7,
+   "fecha": "2026-12-18",
+   "noticia": 10399,
+   "url": "https://warthunder.com/en/news/10399-development-new-years-action-movie-himag-en",
+   "titulo": "New Year’s Action Movie: HIMAG",
+   "resumen": "The star tank of the New Year’s Action Movie event is the American HIMAG light tank, which is now the fastest tracked vehicle in the game, equipped with a 75 mm gun firing APFSDS rounds and featuring a 6-round autoloader drum.",
+   "vistazo": [
+    "Speeds of up to 115 km/h and high power-to-weight ratio",
+    "6 rounds from the ready-use ammunition stowage fired in 6 seconds",
+    "Gun depression angle of -20 degrees",
+    "Adjustable suspension",
+    "Laser rangefinder, stabilizer, and gunner’s thermal sight",
+    "Light armor"
+   ],
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2026/12_December/Himag/940x530_01_himag_a1246b86ea82a7d4d11d0d23e5196f8b.jpg",
+   "miniatura": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_himag_5ccd285acc346f068a182b047d92e0f4_519x293_03e2cfcda188e9d31e640c2052b4ff04.jpg",
+   "video": "https://staticfiles.warthunder.com/upload/video/DevBlogs/2026/HIMAG_cbb5234b0ba133412920ebb72b8999f4.mp4",
+   "en_juego": "us_himag",
+   "estado": "en_juego",
+   "titulo_es": "Película Action de Año Nuevo: HIMAG",
+   "resumen_es": "El tanque estrella del evento de la Película de Action de Año Nuevo es el tanque ligero estadounidense HIMAG, que ahora es el vehículo de orugas más rápido del juego, equipado con un cañón de 75 mm que dispara rondas APFSDS y con un tambor de carga automática de 6 rondas.",
+   "vistazo_es": [
+    "Velocidades de hasta 115 km/h y alta relación potencia-peso",
+    "6 disparos desde la estiba de munición lista para usar en 6 segundos",
+    "Ángulo de depresión del arma de -20 grados",
+    "Suspensión ajustable",
+    "Telémetro láser, estabilizador y mira térmica de artillero.",
+    "armadura ligera"
+   ],
+   "evento": true,
+   "tipo_es": "Tanque ligero para vehículos de eventos"
+  }
+ ]
 }

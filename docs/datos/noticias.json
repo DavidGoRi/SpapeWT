@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-18T12:32:11Z",
+ "actualizado": "2026-12-18T13:06:48Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10399,
+   "titulo": "New Year’s Action Movie: HIMAG",
+   "resumen": "Today we’ll tell you about the main tank reward in the New Year’s Action Movie event. Meet the fastest tank in the game, the HIMAG!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_himag_5ccd285acc346f068a182b047d92e0f4_519x293_03e2cfcda188e9d31e640c2052b4ff04.jpg",
+   "fecha": "2026-12-18",
+   "fecha_texto": "18 December 2026",
+   "url": "https://warthunder.com/en/news/10399-development-new-years-action-movie-himag-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-18T13:06Z",
+   "titulo_es": "Película Action de Año Nuevo: HIMAG",
+   "resumen_es": "Hoy te contamos sobre la recompensa principal del tanque en el evento Película Action de Año Nuevo. ¡Conoce el tanque más rápido del juego, el HIMAG!"
+  },
   {
    "id": 10398,
    "titulo": "Festive Gifts and Promotions in War Thunder!",
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡NVIDIA DLSS 5 llega a War Thunder!",
    "resumen_es": "La tecnología de generación de cuadros y mejora de escala más avanzada con renderizado neuronal está llegando a War Thunder y supone un cambio radical."
-  },
-  {
-   "id": 10304,
-   "titulo": "Su-15TM: Aerial Border Guard",
-   "resumen": "The Su-15TM is the USSR’s most widely produced jet interceptor, coming to the game in the next major update!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_su_15tm_8a0387f8c49a3400e007788f3ae7c8b8_519x293_183fa1322dd910e3d116950596376c39.jpg",
-   "fecha": "2026-11-02",
-   "fecha_texto": "2 November 2026",
-   "url": "https://warthunder.com/en/news/10304-development-su-15tm-aerial-border-guard-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 21,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Su-15TM: Guardia Fronteriza Aérea",
-   "resumen_es": "¡El Su-15TM es el interceptor a reacción más producido en la URSS y llegará al juego en la próxima actualización importante!"
   }
  ]
 }

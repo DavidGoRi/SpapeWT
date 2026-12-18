@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Fri, 18 Dec 2026 11:04:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 13:06:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>Película Action de Año Nuevo: HIMAG</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10399.html</link>
+    <guid isPermaLink="false">spapewt-10399</guid>
+    <pubDate>Fri, 18 Dec 2026 13:06:00 +0000</pubDate>
+    <category>Development</category>
+    <description>Hoy te contamos sobre la recompensa principal del tanque en el evento Película Action de Año Nuevo. ¡Conoce el tanque más rápido del juego, el HIMAG!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_himag_5ccd285acc346f068a182b047d92e0f4_519x293_03e2cfcda188e9d31e640c2052b4ff04.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10399-development-new-years-action-movie-himag-en">War Thunder</source>
+  </item>
   <item>
     <title>¡Regalos festivos y promociones en War Thunder!</title>
     <link>https://davidgori.github.io/SpapeWT/n/10398.html</link>
@@ -397,16 +407,6 @@
     <description>¡Hola a todos! Hoy volvemos con otra Actualización de la Comunidad, la última de 2026.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anons_crowd_378_de5a1378491d12fa4525b150a6258095_519x293_eae7569fb4c223656a67b96cac2168c2.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10347-development-community-update-no14-plans-and-looking-into-2027-en">War Thunder</source>
-  </item>
-  <item>
-    <title>VN20: ¡Una gran Plus!</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10346.html</link>
-    <guid isPermaLink="false">spapewt-10346</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Development</category>
-    <description>¡Conoce el VN20 chino, posiblemente el vehículo de combate de infantería más grande y pesado del juego!</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_vn_20_newa8c1d83ba8b9b548e80cb9ac8dbf238f_519x293_2dafd0a1ffed114f71b7b32e5b5397ac.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10346-development-vn20-a-big-plus-en">War Thunder</source>
   </item>
 </channel>
 </rss>
