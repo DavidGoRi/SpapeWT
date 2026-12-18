@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T11:05:03Z",
+ "actualizado": "2026-12-18T12:32:11Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
   {
@@ -12,7 +12,7 @@
    "url": "https://warthunder.com/en/news/10398-special-festive-gifts-and-promotions-in-war-thunder-en",
    "etiqueta": "Special",
    "fijada": false,
-   "comentarios": 0,
+   "comentarios": 2,
    "primera_vez": "2026-12-18T11:04Z",
    "titulo_es": "¡Regalos festivos y promociones en War Thunder!",
    "resumen_es": "Las celebraciones navideñas de invierno están en marcha, ¡así que únete a la diversión! Decoraciones, calcomanías y cuatro vehículos te esperan en el evento Película Action de Año Nuevo. Ahora puedes conseguir hardware increíble en el juego a mitad de precio, y es el momento perfecto para gastar algunos Leones de Plata sobrantes en trofeos de plata de Muñecos de Nieve. No olvides agregar un gnomo peculiar a tu tanque favorito. ¡Y estad atentos porque hay otro evento emocionante a la vuelta de la esquina!"
@@ -56,7 +56,7 @@
    "fecha_texto": "16 December 2026",
    "url": "https://warthunder.com/en/news/10395-event-vehicles-decals-and-decorations-await-you-in-the-new-years-action-movie-event-en",
    "etiqueta": "Event",
-   "fijada": false,
+   "fijada": true,
    "comentarios": 29,
    "primera_vez": "2026-12-16T14:03Z",
    "titulo_es": "¡Vehículos, calcomanías y decoraciones te esperan en el evento de película Action de Año Nuevo!",
@@ -551,7 +551,7 @@
    "fecha_texto": "30 November 2026",
    "url": "https://warthunder.com/en/news/10351-event-get-the-t-34-85-tpo-50-in-the-dragon-tank-event-en",
    "etiqueta": "Event",
-   "fijada": true,
+   "fijada": false,
    "comentarios": 43,
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Consigue el T-34-85 (TPO-50) en el evento Dragon Tank!",
