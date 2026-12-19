@@ -1,6 +1,6 @@
 /* SpapeWT · lógica de la web (sin dependencias) */
-import * as SIM from "./simulador.js?v=20261218a";
-import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261218a";
+import * as SIM from "./simulador.js?v=20261219a";
+import { TEXTOS, NACIONES as NAC, TIPOS_EN, ETIQUETAS_ES, ROLES as ROLES_I18N, MODOS_EN } from "./i18n.js?v=20261219a";
 
 /* ====================================================================== */
 /* Utilidades                                                             */
@@ -22,7 +22,7 @@ const LOCALES = { es: "es-ES", en: "en-GB", fr: "fr-FR", de: "de-DE", pt: "pt-BR
 const EXTRA = {};
 async function cargarIdioma(l) {
   if (l === "es" || l === "en" || EXTRA[l]) return;
-  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261218a`)).default;
+  EXTRA[l] = (await import(`./i18n-${l}.js?v=20261219a`)).default;
 }
 let L = IDIOMAS.some(([c]) => c === document.documentElement.lang) ? document.documentElement.lang : "es";
 try { await cargarIdioma(L); } catch (e) { L = "en"; }
@@ -1379,6 +1379,12 @@ function abrirVehiculo(id, conHash = true) {
   const fotoLista = fotoF && !fotoF.complete ? new Promise((r) => { fotoF.addEventListener("load", r, { once: true }); fotoF.addEventListener("error", r, { once: true }); setTimeout(r, 1500); }) : null;
   Promise.all([cargarFicha(), fotoLista]).then(([F]) => { if ($("#ficha-guia")?.dataset.id === v.id) F.pintarFicha(v); });
   Promise.resolve(fotoLista).then(() => pintarOtrasNaciones(v));
+  // Si se vende en trade.gaijin.net, un botón que abre su página del mercado en otra pestaña
+  const bFav = $("#ficha-fav");
+  cargarPrecios().then((P) => {
+    const x = P?.porId?.get(v.id);
+    if (x && bFav.isConnected) bFav.insertAdjacentHTML("beforebegin", `<a class="boton" id="ficha-mercado" href="https://trade.gaijin.net/market/1067/${encodeURIComponent(x.hn)}" target="_blank" rel="noopener"><svg><use href="#i-tienda"/></svg>${t("tnd.f.vermercado")}</a>`);
+  });
   $("#ficha-fav").onclick = (e) => {
     if (Veh.favoritos.has(v.id)) Veh.favoritos.delete(v.id); else Veh.favoritos.add(v.id);
     guardar("favoritos", [...Veh.favoritos]);
@@ -1439,9 +1445,9 @@ async function pintarOtrasNaciones(v) {
 }
 /* La ficha completa (armamento, duelo, economía, trayectoria, extras...) y el comparador van en ficha.js */
 let promFicha = null;
-const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261218a").then((m) => m.instalar({ $, $$, Cmp, D, cargarMenciones, etiqueta, fechaDia, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
+const cargarFicha = () => (promFicha ||= import("./ficha.js?v=20261219a").then((m) => m.instalar({ $, $$, Cmp, D, cargarMenciones, etiqueta, fechaDia, DIST, Eco, Garaje, Her, Inv, METRICAS, MODOS_BR, Notas, PAISES, ROMANOS, Rank, Veh, abrirModal, bandera, brTxt, cadenaInvestigacion, cargarArmamentoDe, cargarHistorial, cargarJSON, cargarOfertas, cargarRangos, cargarResumen, cargarTienda, celdaPen, compartir, contar, cuentaAtras, diaRelativo, difBR, esc, fechaLarga, filaOferta, fmtKmh, guardar, iconoProy, imgVehiculo, investigado, leer, locale, moverPastilla, nacion, nomL, norm, num, plegarFicha, prepararPleg, proyectilesDe, revelar, segmentos, silueta, slNeto, t, tipo, trStat, trValor, trozoDe, get L() { return L; } })));
 let promCalc = null;
-const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261218a").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
+const cargarCalc = () => (promCalc ||= import("./calc.js?v=20261219a").then((m) => m.instalar({ $, D, t, esc, num, brTxt, bandera, nacion, tipo, imgVehiculo, leer, guardar, chipsSel, PAISES, ROMANOS, investigado, cargarJSON, locale, CATS_HER, nomL, norm, aviso, revelar, cargarFicha, fechaLarga, get L() { return L; } })));
 async function abrirComparador() { (await cargarFicha()).abrirComparador(); }
 document.addEventListener("click", (e) => {
   const m = e.target.closest("[data-veh]");
@@ -2949,6 +2955,7 @@ const cargarPrevistos = () => (promPrevistos ||= cargarJSON("datos/previstos.jso
   Nov.previstos = p;
   Nov.porVeh = new Map();
   for (const f of p?.filas || []) if (f.id) Nov.porVeh.set(f.id, f);
+  repintarAvisosFicha();
   return p;
 }));
 Nov.cargar = async function (pre) {
@@ -2961,6 +2968,7 @@ Nov.cargar = async function (pre) {
     if (fin <= ahora) continue;
     for (const id of ev.v || []) if (!this.ofertas.has(id) || new Date(this.ofertas.get(id).fin) > fin) this.ofertas.set(id, ev);
   }
+  repintarAvisosFicha();
 };
 /* Estado de un cambio previsto: "aplicado" (el BR ya es el nuevo), "pendiente" (sigue el anterior) o "distinto" */
 Nov.estadoPrevisto = function (f) {
@@ -2973,6 +2981,11 @@ Nov.estadoPrevisto = function (f) {
   return "distinto";
 };
 const titEvento = (e) => (L === "es" && e.titulo_es) || e.titulo;
+/* Entrando por el enlace de una ficha, se pinta antes de que lleguen los eventos y los BR previstos */
+function repintarAvisosFicha() {
+  const c = $(".ficha-avisos", modal), v = D.porId.get($("#ficha-guia")?.dataset.id);
+  if (c && v) c.innerHTML = pildorasFicha(v);
+}
 function pildorasFicha(v) {
   const h = [];
   const f = Nov.porVeh.get(v.id);
@@ -3513,7 +3526,7 @@ Her.pintarFarm = function (cont) {
 /* Calculadora de eventos y galería de camuflajes (calc.js) */
 Her.pintarEvento = async function (cont) { const C = await cargarCalc(); const p = this.evPedido; this.evPedido = null; await C.evento(cont, p); };
 let promLab = null;
-const cargarLab = () => (promLab ||= import("./lab.js?v=20261218a").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
+const cargarLab = () => (promLab ||= import("./lab.js?v=20261219a").then((m) => m.instalar({ D, t, esc, num, brTxt, bandera, nacion, leer, guardar, cargarJSON, cargarArmamentoDe, proyectilesDe, aviso, esperarDet: () => Veh.esperarDet(), get L() { return L; } })));
 Her.pintarAvi = async function (cont) { await (await cargarLab()).aviones(cont); };
 Her.pintarCamos = async function (cont) { await (await cargarCalc()).camos(cont); };
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-evcalc]"); if (b) Her.evPedido = b.dataset.evcalc; });
@@ -4295,7 +4308,7 @@ document.addEventListener("click", (e) => { const h = e.target.closest(".pleg > 
 document.addEventListener("keydown", (e) => { const h = e.target.closest?.(".pleg > .seccion-titulo"); if (h && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); alternarPleg(h); } });
 /* Visor de repeticiones y panel en directo (repes.js + lector wtacrp/): solo se descargan al abrir su pestaña */
 let promRepes = null;
-const cargarRepes = () => (promRepes ||= import("./repes.js?v=20261218a").then((m) => m.instalar({ $, D, Garaje, aviso, cargarMapas, esc, guardar, leer, locale, num, t, get L() { return L; } })));
+const cargarRepes = () => (promRepes ||= import("./repes.js?v=20261219a").then((m) => m.instalar({ $, D, Garaje, aviso, cargarMapas, esc, guardar, leer, locale, num, t, get L() { return L; } })));
 Her.pintarRepe = async (cont) => (await cargarRepes()).pintarRepe(cont);
 Her.pintarDirecto = async (cont) => (await cargarRepes()).pintarDirecto(cont);
 /* «Lo mío» va en mio.js y se descarga la primera vez que hace falta */
@@ -4322,8 +4335,8 @@ const cargarPrecios = () => (promPrecios ||= cargarJSON("datos/mercado_precios.j
   }
   return P;
 }));
-const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261218a").then((m) => m.instalar({ D, cargarHistoria, diasEntre, hoyISO, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
-const cargarMio = () => (promMio ||= import("./mio.js?v=20261218a").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
+const cargarTienda = () => (promTienda ||= import("./tienda.js?v=20261219a").then((m) => m.instalar({ D, cargarHistoria, diasEntre, hoyISO, ROMANOS, locale, plegarSecciones, Her, Rank, CATS_HER, aviso, bandera, brTxt, cargarJSON, cargarOfertas, cargarPrecios, chipsSel, guardar, leer, esc, fechaCorta, imgVehiculo, nacion, num, t, tipo, get L() { return L; } })));
+const cargarMio = () => (promMio ||= import("./mio.js?v=20261219a").then((m) => m.instalar({ $, $$, CATS_HER, COLORES_IMG, D, Garaje, Her, METRICAS, MODOS_BR, ROMANOS, Rank, TIPO_RANK, aviso, bandera, brTxt, cargarImagen, cargarJSON, cargarMapas, chipsNac, chipsSel, compartir, cuentaAtras, dibujarImagen, enMio, esc, fondoImagen, guardar, guardarGaraje, htmlAlertasGaraje, imgDatamine, imgVehiculo, investigado, leer, locale, nacion, nomL, norm, num, silueta, t, textoAjustado, tipo, get L() { return L; } })));
 /* Guía «Cómo usar» (docs/guia.js, se descarga solo al abrirla) */
 const Guia = { datos: null, q: "" };
 async function pintarGuia_() {
@@ -4331,7 +4344,7 @@ async function pintarGuia_() {
   if (!cont) return;
   if (!Guia.datos) {
     cont.innerHTML = `<div class="esqueleto" style="height:220px;border-radius:16px"></div>`;
-    Guia.datos = (await import("./guia.js?v=20261218a")).GUIA;
+    Guia.datos = (await import("./guia.js?v=20261219a")).GUIA;
     const b = $("#guia-buscar");
     b.addEventListener("input", () => { clearTimeout(Guia._t); Guia._t = setTimeout(() => { Guia.q = norm(b.value.trim()); pintarGuia_(); }, 150); });
   }

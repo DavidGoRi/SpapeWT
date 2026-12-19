@@ -1326,7 +1326,7 @@ button.sim-veh:hover { transform: translateY(-2px); border-color: var(--acento);
 .ficha-avisos:empty { display: none; }
 .ficha-aviso { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; max-width: 100%; padding: 7px 12px; border-radius: 10px; font: inherit; font-size: 13px; text-decoration: none; text-align: left; border: 1px solid; cursor: pointer; animation: subir .5s var(--curva) both .2s; }
 .ficha-aviso.previsto { color: var(--info); border-color: color-mix(in srgb, var(--info) 35%, transparent); background: color-mix(in srgb, var(--info) 10%, transparent); }
-.ficha-aviso.oferta { color: var(--evento); border-color: color-mix(in srgb, var(--evento) 35%, transparent); background: color-mix(in srgb, var(--evento) 10%, transparent); }
+.ficha-aviso.oferta { display: inline-flex; align-items: center; gap: 8px; animation: none; color: var(--evento); border-color: color-mix(in srgb, var(--evento) 35%, transparent); background: color-mix(in srgb, var(--evento) 10%, transparent); }
 .ficha-aviso b { font-variant-numeric: tabular-nums; }
 /* Duelo */
 .duelo, .eco, .rank { background: var(--superficie-2); border: 1px solid var(--borde); border-radius: 16px; padding: 16px; min-width: 0; }
