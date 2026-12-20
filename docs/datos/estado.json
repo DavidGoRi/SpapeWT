@@ -26,9 +26,8 @@
    "datos": "2026-12-17T13:53:26Z"
   },
   "validacion": {
-   "ok": "2026-12-09T13:15:05Z",
-   "fallo": "2026-12-20T08:50:35Z",
-   "error": "noticias.json: de 72 a 45 elementos (caída de más del 15 %)"
+   "ok": "2026-12-20T08:58:57Z",
+   "fallo": "2026-12-20T08:50:35Z"
   },
   "historico": {
    "ok": "2026-12-20T08:42:20Z"

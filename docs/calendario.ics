@@ -10,7 +10,7 @@ X-PUBLISHED-TTL:PT6H
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 BEGIN:VEVENT
 UID:spapewt-10269@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261021
 DTEND;VALUE=DATE:20261025
 SUMMARY:War Thunder · ¡Una calcomanía y un descuento en barcos británic
@@ -32,7 +32,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10270@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261021
 DTEND;VALUE=DATE:20261025
 SUMMARY:War Thunder · ¡Honrando a la Armada canadiense con un descuento e
@@ -54,7 +54,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10273@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261022
 DTEND;VALUE=DATE:20261027
 SUMMARY:War Thunder · ¡Descuento en el UH-1C XM-30 en el aniversario del 
@@ -75,7 +75,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10281@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261030
 SUMMARY:War Thunder · ¡El A-20 británico está disponible con descuento 
@@ -97,7 +97,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10282@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261028
 DTEND;VALUE=DATE:20261112
 SUMMARY:War Thunder · Los sueños se hacen realidad: Mistel 2
@@ -114,7 +114,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10288@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261028
 DTEND;VALUE=DATE:20261103
 SUMMARY:War Thunder · ¡Descuentos en la tienda Gaijin por el 14º anivers
@@ -135,7 +135,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10299@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261028
 DTEND;VALUE=DATE:20261112
 SUMMARY:War Thunder · War Thunder cumple 14 años: ¡únete a la celebraci
@@ -156,7 +156,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10316@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261106
 DTEND;VALUE=DATE:20261111
 SUMMARY:War Thunder · ¡El He 219 A-7 regresa con descuento por el anivers
@@ -178,7 +178,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10325@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261115
 SUMMARY:War Thunder · ¡Un Trophy de calcomanías y el P-47M-1-RE Thunderb
@@ -201,7 +201,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10329@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261117
 SUMMARY:War Thunder · ¡Un Trophy de calcomanías y descuentos para el Dí
@@ -223,7 +223,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10335@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261118
 DTEND;VALUE=DATE:20261203
 SUMMARY:War Thunder · ¡Consigue PCE-842 en el evento Defensor costero!
@@ -243,7 +243,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10341@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261124
 SUMMARY:War Thunder · ¡El NF-5A regresa para el aniversario de la victori
@@ -264,8 +264,29 @@ TRIGGER;RELATED=END:-PT24H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:spapewt-10343@davidgori.github.io
+DTSTAMP:20261220T085847Z
+DTSTART:20261201T110000Z
+DTEND:20261231T110000Z
+SUMMARY:War Thunder · Páginas de Historia (diciembre): Operación Pequeñ
+ o Saturno
+CATEGORIES:Evento
+URL:https://warthunder.com/en/news/10343-event-pages-of-history-december-op
+ eration-little-saturn-en
+DESCRIPTION:Evento: Páginas de Historia (diciembre): Operación Pequeño S
+ aturno\nhttps://warthunder.com/en/news/10343-event-pages-of-history-decemb
+ er-operation-little-saturn-en\nMás en SpapeWT: https://davidgori.github.i
+ o/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana termina: Páginas de Historia (diciembre): Operación P
+ equeño Saturno
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:spapewt-10344@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261201
 SUMMARY:War Thunder · ¡Probando submarinos en War Thunder!
@@ -283,7 +304,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10345@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261205
 SUMMARY:War Thunder · ¡Es hora del Black Friday en War Thunder!
@@ -302,7 +323,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10351@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261202
 DTEND;VALUE=DATE:20261215
 SUMMARY:War Thunder · ¡Consigue el T-34-85 (TPO-50) en el evento Dragon T
@@ -323,7 +344,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10353@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART:20261202T110000Z
 DTEND:20271002T110000Z
 SUMMARY:War Thunder · ¡Los paquetes de equipo de la temporada 2026 ya est
@@ -344,7 +365,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10356@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART:20261203T110000Z
 DTEND:20271002T110000Z
 SUMMARY:War Thunder · ¡40 nuevos camuflajes ahora disponibles en el WTCS 
@@ -365,7 +386,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10364@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261208
 SUMMARY:War Thunder · ¡Pruebas submarinas en un enfrentamiento naval dura
@@ -386,7 +407,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10365@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261211
 SUMMARY:War Thunder · ¡El Vijayanta con descuento para el Día de la Band
@@ -408,7 +429,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10374@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261215
 SUMMARY:War Thunder · ¡El AH-64DJP (AT) regresa para el aniversario de la
@@ -430,7 +451,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10376@davidgori.github.io
-DTSTAMP:20261220T085028Z
+DTSTAMP:20261220T085847Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261215
 SUMMARY:War Thunder · ¡El Hudson Mk.V está disponible con descuento para
@@ -451,10 +472,28 @@ TRIGGER;RELATED=END:-PT24H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:spapewt-10385@davidgori.github.io
+DTSTAMP:20261220T085847Z
+DTSTART:20261214T110000Z
+DTEND:20270114T090000Z
+SUMMARY:War Thunder · ¡Calcomanías mensuales para diciembre!
+CATEGORIES:Evento
+URL:https://warthunder.com/en/news/10385-decals-monthly-decals-for-december
+ -en
+DESCRIPTION:Evento: ¡Calcomanías mensuales para diciembre!\nhttps://warth
+ under.com/en/news/10385-decals-monthly-decals-for-december-en\nMás en Spa
+ peWT: https://davidgori.github.io/SpapeWT/#proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana termina: ¡Calcomanías mensuales para diciembre!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:spapewt-10386@davidgori.github.io
-DTSTAMP:20261220T085028Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261218
+DTSTAMP:20261220T085847Z
+DTSTART:20261214T110000Z
+DTEND:20261217T110000Z
 SUMMARY:War Thunder · ¡El prototipo JH-7A está disponible con descuento 
  para conmemorar el aniversario del primer vuelo del JH-7!
 CATEGORIES:Oferta de la tienda
@@ -474,9 +513,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10388@davidgori.github.io
-DTSTAMP:20261220T085028Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261218
+DTSTAMP:20261220T085847Z
+DTSTART:20261215T110000Z
+DTEND:20261217T110000Z
 SUMMARY:War Thunder · ¡El Vickers GBT 155 está disponible con descuento 
  para Águilas de oro!
 CATEGORIES:Oferta de la tienda
@@ -494,10 +533,30 @@ TRIGGER;RELATED=END:-PT24H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:spapewt-10396@davidgori.github.io
+DTSTAMP:20261220T085847Z
+DTSTART:20261217T110000Z
+DTEND:20261223T110000Z
+SUMMARY:War Thunder · ¡Las rebajas de invierno en el juego War Thunder!
+CATEGORIES:Oferta de la tienda
+URL:https://warthunder.com/en/news/10396-shop-the-in-game-winter-sale-in-wa
+ r-thunder-en
+DESCRIPTION:Oferta de la tienda: ¡Las rebajas de invierno en el juego War 
+ Thunder!\nhttps://warthunder.com/en/news/10396-shop-the-in-game-winter-sal
+ e-in-war-thunder-en\nMás en SpapeWT: https://davidgori.github.io/SpapeWT/
+ #proximos/eventos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana termina: ¡Las rebajas de invierno en el juego War Thun
+ der!
+TRIGGER;RELATED=END:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:spapewt-10397@davidgori.github.io
-DTSTAMP:20261220T085028Z
-DTSTART;VALUE=DATE:20261217
-DTEND;VALUE=DATE:20270114
+DTSTAMP:20261220T085847Z
+DTSTART:20261217T110000Z
+DTEND:20270113T110000Z
 SUMMARY:War Thunder · ¡El muñeco de nieve de los Leones de Plata!
 CATEGORIES:Evento
 URL:https://warthunder.com/en/news/10397-special-the-snowman-for-silver-lio
@@ -513,9 +572,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10395@davidgori.github.io
-DTSTAMP:20261220T085028Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20270108
+DTSTAMP:20261220T085847Z
+DTSTART:20261218T110000Z
+DTEND:20270107T110000Z
 SUMMARY:War Thunder · ¡Vehículos\, calcomanías y decoraciones te espera
  n en el evento de película Action de Año Nuevo!
 CATEGORIES:Evento
@@ -535,9 +594,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spapewt-10398@davidgori.github.io
-DTSTAMP:20261220T085028Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20270105
+DTSTAMP:20261220T085847Z
+DTSTART:20261218T110000Z
+DTEND:20270104T110000Z
 SUMMARY:War Thunder · ¡Regalos festivos y promociones en War Thunder!
 CATEGORIES:Evento
 URL:https://warthunder.com/en/news/10398-special-festive-gifts-and-promotio
