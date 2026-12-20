@@ -135,6 +135,10 @@ def main():
         hn, nombre, nventa, desde, ncompra, compra, med, mn, mx, med7, pts, ini = fila[:12]
         serie = fila[12] if len(fila) > 12 else None
         vistos.add(hn)
+        if hn not in datos["v"]:  # mismo nombre con otros espacios (los «duros» de Bf 110 C-6): se sigue su historial
+            igual = [k for k in datos["v"] if " ".join(k.split()) == " ".join(hn.split())]
+            if igual:
+                datos["v"][hn] = datos["v"].pop(igual[0])
         r = datos["v"].get(hn)
         if not r:
             r = datos["v"][hn] = {"n": nombre, "id": emparejar(hn, vehiculos, nombre), "a": fecha, "h": []}
