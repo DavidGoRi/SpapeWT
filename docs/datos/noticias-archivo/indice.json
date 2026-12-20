@@ -4,7 +4,7 @@
  "anios": [
   {
    "anio": 2026,
-   "n": 327
+   "n": 354
   },
   {
    "anio": 2025,
@@ -54,15 +54,16 @@
  "completo": true,
  "etiquetas": {
   "Video": 1412,
-  "Development": 1306,
+  "Development": 1315,
   "News": 1136,
-  "Shop": 339,
-  "Special": 339,
-  "Event": 293,
-  "Esports": 54,
-  "Market": 37,
-  "Fair Play": 27,
+  "Shop": 344,
+  "Special": 341,
+  "Event": 299,
+  "Esports": 55,
+  "Market": 38,
+  "Fair Play": 29,
   "Community": 6,
-  "Update": 4
+  "Update": 4,
+  "Decals": 1
  }
 }
