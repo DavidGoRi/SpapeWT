@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-21T09:40:58Z",
+ "actualizado": "2026-12-21T10:07:29Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10401,
+   "titulo": "Winter Holiday Deals Are Here with War Thunder on PlayStation and Microsoft Store!",
+   "resumen": "The festive season has arrived, and with it comes a wave of discounts! We're excited to share that the Holiday Sale is officially underway for War Thunder across PlayStation and the Microsoft Store. For a limited window, you can score discounts of up to 50% on a huge selection of premium packs. No matter whether you play on PlayStation or Microsoft Store, now's your moment to beef up your lineup. Swing by the PlayStation Store and Microsoft Store right away, grab your savings, and don't let these offers slip past you!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/1920x1080_wt_sale_dec_2026_Anons_fda47f9c327a0db21726bffe81587c8c_519x293_a392f942daac088715862eac89f2606f.jpg",
+   "fecha": "2026-12-21",
+   "fecha_texto": "21 December 2026",
+   "url": "https://warthunder.com/en/news/10401-shop-winter-holiday-deals-are-here-with-war-thunder-on-playstation-and-microsoft-store-en",
+   "etiqueta": "Shop",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-21T10:07Z",
+   "titulo_es": "¡Las ofertas de vacaciones de invierno están aquí con War Thunder en PlayStation y Microsoft Store!",
+   "resumen_es": "¡Ha llegado la temporada navideña y con ella una ola de descuentos! Nos complace compartir que las ofertas navideñas están oficialmente en marcha para War Thunder en PlayStation y Microsoft Store. Durante un período limitado, puede obtener descuentos de hasta el 50 % en una gran selección de paquetes premium. No importa si juegas en PlayStation o Microsoft Store, ahora es el momento de reforzar tu lineup. Visita PlayStation Store y Microsoft Store de inmediato, consigue tus ahorros y ¡no dejes pasar estas ofertas!"
+  },
   {
    "id": 10400,
    "titulo": "Infantry in War Thunder: Testing Confrontation in the Fourth Phase!",
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡Un Trophy de calcomanías y descuentos para el Día de la Unidad Nacional y las Fuerzas Armadas de Italia!",
    "resumen_es": "Cada año, el 4 de noviembre, Italia celebra el Día de la Unidad Nacional y de las Fuerzas Armadas. La fecha marca la rendición de Austria-Hungría en la Primera Guerra Mundial, lo que permitió a Italia incorporar Trento y Trieste, completando así su unificación. Esta festividad se celebra desde 1919, aunque no es festivo desde 1977."
-  },
-  {
-   "id": 10307,
-   "titulo": "Pre-orders: Olifant Mk.1B Optimering and JAS39-5",
-   "resumen": "The South African Olifant Optimering tank and a pre-production variant of the Gripen are now available as pre-order packs! Today we’ll be telling you a bit more about them.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_uk_olifant_optimering_dbfa80942bd1f5c3516c442ba03f0349_519x293_7d1a25bb2f61e0fcf77a0a15be1620ac.jpg",
-   "fecha": "2026-11-04",
-   "fecha_texto": "4 November 2026",
-   "url": "https://warthunder.com/en/news/10307-development-pre-orders-olifant-mk1b-optimering-and-jas39-5-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 15,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Pedidos anticipados: Olifant Mk.1B Optimering y JAS39-5",
-   "resumen_es": "¡El tanque South Olifant Optimering y una variante de preproducción del Gripen ahora están disponibles como paquetes de reserva! Hoy te contaremos un poco más sobre ellos."
   }
  ]
 }

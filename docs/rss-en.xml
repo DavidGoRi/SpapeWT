@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Fri, 18 Dec 2026 14:03:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 10:07:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>Winter Holiday Deals Are Here with War Thunder on PlayStation and Microsoft Store!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10401</link>
+    <guid isPermaLink="false">spapewt-10401</guid>
+    <pubDate>Mon, 21 Dec 2026 10:07:00 +0000</pubDate>
+    <category>Shop</category>
+    <description>The festive season has arrived, and with it comes a wave of discounts! We're excited to share that the Holiday Sale is officially underway for War Thunder across PlayStation and the Microsoft Store. For a limited window, you can score discounts of up to 50% on a huge selection of premium packs. No matter whether you play on PlayStation or Microsoft Store, now's your moment to beef up your lineup. Swing by the PlayStation Store and Microsoft Store right away, grab your savings, and don't let these offers slip past you!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/1920x1080_wt_sale_dec_2026_Anons_fda47f9c327a0db21726bffe81587c8c_519x293_a392f942daac088715862eac89f2606f.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10401-shop-winter-holiday-deals-are-here-with-war-thunder-on-playstation-and-microsoft-store-en">War Thunder</source>
+  </item>
   <item>
     <title>Infantry in War Thunder: Testing Confrontation in the Fourth Phase!</title>
     <link>https://davidgori.github.io/SpapeWT/#noticia/10400</link>
@@ -397,16 +407,6 @@
     <description>In the 1950s, the legendary T-34-85 remained a formidable force, serving in the militaries of many nations, while designers continued to seek ways to expand its combat capabilities. In China, the time-tested 85 mm gun was supplemented by high-explosive flamethrowers mounted on the sides of the turret, transforming the classic medium tank into a true steel dragon.</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_t_34_85_tpo_50_087e1cf8d20a19c9edcc01e72d403b62_519x293_6119df16a949091abdf4ae017499c676.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10351-event-get-the-t-34-85-tpo-50-in-the-dragon-tank-event-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Three Decals for St. Andrew’s Day!</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10350</link>
-    <guid isPermaLink="false">spapewt-10350</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Event</category>
-    <description>How's it gaun, ye weans? Today Scotland celebrates St. Andrews’ Day! We’re bringing back the Scottish Saltire decal and two brand new historical Scottish decals for you to obtain to celebrate.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/Stuart_Anons_236ea1756ae9f3b7a630eae7fb746353_519x293_7574edca944058fe7c075e9b3bda766d.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10350-event-three-decals-for-st-andrews-day-en">War Thunder</source>
   </item>
 </channel>
 </rss>
