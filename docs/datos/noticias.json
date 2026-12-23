@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T10:15:23Z",
+ "actualizado": "2026-12-23T11:06:37Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
   {
@@ -12,10 +12,25 @@
    "url": "https://warthunder.com/en/news/10405-special-trade-your-tracks-for-skis-in-the-new-years-aerosledge-event-en",
    "etiqueta": "Special",
    "fijada": false,
-   "comentarios": 0,
+   "comentarios": 15,
    "primera_vez": "2026-12-23T10:15Z",
    "titulo_es": "¡Cambia tus pistas por esquís en el evento Aerosledge de Año Nuevo!",
    "resumen_es": "❄ ¿Qué tiene en el techo cuatro esquís, un motor de avión y una ametralladora? ¡Este Año Nuevo, toma los controles del NKL-26, uno de los vehículos de combate más inusuales de la Segunda Guerra Mundial! ❄"
+  },
+  {
+   "id": 10403,
+   "titulo": "The Winter Sale in the Gaijin Store!",
+   "resumen": "With the winter holidays upon us, now is the perfect time to visit the Gaijin Store and check out packs featuring fantastic vehicles at equally fantastic discounts! Take a look at the sales waiting for you this time around.",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378_wt_sale_dec2026_c858cf69853508e8f3276dc334dac212_519x293_6254233d72c36f9e37b1e3c22dc3dcd1.jpg",
+   "fecha": "2026-12-23",
+   "fecha_texto": "23 December 2026",
+   "url": "https://warthunder.com/en/news/10403-shop-the-winter-sale-in-the-gaijin-store-en",
+   "etiqueta": "Shop",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-23T11:06Z",
+   "titulo_es": "¡Las rebajas de invierno en la tienda Gaijin!",
+   "resumen_es": "Ahora que se acercan las vacaciones de invierno, ahora es el momento perfecto para visitar la Tienda Gaijin y ver paquetes que incluyen vehículos fantásticos con descuentos igualmente fantásticos. Echa un vistazo a las rebajas que te esperan esta vez."
   },
   {
    "id": 10401,
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "Fulmar Mk.II: un caza de flota fugaz",
    "resumen_es": "¡Hoy echamos un vistazo al caza británico Fulmar! Este avión clásico se unirá al árbol de investigación en la actualización principal de Eagle 's Shadow."
-  },
-  {
-   "id": 10311,
-   "titulo": "Imperator Nikolai I: An Autocrat at Sea",
-   "resumen": "The Imperator Nikolai I is a new battleship for the USSR/Russian navy, featuring a linear turret arrangement, powerful guns, and excellent protection!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_battleship_imperator_nikolai_pervyi_316755270d0031f87e30269b8585885b_519x293_929183f343c45b6319d8653e2e516b71.jpg",
-   "fecha": "2026-11-04",
-   "fecha_texto": "4 November 2026",
-   "url": "https://warthunder.com/en/news/10311-development-imperator-nikolai-i-an-autocrat-at-sea-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 4,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Imperator Nikolai I: un autócrata en el mar",
-   "resumen_es": "¡El Imperator Nikolai I es un nuevo acorazado para la armada rusa/URSS, que presenta una disposición de torreta lineal, cañones potentes y una protección excelente!"
   }
  ]
 }

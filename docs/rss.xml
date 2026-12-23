@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Wed, 23 Dec 2026 10:15:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 11:06:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>¡Las rebajas de invierno en la tienda Gaijin!</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10403.html</link>
+    <guid isPermaLink="false">spapewt-10403</guid>
+    <pubDate>Wed, 23 Dec 2026 11:06:00 +0000</pubDate>
+    <category>Shop</category>
+    <description>Ahora que se acercan las vacaciones de invierno, ahora es el momento perfecto para visitar la Tienda Gaijin y ver paquetes que incluyen vehículos fantásticos con descuentos igualmente fantásticos. Echa un vistazo a las rebajas que te esperan esta vez.</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378_wt_sale_dec2026_c858cf69853508e8f3276dc334dac212_519x293_6254233d72c36f9e37b1e3c22dc3dcd1.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10403-shop-the-winter-sale-in-the-gaijin-store-en">War Thunder</source>
+  </item>
   <item>
     <title>¡Cambia tus pistas por esquís en el evento Aerosledge de Año Nuevo!</title>
     <link>https://davidgori.github.io/SpapeWT/n/10405.html</link>
@@ -397,16 +407,6 @@
     <description>¡Saluda a un nuevo Leopard temprano! ¡Ya es hora de que un nuevo MBT se una a la lineup en el rango V, y puedes esperar jugarlo en la próxima actualización importante!</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/Anonce_turret_wire_a44d503ebee2b587f298da0f8ef47c87_519x293_26566687fdacd4598d309e50edeaa288.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10352-development-work-in-progress-leopard-a3a1-en">War Thunder</source>
-  </item>
-  <item>
-    <title>USS Juneau (CLAA-119): Avenger antiaéreo</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10349.html</link>
-    <guid isPermaLink="false">spapewt-10349</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Development</category>
-    <description>¡Démosle la bienvenida al USS Juneau! Este crucero ligero clásico y versátil llegará a War Thunder en la próxima gran actualización.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_cruiser_juneau_class_cf18c8a778020317751bbfd91443ba3d_519x293_86d6150832d9ea6ee1baa7254dc0c137.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10349-development-uss-juneau-claa-119-anti-air-avenger-en">War Thunder</source>
   </item>
 </channel>
 </rss>
