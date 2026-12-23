@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Wed, 23 Dec 2026 11:06:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 15:03:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>¡40 nuevos camuflajes creados por usuarios en el Trophy Spectre 35!</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10404.html</link>
+    <guid isPermaLink="false">spapewt-10404</guid>
+    <pubDate>Wed, 23 Dec 2026 15:03:00 +0000</pubDate>
+    <category>Market</category>
+    <description>¡Los F-35, Su-35S y J-35 son todo un espectáculo mientras trepan a través de una tormenta de nieve! ¿Por qué no darles a las estrellas de la gran actualización de Spectre 35 una nueva capa de pintura para el Año Nuevo?</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_spectre_35_box_bd1d5fdbfbd2b84bf42c91c5b7cb740e_519x293_9273ff026c53f3b90507bd037bc16afb.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10404-market-40-new-user-created-camouflages-in-the-spectre-35-trophy-en">War Thunder</source>
+  </item>
   <item>
     <title>¡Las rebajas de invierno en la tienda Gaijin!</title>
     <link>https://davidgori.github.io/SpapeWT/n/10403.html</link>
@@ -397,16 +407,6 @@
     <description>¡La temporada 2026 llega a su fin! Después de una temporada llena de emoción, competencia intensa y momentos inolvidables, ¡ocho equipos demostraron sus habilidades y aseguraron su lugar en la Gran Final!</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/1080_bundle_packs_teamgf26_Anons_29bdd72ff813f9f3771850c4da4fe566_519x293_0dd1a2555aed8d1ba98dbf0c022f7b88.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10353-shop-esports-the-2026-season-team-packs-are-here-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Trabajo en progreso: Leopard A3A1</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10352.html</link>
-    <guid isPermaLink="false">spapewt-10352</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Development</category>
-    <description>¡Saluda a un nuevo Leopard temprano! ¡Ya es hora de que un nuevo MBT se una a la lineup en el rango V, y puedes esperar jugarlo en la próxima actualización importante!</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/Anonce_turret_wire_a44d503ebee2b587f298da0f8ef47c87_519x293_26566687fdacd4598d309e50edeaa288.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10352-development-work-in-progress-leopard-a3a1-en">War Thunder</source>
   </item>
 </channel>
 </rss>

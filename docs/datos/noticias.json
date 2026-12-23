@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T11:06:37Z",
+ "actualizado": "2026-12-23T15:03:44Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
   {
@@ -12,10 +12,25 @@
    "url": "https://warthunder.com/en/news/10405-special-trade-your-tracks-for-skis-in-the-new-years-aerosledge-event-en",
    "etiqueta": "Special",
    "fijada": false,
-   "comentarios": 15,
+   "comentarios": 39,
    "primera_vez": "2026-12-23T10:15Z",
    "titulo_es": "¡Cambia tus pistas por esquís en el evento Aerosledge de Año Nuevo!",
    "resumen_es": "❄ ¿Qué tiene en el techo cuatro esquís, un motor de avión y una ametralladora? ¡Este Año Nuevo, toma los controles del NKL-26, uno de los vehículos de combate más inusuales de la Segunda Guerra Mundial! ❄"
+  },
+  {
+   "id": 10404,
+   "titulo": "40 New User-Created Camouflages in the Spectre 35 Trophy!",
+   "resumen": "The F-35, Su-35S and J-35 are quite a sight as they climb through a snowstorm! Why not give the stars of the Spectre 35 major update a fresh coat of paint for the New Year?",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_spectre_35_box_bd1d5fdbfbd2b84bf42c91c5b7cb740e_519x293_9273ff026c53f3b90507bd037bc16afb.jpg",
+   "fecha": "2026-12-23",
+   "fecha_texto": "23 December 2026",
+   "url": "https://warthunder.com/en/news/10404-market-40-new-user-created-camouflages-in-the-spectre-35-trophy-en",
+   "etiqueta": "Market",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-23T15:03Z",
+   "titulo_es": "¡40 nuevos camuflajes creados por usuarios en el Trophy Spectre 35!",
+   "resumen_es": "¡Los F-35, Su-35S y J-35 son todo un espectáculo mientras trepan a través de una tormenta de nieve! ¿Por qué no darles a las estrellas de la gran actualización de Spectre 35 una nueva capa de pintura para el Año Nuevo?"
   },
   {
    "id": 10403,
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "Sombra del Eagle: ¡Nuevos efectos visuales!",
    "resumen_es": "¡Hoy te mostramos una selección de los efectos visuales más interesantes que vienen con la actualización principal de Eagle 's Shadow!"
-  },
-  {
-   "id": 10310,
-   "titulo": "Fulmar Mk.II: A Fleeting Fleet Fighter",
-   "resumen": "Today we’re taking a look at the British Fulmar fighter! This classic aircraft will be joining the research tree in the Eagle’s Shadow major update.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_fulmar_mk2_baef2b55458893820d66a8631319f623_519x293_8efd75f39ac8b4bc44a558bdb09fa04a.jpg",
-   "fecha": "2026-11-05",
-   "fecha_texto": "5 November 2026",
-   "url": "https://warthunder.com/en/news/10310-development-fulmar-mkii-a-fleeting-fleet-fighter-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 16,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Fulmar Mk.II: un caza de flota fugaz",
-   "resumen_es": "¡Hoy echamos un vistazo al caza británico Fulmar! Este avión clásico se unirá al árbol de investigación en la actualización principal de Eagle 's Shadow."
   }
  ]
 }
