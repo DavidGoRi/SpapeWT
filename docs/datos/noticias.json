@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-23T05:37:02Z",
+ "actualizado": "2026-12-23T10:15:23Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10405,
+   "titulo": "Trade Your Tracks for Skis in the New Year’s Aerosledge Event!",
+   "resumen": "❄ What has four skis, an aircraft engine and a machine gun on the roof? This New Year, take the controls of the NKL-26, one of World War II’s most unusual combat vehicles! ❄",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_aero_nkl_26_0143808ae8cf962ddebacd4aaada48bf_519x293_590b743ce011c85dd2d587123f23d058.jpg",
+   "fecha": "2026-12-23",
+   "fecha_texto": "23 December 2026",
+   "url": "https://warthunder.com/en/news/10405-special-trade-your-tracks-for-skis-in-the-new-years-aerosledge-event-en",
+   "etiqueta": "Special",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-23T10:15Z",
+   "titulo_es": "¡Cambia tus pistas por esquís en el evento Aerosledge de Año Nuevo!",
+   "resumen_es": "❄ ¿Qué tiene en el techo cuatro esquís, un motor de avión y una ametralladora? ¡Este Año Nuevo, toma los controles del NKL-26, uno de los vehículos de combate más inusuales de la Segunda Guerra Mundial! ❄"
+  },
   {
    "id": 10401,
    "titulo": "Winter Holiday Deals Are Here with War Thunder on PlayStation and Microsoft Store!",
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "Imperator Nikolai I: un autócrata en el mar",
    "resumen_es": "¡El Imperator Nikolai I es un nuevo acorazado para la armada rusa/URSS, que presenta una disposición de torreta lineal, cañones potentes y una protección excelente!"
-  },
-  {
-   "id": 10308,
-   "titulo": "A Decal Trophy and Discounts for Italy’s National Unity and Armed Forces Day!",
-   "resumen": "Every year on November 4th, Italy celebrates National Unity and Armed Forces Day. The date marks the surrender of Austria-Hungary in the First World War, which allowed Italy to incorporate Trento and Trieste, thereby completing its unification. This holiday has been celebrated since 1919, although it has not been a public holiday since 1977.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/italy_tank_01_big_Anons_35ff1df6f2362169f9990de0b2cb597f_519x293_a7d23bf6801ddbd3449525a92d5798a6.jpg",
-   "fecha": "2026-11-04",
-   "fecha_texto": "4 November 2026",
-   "url": "https://warthunder.com/en/news/10308-shop-special-a-decal-trophy-and-discounts-for-italys-national-unity-and-armed-forces-day-en",
-   "etiqueta": "Shop",
-   "fijada": false,
-   "comentarios": 1,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡Un Trophy de calcomanías y descuentos para el Día de la Unidad Nacional y las Fuerzas Armadas de Italia!",
-   "resumen_es": "Cada año, el 4 de noviembre, Italia celebra el Día de la Unidad Nacional y de las Fuerzas Armadas. La fecha marca la rendición de Austria-Hungría en la Primera Guerra Mundial, lo que permitió a Italia incorporar Trento y Trieste, completando así su unificación. Esta festividad se celebra desde 1919, aunque no es festivo desde 1977."
   }
  ]
 }

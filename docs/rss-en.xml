@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Mon, 21 Dec 2026 10:07:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 10:15:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>Trade Your Tracks for Skis in the New Year’s Aerosledge Event!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10405</link>
+    <guid isPermaLink="false">spapewt-10405</guid>
+    <pubDate>Wed, 23 Dec 2026 10:15:00 +0000</pubDate>
+    <category>Special</category>
+    <description>❄ What has four skis, an aircraft engine and a machine gun on the roof? This New Year, take the controls of the NKL-26, one of World War II’s most unusual combat vehicles! ❄</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_aero_nkl_26_0143808ae8cf962ddebacd4aaada48bf_519x293_590b743ce011c85dd2d587123f23d058.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10405-special-trade-your-tracks-for-skis-in-the-new-years-aerosledge-event-en">War Thunder</source>
+  </item>
   <item>
     <title>Winter Holiday Deals Are Here with War Thunder on PlayStation and Microsoft Store!</title>
     <link>https://davidgori.github.io/SpapeWT/#noticia/10401</link>
@@ -397,16 +407,6 @@
     <description>Please welcome USS Juneau! This classic and versatile light cruiser will be making her way to War Thunder in the next major update</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Navy/_thumbs/519x293/378x213_anons_cruiser_juneau_class_cf18c8a778020317751bbfd91443ba3d_519x293_86d6150832d9ea6ee1baa7254dc0c137.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10349-development-uss-juneau-claa-119-anti-air-avenger-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Get the T-34-85 (TPO-50) in the Dragon Tank Event!</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10351</link>
-    <guid isPermaLink="false">spapewt-10351</guid>
-    <pubDate>Tue, 01 Dec 2026 18:27:00 +0000</pubDate>
-    <category>Event</category>
-    <description>In the 1950s, the legendary T-34-85 remained a formidable force, serving in the militaries of many nations, while designers continued to seek ways to expand its combat capabilities. In China, the time-tested 85 mm gun was supplemented by high-explosive flamethrowers mounted on the sides of the turret, transforming the classic medium tank into a true steel dragon.</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_t_34_85_tpo_50_087e1cf8d20a19c9edcc01e72d403b62_519x293_6119df16a949091abdf4ae017499c676.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10351-event-get-the-t-34-85-tpo-50-in-the-dragon-tank-event-en">War Thunder</source>
   </item>
 </channel>
 </rss>
