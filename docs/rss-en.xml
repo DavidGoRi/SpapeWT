@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss-en.xml" rel="self" type="application/rss+xml"/>
   <description>Official War Thunder news</description>
   <language>en</language>
-  <lastBuildDate>Wed, 23 Dec 2026 15:03:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 09:08:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>Happy Holidays, Merry Christmas and a Happy New Year!</title>
+    <link>https://davidgori.github.io/SpapeWT/#noticia/10407</link>
+    <guid isPermaLink="false">spapewt-10407</guid>
+    <pubDate>Thu, 24 Dec 2026 09:08:00 +0000</pubDate>
+    <category>Development</category>
+    <description>With Christmas just around the corner and 2026 drawing to a close, we’d like to take a moment to look back on another eventful year in War Thunder!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_santa_preflight_2027_0ab2cbc9edccf28ab3d4f017718a88c1_519x293_0ab876bfee151f09722d82a43f497fbb.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10407-happy-holidays-merry-christmas-and-a-happy-new-year-en">War Thunder</source>
+  </item>
   <item>
     <title>40 New User-Created Camouflages in the Spectre 35 Trophy!</title>
     <link>https://davidgori.github.io/SpapeWT/#noticia/10404</link>
@@ -397,16 +407,6 @@
     <description>The main vehicle reward in the Dragon Tank event is a Chinese T-34-85, featuring flamethrowers mounted on its turret!</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_t_34_85_tpo_50_e304f18fb81c5a9c2a8fbe10b64c3e48_519x293_e6808bea3ec24152c1361169e585a1ee.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10354-development-dragon-tank-t-34-85-tpo-50-flames-en">War Thunder</source>
-  </item>
-  <item>
-    <title>The 2026 Season Team Packs Are Here!</title>
-    <link>https://davidgori.github.io/SpapeWT/#noticia/10353</link>
-    <guid isPermaLink="false">spapewt-10353</guid>
-    <pubDate>Wed, 02 Dec 2026 15:07:00 +0000</pubDate>
-    <category>Shop</category>
-    <description>The 2026 season is coming to an end! After a season filled with excitement, intense competition, and unforgettable moments, eight teams have proven their skills and secured their place in the Grand Finals!</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/1080_bundle_packs_teamgf26_Anons_29bdd72ff813f9f3771850c4da4fe566_519x293_0dd1a2555aed8d1ba98dbf0c022f7b88.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10353-shop-esports-the-2026-season-team-packs-are-here-en">War Thunder</source>
   </item>
 </channel>
 </rss>

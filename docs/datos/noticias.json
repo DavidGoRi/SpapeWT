@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-24T03:24:35Z",
+ "actualizado": "2026-12-24T09:08:52Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10407,
+   "titulo": "Happy Holidays, Merry Christmas and a Happy New Year!",
+   "resumen": "With Christmas just around the corner and 2026 drawing to a close, we’d like to take a moment to look back on another eventful year in War Thunder!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_santa_preflight_2027_0ab2cbc9edccf28ab3d4f017718a88c1_519x293_0ab876bfee151f09722d82a43f497fbb.jpg",
+   "fecha": "2026-12-24",
+   "fecha_texto": "24 December 2026",
+   "url": "https://warthunder.com/en/news/10407-happy-holidays-merry-christmas-and-a-happy-new-year-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-24T09:08Z",
+   "titulo_es": "¡Felices fiestas, feliz Navidad y próspero año nuevo!",
+   "resumen_es": "Con la Navidad a la vuelta de la esquina y el año 2026 llegando a su fin, ¡nos gustaría tomarnos un momento para recordar otro año lleno de acontecimientos en War Thunder!"
+  },
   {
    "id": 10405,
    "titulo": "Trade Your Tracks for Skis in the New Year’s Aerosledge Event!",
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "F-15EX y F-15IA Ra'am: ¡La sombra del Eagle!",
    "resumen_es": "Hasta 12 misiles guiados por radar activos, hasta 22 bombas guiadas con precisión, nuevos motores, un mayor suministro de contramedidas y el armamento aire-tierra más avanzado: ¡este es el F-15EX, el avión más sofisticado de su serie!"
-  },
-  {
-   "id": 10314,
-   "titulo": "Eagle’s Shadow: New Visual Effects!",
-   "resumen": "Today we’re showing you a selection of the most interesting visual effects coming in the Eagle’s Shadow major update!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_db_051126_09a89be6f028cc4f30db281997287809_519x293_8876831842197d82f621814e42953303.jpg",
-   "fecha": "2026-11-05",
-   "fecha_texto": "5 November 2026",
-   "url": "https://warthunder.com/en/news/10314-development-eagles-shadow-new-visual-effects-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 61,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "Sombra del Eagle: ¡Nuevos efectos visuales!",
-   "resumen_es": "¡Hoy te mostramos una selección de los efectos visuales más interesantes que vienen con la actualización principal de Eagle 's Shadow!"
   }
  ]
 }
