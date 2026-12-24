@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T09:08:52Z",
+ "actualizado": "2026-12-24T11:10:39Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
   {
@@ -12,10 +12,25 @@
    "url": "https://warthunder.com/en/news/10407-happy-holidays-merry-christmas-and-a-happy-new-year-en",
    "etiqueta": "Development",
    "fijada": false,
-   "comentarios": 0,
+   "comentarios": 9,
    "primera_vez": "2026-12-24T09:08Z",
    "titulo_es": "¡Felices fiestas, feliz Navidad y próspero año nuevo!",
    "resumen_es": "Con la Navidad a la vuelta de la esquina y el año 2026 llegando a su fin, ¡nos gustaría tomarnos un momento para recordar otro año lleno de acontecimientos en War Thunder!"
+  },
+  {
+   "id": 10406,
+   "titulo": "The Holiday Box for Golden Eagles!",
+   "resumen": "As per tradition, the Holiday Box is waiting for you in the in-game Item Shop, available for purchase with Golden Eagles!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_holid_box_26_378_559014e3ad9dd8907cd2feb8f886d09a_519x293_c1773075982697e0473a3c714641dc10.jpg",
+   "fecha": "2026-12-24",
+   "fecha_texto": "24 December 2026",
+   "url": "https://warthunder.com/en/news/10406-shop-the-holiday-box-for-golden-eagles-en",
+   "etiqueta": "Shop",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-24T11:10Z",
+   "titulo_es": "¡La caja navideña para las águilas reales!",
+   "resumen_es": "Como es tradición, la Holiday Box te está esperando en la tienda de artículos del juego, ¡disponible para comprar con Águilas de oro!"
   },
   {
    "id": 10405,
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "¡El He 219 A-7 regresa con descuento por el aniversario de su primer vuelo!",
    "resumen_es": "Robert Lusser, que había trabajado junto a Willy Messerschmitt en el legendario Bf 109, más tarde se trasladó a la oficina de diseño de Heinkel, donde contribuyó al desarrollo de los primeros aviones de combate He 280 y del caza nocturno He 219. Este último realizó su vuelo inaugural el 6 de noviembre de 1942. Este fue el último avión en el que trabajó Lusser. El He 219 no logró ganarse el favor del Ministerio de Aviación del Reich y se produjo sólo en cantidades limitadas, con un total de sólo 268 unidades construidas."
-  },
-  {
-   "id": 10315,
-   "titulo": "F-15EX and F-15IA Ra’am: The Eagle’s Shadow!",
-   "resumen": "Up to 12 active radar-homing missiles, up to 22 precision-guided bombs, new engines, an increased supply of countermeasures, and the most advanced air-to-surface weaponry — this is the F-15EX, the most sophisticated aircraft in its series!",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_f_15ex_105705ccd83af0b0b9da2cc89563031d_519x293_501e22fbd056bf7d4c721e57f93e26c2.jpg",
-   "fecha": "2026-11-06",
-   "fecha_texto": "6 November 2026",
-   "url": "https://warthunder.com/en/news/10315-development-f-15ex-and-f-15ia-raam-the-eagles-shadow-en",
-   "etiqueta": "Development",
-   "fijada": false,
-   "comentarios": 37,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "F-15EX y F-15IA Ra'am: ¡La sombra del Eagle!",
-   "resumen_es": "Hasta 12 misiles guiados por radar activos, hasta 22 bombas guiadas con precisión, nuevos motores, un mayor suministro de contramedidas y el armamento aire-tierra más avanzado: ¡este es el F-15EX, el avión más sofisticado de su serie!"
   }
  ]
 }

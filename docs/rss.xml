@@ -6,8 +6,18 @@
   <atom:link href="https://davidgori.github.io/SpapeWT/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Noticias oficiales de War Thunder traducidas al español</description>
   <language>es-es</language>
-  <lastBuildDate>Thu, 24 Dec 2026 09:08:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 11:10:00 +0000</lastBuildDate>
   <image><url>https://davidgori.github.io/SpapeWT/icono-192.png</url><title>SpapeWT</title><link>https://davidgori.github.io/SpapeWT/</link></image>
+  <item>
+    <title>¡La caja navideña para las águilas reales!</title>
+    <link>https://davidgori.github.io/SpapeWT/n/10406.html</link>
+    <guid isPermaLink="false">spapewt-10406</guid>
+    <pubDate>Thu, 24 Dec 2026 11:10:00 +0000</pubDate>
+    <category>Shop</category>
+    <description>Como es tradición, la Holiday Box te está esperando en la tienda de artículos del juego, ¡disponible para comprar con Águilas de oro!</description>
+    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/anonce_holid_box_26_378_559014e3ad9dd8907cd2feb8f886d09a_519x293_c1773075982697e0473a3c714641dc10.jpg" type="image/jpeg" length="0"/>
+    <source url="https://warthunder.com/en/news/10406-shop-the-holiday-box-for-golden-eagles-en">War Thunder</source>
+  </item>
   <item>
     <title>¡Felices fiestas, feliz Navidad y próspero año nuevo!</title>
     <link>https://davidgori.github.io/SpapeWT/n/10407.html</link>
@@ -397,16 +407,6 @@
     <description>¡Hoy han comenzado los pedidos anticipados del Mirage 2000-9EAD francés!</description>
     <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/378x213_anons_mirage_2000_9ead_uae_942ca63b706302d5e2ac865161cba725_519x293_6040012657e2b11fbc99b80bf612e69f.jpg" type="image/jpeg" length="0"/>
     <source url="https://warthunder.com/en/news/10355-development-pre-order-mirage-2000-9ead-en">War Thunder</source>
-  </item>
-  <item>
-    <title>Dragon Tank: T-34-85 (TPO-50) – ¡Llamas!</title>
-    <link>https://davidgori.github.io/SpapeWT/n/10354.html</link>
-    <guid isPermaLink="false">spapewt-10354</guid>
-    <pubDate>Wed, 02 Dec 2026 15:07:00 +0000</pubDate>
-    <category>Development</category>
-    <description>¡La principal recompensa del vehículo en el evento Dragon Tank es un T-34-85 chino, con lanzallamas montados en su torreta!</description>
-    <enclosure url="https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Ground/_thumbs/519x293/378x213_anons_t_34_85_tpo_50_e304f18fb81c5a9c2a8fbe10b64c3e48_519x293_e6808bea3ec24152c1361169e585a1ee.jpg" type="image/jpeg" length="0"/>
-    <source url="https://warthunder.com/en/news/10354-development-dragon-tank-t-34-85-tpo-50-flames-en">War Thunder</source>
   </item>
 </channel>
 </rss>
