@@ -9,50 +9,6 @@ X-WR-CALDESC:Eventos y ofertas de War Thunder. Se actualiza solo desde Spap
 X-PUBLISHED-TTL:PT6H
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 BEGIN:VEVENT
-UID:spapewt-10269@davidgori.github.io
-DTSTAMP:20261223T110641Z
-DTSTART;VALUE=DATE:20261021
-DTEND;VALUE=DATE:20261025
-SUMMARY:War Thunder · ¡Una calcomanía y un descuento en barcos británic
- os por el aniversario de la Batalla de Trafalgar!
-CATEGORIES:Oferta de la tienda
-URL:https://warthunder.com/en/news/10269-shop-special-a-decal-and-discount-
- on-british-ships-for-the-battle-of-trafalgar-anniversary-en
-DESCRIPTION:Oferta de la tienda: ¡Una calcomanía y un descuento en barcos
-  británicos por el aniversario de la Batalla de Trafalgar!\nhttps://warth
- under.com/en/news/10269-shop-special-a-decal-and-discount-on-british-ships
- -for-the-battle-of-trafalgar-anniversary-en\nMás en SpapeWT: https://davi
- dgori.github.io/SpapeWT/#proximos/eventos
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Mañana termina: ¡Una calcomanía y un descuento en barcos bri
- tánicos por el aniversario de la Batalla de Trafalgar!
-TRIGGER;RELATED=END:-PT24H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:spapewt-10270@davidgori.github.io
-DTSTAMP:20261223T110641Z
-DTSTART;VALUE=DATE:20261021
-DTEND;VALUE=DATE:20261025
-SUMMARY:War Thunder · ¡Honrando a la Armada canadiense con un descuento e
- n el HMCS Haida el Día de Niobe!
-CATEGORIES:Oferta de la tienda
-URL:https://warthunder.com/en/news/10270-shop-honoring-the-canadian-navy-wi
- th-a-discount-on-hmcs-haida-on-niobe-day-en
-DESCRIPTION:Oferta de la tienda: ¡Honrando a la Armada canadiense con un d
- escuento en el HMCS Haida el Día de Niobe!\nhttps://warthunder.com/en/new
- s/10270-shop-honoring-the-canadian-navy-with-a-discount-on-hmcs-haida-on-n
- iobe-day-en\nMás en SpapeWT: https://davidgori.github.io/SpapeWT/#proximo
- s/eventos
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Mañana termina: ¡Honrando a la Armada canadiense con un descu
- ento en el HMCS Haida el Día de Niobe!
-TRIGGER;RELATED=END:-PT24H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:spapewt-10273@davidgori.github.io
 DTSTAMP:20261223T110641Z
 DTSTART;VALUE=DATE:20261022
