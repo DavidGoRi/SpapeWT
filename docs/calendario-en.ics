@@ -9,28 +9,6 @@ X-WR-CALDESC:War Thunder events and sales. Updated automatically by SpapeWT
 X-PUBLISHED-TTL:PT6H
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 BEGIN:VEVENT
-UID:spapewt-10281@davidgori.github.io
-DTSTAMP:20261226T111213Z
-DTSTART;VALUE=DATE:20261026
-DTEND;VALUE=DATE:20261030
-SUMMARY:War Thunder · The British A-20 is Available with a Discount To cel
- ebrate the A-20’s First Flight!
-CATEGORIES:Shop sale
-URL:https://warthunder.com/en/news/10281-shop-the-british-a-20-is-available
- -with-a-discount-to-celebrate-the-a-20s-first-flight-en
-DESCRIPTION:Shop sale: The British A-20 is Available with a Discount To cel
- ebrate the A-20’s First Flight!\nhttps://warthunder.com/en/news/10281-sh
- op-the-british-a-20-is-available-with-a-discount-to-celebrate-the-a-20s-fi
- rst-flight-en\nMore on SpapeWT: https://davidgori.github.io/SpapeWT/#proxi
- mos/eventos
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Ends tomorrow: The British A-20 is Available with a Discount To
-  celebrate the A-20’s First Flight!
-TRIGGER;RELATED=END:-PT24H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:spapewt-10282@davidgori.github.io
 DTSTAMP:20261226T111213Z
 DTSTART;VALUE=DATE:20261028
