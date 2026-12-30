@@ -1,7 +1,22 @@
 {
- "actualizado": "2026-12-30T08:41:44Z",
+ "actualizado": "2026-12-30T11:24:03Z",
  "fuente": "https://warthunder.com/en/news/",
  "noticias": [
+  {
+   "id": 10408,
+   "titulo": "Get a Festive Loading Screen!",
+   "resumen": "The New Year is just around the corner, and Santa’s getting ready for one last flight! His sleigh has passed rigorous inspections, and the last bunch of presents are securely strapped in. He has one more stop left this year, your hangar!",
+   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Other/_thumbs/519x293/378x213_anons_santa_preflight_2027_c2bbe709a7709f83abcbcc169d55d0f0_519x293_ad1889636a759cc4dcb5dd1d287685e0.jpg",
+   "fecha": "2026-12-30",
+   "fecha_texto": "30 December 2026",
+   "url": "https://warthunder.com/en/news/10408-get-a-festive-loading-screen-en",
+   "etiqueta": "Development",
+   "fijada": false,
+   "comentarios": 0,
+   "primera_vez": "2026-12-30T11:24Z",
+   "titulo_es": "¡Consigue una pantalla de carga festiva!",
+   "resumen_es": "¡El Año Nuevo está a la vuelta de la esquina y Santa se está preparando para su último vuelo! Su trineo ha pasado inspecciones rigurosas y el último grupo de regalos está bien sujeto. Le queda una parada más este año: ¡su hangar!"
+  },
   {
    "id": 10407,
    "titulo": "Happy Holidays, Merry Christmas and a Happy New Year!",
@@ -1066,21 +1081,6 @@
    "primera_vez": "2026-12-01T18:27Z",
    "titulo_es": "Sombra del Eagle: ¡Nueva renderizacion! Parte 1",
    "resumen_es": "¡Estamos actualizando el renderizado! Esto traerá nuevos efectos interesantes al juego, algunos de los cuales discutiremos hoy."
-  },
-  {
-   "id": 10316,
-   "titulo": "The He 219 A-7 Returns with a Discount for the Anniversary of its First Flight!",
-   "resumen": "Robert Lusser, who had worked alongside Willy Messerschmitt on the legendary Bf 109, later moved to the Heinkel design bureau, where he contributed to the development of the early jet-powered He 280 and the He 219 night fighter. The latter made its maiden flight on November 6th 1942. This was the final aircraft Lusser worked on. The He 219 failed to gain favor with the Reich Aviation Ministry and was produced in only limited numbers, with a total of just 268 units built.",
-   "imagen": "https://staticfiles.warthunder.com/upload/image/0_2022_Anons/Aircraft/_thumbs/519x293/He_219_anons_449976cdf78a5e6127bae7afa45d74aa_519x293_8d53424b11233fc96ce82011ce2662cf.jpg",
-   "fecha": "2026-11-06",
-   "fecha_texto": "6 November 2026",
-   "url": "https://warthunder.com/en/news/10316-shop-the-he-219-a-7-returns-with-a-discount-for-the-anniversary-of-its-first-flight-en",
-   "etiqueta": "Shop",
-   "fijada": false,
-   "comentarios": 5,
-   "primera_vez": "2026-12-01T18:27Z",
-   "titulo_es": "¡El He 219 A-7 regresa con descuento por el aniversario de su primer vuelo!",
-   "resumen_es": "Robert Lusser, que había trabajado junto a Willy Messerschmitt en el legendario Bf 109, más tarde se trasladó a la oficina de diseño de Heinkel, donde contribuyó al desarrollo de los primeros aviones de combate He 280 y del caza nocturno He 219. Este último realizó su vuelo inaugural el 6 de noviembre de 1942. Este fue el último avión en el que trabajó Lusser. El He 219 no logró ganarse el favor del Ministerio de Aviación del Reich y se produjo sólo en cantidades limitadas, con un total de sólo 268 unidades construidas."
   }
  ]
 }
