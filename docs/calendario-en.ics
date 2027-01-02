@@ -26,27 +26,6 @@ TRIGGER;RELATED=END:-PT24H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:spapewt-10288@davidgori.github.io
-DTSTAMP:20261226T111213Z
-DTSTART;VALUE=DATE:20261028
-DTEND;VALUE=DATE:20261103
-SUMMARY:War Thunder · Discounts in the Gaijin Store for War Thunder’s 14
- th Anniversary!
-CATEGORIES:Shop sale
-URL:https://warthunder.com/en/news/10288-shop-discounts-in-the-gaijin-store
- -for-war-thunders-14th-anniversary-en
-DESCRIPTION:Shop sale: Discounts in the Gaijin Store for War Thunder’s 14
- th Anniversary!\nhttps://warthunder.com/en/news/10288-shop-discounts-in-th
- e-gaijin-store-for-war-thunders-14th-anniversary-en\nMore on SpapeWT: http
- s://davidgori.github.io/SpapeWT/#proximos/eventos
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Ends tomorrow: Discounts in the Gaijin Store for War Thunder’
- s 14th Anniversary!
-TRIGGER;RELATED=END:-PT24H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:spapewt-10299@davidgori.github.io
 DTSTAMP:20261226T111213Z
 DTSTART;VALUE=DATE:20261028
